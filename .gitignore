@@ -1,0 +1,7 @@
+config.env
+state.env
+*.conf
+backups/
+.harden-enabled
+*.log
+.DS_Store
