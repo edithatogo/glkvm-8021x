@@ -1,0 +1,8 @@
+{
+  "track_id": "eduroam_hardening_20261224",
+  "type": "feature",
+  "status": "completed",
+  "created_at": "2026-12-24T09:51:00+10:00",
+  "updated_at": "2026-12-24T09:51:00+10:00",
+  "description": "Reconciled baseline track covering 802.1X/eduroam setup, watchdog, hardening, CI, v0.1.0 release, and upstream submissions."
+}
