@@ -21,7 +21,14 @@ Stock GL.iNet Comet firmware manages Wi-Fi with `connmand` + GL.iNet's `repeater
 
 ## Quick Start
 
-Copy this directory onto the KVM, then run as `root`:
+Buildroot KVMs do not include `git`. Download the release archive or copy via `scp`:
+
+```sh
+curl -fsSL https://github.com/edithatogo/glkvm-8021x/archive/refs/tags/v0.1.0.tar.gz | tar -xz
+cd glkvm-8021x-0.1.0
+```
+
+Then run as `root`:
 
 ```sh
 # 1. Generate chmod 600 config (does NOT touch the live Wi-Fi radio)
@@ -55,7 +62,19 @@ Add the watchdog to `/etc/crontabs/root` (`chmod 600`):
 ```sh
 /userdata/glkvm-8021x/rollback.sh
 /userdata/glkvm-8021x/harden-rollback.sh
+# Disable boot hook and cron watchdog if you want to revert permanently:
+rm -f /etc/kvmd/user/scripts/S99glkvm-8021x
+# Remove the watchdog.sh line from /etc/crontabs/root
 ```
+
+## Troubleshooting
+
+| Symptom | Likely Cause | Fix |
+|---|---|---|
+| `EAP-MSCHAPV2: error 691` | Wrong username/realm or password | Re-run `./setup.sh`; verify full identity format against a working device |
+| TLS / certificate verification failure | Wrong `domain_suffix_match` | Match the RADIUS server cert SAN suffix (not always your email domain) |
+| `ERROR: Configured ca_cert not found` | Missing CA bundle path | Check `/etc/ssl/certs/ca-certificates.crt` on the KVM before running `apply.sh` |
+| Drops or fails silently | Association or DHCP issue | Inspect `/tmp/glkvm-8021x-apply.log` and `/tmp/glkvm-8021x-wpa.log` |
 
 ## Files
 
