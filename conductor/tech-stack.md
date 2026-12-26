@@ -4,3 +4,8 @@
 - **System tools:** `wpa_supplicant`, `wpa_cli`, `udhcpc`, `iw`, `ip`, `iptables`/`ip6tables`, optional `jq`
 - **Testing & CI:** `sh -n`, `shellcheck -s sh`, `./test.sh` smoke test, GitHub Actions (`.github/workflows/lint.yml`, pinned `actions/checkout` SHA, `contents: read`)
 - **Spec-driven tooling:** Conductor (`conductor-v0.4.1`, `.repo-tools/conductor`)
+- **Public checks (26 December 2026)** Shared privacy and conflict observation
+  use pinned workflows on standard Ubuntu runners. Privacy scans full Git
+  history on each change and weekly on Saturday at 13:13 UTC. The observer
+  follows Lint & Smoke Test completion, pushes to main, manual requests and
+  a daily sweep. Neither workflow changes device dependencies.
