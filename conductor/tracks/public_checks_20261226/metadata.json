@@ -1,0 +1,8 @@
+{
+  "track_id": "public_checks_20261226",
+  "type": "maintenance",
+  "status": "in_progress",
+  "created_at": "2026-12-26T09:26:00Z",
+  "updated_at": "2026-12-26T09:26:00Z",
+  "description": "Qualify a pinned privacy check and conflict observer while preserving the native smoke test."
+}
