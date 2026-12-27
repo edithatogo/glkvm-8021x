@@ -1,7 +1,7 @@
 pub mod kvmd;
 
 use crate::config::{BackendKind, DeviceConfig};
-use anyhow::{anyhow, Result};
+use anyhow::Result;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -38,8 +38,7 @@ impl MouseButton {
 }
 
 /// Pluggable out-of-band IP-KVM backend contract.
-/// v0.1 implements `Glkvm` and `Pikvm` via the shared `kvmd` driver.
-/// Future v0.2 backends (`Jetkvm`, `Tinypilot`, `Redfish`) plug in here.
+/// v1 implements `Glkvm` and `Pikvm` via the shared `kvmd` driver.
 pub trait KvmBackend {
     fn status(&self) -> Result<KvmStatus>;
     fn status_with_wake(&self, _wake: bool) -> Result<KvmStatus> {
@@ -67,9 +66,5 @@ pub fn build_backend(dev: &DeviceConfig, password: String) -> Result<Box<dyn Kvm
             password,
             dev.driver == BackendKind::Glkvm,
         ))),
-        BackendKind::Jetkvm | BackendKind::Tinypilot | BackendKind::Redfish => Err(anyhow!(
-            "Driver '{}' is reserved for v0.2 and not implemented in v0.1 (currently supported: glkvm, pikvm).",
-            dev.driver.as_str()
-        )),
     }
 }

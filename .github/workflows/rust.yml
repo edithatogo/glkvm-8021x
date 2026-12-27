@@ -18,14 +18,23 @@ defaults:
 
 jobs:
   rust:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          components: rustfmt, clippy
       - name: Check formatting
         run: cargo fmt --check
       - name: Clippy
         run: cargo clippy --all-targets -- -D warnings
       - name: Test
         run: cargo test
+
+  advisory-audit:
+    uses: edithatogo/repository-standards/.github/workflows/rust-audit.yml@f94e23c96bc1a5804a15a0c13d718cc304c72c40
+    with:
+      workspace-directory: ipkvm

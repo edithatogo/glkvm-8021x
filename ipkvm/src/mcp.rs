@@ -2,7 +2,10 @@ use crate::config::{Capability, DeviceConfig, FleetConfig};
 use crate::coords::normalized_to_hid;
 use crate::creds::resolve_password;
 use crate::drivers::{build_backend, KvmBackend, MouseButton};
-use crate::policy::{append_audit, now_epoch_ms, require_capability, require_confirm, AuditEntry};
+use crate::policy::{
+    append_audit, check_input_rate_limit, check_paste_limit, now_epoch_ms, require_capability,
+    require_confirm, AuditEntry,
+};
 use crate::vision::{
     encode_inline_jpeg, find_text_tsv, local_tesseract_ocr, render_grid_overlay, save_screenshot,
     wait_for_change, wait_until, NormCrop,
@@ -437,7 +440,10 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Vec<Valu
             let backend = open_backend(dev)?;
             let matched = wait_until(timeout, Duration::from_secs(1), || {
                 let bytes = backend.snapshot()?;
-                let text = local_tesseract_ocr(&bytes, crop)?.unwrap_or_default();
+                let text = match local_tesseract_ocr(&bytes, crop)? {
+                    Some(t) => t,
+                    None => backend.ocr_remote()?.to_string(),
+                };
                 Ok(text.contains(needle))
             })?;
             let shot = save_post_shot(cfg, dev, backend.as_ref())?;
@@ -490,10 +496,16 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Vec<Valu
         }
         "kvm_paste" => {
             require_capability(dev, cfg, Capability::Input)?;
+            check_input_rate_limit(
+                &cfg.audit_log_path(),
+                &dev.id,
+                cfg.defaults.max_inputs_per_minute,
+            )?;
             let text = args
                 .get("text")
                 .and_then(Value::as_str)
                 .ok_or_else(|| anyhow!("missing 'text'"))?;
+            check_paste_limit(text, cfg.defaults.max_paste_chars)?;
             let backend = open_backend(dev)?;
             backend.paste_text(text)?;
             let shot = save_post_shot(cfg, dev, backend.as_ref())?;
@@ -506,6 +518,11 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Vec<Valu
         }
         "kvm_keystroke" => {
             require_capability(dev, cfg, Capability::Input)?;
+            check_input_rate_limit(
+                &cfg.audit_log_path(),
+                &dev.id,
+                cfg.defaults.max_inputs_per_minute,
+            )?;
             let key = args
                 .get("key")
                 .and_then(Value::as_str)
@@ -559,6 +576,11 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Vec<Valu
         }
         "kvm_mouse" => {
             require_capability(dev, cfg, Capability::Input)?;
+            check_input_rate_limit(
+                &cfg.audit_log_path(),
+                &dev.id,
+                cfg.defaults.max_inputs_per_minute,
+            )?;
             let backend = open_backend(dev)?;
             if let (Some(rx), Some(ry)) = (
                 args.get("rx").and_then(Value::as_f64),

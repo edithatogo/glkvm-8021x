@@ -5,7 +5,8 @@ use ipkvm_rs::coords::normalized_to_hid;
 use ipkvm_rs::creds::resolve_password;
 use ipkvm_rs::drivers::{build_backend, KvmBackend, MouseButton};
 use ipkvm_rs::policy::{
-    append_audit, now_epoch_ms, require_capability, require_confirm, AuditEntry,
+    append_audit, check_input_rate_limit, check_paste_limit, exit_code_for_error, now_epoch_ms,
+    require_capability, require_confirm, AuditEntry, TimeoutError,
 };
 use ipkvm_rs::vision::{
     find_text_tsv, local_tesseract_ocr, render_grid_overlay, save_screenshot, wait_for_change,
@@ -14,7 +15,7 @@ use ipkvm_rs::vision::{
 use serde_json::json;
 use std::io::{self, Read};
 use std::path::PathBuf;
-use std::process::Command;
+use std::process::{Command, ExitCode};
 use std::time::{Duration, Instant};
 
 #[cfg(unix)]
@@ -161,7 +162,17 @@ enum MsdCmd {
     },
 }
 
-fn main() -> Result<()> {
+fn main() -> ExitCode {
+    match run() {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(err) => {
+            eprintln!("Error: {err:#}");
+            ExitCode::from(exit_code_for_error(&err))
+        }
+    }
+}
+
+fn run() -> Result<()> {
     ipkvm_rs::init_tls_provider();
     let argv0 = std::env::args().next();
     let cli = Cli::parse();
@@ -379,7 +390,10 @@ fn run_device_cmd(cfg: &FleetConfig, dev: &DeviceConfig, cmd: Cmd) -> Result<()>
             let backend = open_backend(dev)?;
             let found = wait_until(Duration::from_secs(timeout), Duration::from_secs(1), || {
                 let bytes = backend.snapshot()?;
-                let ocr = local_tesseract_ocr(&bytes, crop_box)?.unwrap_or_default();
+                let ocr = match local_tesseract_ocr(&bytes, crop_box)? {
+                    Some(t) => t,
+                    None => backend.ocr_remote()?.to_string(),
+                };
                 Ok(ocr.contains(&text))
             })?;
             let bytes = backend.snapshot()?;
@@ -397,7 +411,7 @@ fn run_device_cmd(cfg: &FleetConfig, dev: &DeviceConfig, cmd: Cmd) -> Result<()>
                 }))?
             );
             if !found {
-                return Err(anyhow!("timed out waiting for text"));
+                return Err(TimeoutError("timed out waiting for text".to_string()).into());
             }
             Ok(Some(shot.display().to_string()))
         }
@@ -437,13 +451,24 @@ fn run_device_cmd(cfg: &FleetConfig, dev: &DeviceConfig, cmd: Cmd) -> Result<()>
         }
         Cmd::Type { text } => {
             require_capability(dev, cfg, Capability::Input)?;
+            check_input_rate_limit(
+                &cfg.audit_log_path(),
+                &dev.id,
+                cfg.defaults.max_inputs_per_minute,
+            )?;
             let joined = text.join(" ");
+            check_paste_limit(&joined, cfg.defaults.max_paste_chars)?;
             let res = open_backend(dev)?.paste_text(&joined)?;
             println!("{}", serde_json::to_string_pretty(&res)?);
             Ok(None)
         }
         Cmd::Paste { text } => {
             require_capability(dev, cfg, Capability::Input)?;
+            check_input_rate_limit(
+                &cfg.audit_log_path(),
+                &dev.id,
+                cfg.defaults.max_inputs_per_minute,
+            )?;
             let body = if text == "-" {
                 let mut buf = String::new();
                 io::stdin().read_to_string(&mut buf)?;
@@ -451,18 +476,29 @@ fn run_device_cmd(cfg: &FleetConfig, dev: &DeviceConfig, cmd: Cmd) -> Result<()>
             } else {
                 text
             };
+            check_paste_limit(&body, cfg.defaults.max_paste_chars)?;
             let res = open_backend(dev)?.paste_text(&body)?;
             println!("{}", serde_json::to_string_pretty(&res)?);
             Ok(None)
         }
         Cmd::Key { key } => {
             require_capability(dev, cfg, Capability::Input)?;
+            check_input_rate_limit(
+                &cfg.audit_log_path(),
+                &dev.id,
+                cfg.defaults.max_inputs_per_minute,
+            )?;
             let res = open_backend(dev)?.key_tap(&key)?;
             println!("{}", serde_json::to_string_pretty(&res)?);
             Ok(None)
         }
         Cmd::Shortcut { keys } => {
             require_capability(dev, cfg, Capability::Input)?;
+            check_input_rate_limit(
+                &cfg.audit_log_path(),
+                &dev.id,
+                cfg.defaults.max_inputs_per_minute,
+            )?;
             let parts: Vec<String> = keys.split(',').map(|s| s.trim().to_string()).collect();
             let res = open_backend(dev)?.shortcut(&parts)?;
             println!("{}", serde_json::to_string_pretty(&res)?);

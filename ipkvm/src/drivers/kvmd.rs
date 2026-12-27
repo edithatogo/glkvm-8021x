@@ -79,7 +79,8 @@ impl KvmdDriver {
             format!("/{path}")
         };
         let mut last_err: Option<anyhow::Error> = None;
-        for host in &self.device.hosts {
+        for entry in &self.device.hosts {
+            let host = entry.host_str();
             let client = self.http_client(host)?;
             let url = format!("{}/api{}", Self::base_url(host), clean_path);
             let mut req = client
@@ -91,7 +92,7 @@ impl KvmdDriver {
             }
             match req.send() {
                 Ok(resp) => {
-                    return read_response(host.clone(), resp);
+                    return read_response(host.to_string(), resp);
                 }
                 Err(err) => {
                     last_err = Some(anyhow!("{} ({url}): {err}", self.device.id));
@@ -353,9 +354,8 @@ fn connect_tcp_for_ws(host: &str, timeout: Duration) -> Result<std::net::TcpStre
         .with_context(|| format!("TCP connect failed for {addr}"))
 }
 
-#[allow(deprecated)]
-fn ring_provider() -> rustls::crypto::CryptoProvider {
-    rustls::crypto::ring::default_provider()
+fn crypto_provider() -> rustls::crypto::CryptoProvider {
+    rustls::crypto::aws_lc_rs::default_provider()
 }
 
 fn build_ws_connector(verify: bool) -> Result<Connector> {
@@ -364,14 +364,14 @@ fn build_ws_connector(verify: bool) -> Result<Connector> {
         for cert in rustls_native_certs::load_native_certs().certs {
             let _ = roots.add(cert);
         }
-        let cfg = ClientConfig::builder_with_provider(Arc::new(ring_provider()))
+        let cfg = ClientConfig::builder_with_provider(Arc::new(crypto_provider()))
             .with_safe_default_protocol_versions()
             .context("tls protocol versions")?
             .with_root_certificates(roots)
             .with_no_client_auth();
         Ok(Connector::Rustls(Arc::new(cfg)))
     } else {
-        let cfg = ClientConfig::builder_with_provider(Arc::new(ring_provider()))
+        let cfg = ClientConfig::builder_with_provider(Arc::new(crypto_provider()))
             .with_safe_default_protocol_versions()
             .context("tls protocol versions")?
             .dangerous()
@@ -415,7 +415,7 @@ impl ServerCertVerifier for InsecureVerifier {
     }
 
     fn supported_verify_schemes(&self) -> Vec<SignatureScheme> {
-        ring_provider()
+        crypto_provider()
             .signature_verification_algorithms
             .supported_schemes()
     }

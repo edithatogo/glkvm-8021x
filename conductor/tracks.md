@@ -13,3 +13,6 @@
 
 - [x] **Track: Agentic vision (`find-text`, `--grid`, `wait-for-change`), `status --wake`, inline MCP images, `doctor`, and TLS DNS guard (`v0.3.0`)**
   *Link: [./tracks/agentic_vision_v03_20261227/index.md](./tracks/agentic_vision_v03_20261227/index.md)*
+
+- [x] **Track: `v1.0` readiness (`aws-lc-rs`, latest deps, `schema_version = 1`, guardrails, exit codes, `rust-audit`, release CI, `v0.9.0` RC)**
+  *Link: [./tracks/v1_readiness_20261227/index.md](./tracks/v1_readiness_20261227/index.md)*

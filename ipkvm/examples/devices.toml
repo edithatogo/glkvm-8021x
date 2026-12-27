@@ -1,16 +1,22 @@
 # Copy to ~/.config/ipkvm/devices.toml (chmod 600) and replace example values.
+schema_version = 1
 
 [defaults]
 output_dir = "~/.local/share/ipkvm/screenshots"
 audit_log = "~/.local/share/ipkvm/audit.jsonl"
 keep_screenshots = 200
+max_paste_chars = 4096
+max_inputs_per_minute = 120
 capabilities = ["read", "input"]
 
 [[devices]]
 id = "lab-glkvm"
 aliases = ["lab-kvm", "glkvm-ctl"]
-driver = "glkvm" # glkvm | pikvm | jetkvm (v0.2) | tinypilot (v0.2) | redfish (v0.2)
-hosts = ["kvm.example.ts.net", "192.0.2.10"]
+driver = "glkvm" # glkvm | pikvm
+hosts = [
+  { host = "kvm.example.ts.net", tls_verify = true },
+  { host = "192.0.2.10", tls_verify = false },
+]
 user = "admin"
 # Credential resolution order: $KVM_PASSWORD -> keychain_service -> password_file (must be 0600)
 keychain_service = "lab-kvm"
@@ -18,8 +24,6 @@ keychain_service = "lab-kvm"
 ssh_alias = "lab-kvm"
 capabilities = ["read", "input", "power"]
 wol_cmd = "/userdata/custom/wake-host.sh"
-# Optional: omit tls_verify to auto-verify *.ts.net and allow self-signed raw IPs
-# tls_verify = true
 
 [[devices]]
 id = "lab-pikvm"

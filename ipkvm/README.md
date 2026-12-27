@@ -47,6 +47,13 @@ ipkvm mcp
 
 Speaks JSON-RPC 2.0 over stdio (newline-delimited and `Content-Length` framing auto-detected), exposing `kvm_list_devices`, `kvm_status` (supports `wake`), `kvm_screenshot` (supports `grid`, `inline_image`), `kvm_ocr`, `kvm_find_text`, `kvm_wait_for_text`, `kvm_wait_for_change`, `kvm_paste`, `kvm_keystroke`, `kvm_key_hold`, `kvm_key_release`, `kvm_mouse`, `kvm_wol`, and `kvm_msd`.
 
+## Contracts (`schema_version = 1`)
+
+- **Config:** `devices.toml` validates `schema_version = 1` and supports per-host TLS objects (`{ host = "kvm.example.ts.net", tls_verify = true }`).
+- **Exit codes:** `0` success, `1` runtime error, `2` timeout / no match, `3` policy / capability / confirmation / rate-limit denied.
+- **Runaway-agent guards:** Configurable `max_paste_chars` (default `4096`) and `max_inputs_per_minute` (default `120`).
+- **Prebuilt binaries:** Tag pushes (`v*`) publish macOS (`aarch64-apple-darwin`) and Linux (`x86_64-unknown-linux-gnu`) tarballs + `.sha256` checksums via `.github/workflows/release.yml`.
+
 ## Verification
 
 ```sh

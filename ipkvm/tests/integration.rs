@@ -1,11 +1,12 @@
 use image::{DynamicImage, ImageFormat, Rgb, RgbImage};
-use ipkvm_rs::config::{BackendKind, Capability, DeviceConfig, FleetConfig};
+use ipkvm_rs::config::{BackendKind, Capability, DeviceConfig, FleetConfig, HostEntry};
 use ipkvm_rs::coords::{normalized_to_hid, pixel_to_hid};
 use ipkvm_rs::creds::read_secret_file;
 use ipkvm_rs::drivers::{build_backend, KvmBackend};
 use ipkvm_rs::mcp::serve_io;
 use ipkvm_rs::policy::{
-    append_audit, now_epoch_ms, require_capability, require_confirm, AuditEntry,
+    append_audit, check_input_rate_limit, check_paste_limit, exit_code_for_error, now_epoch_ms,
+    require_capability, require_confirm, AuditEntry, TimeoutError,
 };
 use ipkvm_rs::vision::{
     crop_to_png, encode_inline_jpeg, frame_diff_pct, parse_tesseract_tsv, prune_screenshots,
@@ -138,7 +139,7 @@ fn policy_and_audit_redaction() {
         id: "ro".into(),
         aliases: vec![],
         driver: BackendKind::Glkvm,
-        hosts: vec!["192.0.2.1".into()],
+        hosts: vec![HostEntry::Simple("192.0.2.1".into())],
         user: "admin".into(),
         keychain_service: None,
         password_file: None,
@@ -207,7 +208,10 @@ fn kvmd_failover_wake_and_nullable_pikvm_hid() {
         id: "g1".into(),
         aliases: vec![],
         driver: BackendKind::Glkvm,
-        hosts: vec!["http://127.0.0.1:1".into(), mock_glkvm],
+        hosts: vec![
+            HostEntry::Simple("http://127.0.0.1:1".into()),
+            HostEntry::Simple(mock_glkvm),
+        ],
         user: "admin".into(),
         keychain_service: None,
         password_file: None,
@@ -229,19 +233,62 @@ fn kvmd_failover_wake_and_nullable_pikvm_hid() {
     let pdev = DeviceConfig {
         id: "p1".into(),
         driver: BackendKind::Pikvm,
-        hosts: vec![mock_pikvm],
-        ..dev.clone()
+        hosts: vec![HostEntry::Simple(mock_pikvm)],
+        ..dev
     };
     let pstatus = build_backend(&pdev, "pw".into()).unwrap().status().unwrap();
     assert_eq!(pstatus.hid_online, None);
     assert_eq!(pstatus.mouse_absolute, None);
+}
 
-    let reserved = DeviceConfig {
-        id: "j1".into(),
-        driver: BackendKind::Jetkvm,
-        ..dev
-    };
-    assert!(build_backend(&reserved, "pw".into()).is_err());
+#[test]
+fn schema_version_and_per_host_tls() {
+    let bad: FleetConfig = toml::from_str("schema_version = 99\n").unwrap();
+    assert!(bad.validate().is_err());
+
+    let toml_str = r#"
+schema_version = 1
+[[devices]]
+id = "lab"
+driver = "glkvm"
+hosts = [
+  { host = "kvm.example.ts.net", tls_verify = true },
+  { host = "192.0.2.10", tls_verify = false },
+]
+"#;
+    let cfg: FleetConfig = toml::from_str(toml_str).unwrap();
+    cfg.validate().unwrap();
+    assert!(cfg.devices[0].verify_tls_for_host("kvm.example.ts.net"));
+    assert!(!cfg.devices[0].verify_tls_for_host("192.0.2.10"));
+}
+
+#[test]
+fn policy_paste_limit_rate_limit_and_exit_codes() {
+    assert!(check_paste_limit("hello", 10).is_ok());
+    let err = check_paste_limit("01234567890", 10).unwrap_err();
+    assert_eq!(exit_code_for_error(&err), 3);
+    assert_eq!(exit_code_for_error(&TimeoutError("t".into()).into()), 2);
+
+    let dir = std::env::temp_dir().join(format!("ipkvm-rate-{}", now_epoch_ms()));
+    let audit = dir.join("audit.jsonl");
+    for _ in 0..2 {
+        append_audit(
+            &audit,
+            &AuditEntry {
+                ts_epoch_ms: now_epoch_ms(),
+                device: "d1",
+                action: "paste",
+                ok: true,
+                duration_ms: 1,
+                detail: None,
+                screenshot: None,
+            },
+        )
+        .unwrap();
+    }
+    assert!(check_input_rate_limit(&audit, "d1", 2).is_err());
+    assert!(check_input_rate_limit(&audit, "d2", 2).is_ok());
+    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]
@@ -440,7 +487,7 @@ fn status_wake_retries_null_streamer() {
         id: "w1".into(),
         aliases: vec![],
         driver: BackendKind::Glkvm,
-        hosts: vec![format!("http://{addr}")],
+        hosts: vec![HostEntry::Simple(format!("http://{addr}"))],
         user: "admin".into(),
         keychain_service: None,
         password_file: None,

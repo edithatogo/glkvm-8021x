@@ -16,9 +16,6 @@ pub enum Capability {
 pub enum BackendKind {
     Glkvm,
     Pikvm,
-    Jetkvm,
-    Tinypilot,
-    Redfish,
 }
 
 impl BackendKind {
@@ -26,10 +23,41 @@ impl BackendKind {
         match self {
             BackendKind::Glkvm => "glkvm",
             BackendKind::Pikvm => "pikvm",
-            BackendKind::Jetkvm => "jetkvm",
-            BackendKind::Tinypilot => "tinypilot",
-            BackendKind::Redfish => "redfish",
         }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostEntry {
+    Simple(String),
+    Detailed {
+        host: String,
+        #[serde(default)]
+        tls_verify: Option<bool>,
+    },
+}
+
+impl HostEntry {
+    pub fn host_str(&self) -> &str {
+        match self {
+            HostEntry::Simple(h) => h.as_str(),
+            HostEntry::Detailed { host, .. } => host.as_str(),
+        }
+    }
+
+    pub fn verify_tls(&self, dev_default: Option<bool>) -> bool {
+        if let HostEntry::Detailed {
+            tls_verify: Some(explicit),
+            ..
+        } = self
+        {
+            return *explicit;
+        }
+        if let Some(explicit) = dev_default {
+            return explicit;
+        }
+        strip_scheme_and_port(self.host_str()).ends_with(".ts.net")
     }
 }
 
@@ -41,6 +69,10 @@ pub struct Defaults {
     pub audit_log: String,
     #[serde(default = "default_keep_screenshots")]
     pub keep_screenshots: usize,
+    #[serde(default = "default_max_paste_chars")]
+    pub max_paste_chars: usize,
+    #[serde(default = "default_max_inputs_per_minute")]
+    pub max_inputs_per_minute: usize,
     #[serde(default = "default_capabilities")]
     pub capabilities: Vec<Capability>,
 }
@@ -51,9 +83,15 @@ impl Default for Defaults {
             output_dir: default_output_dir(),
             audit_log: default_audit_log(),
             keep_screenshots: default_keep_screenshots(),
+            max_paste_chars: default_max_paste_chars(),
+            max_inputs_per_minute: default_max_inputs_per_minute(),
             capabilities: default_capabilities(),
         }
     }
+}
+
+fn default_schema_version() -> u32 {
+    1
 }
 
 fn default_output_dir() -> String {
@@ -66,6 +104,14 @@ fn default_audit_log() -> String {
 
 fn default_keep_screenshots() -> usize {
     200
+}
+
+fn default_max_paste_chars() -> usize {
+    4096
+}
+
+fn default_max_inputs_per_minute() -> usize {
+    120
 }
 
 fn default_capabilities() -> Vec<Capability> {
@@ -82,7 +128,7 @@ pub struct DeviceConfig {
     #[serde(default)]
     pub aliases: Vec<String>,
     pub driver: BackendKind,
-    pub hosts: Vec<String>,
+    pub hosts: Vec<HostEntry>,
     #[serde(default = "default_user")]
     pub user: String,
     #[serde(default)]
@@ -107,11 +153,13 @@ impl DeviceConfig {
     }
 
     pub fn verify_tls_for_host(&self, host: &str) -> bool {
+        if let Some(entry) = self.hosts.iter().find(|h| h.host_str() == host) {
+            return entry.verify_tls(self.tls_verify);
+        }
         if let Some(explicit) = self.tls_verify {
             return explicit;
         }
-        let host_only = strip_scheme_and_port(host);
-        host_only.ends_with(".ts.net")
+        strip_scheme_and_port(host).ends_with(".ts.net")
     }
 }
 
@@ -124,12 +172,24 @@ pub fn strip_scheme_and_port(raw: &str) -> &str {
     authority.split(':').next().unwrap_or(authority)
 }
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FleetConfig {
+    #[serde(default = "default_schema_version")]
+    pub schema_version: u32,
     #[serde(default)]
     pub defaults: Defaults,
     #[serde(default)]
     pub devices: Vec<DeviceConfig>,
+}
+
+impl Default for FleetConfig {
+    fn default() -> Self {
+        Self {
+            schema_version: 1,
+            defaults: Defaults::default(),
+            devices: Vec::new(),
+        }
+    }
 }
 
 impl FleetConfig {
@@ -138,7 +198,18 @@ impl FleetConfig {
             .with_context(|| format!("failed to read config {}", path.display()))?;
         let cfg: FleetConfig = toml::from_str(&raw)
             .with_context(|| format!("failed to parse TOML config {}", path.display()))?;
+        cfg.validate()?;
         Ok(cfg)
+    }
+
+    pub fn validate(&self) -> Result<()> {
+        if self.schema_version != 1 {
+            return Err(anyhow!(
+                "unsupported schema_version {} (expected 1)",
+                self.schema_version
+            ));
+        }
+        Ok(())
     }
 
     pub fn default_config_path() -> PathBuf {

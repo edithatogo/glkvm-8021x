@@ -1,0 +1,38 @@
+name: Release Binaries (ipkvm)
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+          - os: macos-15
+            target: aarch64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - name: Build release binary
+        working-directory: ipkvm
+        run: cargo build --release --locked --target ${{ matrix.target }}
+      - name: Package tarball and checksum
+        shell: bash
+        run: |
+          out="ipkvm-${GITHUB_REF_NAME}-${{ matrix.target }}.tar.gz"
+          tar -C "ipkvm/target/${{ matrix.target }}/release" -czf "$out" ipkvm
+          shasum -a 256 "$out" > "${out}.sha256"
+          gh release upload "$GITHUB_REF_NAME" "$out" "${out}.sha256" --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
