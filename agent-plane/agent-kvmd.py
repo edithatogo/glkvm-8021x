@@ -26,11 +26,25 @@ ALLOWED_ATX_ACTIONS = frozenset({"status", "power-short", "power-long", "reset"}
 
 
 def validate_out_path(raw: str, allowed_root: Path | None = None) -> Path:
-    root = (allowed_root or Path("/tmp")).resolve()
-    target = Path(raw).resolve()
-    if target == root or not target.is_relative_to(root):
-        raise ValueError(f"out path must reside under {root}")
-    return target
+    if "\x00" in raw:
+        raise ValueError("invalid NUL byte in path")
+    root_str = os.path.realpath(str(allowed_root or Path("/tmp")))
+    raw_root_str = os.path.normpath(str(allowed_root or Path("/tmp")))
+    # Normalize purely as a string first so untrusted input never hits realpath outside root.
+    norm = os.path.normpath(raw)
+    if norm.startswith(root_str + os.sep):
+        rel = os.path.relpath(norm, root_str)
+    elif norm.startswith(raw_root_str + os.sep):
+        rel = os.path.relpath(norm, raw_root_str)
+    else:
+        raise ValueError(f"out path must reside under {root_str}")
+    joined = os.path.normpath(os.path.join(root_str, rel))
+    if not joined.startswith(root_str + os.sep):
+        raise ValueError(f"out path must reside under {root_str}")
+    resolved = os.path.realpath(joined)
+    if not resolved.startswith(root_str + os.sep):
+        raise ValueError(f"out path must reside under {root_str}")
+    return Path(resolved)
 
 
 def verify_bearer_token(auth_header: str, expected_token: str | None) -> bool:
@@ -140,7 +154,11 @@ class _UnixHTTPConnection(http.client.HTTPConnection):
     def connect(self) -> None:
         sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
         sock.settimeout(self.timeout)
-        sock.connect(self.socket_path)
+        try:
+            sock.connect(self.socket_path)
+        except Exception:
+            sock.close()
+            raise
         self.sock = sock
 
 
@@ -346,10 +364,11 @@ def _create_app(args: argparse.Namespace) -> Any:
         return await handler(request)
 
     async def handle_health(_request: Any) -> Any:
-        return web.json_response({"ok": True, "service": "agent-kvmd", "mode": _run_mode_ctl("status").get("mode")})
+        mode = (await asyncio.to_thread(_run_mode_ctl, "status")).get("mode")
+        return web.json_response({"ok": True, "service": "agent-kvmd", "mode": mode})
 
     async def handle_mode_get(_request: Any) -> Any:
-        return web.json_response({"ok": True, "result": _run_mode_ctl("status")})
+        return web.json_response({"ok": True, "result": await asyncio.to_thread(_run_mode_ctl, "status")})
 
     async def handle_mode_post(request: Any) -> Any:
         body = await request.json()
@@ -359,10 +378,10 @@ def _create_app(args: argparse.Namespace) -> Any:
         ctl = [mode]
         if mode == "agent" and body.get("ttl"):
             ctl.extend(["--ttl", str(int(body["ttl"]))])
-        return web.json_response({"ok": True, "result": _run_mode_ctl(*ctl)})
+        return web.json_response({"ok": True, "result": await asyncio.to_thread(_run_mode_ctl, *ctl)})
 
     async def handle_heartbeat(_request: Any) -> Any:
-        return web.json_response({"ok": True, "result": _run_mode_ctl("heartbeat")})
+        return web.json_response({"ok": True, "result": await asyncio.to_thread(_run_mode_ctl, "heartbeat")})
 
     async def handle_screen(request: Any) -> Any:
         crop = parse_crop(request.query.get("crop"))
@@ -374,12 +393,12 @@ def _create_app(args: argparse.Namespace) -> Any:
             except ValueError as exc:
                 return web.json_response({"ok": False, "error": str(exc)}, status=400)
         try:
-            raw = _capture_jpeg()
+            raw = await asyncio.to_thread(_capture_jpeg)
         except RuntimeError as exc:
             return web.json_response({"ok": False, "error": str(exc)}, status=503)
-        info = _analyze_frame(raw, crop)
+        info = await asyncio.to_thread(_analyze_frame, raw, crop)
         if out_path is not None:
-            out_path.write_bytes(raw)
+            await asyncio.to_thread(out_path.write_bytes, raw)
             info["out"] = str(out_path)
         return web.json_response({"ok": True, "result": info})
 
@@ -388,7 +407,7 @@ def _create_app(args: argparse.Namespace) -> Any:
         timeout_ms = int(body.get("timeout_ms", 3000))
         threshold = float(body.get("threshold", 1.0))
         crop = parse_crop(body.get("crop"))
-        res = _wait_stable(timeout_ms, threshold, crop)
+        res = await asyncio.to_thread(_wait_stable, timeout_ms, threshold, crop)
         return web.json_response({"ok": True, "result": res})
 
     async def handle_click(request: Any) -> Any:
@@ -400,32 +419,34 @@ def _create_app(args: argparse.Namespace) -> Any:
         except ValueError as exc:
             return web.json_response({"ok": False, "error": str(exc)}, status=400)
         clicks = 2 if body.get("double") else int(body.get("clicks", 1))
-        code, _ = _kvmd_post(f"/hid/events/send_mouse_move?to_x={hx}&to_y={hy}")
+        code, _ = await asyncio.to_thread(_kvmd_post, f"/hid/events/send_mouse_move?to_x={hx}&to_y={hy}")
         if code != 200:
             return web.json_response({"ok": False, "error": f"move failed HTTP {code}"}, status=502)
         btn_q = encode_kvmd_query(btn)
         for _ in range(max(1, clicks)):
-            code, _ = _kvmd_post(f"/hid/events/send_mouse_button?button={btn_q}")
+            code, _ = await asyncio.to_thread(_kvmd_post, f"/hid/events/send_mouse_button?button={btn_q}")
             if code != 200:
                 return web.json_response({"ok": False, "error": f"click failed HTTP {code}"}, status=502)
         res: dict[str, Any] = {"hid_x": hx, "hid_y": hy, "button": btn, "clicks": clicks}
         if body.get("wait_stable"):
-            res["settle"] = _wait_stable(int(body.get("timeout_ms", 3000)), 1.0, None)
+            res["settle"] = await asyncio.to_thread(_wait_stable, int(body.get("timeout_ms", 3000)), 1.0, None)
         return web.json_response({"ok": True, "result": res})
 
     async def handle_type(request: Any) -> Any:
         body = await request.json()
         text = str(body.get("text", ""))
-        if not body.get("ignore_caps") and _hid_caps_lock() is True:
+        if not body.get("ignore_caps") and await asyncio.to_thread(_hid_caps_lock) is True:
             return web.json_response({"ok": False, "error": "caps_lock_on"}, status=409)
-        code, _ = _kvmd_post("/hid/print", body=text.encode("utf-8"), ctype="text/plain; charset=utf-8")
+        code, _ = await asyncio.to_thread(
+            _kvmd_post, "/hid/print", text.encode("utf-8"), "text/plain; charset=utf-8"
+        )
         if code != 200:
             return web.json_response({"ok": False, "error": f"print failed HTTP {code}"}, status=502)
         if body.get("enter"):
-            _kvmd_post("/hid/events/send_key?key=Enter")
+            await asyncio.to_thread(_kvmd_post, "/hid/events/send_key?key=Enter")
         res: dict[str, Any] = {"chars": len(text), "enter": bool(body.get("enter"))}
         if body.get("wait_stable"):
-            res["settle"] = _wait_stable(int(body.get("timeout_ms", 3000)), 1.0, None)
+            res["settle"] = await asyncio.to_thread(_wait_stable, int(body.get("timeout_ms", 3000)), 1.0, None)
         return web.json_response({"ok": True, "result": res})
 
     async def handle_key_chord(request: Any) -> Any:
@@ -434,12 +455,14 @@ def _create_app(args: argparse.Namespace) -> Any:
         if not keys:
             return web.json_response({"ok": False, "error": "keys required"}, status=400)
         joined = ",".join(keys)
-        code, _ = _kvmd_post(f"/hid/events/send_shortcut?keys={encode_kvmd_query(joined)}")
+        code, _ = await asyncio.to_thread(
+            _kvmd_post, f"/hid/events/send_shortcut?keys={encode_kvmd_query(joined)}"
+        )
         if code != 200:
             return web.json_response({"ok": False, "error": f"shortcut failed HTTP {code}"}, status=502)
         res: dict[str, Any] = {"keys": keys}
         if body.get("wait_stable"):
-            res["settle"] = _wait_stable(int(body.get("timeout_ms", 3000)), 1.0, None)
+            res["settle"] = await asyncio.to_thread(_wait_stable, int(body.get("timeout_ms", 3000)), 1.0, None)
         return web.json_response({"ok": True, "result": res})
 
     async def handle_atx(request: Any) -> Any:
@@ -472,27 +495,31 @@ def _create_app(args: argparse.Namespace) -> Any:
         except PermissionError as exc:
             return web.json_response({"ok": False, "error": str(exc)}, status=403)
         if action == "power-short" and not glatx_devs and wol_available:
-            proc = subprocess.run([wol_cmd], capture_output=True, text=True, timeout=10)
+            proc = await asyncio.to_thread(
+                subprocess.run, [wol_cmd], capture_output=True, text=True, timeout=10
+            )
             return web.json_response(
                 {"ok": proc.returncode == 0, "result": {"via": "wol", "stdout": proc.stdout.strip()}}
             )
         if not glatx_devs:
             return web.json_response({"ok": False, "error": "no glatx serial dongle attached"}, status=503)
-        code, data = _kvmd_post(f"/atx/click?button={encode_kvmd_query(action)}")
+        code, data = await asyncio.to_thread(_kvmd_post, f"/atx/click?button={encode_kvmd_query(action)}")
         return web.json_response({"ok": code == 200, "result": data.decode("utf-8", "replace")})
 
     async def handle_msd(request: Any) -> Any:
         if request.method == "GET":
-            code, data = unix_http_request(args.kvmd_sock, "GET", "/msd", headers=_kvmd_headers(), timeout=5.0)
+            code, data = await asyncio.to_thread(
+                unix_http_request, args.kvmd_sock, "GET", "/msd", None, _kvmd_headers(), 5.0
+            )
             return web.Response(status=code, body=data, content_type="application/json")
         body = await request.json()
         action = str(body.get("action", "unmount"))
         if action == "mount":
             image = str(body.get("image", ""))
-            _kvmd_post(f"/msd/set_params?image={encode_kvmd_query(image)}&cdrom=true")
-            code, data = _kvmd_post("/msd/set_connected?connected=true")
+            await asyncio.to_thread(_kvmd_post, f"/msd/set_params?image={encode_kvmd_query(image)}&cdrom=true")
+            code, data = await asyncio.to_thread(_kvmd_post, "/msd/set_connected?connected=true")
         else:
-            code, data = _kvmd_post("/msd/set_connected?connected=false")
+            code, data = await asyncio.to_thread(_kvmd_post, "/msd/set_connected?connected=false")
         return web.Response(status=code, body=data, content_type="application/json")
 
     app = web.Application(middlewares=[auth_mw])

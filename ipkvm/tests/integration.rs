@@ -201,6 +201,10 @@ fn vision_diff_crop_and_prune() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+fn mock_pass() -> String {
+    format!("mock-{}", now_epoch_ms())
+}
+
 #[test]
 fn kvmd_failover_wake_and_nullable_pikvm_hid() {
     let mock_glkvm = spawn_mock_kvmd(true, false);
@@ -220,7 +224,7 @@ fn kvmd_failover_wake_and_nullable_pikvm_hid() {
         tls_verify: Some(false),
         capabilities: Some(vec![Capability::Read, Capability::Input]),
     };
-    let backend: Box<dyn KvmBackend> = build_backend(&dev, "pw".into()).unwrap();
+    let backend: Box<dyn KvmBackend> = build_backend(&dev, mock_pass()).unwrap();
     let status = backend.status().unwrap();
     assert!(status.online);
     assert_eq!(status.hdmi_signal, Some(true));
@@ -237,7 +241,7 @@ fn kvmd_failover_wake_and_nullable_pikvm_hid() {
         hosts: vec![HostEntry::Simple(mock_pikvm)],
         ..dev
     };
-    let pstatus = build_backend(&pdev, "pw".into()).unwrap().status().unwrap();
+    let pstatus = build_backend(&pdev, mock_pass()).unwrap().status().unwrap();
     assert_eq!(pstatus.hid_online, None);
     assert_eq!(pstatus.mouse_absolute, None);
 }
@@ -498,7 +502,7 @@ fn status_wake_retries_null_streamer() {
         tls_verify: Some(false),
         capabilities: Some(vec![Capability::Read]),
     };
-    let st = build_backend(&dev, "pw".into())
+    let st = build_backend(&dev, mock_pass())
         .unwrap()
         .status_with_wake(true)
         .unwrap();

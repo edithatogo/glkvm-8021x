@@ -59,7 +59,7 @@ class TestAgentPlaneHelpers(unittest.TestCase):
     def test_validate_out_path_blocks_traversal_and_outside_tmp(self) -> None:
         ok = mod.validate_out_path("/tmp/ok.jpg")
         self.assertEqual(ok, pathlib.Path("/tmp/ok.jpg").resolve())
-        for bad in ("/etc/passwd", "/tmp/../etc/shadow", "/userdata/x", "/tmp"):
+        for bad in ("/etc/passwd", "/tmp/../etc/shadow", "/userdata/x", "/tmp", "/tmp/a\x00b"):
             with self.assertRaises(ValueError, msg=bad):
                 mod.validate_out_path(bad)
         with tempfile.TemporaryDirectory(dir="/tmp") as td:
