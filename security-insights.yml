@@ -1,0 +1,33 @@
+header:
+  schema-version: 2.2.0
+  last-updated: '2026-12-27'
+  last-reviewed: '2026-12-27'
+  url: https://github.com/edithatogo/glkvm-8021x/blob/main/security-insights.yml
+  comment: |
+    Machine-readable security posture snapshot for glkvm-8021x, ipkvm, and agent-plane.
+
+project:
+  name: glkvm-8021x
+  administrators:
+    - name: edithatogo
+      primary: true
+  repositories:
+    - name: glkvm-8021x
+      url: https://github.com/edithatogo/glkvm-8021x
+      comment: Reversible 802.1X scripts, Rust IP-KVM CLI/MCP server, and dual-mode agent-plane.
+  vulnerability-reporting:
+    reports-accepted: true
+    bug-bounty-available: false
+
+repository:
+  url: https://github.com/edithatogo/glkvm-8021x
+  status: active
+  accepts-change-request: true
+  accepts-automated-change-request: true
+  security:
+    assessments:
+      self:
+        comment: |
+          Automated evidence is published through CodeQL, OpenSSF Scorecard,
+          zizmor, cargo-audit, cargo-deny, ClusterFuzzLite, and privacy/secret
+          scanning workflows.

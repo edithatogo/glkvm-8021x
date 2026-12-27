@@ -6,6 +6,7 @@ backups/
 *.log
 .DS_Store
 ipkvm/target/
+ipkvm/fuzz/target/
 *.bak
 audit.jsonl
 devices.toml

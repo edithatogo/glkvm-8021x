@@ -34,7 +34,11 @@ impl NormCrop {
             rw: parts[2],
             rh: parts[3],
         };
-        if !(0.0..=1.0).contains(&c.rx)
+        if !c.rx.is_finite()
+            || !c.ry.is_finite()
+            || !c.rw.is_finite()
+            || !c.rh.is_finite()
+            || !(0.0..=1.0).contains(&c.rx)
             || !(0.0..=1.0).contains(&c.ry)
             || c.rw <= 0.0
             || c.rh <= 0.0
@@ -248,8 +252,8 @@ pub fn parse_tesseract_tsv(
                         w.text.clone(),
                         w.left,
                         w.top,
-                        w.left + w.width,
-                        w.top + w.height,
+                        w.left.saturating_add(w.width),
+                        w.top.saturating_add(w.height),
                         w.conf,
                         img_w,
                         img_h,
@@ -268,8 +272,16 @@ pub fn parse_tesseract_tsv(
                 if phrase.to_lowercase().contains(&target) {
                     let min_l = slice.iter().map(|w| w.left).min().unwrap_or(0);
                     let min_t = slice.iter().map(|w| w.top).min().unwrap_or(0);
-                    let max_r = slice.iter().map(|w| w.left + w.width).max().unwrap_or(0);
-                    let max_b = slice.iter().map(|w| w.top + w.height).max().unwrap_or(0);
+                    let max_r = slice
+                        .iter()
+                        .map(|w| w.left.saturating_add(w.width))
+                        .max()
+                        .unwrap_or(0);
+                    let max_b = slice
+                        .iter()
+                        .map(|w| w.top.saturating_add(w.height))
+                        .max()
+                        .unwrap_or(0);
                     let avg_conf = slice.iter().map(|w| w.conf).sum::<f64>() / slice.len() as f64;
                     matches.push(build_match(
                         phrase, min_l, min_t, max_r, max_b, avg_conf, img_w, img_h, crop,

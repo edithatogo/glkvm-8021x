@@ -2,7 +2,11 @@ use anyhow::{anyhow, Result};
 
 /// Convert normalized coordinates (`0.0..=1.0`) to kvmd absolute HID range (`-32768..=32767`).
 pub fn normalized_to_hid(rx: f64, ry: f64) -> Result<(i32, i32)> {
-    if !(0.0..=1.0).contains(&rx) || !(0.0..=1.0).contains(&ry) {
+    if !rx.is_finite()
+        || !ry.is_finite()
+        || !(0.0..=1.0).contains(&rx)
+        || !(0.0..=1.0).contains(&ry)
+    {
         return Err(anyhow!(
             "normalized coordinates out of range 0.0..=1.0: ({rx}, {ry})"
         ));

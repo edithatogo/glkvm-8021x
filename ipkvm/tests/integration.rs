@@ -505,3 +505,28 @@ fn status_wake_retries_null_streamer() {
     assert_eq!(st.hdmi_signal, Some(true));
     assert_eq!(st.resolution.as_deref(), Some("1920x1080"));
 }
+
+#[test]
+fn mcp_rejects_oversized_content_length() {
+    let cfg = FleetConfig::default();
+    let input = b"Content-Length: 16777216\r\n\r\n{}";
+    let mut reader = BufReader::new(&input[..]);
+    let mut out = Vec::new();
+    serve_io(&cfg, &mut reader, &mut out).unwrap();
+    let text = String::from_utf8(out).unwrap();
+    let body = text.split("\r\n\r\n").nth(1).unwrap_or(text.trim());
+    let val: serde_json::Value = serde_json::from_str(body).unwrap();
+    assert_eq!(val["error"]["code"], -32600);
+}
+
+#[test]
+fn vision_rejects_nan_crop_and_tsv_coord_overflow() {
+    assert!(NormCrop::parse("0.0,0.0,NaN,0.5").is_err());
+    assert!(NormCrop::parse("0.0,0.0,inf,0.5").is_err());
+    let tsv = concat!(
+        "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n",
+        "5\t1\t1\t1\t1\t1\t4294967295\t4294967295\t100\t100\t95.0\tBoom\n"
+    );
+    let matches = parse_tesseract_tsv(tsv, "boom", 400, 200, None);
+    assert_eq!(matches.len(), 1);
+}

@@ -1,0 +1,43 @@
+[package]
+name = "ipkvm-rs-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+ipkvm-rs = { path = ".." }
+toml = "1"
+
+[[bin]]
+name = "fuzz_mcp_io"
+path = "fuzz_targets/fuzz_mcp_io.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fuzz_tesseract_tsv"
+path = "fuzz_targets/fuzz_tesseract_tsv.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fuzz_config_toml"
+path = "fuzz_targets/fuzz_config_toml.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fuzz_vision_image"
+path = "fuzz_targets/fuzz_vision_image.rs"
+test = false
+doc = false
+bench = false

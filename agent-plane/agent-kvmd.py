@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hmac
 import http.client
 import io
 import json
@@ -14,10 +15,44 @@ import socket
 import subprocess
 import sys
 import time
+import urllib.parse
 from pathlib import Path
 from typing import Any
 
 # Pure helpers (safe to import without aiohttp/Pillow for lightweight unit tests).
+
+ALLOWED_MOUSE_BUTTONS = frozenset({"left", "right", "middle"})
+ALLOWED_ATX_ACTIONS = frozenset({"status", "power-short", "power-long", "reset"})
+
+
+def validate_out_path(raw: str, allowed_root: Path | None = None) -> Path:
+    root = (allowed_root or Path("/tmp")).resolve()
+    target = Path(raw).resolve()
+    if target == root or not target.is_relative_to(root):
+        raise ValueError(f"out path must reside under {root}")
+    return target
+
+
+def verify_bearer_token(auth_header: str, expected_token: str | None) -> bool:
+    if not expected_token:
+        return False
+    return hmac.compare_digest(auth_header, f"Bearer {expected_token}")
+
+
+def encode_kvmd_query(value: str) -> str:
+    return urllib.parse.quote(value, safe="")
+
+
+def validate_mouse_button(btn: str) -> str:
+    if btn not in ALLOWED_MOUSE_BUTTONS:
+        raise ValueError(f"invalid mouse button: {btn}")
+    return btn
+
+
+def validate_atx_action(action: str) -> str:
+    if action not in ALLOWED_ATX_ACTIONS:
+        raise ValueError(f"invalid atx action: {action}")
+    return action
 
 
 def scale_coords(x: float, y: float, width: int, height: int) -> tuple[int, int]:
@@ -299,10 +334,8 @@ def _create_app(args: argparse.Namespace) -> Any:
         if sock is not None and sock.family == socket.AF_UNIX:
             return True
         token = state.get("token")
-        if not token:
-            return False
         auth = request.headers.get("Authorization", "")
-        return auth == f"Bearer {token}"
+        return verify_bearer_token(auth, token)
 
     @web.middleware
     async def auth_mw(request: Any, handler: Any) -> Any:
@@ -333,15 +366,21 @@ def _create_app(args: argparse.Namespace) -> Any:
 
     async def handle_screen(request: Any) -> Any:
         crop = parse_crop(request.query.get("crop"))
+        out_raw = request.query.get("out")
+        out_path: Path | None = None
+        if out_raw:
+            try:
+                out_path = validate_out_path(out_raw)
+            except ValueError as exc:
+                return web.json_response({"ok": False, "error": str(exc)}, status=400)
         try:
             raw = _capture_jpeg()
         except RuntimeError as exc:
             return web.json_response({"ok": False, "error": str(exc)}, status=503)
         info = _analyze_frame(raw, crop)
-        out_path = request.query.get("out")
-        if out_path:
-            Path(out_path).write_bytes(raw)
-            info["out"] = out_path
+        if out_path is not None:
+            out_path.write_bytes(raw)
+            info["out"] = str(out_path)
         return web.json_response({"ok": True, "result": info})
 
     async def handle_wait_stable(request: Any) -> Any:
@@ -356,13 +395,17 @@ def _create_app(args: argparse.Namespace) -> Any:
         body = await request.json()
         w, h = state["last_size"]
         hx, hy = scale_coords(float(body["x"]), float(body["y"]), w, h)
-        btn = str(body.get("button", "left"))
+        try:
+            btn = validate_mouse_button(str(body.get("button", "left")))
+        except ValueError as exc:
+            return web.json_response({"ok": False, "error": str(exc)}, status=400)
         clicks = 2 if body.get("double") else int(body.get("clicks", 1))
         code, _ = _kvmd_post(f"/hid/events/send_mouse_move?to_x={hx}&to_y={hy}")
         if code != 200:
             return web.json_response({"ok": False, "error": f"move failed HTTP {code}"}, status=502)
+        btn_q = encode_kvmd_query(btn)
         for _ in range(max(1, clicks)):
-            code, _ = _kvmd_post(f"/hid/events/send_mouse_button?button={btn}")
+            code, _ = _kvmd_post(f"/hid/events/send_mouse_button?button={btn_q}")
             if code != 200:
                 return web.json_response({"ok": False, "error": f"click failed HTTP {code}"}, status=502)
         res: dict[str, Any] = {"hid_x": hx, "hid_y": hy, "button": btn, "clicks": clicks}
@@ -391,7 +434,7 @@ def _create_app(args: argparse.Namespace) -> Any:
         if not keys:
             return web.json_response({"ok": False, "error": "keys required"}, status=400)
         joined = ",".join(keys)
-        code, _ = _kvmd_post(f"/hid/events/send_shortcut?keys={joined}")
+        code, _ = _kvmd_post(f"/hid/events/send_shortcut?keys={encode_kvmd_query(joined)}")
         if code != 200:
             return web.json_response({"ok": False, "error": f"shortcut failed HTTP {code}"}, status=502)
         res: dict[str, Any] = {"keys": keys}
@@ -415,7 +458,10 @@ def _create_app(args: argparse.Namespace) -> Any:
                 }
             )
         body = await request.json()
-        action = str(body.get("action", "status"))
+        try:
+            action = validate_atx_action(str(body.get("action", "status")))
+        except ValueError as exc:
+            return web.json_response({"ok": False, "error": str(exc)}, status=400)
         force = bool(body.get("force", False))
         if action == "status":
             return web.json_response(
@@ -432,7 +478,7 @@ def _create_app(args: argparse.Namespace) -> Any:
             )
         if not glatx_devs:
             return web.json_response({"ok": False, "error": "no glatx serial dongle attached"}, status=503)
-        code, data = _kvmd_post(f"/atx/click?button={action}")
+        code, data = _kvmd_post(f"/atx/click?button={encode_kvmd_query(action)}")
         return web.json_response({"ok": code == 200, "result": data.decode("utf-8", "replace")})
 
     async def handle_msd(request: Any) -> Any:
@@ -443,7 +489,7 @@ def _create_app(args: argparse.Namespace) -> Any:
         action = str(body.get("action", "unmount"))
         if action == "mount":
             image = str(body.get("image", ""))
-            _kvmd_post(f"/msd/set_params?image={image}&cdrom=true")
+            _kvmd_post(f"/msd/set_params?image={encode_kvmd_query(image)}&cdrom=true")
             code, data = _kvmd_post("/msd/set_connected?connected=true")
         else:
             code, data = _kvmd_post("/msd/set_connected?connected=false")

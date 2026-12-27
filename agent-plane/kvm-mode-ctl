@@ -1,18 +1,20 @@
 #!/bin/sh
 set -eu
 
-STATE_DIR=/run/agent-kvm
+STATE_DIR="${AGENT_KVM_STATE_DIR:-/run/agent-kvm}"
 MODE_FILE="$STATE_DIR/mode"
 HB_FILE="$STATE_DIR/heartbeat"
 TTL_FILE="$STATE_DIR/ttl"
-NGINX_EXTRA_DIR=/usr/share/kvmd/extras/agent-plane
+NGINX_EXTRA_DIR="${AGENT_KVM_NGINX_EXTRA_DIR:-/usr/share/kvmd/extras/agent-plane}"
 NGINX_CONF="$NGINX_EXTRA_DIR/nginx.ctx-server.conf"
-NGINX_PID=/run/kvmd/nginx.pid
+NGINX_PID="${AGENT_KVM_NGINX_PID:-/run/kvmd/nginx.pid}"
+SKIP_SYS="${AGENT_KVM_SKIP_SYS:-0}"
 
 mkdir -p "$STATE_DIR" "$NGINX_EXTRA_DIR"
 chmod 755 "$NGINX_EXTRA_DIR"
 
 reload_nginx() {
+  [ "$SKIP_SYS" = "1" ] && return 0
   if ! nginx -p /etc/kvmd/nginx -c /etc/kvmd/nginx-kvmd.conf -t >/dev/null 2>&1; then
     echo "ERROR: nginx config test failed; reverting agent-plane include." >&2
     : > "$NGINX_CONF"
@@ -39,6 +41,7 @@ clear_hid_lock() {
 }
 
 svc() {
+  [ "$SKIP_SYS" = "1" ] && return 0
   _script="/etc/init.d/$1"
   _action="$2"
   [ -x "$_script" ] && "$_script" "$_action" >/dev/null 2>&1 || true
@@ -104,8 +107,10 @@ set_agent() {
   svc S99kvmd-janus stop
   # Avoid stock S98kvmd-media stop's unanchored pgrep -f '[k]vmd-media' bug,
   # which can kill calling shells mentioning 'kvmd-media' in their command line.
-  pkill -x kvmd-media 2>/dev/null || true
-  rm -f /var/run/kvmd-media.pid
+  if [ "$SKIP_SYS" != "1" ]; then
+    pkill -x kvmd-media 2>/dev/null || true
+    rm -f /var/run/kvmd-media.pid
+  fi
   echo "$_ttl" > "$TTL_FILE"
   echo "agent" > "$MODE_FILE"
   touch_heartbeat

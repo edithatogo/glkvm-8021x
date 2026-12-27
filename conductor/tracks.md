@@ -19,3 +19,6 @@
 
 - [x] **Track: Dual-mode on-device `agent-plane/` + `ipkvm` `v0.9.1` (CapsLock guard, `wait-for-change --crop`, `--record`)**
   *Link: [./tracks/dual_mode_agent_plane_20261227/index.md](./tracks/dual_mode_agent_plane_20261227/index.md)*
+
+- [x] **Track: Security hardening, CLI/Unix-socket E2E, Rust fuzzing/ClusterFuzzLite, and `repository-standards` alignment**
+  *Link: [./tracks/security_fuzz_standards_20261227/index.md](./tracks/security_fuzz_standards_20261227/index.md)*

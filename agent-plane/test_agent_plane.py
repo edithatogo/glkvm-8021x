@@ -1,12 +1,22 @@
 import importlib.util
+import json
+import os
 import pathlib
+import subprocess
+import tempfile
+import time
 import unittest
 
 MOD_PATH = pathlib.Path(__file__).with_name("agent-kvmd.py")
+CTL_PATH = pathlib.Path(__file__).with_name("kvm-mode-ctl")
 spec = importlib.util.spec_from_file_location("agent_kvmd", MOD_PATH)
 assert spec and spec.loader
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
+
+HAS_AIOHTTP_AND_PIL = bool(
+    importlib.util.find_spec("aiohttp") and importlib.util.find_spec("PIL")
+)
 
 
 class TestAgentPlaneHelpers(unittest.TestCase):
@@ -45,6 +55,221 @@ class TestAgentPlaneHelpers(unittest.TestCase):
         self.assertAlmostEqual(rect["ry"], 0.2)
         self.assertAlmostEqual(rect["rw"], 0.2)
         self.assertAlmostEqual(rect["rh"], 0.1)
+
+    def test_validate_out_path_blocks_traversal_and_outside_tmp(self) -> None:
+        ok = mod.validate_out_path("/tmp/ok.jpg")
+        self.assertEqual(ok, pathlib.Path("/tmp/ok.jpg").resolve())
+        for bad in ("/etc/passwd", "/tmp/../etc/shadow", "/userdata/x", "/tmp"):
+            with self.assertRaises(ValueError, msg=bad):
+                mod.validate_out_path(bad)
+        with tempfile.TemporaryDirectory(dir="/tmp") as td:
+            link = pathlib.Path(td) / "escape.jpg"
+            link.symlink_to("/etc/passwd")
+            with self.assertRaises(ValueError):
+                mod.validate_out_path(str(link))
+
+    def test_verify_bearer_token_constant_time(self) -> None:
+        self.assertTrue(mod.verify_bearer_token("Bearer secret-tok", "secret-tok"))
+        self.assertFalse(mod.verify_bearer_token("Bearer wrong-tok", "secret-tok"))
+        self.assertFalse(mod.verify_bearer_token("secret-tok", "secret-tok"))
+        self.assertFalse(mod.verify_bearer_token("Bearer secret-tok", None))
+        self.assertFalse(mod.verify_bearer_token("Bearer ", ""))
+
+    def test_encode_kvmd_query_and_validators(self) -> None:
+        self.assertEqual(mod.encode_kvmd_query("left&x=1"), "left%26x%3D1")
+        self.assertEqual(mod.validate_mouse_button("left"), "left")
+        with self.assertRaises(ValueError):
+            mod.validate_mouse_button("left&x=1")
+        self.assertEqual(mod.validate_atx_action("reset"), "reset")
+        with self.assertRaises(ValueError):
+            mod.validate_atx_action("reset&x=1")
+
+    def test_kvm_mode_ctl_watchdog_auto_reverts(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            state_dir = pathlib.Path(td) / "state"
+            nginx_dir = pathlib.Path(td) / "nginx"
+            nginx_pid = pathlib.Path(td) / "nginx.pid"
+            env = {
+                **os.environ,
+                "AGENT_KVM_STATE_DIR": str(state_dir),
+                "AGENT_KVM_NGINX_EXTRA_DIR": str(nginx_dir),
+                "AGENT_KVM_NGINX_PID": str(nginx_pid),
+                "AGENT_KVM_SKIP_SYS": "1",
+            }
+            subprocess.run(
+                ["sh", str(CTL_PATH), "agent", "--ttl", "60", "--json"],
+                env=env,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            (state_dir / "heartbeat").write_text(str(int(time.time()) - 120), encoding="utf-8")
+            subprocess.run(["sh", str(CTL_PATH), "watchdog"], env=env, check=True)
+            res = subprocess.run(
+                ["sh", str(CTL_PATH), "status", "--json"],
+                env=env,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            data = json.loads(res.stdout)
+            self.assertEqual(data["mode"], "human")
+            self.assertEqual((nginx_dir / "nginx.ctx-server.conf").read_text(encoding="utf-8"), "")
+
+
+@unittest.skipUnless(HAS_AIOHTTP_AND_PIL, "aiohttp/PIL not installed locally")
+class TestAgentKvmdUnixSocketE2E(unittest.TestCase):
+    def test_unix_socket_e2e_security_and_routes(self) -> None:
+        import argparse
+        import asyncio
+        import http.server
+        import io
+        import socketserver
+        import threading
+        from aiohttp import web
+        from PIL import Image
+
+        buf = io.BytesIO()
+        Image.new("RGB", (32, 24), (20, 80, 160)).save(buf, format="JPEG")
+        jpg_bytes = buf.getvalue()
+        seen_paths: list[str] = []
+
+        class _MockKvmdHandler(http.server.BaseHTTPRequestHandler):
+            def log_message(self, format: str, *args: object) -> None:
+                pass
+
+            def _reply(self) -> None:
+                seen_paths.append(self.path)
+                if self.path.startswith("/streamer/snapshot"):
+                    self.send_response(200)
+                    self.send_header("Content-Type", "image/jpeg")
+                    self.send_header("Content-Length", str(len(jpg_bytes)))
+                    self.end_headers()
+                    self.wfile.write(jpg_bytes)
+                else:
+                    body = b'{"ok":true,"result":{}}'
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+
+            def do_GET(self) -> None:
+                self._reply()
+
+            def do_POST(self) -> None:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length:
+                    self.rfile.read(length)
+                self._reply()
+
+        class _UnixThreadingServer(socketserver.ThreadingMixIn, socketserver.UnixStreamServer):
+            daemon_threads = True
+
+        async def run_scenario() -> None:
+            with tempfile.TemporaryDirectory() as td:
+                td_path = pathlib.Path(td)
+                kvmd_sock = td_path / "kvmd.sock"
+                api_sock = td_path / "api.sock"
+                token_file = td_path / "api.token"
+                token_file.write_text("e2e-secret-token\n", encoding="utf-8")
+
+                # Mock mode-ctl script
+                mode_ctl = td_path / "mode-ctl"
+                mode_ctl.write_text(
+                    '#!/bin/sh\necho \'{"mode":"human"}\'\n', encoding="utf-8"
+                )
+                os.chmod(mode_ctl, 0o755)
+
+                # Mock kvmd Unix HTTP server on its own thread (like real kvmd process).
+                kvmd_server = _UnixThreadingServer(str(kvmd_sock), _MockKvmdHandler)
+                kvmd_thread = threading.Thread(target=kvmd_server.serve_forever, daemon=True)
+                kvmd_thread.start()
+
+                args = argparse.Namespace(
+                    unix_sock=str(api_sock),
+                    kvmd_sock=str(kvmd_sock),
+                    ustreamer_sock=str(td_path / "none.sock"),
+                    mode_ctl=str(mode_ctl),
+                    token_file=str(token_file),
+                    wol_cmd="",
+                    bind="",
+                )
+                api_app = mod._create_app(args)
+                api_runner = web.AppRunner(api_app)
+                await api_runner.setup()
+                api_site = web.UnixSite(api_runner, str(api_sock))
+                await api_site.start()
+
+                try:
+                    # Run synchronous Unix socket requests in a thread so aiohttp event loop stays responsive.
+                    def req(method: str, path: str, body: dict | None = None) -> tuple[int, bytes]:
+                        raw_body = json.dumps(body).encode("utf-8") if body is not None else None
+                        hdrs = {"Content-Type": "application/json"} if raw_body is not None else None
+                        return mod.unix_http_request(str(api_sock), method, path, body=raw_body, headers=hdrs)
+
+                    code, _ = await asyncio.to_thread(req, "GET", "/health")
+                    self.assertEqual(code, 200)
+
+                    code, _ = await asyncio.to_thread(req, "GET", "/screen?out=/etc/passwd")
+                    self.assertEqual(code, 400)
+
+                    ok_out = "/tmp/test_ap_e2e.jpg"
+                    try:
+                        code, _ = await asyncio.to_thread(req, "GET", f"/screen?out={ok_out}")
+                        self.assertEqual(code, 200)
+                        self.assertTrue(pathlib.Path(ok_out).exists())
+                    finally:
+                        pathlib.Path(ok_out).unlink(missing_ok=True)
+
+                    code, _ = await asyncio.to_thread(
+                        req, "POST", "/click", {"x": 0.5, "y": 0.5, "button": "left&x=1"}
+                    )
+                    self.assertEqual(code, 400)
+
+                    code, _ = await asyncio.to_thread(
+                        req, "POST", "/click", {"x": 0.5, "y": 0.5, "button": "left"}
+                    )
+                    self.assertEqual(code, 200)
+
+                    code, _ = await asyncio.to_thread(
+                        req, "POST", "/key-chord", {"keys": ["Enter&x=1"]}
+                    )
+                    self.assertEqual(code, 200)
+                    self.assertTrue(
+                        any("Enter%26x%3D1" in p for p in seen_paths),
+                        f"expected percent-encoded key chord in {seen_paths}",
+                    )
+
+                    code, _ = await asyncio.to_thread(
+                        req, "POST", "/atx", {"action": "reset", "force": False}
+                    )
+                    self.assertEqual(code, 403)
+
+                    # TCP auth check
+                    tcp_site = web.TCPSite(api_runner, "127.0.0.1", 0)
+                    await tcp_site.start()
+                    port = tcp_site._server.sockets[0].getsockname()[1]
+
+                    import http.client
+
+                    def tcp_req(auth: str | None) -> int:
+                        conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+                        hdrs = {"Authorization": auth} if auth else {}
+                        conn.request("GET", "/mode", headers=hdrs)
+                        status = conn.getresponse().status
+                        conn.close()
+                        return status
+
+                    self.assertEqual(await asyncio.to_thread(tcp_req, None), 401)
+                    self.assertEqual(await asyncio.to_thread(tcp_req, "Bearer wrong"), 401)
+                    self.assertEqual(await asyncio.to_thread(tcp_req, "Bearer e2e-secret-token"), 200)
+                finally:
+                    await api_runner.cleanup()
+                    kvmd_server.shutdown()
+                    kvmd_server.server_close()
+
+        asyncio.run(run_scenario())
 
 
 if __name__ == "__main__":
