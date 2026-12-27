@@ -16,6 +16,7 @@ pub struct KvmStatus {
     pub hid_online: Option<bool>,
     pub hid_connected: Option<bool>,
     pub mouse_absolute: Option<bool>,
+    pub caps_lock: Option<bool>,
     pub raw: Value,
 }
 

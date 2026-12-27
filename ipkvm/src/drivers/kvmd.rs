@@ -196,6 +196,7 @@ impl KvmBackend for KvmdDriver {
             hid_online: hid.get("online").and_then(Value::as_bool),
             hid_connected: hid.get("connected").and_then(Value::as_bool),
             mouse_absolute: hid.pointer("/mouse/absolute").and_then(Value::as_bool),
+            caps_lock: hid.pointer("/keyboard/leds/caps").and_then(Value::as_bool),
             raw: json!({
                 "streamer": streamer,
                 "hid": hid,

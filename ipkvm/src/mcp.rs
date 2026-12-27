@@ -4,7 +4,7 @@ use crate::creds::resolve_password;
 use crate::drivers::{build_backend, KvmBackend, MouseButton};
 use crate::policy::{
     append_audit, check_input_rate_limit, check_paste_limit, now_epoch_ms, require_capability,
-    require_confirm, AuditEntry,
+    require_confirm, AuditEntry, PolicyError,
 };
 use crate::vision::{
     encode_inline_jpeg, find_text_tsv, local_tesseract_ocr, render_grid_overlay, save_screenshot,
@@ -210,11 +210,12 @@ pub fn tool_definitions() -> Value {
         },
         {
             "name": "kvm_wait_for_change",
-            "description": "Poll frame diffs until the screen changes by min_diff_pct and optionally settles.",
+            "description": "Poll frame diffs until the screen (or optional crop) changes by min_diff_pct and optionally settles.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
                     "device": { "type": "string" },
+                    "crop": { "type": "string" },
                     "timeout_secs": { "type": "integer", "default": 30 },
                     "min_diff_pct": { "type": "number", "default": 1.0 },
                     "settle": { "type": "boolean", "default": true }
@@ -223,11 +224,15 @@ pub fn tool_definitions() -> Value {
         },
         {
             "name": "kvm_paste",
-            "description": "Type text via virtual keyboard (never logged in audit). Returns post-action screenshot path.",
+            "description": "Type text via virtual keyboard (never logged in audit). Refuses if CapsLock is ON unless ignore_caps=true. Returns post-action screenshot path.",
             "inputSchema": {
                 "type": "object",
                 "required": ["text"],
-                "properties": { "device": { "type": "string" }, "text": { "type": "string" } }
+                "properties": {
+                    "device": { "type": "string" },
+                    "text": { "type": "string" },
+                    "ignore_caps": { "type": "boolean", "default": false }
+                }
             }
         },
         {
@@ -466,6 +471,10 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Vec<Valu
                 .and_then(Value::as_f64)
                 .unwrap_or(1.0);
             let settle = args.get("settle").and_then(Value::as_bool).unwrap_or(true);
+            let crop = match args.get("crop").and_then(Value::as_str) {
+                Some(s) if !s.is_empty() => Some(NormCrop::parse(s)?),
+                _ => None,
+            };
             let backend = open_backend(dev)?;
             let baseline = backend.snapshot()?;
             let ch = wait_for_change(
@@ -474,6 +483,7 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Vec<Valu
                 Duration::from_millis(500),
                 min_diff,
                 settle,
+                crop,
                 || backend.snapshot(),
             )?;
             let path = save_screenshot(
@@ -506,7 +516,18 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Vec<Valu
                 .and_then(Value::as_str)
                 .ok_or_else(|| anyhow!("missing 'text'"))?;
             check_paste_limit(text, cfg.defaults.max_paste_chars)?;
+            let ignore_caps = args
+                .get("ignore_caps")
+                .and_then(Value::as_bool)
+                .unwrap_or(false);
             let backend = open_backend(dev)?;
+            if !ignore_caps && backend.status()?.caps_lock == Some(true) {
+                return Err(PolicyError(
+                    "CapsLock is ON on target host; toggle CapsLock or pass ignore_caps=true"
+                        .to_string(),
+                )
+                .into());
+            }
             backend.paste_text(text)?;
             let shot = save_post_shot(cfg, dev, backend.as_ref())?;
             Ok((

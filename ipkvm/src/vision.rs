@@ -454,13 +454,15 @@ pub fn encode_inline_jpeg(bytes: &[u8], max_width: u32) -> Result<String> {
     Ok(STANDARD.encode(out))
 }
 
-/// Wait until the screen changes by at least `min_diff_pct` and optionally settles (<0.5% for 2 ticks).
+/// Wait until the screen (or optional normalized crop) changes by at least `min_diff_pct`
+/// and optionally settles (<0.5% for 2 consecutive ticks).
 pub fn wait_for_change<F>(
     baseline: Vec<u8>,
     timeout: Duration,
     interval: Duration,
     min_diff_pct: f64,
     settle: bool,
+    crop: Option<NormCrop>,
     mut grab: F,
 ) -> Result<ChangeResult>
 where
@@ -471,6 +473,12 @@ where
     let mut stable_ticks = 0u32;
     let mut max_diff_pct = 0.0f64;
     let mut prev = baseline.clone();
+    let base_cmp = if let Some(c) = crop {
+        crop_to_png(&baseline, c)?
+    } else {
+        baseline.clone()
+    };
+    let mut prev_cmp = base_cmp.clone();
 
     loop {
         if start.elapsed() >= timeout {
@@ -478,8 +486,13 @@ where
         }
         std::thread::sleep(interval);
         let cur = grab()?;
-        let diff_from_base = frame_diff_pct(&baseline, &cur)?;
-        let diff_from_prev = frame_diff_pct(&prev, &cur)?;
+        let cur_cmp = if let Some(c) = crop {
+            crop_to_png(&cur, c)?
+        } else {
+            cur.clone()
+        };
+        let diff_from_base = frame_diff_pct(&base_cmp, &cur_cmp)?;
+        let diff_from_prev = frame_diff_pct(&prev_cmp, &cur_cmp)?;
         if diff_from_base > max_diff_pct {
             max_diff_pct = diff_from_base;
         }
@@ -512,6 +525,7 @@ where
             }
         }
         prev = cur;
+        prev_cmp = cur_cmp;
     }
 
     Ok(ChangeResult {

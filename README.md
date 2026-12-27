@@ -94,7 +94,9 @@ Every shell script is POSIX `#!/bin/sh`, validated by `./test.sh` (syntax check,
 
 ## Agentic CLI & MCP Server (`ipkvm/`)
 
-This repository also includes [`ipkvm/`](ipkvm/), a Rust CLI and stdio MCP server for out-of-band agentic control of GLKVM and PiKVM devices (dual-licensed `MIT OR Apache-2.0`).
+This repository also includes:
+- [`ipkvm/`](ipkvm/): a Rust CLI and stdio MCP server for out-of-band agentic control of GLKVM and PiKVM devices (dual-licensed `MIT OR Apache-2.0`).
+- [`agent-plane/`](agent-plane/): a dual-mode on-device control plane (`human` / `hybrid` / `agent`) for Buildroot GL.iNet Comet KVMs using stock Python 3.12, Pillow, `aiohttp`, and lock-free `ustreamer-dump` shared-memory frame diffs.
 
 ## License
 

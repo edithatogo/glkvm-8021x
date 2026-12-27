@@ -68,7 +68,7 @@ fn spawn_mock_kvmd(wake_on_first_snapshot: bool, nullable_hid: bool) -> String {
                 let body = if nullable_hid {
                     r#"{"ok":true,"result":{"online":null,"connected":null,"mouse":{"absolute":null}}}"#
                 } else {
-                    r#"{"ok":true,"result":{"online":true,"connected":true,"mouse":{"absolute":true}}}"#
+                    r#"{"ok":true,"result":{"online":true,"connected":true,"mouse":{"absolute":true},"keyboard":{"leds":{"caps":true}}}}"#
                 };
                 ("200 OK", "application/json", body.as_bytes().to_vec())
             } else {
@@ -225,6 +225,7 @@ fn kvmd_failover_wake_and_nullable_pikvm_hid() {
     assert!(status.online);
     assert_eq!(status.hdmi_signal, Some(true));
     assert_eq!(status.resolution.as_deref(), Some("1920x1080"));
+    assert_eq!(status.caps_lock, Some(true));
     // First snapshot returns 503 -> triggers WS wake attempt -> retries -> 200 JPEG.
     let shot = backend.snapshot().unwrap();
     assert!(shot.starts_with(&[0xFF, 0xD8]));
@@ -376,6 +377,7 @@ fn wait_for_change_detects_transition_and_settle() {
         std::time::Duration::from_millis(5),
         1.0,
         true,
+        None,
         || {
             let f = frames[idx.min(frames.len() - 1)].clone();
             idx += 1;

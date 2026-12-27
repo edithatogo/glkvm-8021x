@@ -1,0 +1,8 @@
+{
+  "track_id": "dual_mode_agent_plane_20261227",
+  "type": "feature",
+  "status": "completed",
+  "created_at": "2026-12-27T16:33:00+10:00",
+  "updated_at": "2026-12-27T16:40:00+10:00",
+  "description": "Add dual-mode on-device agent-plane (human/hybrid/agent mode switcher, Nginx HTTP 423 HID lock, ustreamer-dump dHash/dirty-rect frame-diff daemon, dead-man's switch, ATX force gate) verified live on RM1V2, plus ipkvm v0.9.1 CapsLock guard, wait-for-change --crop, and --record replay bundles."
+}

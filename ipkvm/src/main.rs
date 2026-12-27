@@ -6,11 +6,11 @@ use ipkvm_rs::creds::resolve_password;
 use ipkvm_rs::drivers::{build_backend, KvmBackend, MouseButton};
 use ipkvm_rs::policy::{
     append_audit, check_input_rate_limit, check_paste_limit, exit_code_for_error, now_epoch_ms,
-    require_capability, require_confirm, AuditEntry, TimeoutError,
+    require_capability, require_confirm, AuditEntry, PolicyError, TimeoutError,
 };
 use ipkvm_rs::vision::{
-    find_text_tsv, local_tesseract_ocr, render_grid_overlay, save_screenshot, wait_for_change,
-    wait_until, NormCrop,
+    find_text_tsv, frame_diff_pct, local_tesseract_ocr, render_grid_overlay, save_screenshot,
+    wait_for_change, wait_until, NormCrop,
 };
 use serde_json::json;
 use std::io::{self, Read};
@@ -35,6 +35,10 @@ struct Cli {
     /// Target device id or alias
     #[arg(long = "kvm", short = 'd', global = true)]
     device: Option<String>,
+
+    /// Optional directory to record redacted before/after visual replay bundles on input actions
+    #[arg(long, global = true)]
+    record: Option<PathBuf>,
 
     #[command(subcommand)]
     cmd: Cmd,
@@ -93,11 +97,21 @@ enum Cmd {
         min_diff: f64,
         #[arg(long)]
         no_settle: bool,
+        #[arg(long)]
+        crop: Option<String>,
     },
     /// Type text via virtual keyboard (alias for paste)
-    Type { text: Vec<String> },
+    Type {
+        text: Vec<String>,
+        #[arg(long)]
+        ignore_caps: bool,
+    },
     /// Paste text (pass '-' to read from stdin so secrets stay out of argv)
-    Paste { text: String },
+    Paste {
+        text: String,
+        #[arg(long)]
+        ignore_caps: bool,
+    },
     /// Tap a single key (e.g. Enter, Escape, Tab)
     Key { key: String },
     /// Send a key combo (e.g. ControlLeft,AltLeft,Delete)
@@ -210,7 +224,7 @@ fn run() -> Result<()> {
     }
 
     let dev = cfg.resolve_device(cli.device.as_deref(), argv0.as_deref())?;
-    run_device_cmd(&cfg, dev, cli.cmd)
+    run_device_cmd(&cfg, dev, cli.cmd, cli.record.as_deref())
 }
 
 fn run_doctor(cfg: &FleetConfig, cfg_path: &std::path::Path) -> Result<()> {
@@ -289,7 +303,12 @@ fn parse_button(name: &str) -> MouseButton {
     }
 }
 
-fn run_device_cmd(cfg: &FleetConfig, dev: &DeviceConfig, cmd: Cmd) -> Result<()> {
+fn run_device_cmd(
+    cfg: &FleetConfig,
+    dev: &DeviceConfig,
+    cmd: Cmd,
+    record_dir: Option<&std::path::Path>,
+) -> Result<()> {
     let start = Instant::now();
     let action_name = match &cmd {
         Cmd::Status { .. } => "status",
@@ -311,6 +330,16 @@ fn run_device_cmd(cfg: &FleetConfig, dev: &DeviceConfig, cmd: Cmd) -> Result<()>
         Cmd::Ssh { .. } => "ssh",
         Cmd::Api { .. } => "api",
         Cmd::List | Cmd::Doctor | Cmd::Mcp => unreachable!(),
+    };
+
+    let is_input_action = matches!(
+        action_name,
+        "paste" | "key" | "shortcut" | "key_hold" | "key_release" | "move" | "click" | "mouse"
+    );
+    let before_frame = if is_input_action && record_dir.is_some() {
+        open_backend(dev).and_then(|b| b.snapshot()).ok()
+    } else {
+        None
     };
 
     let result: Result<Option<String>> = match cmd {
@@ -419,8 +448,13 @@ fn run_device_cmd(cfg: &FleetConfig, dev: &DeviceConfig, cmd: Cmd) -> Result<()>
             timeout,
             min_diff,
             no_settle,
+            crop,
         } => {
             require_capability(dev, cfg, Capability::Read)?;
+            let crop_box = match crop {
+                Some(ref s) => Some(NormCrop::parse(s)?),
+                None => None,
+            };
             let backend = open_backend(dev)?;
             let baseline = backend.snapshot()?;
             let ch = wait_for_change(
@@ -429,6 +463,7 @@ fn run_device_cmd(cfg: &FleetConfig, dev: &DeviceConfig, cmd: Cmd) -> Result<()>
                 Duration::from_millis(500),
                 min_diff,
                 !no_settle,
+                crop_box,
                 || backend.snapshot(),
             )?;
             let shot = save_screenshot(
@@ -449,7 +484,7 @@ fn run_device_cmd(cfg: &FleetConfig, dev: &DeviceConfig, cmd: Cmd) -> Result<()>
             );
             Ok(Some(shot.display().to_string()))
         }
-        Cmd::Type { text } => {
+        Cmd::Type { text, ignore_caps } => {
             require_capability(dev, cfg, Capability::Input)?;
             check_input_rate_limit(
                 &cfg.audit_log_path(),
@@ -458,11 +493,19 @@ fn run_device_cmd(cfg: &FleetConfig, dev: &DeviceConfig, cmd: Cmd) -> Result<()>
             )?;
             let joined = text.join(" ");
             check_paste_limit(&joined, cfg.defaults.max_paste_chars)?;
-            let res = open_backend(dev)?.paste_text(&joined)?;
+            let backend = open_backend(dev)?;
+            if !ignore_caps && backend.status()?.caps_lock == Some(true) {
+                return Err(PolicyError(
+                    "CapsLock is ON on target host; toggle CapsLock or pass --ignore-caps"
+                        .to_string(),
+                )
+                .into());
+            }
+            let res = backend.paste_text(&joined)?;
             println!("{}", serde_json::to_string_pretty(&res)?);
             Ok(None)
         }
-        Cmd::Paste { text } => {
+        Cmd::Paste { text, ignore_caps } => {
             require_capability(dev, cfg, Capability::Input)?;
             check_input_rate_limit(
                 &cfg.audit_log_path(),
@@ -477,7 +520,15 @@ fn run_device_cmd(cfg: &FleetConfig, dev: &DeviceConfig, cmd: Cmd) -> Result<()>
                 text
             };
             check_paste_limit(&body, cfg.defaults.max_paste_chars)?;
-            let res = open_backend(dev)?.paste_text(&body)?;
+            let backend = open_backend(dev)?;
+            if !ignore_caps && backend.status()?.caps_lock == Some(true) {
+                return Err(PolicyError(
+                    "CapsLock is ON on target host; toggle CapsLock or pass --ignore-caps"
+                        .to_string(),
+                )
+                .into());
+            }
+            let res = backend.paste_text(&body)?;
             println!("{}", serde_json::to_string_pretty(&res)?);
             Ok(None)
         }
@@ -612,6 +663,38 @@ fn run_device_cmd(cfg: &FleetConfig, dev: &DeviceConfig, cmd: Cmd) -> Result<()>
         Ok(s) => (true, s.as_deref()),
         Err(_) => (false, None),
     };
+    if let (Some(rdir), true) = (record_dir, is_input_action) {
+        let ts = now_epoch_ms();
+        let _ = std::fs::create_dir_all(rdir);
+        let before_path = before_frame.as_ref().map(|b| {
+            let p = rdir.join(format!("step-{ts}-before.jpg"));
+            let _ = std::fs::write(&p, b);
+            p
+        });
+        let after_frame = open_backend(dev).and_then(|b| b.snapshot()).ok();
+        let after_path = after_frame.as_ref().map(|a| {
+            let p = rdir.join(format!("step-{ts}-after.jpg"));
+            let _ = std::fs::write(&p, a);
+            p
+        });
+        let diff_pct = match (&before_frame, &after_frame) {
+            (Some(b), Some(a)) => frame_diff_pct(b, a).ok(),
+            _ => None,
+        };
+        let meta = json!({
+            "ts_epoch_ms": ts,
+            "device": dev.id,
+            "action": action_name,
+            "ok": ok,
+            "diff_pct": diff_pct,
+            "before": before_path.map(|p| p.display().to_string()),
+            "after": after_path.map(|p| p.display().to_string()),
+        });
+        let _ = std::fs::write(
+            rdir.join(format!("step-{ts}.json")),
+            serde_json::to_string_pretty(&meta).unwrap_or_default(),
+        );
+    }
     let _ = append_audit(
         &cfg.audit_log_path(),
         &AuditEntry {
