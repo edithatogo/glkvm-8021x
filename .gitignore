@@ -11,3 +11,5 @@ audit.jsonl
 devices.toml
 !ipkvm/examples/devices.toml
 *.password
+__pycache__/
+*.pyc
