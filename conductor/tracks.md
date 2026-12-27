@@ -7,3 +7,6 @@
 
 - [~] **Track: Read-only public checks**
   *Link: [./tracks/public_checks_20261226/index.md](./tracks/public_checks_20261226/index.md)*
+
+- [x] **Track: Rust multi-KVM CLI, `kvmd` driver, local OCR/vision, policy/audit, and stdio MCP server (`ipkvm/`)**
+  *Link: [./tracks/ipkvm_core_mcp_20261224/index.md](./tracks/ipkvm_core_mcp_20261224/index.md)*

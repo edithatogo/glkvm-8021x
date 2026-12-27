@@ -1,0 +1,8 @@
+{
+  "track_id": "ipkvm_core_mcp_20261224",
+  "type": "feature",
+  "status": "completed",
+  "created_at": "2026-12-24T09:53:00+10:00",
+  "updated_at": "2026-12-27T14:58:00+10:00",
+  "description": "Implemented ipkvm-rs v0.1 inside edithatogo/glkvm-8021x (ipkvm/, dual-licensed MIT OR Apache-2.0): pluggable KvmBackend trait (GLKVM + PiKVM, reserved JetKVM/TinyPilot/Redfish), Keychain/0600 creds, multi-host failover, WS encoder wake, local OCR, capability policy, redacted audit log, CLI, and stdio MCP server."
+}

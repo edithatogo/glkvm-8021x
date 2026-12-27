@@ -92,6 +92,10 @@ rm -f /etc/kvmd/user/scripts/S99glkvm-8021x
 
 Every shell script is POSIX `#!/bin/sh`, validated by `./test.sh` (syntax check, `shellcheck -s sh` when installed, and non-interactive `setup.sh` smoke test verifying `chmod 600`/`700` permissions and secret non-echo), and run on every push/PR via GitHub Actions (`.github/workflows/lint.yml`).
 
+## Agentic CLI & MCP Server (`ipkvm/`)
+
+This repository also includes [`ipkvm/`](ipkvm/), a Rust CLI and stdio MCP server for out-of-band agentic control of GLKVM and PiKVM devices (dual-licensed `MIT OR Apache-2.0`).
+
 ## License
 
 MIT

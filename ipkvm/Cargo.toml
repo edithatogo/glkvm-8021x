@@ -1,0 +1,23 @@
+[package]
+name = "ipkvm-rs"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Rust CLI and MCP server for out-of-band agentic control of IP-KVMs (GLKVM, PiKVM, extensible to JetKVM/TinyPilot/Redfish)"
+repository = "https://github.com/edithatogo/glkvm-8021x"
+
+[[bin]]
+name = "ipkvm"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls-native-roots", "json"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+tungstenite = { version = "0.26", default-features = false, features = ["rustls-tls-native-roots", "handshake"] }

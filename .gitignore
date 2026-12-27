@@ -5,3 +5,9 @@ backups/
 .harden-enabled
 *.log
 .DS_Store
+ipkvm/target/
+*.bak
+audit.jsonl
+devices.toml
+!ipkvm/examples/devices.toml
+*.password

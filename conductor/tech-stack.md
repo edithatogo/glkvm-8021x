@@ -9,3 +9,4 @@
   history on each change and weekly on Saturday at 13:13 UTC. The observer
   follows Lint & Smoke Test completion, pushes to main, manual requests and
   a daily sweep. Neither workflow changes device dependencies.
+- **Agentic CLI/MCP (`ipkvm/`):** Rust (2021 edition), `clap`, `reqwest` blocking (`rustls` + `ring`), `tungstenite` (WebSocket encoder wake), `image`, optional local `tesseract` OCR, hand-rolled stdio JSON-RPC 2.0 MCP; dual-licensed `MIT OR Apache-2.0`. CI runs via `.github/workflows/rust.yml`.
