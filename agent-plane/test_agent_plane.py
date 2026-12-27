@@ -14,9 +14,7 @@ assert spec and spec.loader
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 
-HAS_AIOHTTP_AND_PIL = bool(
-    importlib.util.find_spec("aiohttp") and importlib.util.find_spec("PIL")
-)
+HAS_AIOHTTP_AND_PIL = bool(importlib.util.find_spec("aiohttp") and importlib.util.find_spec("PIL"))
 
 
 class TestAgentPlaneHelpers(unittest.TestCase):
@@ -126,6 +124,7 @@ class TestAgentKvmdUnixSocketE2E(unittest.TestCase):
         import io
         import socketserver
         import threading
+
         from aiohttp import web
         from PIL import Image
 
@@ -176,10 +175,8 @@ class TestAgentKvmdUnixSocketE2E(unittest.TestCase):
 
                 # Mock mode-ctl script
                 mode_ctl = td_path / "mode-ctl"
-                mode_ctl.write_text(
-                    '#!/bin/sh\necho \'{"mode":"human"}\'\n', encoding="utf-8"
-                )
-                os.chmod(mode_ctl, 0o755)
+                mode_ctl.write_text('#!/bin/sh\necho \'{"mode":"human"}\'\n', encoding="utf-8")
+                os.chmod(mode_ctl, 0o700)
 
                 # Mock kvmd Unix HTTP server on its own thread (like real kvmd process).
                 kvmd_server = _UnixThreadingServer(str(kvmd_sock), _MockKvmdHandler)
@@ -202,11 +199,15 @@ class TestAgentKvmdUnixSocketE2E(unittest.TestCase):
                 await api_site.start()
 
                 try:
-                    # Run synchronous Unix socket requests in a thread so aiohttp event loop stays responsive.
+                    # Run sync Unix socket requests in a thread so aiohttp stays responsive.
                     def req(method: str, path: str, body: dict | None = None) -> tuple[int, bytes]:
                         raw_body = json.dumps(body).encode("utf-8") if body is not None else None
-                        hdrs = {"Content-Type": "application/json"} if raw_body is not None else None
-                        return mod.unix_http_request(str(api_sock), method, path, body=raw_body, headers=hdrs)
+                        hdrs = (
+                            {"Content-Type": "application/json"} if raw_body is not None else None
+                        )
+                        return mod.unix_http_request(
+                            str(api_sock), method, path, body=raw_body, headers=hdrs
+                        )
 
                     code, _ = await asyncio.to_thread(req, "GET", "/health")
                     self.assertEqual(code, 200)
@@ -263,7 +264,9 @@ class TestAgentKvmdUnixSocketE2E(unittest.TestCase):
 
                     self.assertEqual(await asyncio.to_thread(tcp_req, None), 401)
                     self.assertEqual(await asyncio.to_thread(tcp_req, "Bearer wrong"), 401)
-                    self.assertEqual(await asyncio.to_thread(tcp_req, "Bearer e2e-secret-token"), 200)
+                    self.assertEqual(
+                        await asyncio.to_thread(tcp_req, "Bearer e2e-secret-token"), 200
+                    )
                 finally:
                     await api_runner.cleanup()
                     kvmd_server.shutdown()

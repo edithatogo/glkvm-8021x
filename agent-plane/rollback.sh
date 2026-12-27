@@ -9,7 +9,7 @@ rm -f /etc/kvmd/user/scripts/S99agent-plane /usr/bin/agent-kvm /usr/bin/kvm-mode
 rm -rf /usr/share/kvmd/extras/agent-plane /run/agent-kvm
 
 if [ -f /etc/crontabs/root ]; then
-  grep -v "kvm-mode-ctl watchdog" /etc/crontabs/root > /etc/crontabs/root.tmp || true
+  grep -v "kvm-mode-ctl watchdog" /etc/crontabs/root >/etc/crontabs/root.tmp || true
   mv /etc/crontabs/root.tmp /etc/crontabs/root
   chmod 600 /etc/crontabs/root
 fi

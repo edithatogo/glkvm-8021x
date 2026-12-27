@@ -8,17 +8,17 @@ BIND=""
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    --wol-cmd)
-      WOL_CMD="${2:-}"
-      shift 2
-      ;;
-    --bind)
-      BIND="${2:-}"
-      shift 2
-      ;;
-    *)
-      shift
-      ;;
+  --wol-cmd)
+    WOL_CMD="${2:-}"
+    shift 2
+    ;;
+  --bind)
+    BIND="${2:-}"
+    shift 2
+    ;;
+  *)
+    shift
+    ;;
   esac
 done
 
@@ -37,20 +37,20 @@ ln -sf "$DEST_DIR/agent-kvm" /usr/bin/agent-kvm
 
 if [ ! -f "$DEST_DIR/api.token" ]; then
   umask 077
-  openssl rand -hex 32 > "$DEST_DIR/api.token"
+  openssl rand -hex 32 >"$DEST_DIR/api.token"
 fi
 chmod 600 "$DEST_DIR/api.token"
 
 # Empty nginx include so HUMAN mode stays completely untouched.
-: > /usr/share/kvmd/extras/agent-plane/nginx.ctx-server.conf
+: >/usr/share/kvmd/extras/agent-plane/nginx.ctx-server.conf
 
-cat <<EOF > "$DEST_DIR/agent-plane.env"
+cat <<EOF >"$DEST_DIR/agent-plane.env"
 WOL_CMD='$WOL_CMD'
 BIND='$BIND'
 EOF
 chmod 600 "$DEST_DIR/agent-plane.env"
 
-cat <<EOF > /etc/kvmd/user/scripts/S99agent-plane
+cat <<EOF >/etc/kvmd/user/scripts/S99agent-plane
 #!/bin/sh
 DIR='$DEST_DIR'
 PIDFILE=/run/agent-kvm/agent-kvmd.pid
@@ -88,7 +88,7 @@ chmod 700 /etc/kvmd/user/scripts/S99agent-plane
 touch /etc/crontabs/root
 chmod 600 /etc/crontabs/root
 CRON_LINE="* * * * * $DEST_DIR/kvm-mode-ctl watchdog"
-grep -qxF "$CRON_LINE" /etc/crontabs/root || echo "$CRON_LINE" >> /etc/crontabs/root
+grep -qxF "$CRON_LINE" /etc/crontabs/root || echo "$CRON_LINE" >>/etc/crontabs/root
 
 /etc/kvmd/user/scripts/S99agent-plane restart
 sleep 1

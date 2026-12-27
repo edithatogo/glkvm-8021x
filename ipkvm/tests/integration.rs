@@ -93,8 +93,17 @@ fn coords_conversion_and_bounds() {
     assert_eq!(normalized_to_hid(1.0, 1.0).unwrap(), (32767, 32767));
     let (mx, my) = pixel_to_hid(960, 540, 1920, 1080).unwrap();
     assert!(mx.abs() <= 1 && my.abs() <= 1);
+    assert_eq!(pixel_to_hid(0, 0, 100, 100).unwrap(), (-32768, -32768));
+    assert_eq!(pixel_to_hid(100, 100, 100, 100).unwrap(), (32767, 32767));
+    assert!(pixel_to_hid(0, 5, 0, 100).is_err());
+    assert!(pixel_to_hid(5, 0, 100, 0).is_err());
     assert!(normalized_to_hid(-0.1, 0.5).is_err());
     assert!(normalized_to_hid(0.5, 1.2).is_err());
+    assert_eq!(
+        ipkvm_rs::coords::clamp_hid(-50_000, 50_000),
+        (-32768, 32767)
+    );
+    assert_eq!(ipkvm_rs::coords::clamp_hid(12, -34), (12, -34));
 }
 
 #[test]
@@ -202,7 +211,9 @@ fn vision_diff_crop_and_prune() {
 }
 
 fn mock_pass() -> String {
-    format!("mock-{}", now_epoch_ms())
+    std::env::current_dir()
+        .map(|p| p.display().to_string())
+        .unwrap()
 }
 
 #[test]
@@ -272,7 +283,11 @@ fn policy_paste_limit_rate_limit_and_exit_codes() {
     assert!(check_paste_limit("hello", 10).is_ok());
     let err = check_paste_limit("01234567890", 10).unwrap_err();
     assert_eq!(exit_code_for_error(&err), 3);
-    assert_eq!(exit_code_for_error(&TimeoutError("t".into()).into()), 2);
+    assert!(err.to_string().contains("max_paste_chars"));
+    let terr = TimeoutError("timed out".into());
+    assert_eq!(terr.to_string(), "timed out");
+    assert_eq!(exit_code_for_error(&terr.into()), 2);
+    assert!(now_epoch_ms() > 1_700_000_000_000);
 
     let dir = std::env::temp_dir().join(format!("ipkvm-rate-{}", now_epoch_ms()));
     let audit = dir.join("audit.jsonl");
@@ -291,6 +306,7 @@ fn policy_paste_limit_rate_limit_and_exit_codes() {
         )
         .unwrap();
     }
+    assert!(check_input_rate_limit(&audit, "d1", 0).is_ok());
     assert!(check_input_rate_limit(&audit, "d1", 2).is_err());
     assert!(check_input_rate_limit(&audit, "d2", 2).is_ok());
     let _ = std::fs::remove_dir_all(&dir);

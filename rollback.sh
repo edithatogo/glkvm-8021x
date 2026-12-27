@@ -9,7 +9,7 @@ ENV_FILE="$SCRIPT_DIR/state.env"
 IFACE="${IFACE:-wlan0}"
 TARGET_SSID="${SSID:-eduroam}"
 LOG=/tmp/glkvm-8021x-rollback.log
-exec >> "$LOG" 2>&1
+exec >>"$LOG" 2>&1
 echo "=== ROLLBACK START $(date) ==="
 
 for pf in /tmp/glkvm-8021x-dms.pid /tmp/glkvm-8021x-wpacli.pid /tmp/glkvm-8021x-udhcpc.pid /tmp/glkvm-8021x-wpa.pid; do

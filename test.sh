@@ -39,7 +39,9 @@ SECRET_PSK="smoke-test-fallback-psk-456"
 OUT_LOG="$TMPDIR_TEST/setup.out"
 
 run_setup() {
-  _dir="$1"; _ssid="$2"; _pw="$3"
+  _dir="$1"
+  _ssid="$2"
+  _pw="$3"
   printf '%s\n' \
     "$_ssid" \
     "PEAP" \
@@ -50,8 +52,8 @@ run_setup() {
     "/etc/ssl/certs/ca-certificates.crt" \
     "hotspot-fallback" \
     "$_pw" \
-    "$SECRET_PSK" \
-    | TARGET_DIR="$_dir" "$SCRIPT_DIR/setup.sh"
+    "$SECRET_PSK" |
+    TARGET_DIR="$_dir" "$SCRIPT_DIR/setup.sh"
 }
 
 run_setup "$TMPDIR_TEST/out" "eduroam" "$SECRET_PW" >"$OUT_LOG" 2>&1
@@ -59,8 +61,12 @@ run_setup "$TMPDIR_TEST/out" "eduroam" "$SECRET_PW" >"$OUT_LOG" 2>&1
 CONF="$TMPDIR_TEST/out/wpa_supplicant-8021x.conf"
 STATE="$TMPDIR_TEST/out/state.env"
 
-[ -f "$CONF" ] || { echo "FAIL: missing $CONF" >&2; exit 1; }
-[ -f "$STATE" ] || { echo "FAIL: missing $STATE" >&2; exit 1; }
+[ -f "$CONF" ] || {
+  echo "FAIL: missing $CONF" >&2; exit 1
+}
+[ -f "$STATE" ] || {
+  echo "FAIL: missing $STATE" >&2; exit 1
+}
 assert_mode "$CONF" "600"
 assert_mode "$STATE" "600"
 assert_mode "$TMPDIR_TEST/out/apply.sh" "700"
@@ -94,7 +100,9 @@ fi
 # 4. Watchdog exits 0 cleanly and leaves no lock when session is unconfirmed.
 if [ ! -f /tmp/glkvm-8021x-confirm ]; then
   "$SCRIPT_DIR/watchdog.sh"
-  [ ! -d /tmp/glkvm-8021x-watchdog.lock ] || { echo "FAIL: watchdog left lock dir" >&2; exit 1; }
+  [ ! -d /tmp/glkvm-8021x-watchdog.lock ] || {
+    echo "FAIL: watchdog left lock dir" >&2; exit 1
+  }
 fi
 
 echo "PASS: all syntax, shellcheck, and smoke tests passed."

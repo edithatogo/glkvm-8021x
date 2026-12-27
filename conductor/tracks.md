@@ -5,7 +5,7 @@
 - [x] **Track: Reversible 802.1X / eduroam toolkit, watchdog, hardening, and upstream submission**
   *Link: [./tracks/eduroam_hardening_20261224/index.md](./tracks/eduroam_hardening_20261224/index.md)*
 
-- [~] **Track: Read-only public checks**
+- [x] **Track: Read-only public checks**
   *Link: [./tracks/public_checks_20261226/index.md](./tracks/public_checks_20261226/index.md)*
 
 - [x] **Track: Rust multi-KVM CLI, `kvmd` driver, local OCR/vision, policy/audit, and stdio MCP server (`ipkvm/`)**
@@ -22,3 +22,6 @@
 
 - [x] **Track: Security hardening, CLI/Unix-socket E2E, Rust fuzzing/ClusterFuzzLite, and `repository-standards` alignment**
   *Link: [./tracks/security_fuzz_standards_20261227/index.md](./tracks/security_fuzz_standards_20261227/index.md)*
+
+- [x] **Track: Property-based testing (`proptest`), mutation testing (`cargo-mutants`), `ruff`/`shfmt` CI, profiling, and CodeQL `#14`**
+  *Link: [./tracks/assurance_mutants_proptest_profile_20261227/index.md](./tracks/assurance_mutants_proptest_profile_20261227/index.md)*

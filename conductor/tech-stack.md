@@ -2,7 +2,7 @@
 
 - **Runtime:** POSIX `#!/bin/sh` (BusyBox `ash` on Buildroot `2024.02`, Linux `6.1.x` `aarch64`)
 - **System tools:** `wpa_supplicant`, `wpa_cli`, `udhcpc`, `iw`, `ip`, `iptables`/`ip6tables`, optional `jq`
-- **Testing & CI:** `sh -n`, `shellcheck -s sh`, `./test.sh` smoke test, GitHub Actions (`.github/workflows/lint.yml`, pinned `actions/checkout` SHA, `contents: read`)
+- **Testing & CI:** `sh -n`, `shellcheck -s sh`, `shfmt`, `ruff` (incl. `S` Bandit rules), `./test.sh` smoke test, GitHub Actions (`.github/workflows/lint.yml`, pinned `actions/checkout` SHA, SHA256-verified `shfmt`/`ruff`, `contents: read`)
 - **Spec-driven tooling:** Conductor (`conductor-v0.4.1`, `.repo-tools/conductor`)
 - **Public checks (26 December 2026)** Shared privacy and conflict observation
   use pinned workflows on standard Ubuntu runners. Privacy scans full Git

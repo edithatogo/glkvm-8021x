@@ -1,0 +1,8 @@
+line-length = 100
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "I", "S", "B", "UP"]
+
+[lint.per-file-ignores]
+"agent-plane/test_*.py" = ["S101", "S108", "S603", "S607"]

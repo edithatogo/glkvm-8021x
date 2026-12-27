@@ -29,7 +29,7 @@ done
 # Disable SSH password auth only if at least one authorized key is installed.
 if [ -s /root/.ssh/authorized_keys ]; then
   mkdir -p /etc/default
-  echo 'DROPBEAR_ARGS="-s -g"' > /etc/default/dropbear
+  echo 'DROPBEAR_ARGS="-s -g"' >/etc/default/dropbear
   chmod 644 /etc/default/dropbear
   if ! pgrep -f '^/usr/sbin/dropbear .*-s' >/dev/null 2>&1; then
     /etc/init.d/S50dropbear restart
@@ -47,7 +47,7 @@ if [ -f /etc/glinet/gl-cloud.conf ] && command -v jq >/dev/null 2>&1; then
   fi
   if [ "$(jq -r '.enable' /etc/glinet/gl-cloud.conf 2>/dev/null)" = "true" ]; then
     tmp=$(mktemp)
-    jq '.enable = false' /etc/glinet/gl-cloud.conf > "$tmp"
+    jq '.enable = false' /etc/glinet/gl-cloud.conf >"$tmp"
     chmod --reference=/etc/glinet/gl-cloud.conf "$tmp" 2>/dev/null || chmod 600 "$tmp"
     mv "$tmp" /etc/glinet/gl-cloud.conf
   fi

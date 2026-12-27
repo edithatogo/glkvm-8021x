@@ -23,9 +23,9 @@ fi
 trap 'rmdir "$LOCK_DIR" 2>/dev/null || true' INT TERM EXIT
 
 if [ -f "$WPA_LOG" ]; then
-  SZ=$(wc -c < "$WPA_LOG" 2>/dev/null | tr -d ' ' || echo 0)
+  SZ=$(wc -c <"$WPA_LOG" 2>/dev/null | tr -d ' ' || echo 0)
   if [ "$SZ" -gt "$MAX_LOG_BYTES" ]; then
-    : > "$WPA_LOG"
+    : >"$WPA_LOG"
   fi
 fi
 
@@ -55,7 +55,7 @@ else
   COUNT=0
   [ -f "$NOIP_FILE" ] && COUNT=$(cat "$NOIP_FILE" 2>/dev/null || echo 0)
   COUNT=$((COUNT + 1))
-  echo "$COUNT" > "$NOIP_FILE"
+  echo "$COUNT" >"$NOIP_FILE"
   if [ "$COUNT" -ge 2 ]; then
     "$SCRIPT_DIR/rollback.sh"
   fi

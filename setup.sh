@@ -59,17 +59,17 @@ validate_wpa_value() {
   _name="$1"
   _value="$2"
   case "$_value" in
-    *\"*|*\\*)
-      echo "ERROR: $_name must not contain double quotes or backslashes." >&2
-      exit 1
-      ;;
+  *\"* | *\\*)
+    echo "ERROR: $_name must not contain double quotes or backslashes." >&2
+    exit 1
+    ;;
   esac
   case "$_value" in
-    *'
+  *'
 '*)
-      echo "ERROR: $_name must not contain newlines." >&2
-      exit 1
-      ;;
+    echo "ERROR: $_name must not contain newlines." >&2
+    exit 1
+    ;;
   esac
 }
 
@@ -77,17 +77,17 @@ validate_env_value() {
   _name="$1"
   _value="$2"
   case "$_value" in
-    *\'*)
-      echo "ERROR: $_name must not contain single quotes." >&2
-      exit 1
-      ;;
+  *\'*)
+    echo "ERROR: $_name must not contain single quotes." >&2
+    exit 1
+    ;;
   esac
   case "$_value" in
-    *'
+  *'
 '*)
-      echo "ERROR: $_name must not contain newlines." >&2
-      exit 1
-      ;;
+    echo "ERROR: $_name must not contain newlines." >&2
+    exit 1
+    ;;
   esac
 }
 
@@ -95,7 +95,9 @@ SSID=$(prompt "802.1X SSID" "${SSID:-eduroam}")
 EAP_METHOD=$(prompt "EAP method (PEAP/TTLS)" "${EAP_METHOD:-PEAP}")
 PHASE2_AUTH=$(prompt "Phase 2 auth (MSCHAPV2/PAP/GTC)" "${PHASE2_AUTH:-MSCHAPV2}")
 IDENTITY=$(prompt "Identity (user@domain)" "${IDENTITY:-}")
-[ -n "$IDENTITY" ] || { echo "ERROR: Identity is required." >&2; exit 1; }
+[ -n "$IDENTITY" ] || {
+  echo "ERROR: Identity is required." >&2; exit 1
+}
 ANONYMOUS_IDENTITY=$(prompt "Anonymous identity (blank to omit)" "${ANONYMOUS_IDENTITY:-}")
 DOMAIN_SUFFIX_MATCH=$(prompt "Domain suffix match (recommended)" "${DOMAIN_SUFFIX_MATCH:-}")
 CA_CERT=$(prompt "CA cert path" "${CA_CERT:-/etc/ssl/certs/ca-certificates.crt}")
@@ -122,7 +124,9 @@ else
 fi
 
 PASSWORD=$(read_secret "Password (hidden)")
-[ -n "$PASSWORD" ] || { echo "ERROR: Password cannot be empty." >&2; exit 1; }
+[ -n "$PASSWORD" ] || {
+  echo "ERROR: Password cannot be empty." >&2; exit 1
+}
 validate_wpa_value "PASSWORD" "$PASSWORD"
 
 FALLBACK_PSK=""
@@ -163,7 +167,7 @@ umask 077
     echo "    priority=5"
     echo "}"
   fi
-} > "$CONF"
+} >"$CONF"
 chmod 600 "$CONF"
 
 # Clear password variables from memory.
@@ -179,7 +183,7 @@ if [ "$SCRIPT_DIR" != "$TARGET_DIR" ]; then
   done
 fi
 
-cat > "$TARGET_DIR/state.env" <<EOF
+cat >"$TARGET_DIR/state.env" <<EOF
 IFACE='$IFACE'
 SSID='$SSID'
 EOF
