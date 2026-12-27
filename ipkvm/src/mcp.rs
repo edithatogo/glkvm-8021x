@@ -3,7 +3,10 @@ use crate::coords::normalized_to_hid;
 use crate::creds::resolve_password;
 use crate::drivers::{build_backend, KvmBackend, MouseButton};
 use crate::policy::{append_audit, now_epoch_ms, require_capability, require_confirm, AuditEntry};
-use crate::vision::{local_tesseract_ocr, save_screenshot, wait_until, NormCrop};
+use crate::vision::{
+    encode_inline_jpeg, find_text_tsv, local_tesseract_ocr, render_grid_overlay, save_screenshot,
+    wait_for_change, wait_until, NormCrop,
+};
 use anyhow::{anyhow, Result};
 use serde_json::{json, Value};
 use std::io::{self, BufRead, BufReader, Write};
@@ -40,7 +43,6 @@ pub fn serve_io<R: BufRead, W: Write>(
         let payload = if let Some(len_str) = trimmed.strip_prefix("Content-Length:") {
             framed_mode = true;
             let len: usize = len_str.trim().parse().unwrap_or(0);
-            // Consume remaining headers until blank line.
             loop {
                 let mut hdr = String::new();
                 if reader.read_line(&mut hdr)? == 0 || hdr.trim().is_empty() {
@@ -74,7 +76,6 @@ pub fn serve_io<R: BufRead, W: Write>(
         let method = msg.get("method").and_then(Value::as_str).unwrap_or("");
         let params = msg.get("params").cloned().unwrap_or_else(|| json!({}));
 
-        // Notifications have no id and expect no response.
         if id.is_none() || method.starts_with("notifications/") {
             continue;
         }
@@ -103,13 +104,10 @@ pub fn serve_io<R: BufRead, W: Write>(
                     .cloned()
                     .unwrap_or_else(|| json!({}));
                 match dispatch_tool(cfg, tool, &args) {
-                    Ok(val) => json!({
+                    Ok(content) => json!({
                         "jsonrpc": "2.0",
                         "id": req_id,
-                        "result": {
-                            "content": [{ "type": "text", "text": serde_json::to_string_pretty(&val)? }],
-                            "isError": false
-                        }
+                        "result": { "content": content, "isError": false }
                     }),
                     Err(err) => json!({
                         "jsonrpc": "2.0",
@@ -158,18 +156,40 @@ pub fn tool_definitions() -> Value {
         },
         {
             "name": "kvm_status",
-            "description": "Get HDMI signal, resolution, streamer, and HID state for a KVM.",
-            "inputSchema": { "type": "object", "properties": { "device": { "type": "string" } } }
+            "description": "Get HDMI signal, resolution, streamer, and HID state for a KVM. Set wake=true to wake an idle GLKVM encoder.",
+            "inputSchema": { "type": "object", "properties": { "device": { "type": "string" }, "wake": { "type": "boolean", "default": false } } }
         },
         {
             "name": "kvm_screenshot",
-            "description": "Capture a full-res JPEG screenshot and save it to disk (returns file path).",
-            "inputSchema": { "type": "object", "properties": { "device": { "type": "string" } } }
+            "description": "Capture a JPEG screenshot to disk. Optional grid=true overlays 0.1..0.9 normalized coordinate lines; inline_image=true also returns a downscaled base64 JPEG image block.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "device": { "type": "string" },
+                    "grid": { "type": "boolean", "default": false },
+                    "inline_image": { "type": "boolean", "default": false }
+                }
+            }
         },
         {
             "name": "kvm_ocr",
             "description": "Read screen text via local Tesseract (fallback to KVM OCR). Optional crop 'rx,ry,rw,rh'.",
             "inputSchema": { "type": "object", "properties": { "device": { "type": "string" }, "crop": { "type": "string" } } }
+        },
+        {
+            "name": "kvm_find_text",
+            "description": "Locate text on screen via Tesseract TSV and return normalized bounding boxes (rx,ry,rw,rh). Optional click clicks the first match center.",
+            "inputSchema": {
+                "type": "object",
+                "required": ["text"],
+                "properties": {
+                    "device": { "type": "string" },
+                    "text": { "type": "string" },
+                    "crop": { "type": "string" },
+                    "click": { "type": "string", "enum": ["left", "right", "middle"] },
+                    "clicks": { "type": "integer", "default": 1 }
+                }
+            }
         },
         {
             "name": "kvm_wait_for_text",
@@ -186,6 +206,19 @@ pub fn tool_definitions() -> Value {
             }
         },
         {
+            "name": "kvm_wait_for_change",
+            "description": "Poll frame diffs until the screen changes by min_diff_pct and optionally settles.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "device": { "type": "string" },
+                    "timeout_secs": { "type": "integer", "default": 30 },
+                    "min_diff_pct": { "type": "number", "default": 1.0 },
+                    "settle": { "type": "boolean", "default": true }
+                }
+            }
+        },
+        {
             "name": "kvm_paste",
             "description": "Type text via virtual keyboard (never logged in audit). Returns post-action screenshot path.",
             "inputSchema": {
@@ -196,7 +229,7 @@ pub fn tool_definitions() -> Value {
         },
         {
             "name": "kvm_keystroke",
-            "description": "Send a single key or modifier chord (e.g. Enter, ControlLeft,AltLeft,Delete). Returns screenshot path.",
+            "description": "Send a single key or modifier chord. Returns screenshot path.",
             "inputSchema": {
                 "type": "object",
                 "required": ["key"],
@@ -264,7 +297,11 @@ pub fn tool_definitions() -> Value {
     ])
 }
 
-fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Value> {
+fn text_block(val: &Value) -> Result<Value> {
+    Ok(json!({ "type": "text", "text": serde_json::to_string_pretty(val)? }))
+}
+
+fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Vec<Value>> {
     if tool == "kvm_list_devices" {
         let items: Vec<Value> = cfg
             .devices
@@ -279,24 +316,48 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Value> {
                 })
             })
             .collect();
-        return Ok(json!({ "devices": items }));
+        return Ok(vec![text_block(&json!({ "devices": items }))?]);
     }
 
     let dev_name = args.get("device").and_then(Value::as_str);
     let dev = cfg.resolve_device(dev_name, None)?;
     let start = Instant::now();
 
-    let res = match tool {
+    let res: Result<(Vec<Value>, Option<String>)> = match tool {
         "kvm_status" => {
             require_capability(dev, cfg, Capability::Read)?;
+            let wake = args.get("wake").and_then(Value::as_bool).unwrap_or(false);
             let backend = open_backend(dev)?;
-            Ok((serde_json::to_value(backend.status()?)?, None))
+            let st = backend.status_with_wake(wake)?;
+            Ok((vec![text_block(&serde_json::to_value(st)?)?], None))
         }
         "kvm_screenshot" => {
             require_capability(dev, cfg, Capability::Read)?;
+            let grid = args.get("grid").and_then(Value::as_bool).unwrap_or(false);
+            let inline = args
+                .get("inline_image")
+                .and_then(Value::as_bool)
+                .unwrap_or(false);
             let backend = open_backend(dev)?;
-            let shot = save_post_shot(cfg, dev, backend.as_ref())?;
-            Ok((json!({ "screenshot": shot }), Some(shot)))
+            let raw_bytes = backend.snapshot()?;
+            let out_bytes = if grid {
+                render_grid_overlay(&raw_bytes)?
+            } else {
+                raw_bytes
+            };
+            let path = save_screenshot(
+                &cfg.output_dir(),
+                &dev.id,
+                &out_bytes,
+                cfg.defaults.keep_screenshots,
+            )?;
+            let shot = path.display().to_string();
+            let mut blocks = vec![text_block(&json!({ "screenshot": shot, "grid": grid }))?];
+            if inline {
+                let b64 = encode_inline_jpeg(&out_bytes, 1280)?;
+                blocks.push(json!({ "type": "image", "data": b64, "mimeType": "image/jpeg" }));
+            }
+            Ok((blocks, Some(shot)))
         }
         "kvm_ocr" => {
             require_capability(dev, cfg, Capability::Read)?;
@@ -307,13 +368,56 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Value> {
             };
             let bytes = backend.snapshot()?;
             if let Some(text) = local_tesseract_ocr(&bytes, crop)? {
-                Ok((json!({ "engine": "tesseract", "text": text }), None))
+                Ok((
+                    vec![text_block(&json!({ "engine": "tesseract", "text": text }))?],
+                    None,
+                ))
             } else {
                 Ok((
-                    json!({ "engine": "kvmd", "result": backend.ocr_remote()? }),
+                    vec![text_block(
+                        &json!({ "engine": "kvmd", "result": backend.ocr_remote()? }),
+                    )?],
                     None,
                 ))
             }
+        }
+        "kvm_find_text" => {
+            require_capability(dev, cfg, Capability::Read)?;
+            let click_btn = args.get("click").and_then(Value::as_str);
+            if click_btn.is_some() {
+                require_capability(dev, cfg, Capability::Input)?;
+            }
+            let needle = args
+                .get("text")
+                .and_then(Value::as_str)
+                .ok_or_else(|| anyhow!("missing 'text'"))?;
+            let crop = match args.get("crop").and_then(Value::as_str) {
+                Some(s) if !s.is_empty() => Some(NormCrop::parse(s)?),
+                _ => None,
+            };
+            let backend = open_backend(dev)?;
+            let bytes = backend.snapshot()?;
+            let matches = find_text_tsv(&bytes, needle, crop)?;
+            let mut shot_opt = None;
+            if let (Some(btn_str), Some(first)) = (click_btn, matches.first()) {
+                let (rx, ry) = first.center();
+                let (x, y) = normalized_to_hid(rx, ry)?;
+                backend.mouse_move_abs(x, y)?;
+                let btn = match btn_str {
+                    "right" => MouseButton::Right,
+                    "middle" => MouseButton::Middle,
+                    _ => MouseButton::Left,
+                };
+                let clicks = args.get("clicks").and_then(Value::as_u64).unwrap_or(1) as u32;
+                backend.mouse_button(btn, clicks)?;
+                shot_opt = Some(save_post_shot(cfg, dev, backend.as_ref())?);
+            }
+            Ok((
+                vec![text_block(
+                    &json!({ "matches": matches, "screenshot": shot_opt }),
+                )?],
+                shot_opt,
+            ))
         }
         "kvm_wait_for_text" => {
             require_capability(dev, cfg, Capability::Read)?;
@@ -338,7 +442,49 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Value> {
             })?;
             let shot = save_post_shot(cfg, dev, backend.as_ref())?;
             Ok((
-                json!({ "matched": matched, "screenshot": shot }),
+                vec![text_block(
+                    &json!({ "matched": matched, "screenshot": shot }),
+                )?],
+                Some(shot),
+            ))
+        }
+        "kvm_wait_for_change" => {
+            require_capability(dev, cfg, Capability::Read)?;
+            let timeout = Duration::from_secs(
+                args.get("timeout_secs")
+                    .and_then(Value::as_u64)
+                    .unwrap_or(30),
+            );
+            let min_diff = args
+                .get("min_diff_pct")
+                .and_then(Value::as_f64)
+                .unwrap_or(1.0);
+            let settle = args.get("settle").and_then(Value::as_bool).unwrap_or(true);
+            let backend = open_backend(dev)?;
+            let baseline = backend.snapshot()?;
+            let ch = wait_for_change(
+                baseline,
+                timeout,
+                Duration::from_millis(500),
+                min_diff,
+                settle,
+                || backend.snapshot(),
+            )?;
+            let path = save_screenshot(
+                &cfg.output_dir(),
+                &dev.id,
+                &ch.final_frame,
+                cfg.defaults.keep_screenshots,
+            )?;
+            let shot = path.display().to_string();
+            Ok((
+                vec![text_block(&json!({
+                    "changed": ch.changed,
+                    "settled": ch.settled,
+                    "max_diff_pct": ch.max_diff_pct,
+                    "elapsed_ms": ch.elapsed_ms,
+                    "screenshot": shot
+                }))?],
                 Some(shot),
             ))
         }
@@ -352,7 +498,9 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Value> {
             backend.paste_text(text)?;
             let shot = save_post_shot(cfg, dev, backend.as_ref())?;
             Ok((
-                json!({ "ok": true, "chars": text.len(), "screenshot": shot }),
+                vec![text_block(
+                    &json!({ "ok": true, "chars": text.len(), "screenshot": shot }),
+                )?],
                 Some(shot),
             ))
         }
@@ -381,7 +529,10 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Value> {
                 backend.shortcut(&combo)?;
             }
             let shot = save_post_shot(cfg, dev, backend.as_ref())?;
-            Ok((json!({ "ok": true, "screenshot": shot }), Some(shot)))
+            Ok((
+                vec![text_block(&json!({ "ok": true, "screenshot": shot }))?],
+                Some(shot),
+            ))
         }
         "kvm_key_hold" => {
             require_capability(dev, cfg, Capability::Input)?;
@@ -391,7 +542,7 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Value> {
                 .ok_or_else(|| anyhow!("missing 'key'"))?;
             let backend = open_backend(dev)?;
             backend.key_state(key, true)?;
-            Ok((json!({ "ok": true, "held": key }), None))
+            Ok((vec![text_block(&json!({ "ok": true, "held": key }))?], None))
         }
         "kvm_key_release" => {
             require_capability(dev, cfg, Capability::Input)?;
@@ -401,7 +552,10 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Value> {
                 .ok_or_else(|| anyhow!("missing 'key'"))?;
             let backend = open_backend(dev)?;
             backend.key_state(key, false)?;
-            Ok((json!({ "ok": true, "released": key }), None))
+            Ok((
+                vec![text_block(&json!({ "ok": true, "released": key }))?],
+                None,
+            ))
         }
         "kvm_mouse" => {
             require_capability(dev, cfg, Capability::Input)?;
@@ -426,7 +580,10 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Value> {
                 backend.mouse_wheel(dy as i32)?;
             }
             let shot = save_post_shot(cfg, dev, backend.as_ref())?;
-            Ok((json!({ "ok": true, "screenshot": shot }), Some(shot)))
+            Ok((
+                vec![text_block(&json!({ "ok": true, "screenshot": shot }))?],
+                Some(shot),
+            ))
         }
         "kvm_wol" => {
             require_capability(dev, cfg, Capability::Power)?;
@@ -452,7 +609,9 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Value> {
                 ));
             }
             Ok((
-                json!({ "ok": true, "output": String::from_utf8_lossy(&out.stdout).trim() }),
+                vec![text_block(
+                    &json!({ "ok": true, "output": String::from_utf8_lossy(&out.stdout).trim() }),
+                )?],
                 None,
             ))
         }
@@ -461,7 +620,7 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Value> {
             if action == "list" {
                 require_capability(dev, cfg, Capability::Read)?;
                 let backend = open_backend(dev)?;
-                Ok((backend.msd_list()?, None))
+                Ok((vec![text_block(&backend.msd_list()?)?], None))
             } else {
                 require_capability(dev, cfg, Capability::Power)?;
                 require_confirm(
@@ -476,9 +635,9 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Value> {
                         .get("image")
                         .and_then(Value::as_str)
                         .ok_or_else(|| anyhow!("missing 'image'"))?;
-                    Ok((backend.msd_mount(img)?, None))
+                    Ok((vec![text_block(&backend.msd_mount(img)?)?], None))
                 } else {
-                    Ok((backend.msd_unmount()?, None))
+                    Ok((vec![text_block(&backend.msd_unmount()?)?], None))
                 }
             }
         }
@@ -489,7 +648,6 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Value> {
         Ok((_, s)) => (true, None, s.as_deref()),
         Err(_) => (false, Some("error"), None),
     };
-    // Never pass paste text or credentials into audit log.
     let _ = append_audit(
         &cfg.audit_log_path(),
         &AuditEntry {
@@ -502,7 +660,7 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Value> {
             screenshot: shot_opt,
         },
     );
-    res.map(|(v, _)| v)
+    res.map(|(blocks, _)| blocks)
 }
 
 fn open_backend(dev: &DeviceConfig) -> Result<Box<dyn KvmBackend>> {

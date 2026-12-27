@@ -10,3 +10,6 @@
 
 - [x] **Track: Rust multi-KVM CLI, `kvmd` driver, local OCR/vision, policy/audit, and stdio MCP server (`ipkvm/`)**
   *Link: [./tracks/ipkvm_core_mcp_20261224/index.md](./tracks/ipkvm_core_mcp_20261224/index.md)*
+
+- [x] **Track: Agentic vision (`find-text`, `--grid`, `wait-for-change`), `status --wake`, inline MCP images, `doctor`, and TLS DNS guard (`v0.3.0`)**
+  *Link: [./tracks/agentic_vision_v03_20261227/index.md](./tracks/agentic_vision_v03_20261227/index.md)*

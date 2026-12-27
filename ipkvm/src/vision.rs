@@ -1,5 +1,10 @@
 use anyhow::{anyhow, Context, Result};
+use base64::{engine::general_purpose::STANDARD, Engine as _};
+use image::codecs::jpeg::JpegEncoder;
 use image::imageops::FilterType;
+use image::{DynamicImage, GenericImageView, ImageFormat, Rgb, RgbImage};
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -40,6 +45,34 @@ impl NormCrop {
         }
         Ok(c)
     }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TextMatch {
+    pub text: String,
+    pub rx: f64,
+    pub ry: f64,
+    pub rw: f64,
+    pub rh: f64,
+    pub confidence: f64,
+}
+
+impl TextMatch {
+    pub fn center(&self) -> (f64, f64) {
+        (
+            (self.rx + self.rw / 2.0).clamp(0.0, 1.0),
+            (self.ry + self.rh / 2.0).clamp(0.0, 1.0),
+        )
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct ChangeResult {
+    pub changed: bool,
+    pub settled: bool,
+    pub max_diff_pct: f64,
+    pub elapsed_ms: u128,
+    pub final_frame: Vec<u8>,
 }
 
 pub fn save_screenshot(dir: &Path, device_id: &str, bytes: &[u8], keep: usize) -> Result<PathBuf> {
@@ -90,7 +123,7 @@ pub fn crop_to_png(bytes: &[u8], crop: NormCrop) -> Result<Vec<u8>> {
         .min(h.saturating_sub(y));
     let cropped = img.crop_imm(x, y, cw, ch);
     let mut out = Vec::new();
-    cropped.write_to(&mut std::io::Cursor::new(&mut out), image::ImageFormat::Png)?;
+    cropped.write_to(&mut std::io::Cursor::new(&mut out), ImageFormat::Png)?;
     Ok(out)
 }
 
@@ -148,6 +181,346 @@ pub fn local_tesseract_ocr(bytes: &[u8], crop: Option<NormCrop>) -> Result<Optio
         ));
     }
     Ok(Some(String::from_utf8_lossy(&out.stdout).to_string()))
+}
+
+struct TsvWord {
+    left: u32,
+    top: u32,
+    width: u32,
+    height: u32,
+    conf: f64,
+    text: String,
+}
+
+/// Parse Tesseract TSV output and locate case-insensitive single/multi-word matches.
+/// Returns normalized `(0.0..=1.0)` bounding boxes in full-screen coordinates.
+pub fn parse_tesseract_tsv(
+    tsv: &str,
+    needle: &str,
+    img_w: u32,
+    img_h: u32,
+    crop: Option<NormCrop>,
+) -> Vec<TextMatch> {
+    if img_w == 0 || img_h == 0 || needle.trim().is_empty() {
+        return Vec::new();
+    }
+    let target = needle.trim().to_lowercase();
+    let mut lines: BTreeMap<(u32, u32, u32, u32), Vec<TsvWord>> = BTreeMap::new();
+
+    for (idx, line) in tsv.lines().enumerate() {
+        if idx == 0 {
+            continue;
+        }
+        let cols: Vec<&str> = line.split('\t').collect();
+        if cols.len() < 12 || cols[0] != "5" {
+            continue;
+        }
+        let conf: f64 = cols[10].parse().unwrap_or(-1.0);
+        let text = cols[11].trim();
+        if conf < 0.0 || text.is_empty() {
+            continue;
+        }
+        let key = (
+            cols[1].parse().unwrap_or(0),
+            cols[2].parse().unwrap_or(0),
+            cols[3].parse().unwrap_or(0),
+            cols[4].parse().unwrap_or(0),
+        );
+        let word = TsvWord {
+            left: cols[6].parse().unwrap_or(0),
+            top: cols[7].parse().unwrap_or(0),
+            width: cols[8].parse().unwrap_or(0),
+            height: cols[9].parse().unwrap_or(0),
+            conf,
+            text: text.to_string(),
+        };
+        lines.entry(key).or_default().push(word);
+    }
+
+    let mut matches = Vec::new();
+    let needle_words = target.split_whitespace().count();
+
+    for words in lines.values() {
+        if needle_words == 1 {
+            for w in words {
+                if w.text.to_lowercase().contains(&target) {
+                    matches.push(build_match(
+                        w.text.clone(),
+                        w.left,
+                        w.top,
+                        w.left + w.width,
+                        w.top + w.height,
+                        w.conf,
+                        img_w,
+                        img_h,
+                        crop,
+                    ));
+                }
+            }
+        } else if words.len() >= needle_words {
+            for i in 0..=words.len() - needle_words {
+                let slice = &words[i..i + needle_words];
+                let phrase = slice
+                    .iter()
+                    .map(|w| w.text.as_str())
+                    .collect::<Vec<_>>()
+                    .join(" ");
+                if phrase.to_lowercase().contains(&target) {
+                    let min_l = slice.iter().map(|w| w.left).min().unwrap_or(0);
+                    let min_t = slice.iter().map(|w| w.top).min().unwrap_or(0);
+                    let max_r = slice.iter().map(|w| w.left + w.width).max().unwrap_or(0);
+                    let max_b = slice.iter().map(|w| w.top + w.height).max().unwrap_or(0);
+                    let avg_conf = slice.iter().map(|w| w.conf).sum::<f64>() / slice.len() as f64;
+                    matches.push(build_match(
+                        phrase, min_l, min_t, max_r, max_b, avg_conf, img_w, img_h, crop,
+                    ));
+                }
+            }
+        }
+    }
+    matches
+}
+
+#[allow(clippy::too_many_arguments)]
+fn build_match(
+    text: String,
+    min_l: u32,
+    min_t: u32,
+    max_r: u32,
+    max_b: u32,
+    confidence: f64,
+    img_w: u32,
+    img_h: u32,
+    crop: Option<NormCrop>,
+) -> TextMatch {
+    let lrx = min_l as f64 / img_w as f64;
+    let lry = min_t as f64 / img_h as f64;
+    let lrw = max_r.saturating_sub(min_l) as f64 / img_w as f64;
+    let lrh = max_b.saturating_sub(min_t) as f64 / img_h as f64;
+    let (rx, ry, rw, rh) = if let Some(c) = crop {
+        (c.rx + lrx * c.rw, c.ry + lry * c.rh, lrw * c.rw, lrh * c.rh)
+    } else {
+        (lrx, lry, lrw, lrh)
+    };
+    TextMatch {
+        text,
+        rx,
+        ry,
+        rw,
+        rh,
+        confidence,
+    }
+}
+
+/// Locate text on screen with normalized bounding boxes using local Tesseract TSV output.
+pub fn find_text_tsv(bytes: &[u8], needle: &str, crop: Option<NormCrop>) -> Result<Vec<TextMatch>> {
+    if Command::new("tesseract").arg("--version").output().is_err() {
+        return Err(anyhow!(
+            "tesseract binary not found on PATH; required for find-text"
+        ));
+    }
+    let data = if let Some(c) = crop {
+        crop_to_png(bytes, c)?
+    } else {
+        bytes.to_vec()
+    };
+    let img = image::load_from_memory(&data).context("failed to decode image for OCR")?;
+    let (w, h) = img.dimensions();
+    let ts = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
+    let tmp = std::env::temp_dir().join(format!("ipkvm-tsv-{ts}.img"));
+    fs::write(&tmp, &data)?;
+    let out = Command::new("tesseract")
+        .arg(&tmp)
+        .arg("stdout")
+        .arg("--psm")
+        .arg("6")
+        .arg("tsv")
+        .output();
+    let _ = fs::remove_file(&tmp);
+    let out = out.context("failed to invoke tesseract tsv")?;
+    if !out.status.success() {
+        return Err(anyhow!(
+            "tesseract tsv failed: {}",
+            String::from_utf8_lossy(&out.stderr)
+        ));
+    }
+    let tsv = String::from_utf8_lossy(&out.stdout);
+    Ok(parse_tesseract_tsv(&tsv, needle, w, h, crop))
+}
+
+/// Overlay a subtle 0.1..0.9 normalized coordinate grid onto JPEG/PNG bytes and return JPEG bytes.
+pub fn render_grid_overlay(bytes: &[u8]) -> Result<Vec<u8>> {
+    let mut rgb: RgbImage = image::load_from_memory(bytes)
+        .context("failed to decode image for grid overlay")?
+        .to_rgb8();
+    let (w, h) = rgb.dimensions();
+    let line_color = [0u8, 220u8, 255u8];
+
+    for step in 1..=9 {
+        let gx = ((w as f64 * (step as f64 / 10.0)).round() as u32).min(w.saturating_sub(1));
+        for y in 0..h {
+            blend_pixel(&mut rgb, gx, y, line_color, 0.45);
+        }
+        let gy = ((h as f64 * (step as f64 / 10.0)).round() as u32).min(h.saturating_sub(1));
+        for x in 0..w {
+            blend_pixel(&mut rgb, x, gy, line_color, 0.45);
+        }
+        let label = format!("0.{step}");
+        draw_label(&mut rgb, gx.saturating_add(3), 4, &label);
+        draw_label(&mut rgb, 4, gy.saturating_add(3), &label);
+    }
+
+    let mut out = Vec::new();
+    let mut enc = JpegEncoder::new_with_quality(&mut out, 85);
+    enc.encode_image(&DynamicImage::ImageRgb8(rgb))?;
+    Ok(out)
+}
+
+fn blend_pixel(img: &mut RgbImage, x: u32, y: u32, color: [u8; 3], alpha: f32) {
+    let p = img.get_pixel_mut(x, y);
+    for (dst, src) in p.0.iter_mut().zip(color.iter()) {
+        *dst = ((*dst as f32) * (1.0 - alpha) + (*src as f32) * alpha).round() as u8;
+    }
+}
+
+fn draw_label(img: &mut RgbImage, x: u32, y: u32, text: &str) {
+    let scale = 2u32;
+    let cw = 4 * scale;
+    let ch = 6 * scale;
+    let total_w = (text.len() as u32) * cw + 2;
+    let (w, h) = img.dimensions();
+    // Dark background pill for legibility.
+    for dy in 0..ch {
+        for dx in 0..total_w {
+            let px = x + dx;
+            let py = y + dy;
+            if px < w && py < h {
+                img.put_pixel(px, py, Rgb([10, 15, 22]));
+            }
+        }
+    }
+    for (ci, ch_val) in text.chars().enumerate() {
+        let glyph = glyph_3x5(ch_val);
+        for (row, bits) in glyph.iter().enumerate() {
+            for col in 0..3 {
+                if (bits >> (2 - col)) & 1 == 1 {
+                    for sy in 0..scale {
+                        for sx in 0..scale {
+                            let px = x + 1 + (ci as u32) * cw + (col as u32) * scale + sx;
+                            let py = y + 1 + (row as u32) * scale + sy;
+                            if px < w && py < h {
+                                img.put_pixel(px, py, Rgb([0, 235, 255]));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn glyph_3x5(c: char) -> [u8; 5] {
+    match c {
+        '0' => [0b111, 0b101, 0b101, 0b101, 0b111],
+        '1' => [0b010, 0b110, 0b010, 0b010, 0b111],
+        '2' => [0b111, 0b001, 0b111, 0b100, 0b111],
+        '3' => [0b111, 0b001, 0b111, 0b001, 0b111],
+        '4' => [0b101, 0b101, 0b111, 0b001, 0b001],
+        '5' => [0b111, 0b100, 0b111, 0b001, 0b111],
+        '6' => [0b111, 0b100, 0b111, 0b101, 0b111],
+        '7' => [0b111, 0b001, 0b010, 0b010, 0b010],
+        '8' => [0b111, 0b101, 0b111, 0b101, 0b111],
+        '9' => [0b111, 0b101, 0b111, 0b001, 0b111],
+        '.' => [0b000, 0b000, 0b000, 0b000, 0b010],
+        _ => [0b000, 0b000, 0b000, 0b000, 0b000],
+    }
+}
+
+/// Resize image down to `max_width` (if wider) and encode as base64 JPEG for inline MCP replies.
+pub fn encode_inline_jpeg(bytes: &[u8], max_width: u32) -> Result<String> {
+    let img = image::load_from_memory(bytes).context("failed to decode image for inline encode")?;
+    let resized = if img.width() > max_width {
+        let new_h = ((img.height() as u64 * max_width as u64) / img.width() as u64).max(1) as u32;
+        img.resize_exact(max_width, new_h, FilterType::Triangle)
+    } else {
+        img
+    };
+    let mut out = Vec::new();
+    let mut enc = JpegEncoder::new_with_quality(&mut out, 80);
+    enc.encode_image(&resized)?;
+    Ok(STANDARD.encode(out))
+}
+
+/// Wait until the screen changes by at least `min_diff_pct` and optionally settles (<0.5% for 2 ticks).
+pub fn wait_for_change<F>(
+    baseline: Vec<u8>,
+    timeout: Duration,
+    interval: Duration,
+    min_diff_pct: f64,
+    settle: bool,
+    mut grab: F,
+) -> Result<ChangeResult>
+where
+    F: FnMut() -> Result<Vec<u8>>,
+{
+    let start = Instant::now();
+    let mut changed = false;
+    let mut stable_ticks = 0u32;
+    let mut max_diff_pct = 0.0f64;
+    let mut prev = baseline.clone();
+
+    loop {
+        if start.elapsed() >= timeout {
+            break;
+        }
+        std::thread::sleep(interval);
+        let cur = grab()?;
+        let diff_from_base = frame_diff_pct(&baseline, &cur)?;
+        let diff_from_prev = frame_diff_pct(&prev, &cur)?;
+        if diff_from_base > max_diff_pct {
+            max_diff_pct = diff_from_base;
+        }
+        if !changed && diff_from_base >= min_diff_pct {
+            changed = true;
+            if !settle {
+                return Ok(ChangeResult {
+                    changed: true,
+                    settled: false,
+                    max_diff_pct,
+                    elapsed_ms: start.elapsed().as_millis(),
+                    final_frame: cur,
+                });
+            }
+        }
+        if changed && settle {
+            if diff_from_prev < 0.5 {
+                stable_ticks += 1;
+                if stable_ticks >= 2 {
+                    return Ok(ChangeResult {
+                        changed: true,
+                        settled: true,
+                        max_diff_pct,
+                        elapsed_ms: start.elapsed().as_millis(),
+                        final_frame: cur,
+                    });
+                }
+            } else {
+                stable_ticks = 0;
+            }
+        }
+        prev = cur;
+    }
+
+    Ok(ChangeResult {
+        changed,
+        settled: false,
+        max_diff_pct,
+        elapsed_ms: start.elapsed().as_millis(),
+        final_frame: prev,
+    })
 }
 
 pub fn wait_until<F>(timeout: Duration, interval: Duration, mut pred: F) -> Result<bool>

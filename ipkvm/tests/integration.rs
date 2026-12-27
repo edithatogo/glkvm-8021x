@@ -7,7 +7,10 @@ use ipkvm_rs::mcp::serve_io;
 use ipkvm_rs::policy::{
     append_audit, now_epoch_ms, require_capability, require_confirm, AuditEntry,
 };
-use ipkvm_rs::vision::{crop_to_png, frame_diff_pct, prune_screenshots, save_screenshot, NormCrop};
+use ipkvm_rs::vision::{
+    crop_to_png, encode_inline_jpeg, frame_diff_pct, parse_tesseract_tsv, prune_screenshots,
+    render_grid_overlay, save_screenshot, wait_for_change, NormCrop,
+};
 use std::io::{BufReader, Read, Write};
 use std::net::TcpListener;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -282,4 +285,174 @@ capabilities = ["read"]
     assert_eq!(lines[3]["result"]["isError"], true);
     let _ = std::fs::remove_dir_all("/tmp/ipkvm-mcp-test-shots");
     let _ = std::fs::remove_file("/tmp/ipkvm-mcp-test-audit.jsonl");
+}
+
+#[test]
+fn tsv_find_text_single_and_multiword() {
+    let tsv = concat!(
+        "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n",
+        "5\t1\t1\t1\t1\t1\t100\t50\t40\t20\t95.0\tSign\n",
+        "5\t1\t1\t1\t1\t2\t150\t50\t30\t20\t91.0\tIn\n",
+        "5\t1\t1\t1\t2\t1\t200\t120\t60\t20\t88.0\tCancel\n"
+    );
+    let m1 = parse_tesseract_tsv(tsv, "cancel", 400, 200, None);
+    assert_eq!(m1.len(), 1);
+    assert!((m1[0].rx - 0.5).abs() < 0.01);
+
+    let crop = NormCrop::parse("0.5,0.5,0.5,0.5").unwrap();
+    let m2 = parse_tesseract_tsv(tsv, "sign in", 400, 200, Some(crop));
+    assert_eq!(m2.len(), 1);
+    assert_eq!(m2[0].text, "Sign In");
+    assert!((m2[0].rx - 0.625).abs() < 0.01);
+}
+
+#[test]
+fn grid_overlay_and_inline_jpeg() {
+    let base = make_jpeg(Rgb([30, 30, 30]));
+    let gridded = render_grid_overlay(&base).unwrap();
+    assert!(gridded.starts_with(&[0xFF, 0xD8]));
+    assert!(frame_diff_pct(&base, &gridded).unwrap() > 1.0);
+
+    let b64 = encode_inline_jpeg(&base, 16).unwrap();
+    assert!(!b64.is_empty());
+}
+
+#[test]
+fn wait_for_change_detects_transition_and_settle() {
+    let a = make_jpeg(Rgb([10, 10, 10]));
+    let b = make_jpeg(Rgb([220, 220, 220]));
+    let frames = [b.clone(), b.clone(), b.clone()];
+    let mut idx = 0usize;
+    let res = wait_for_change(
+        a,
+        std::time::Duration::from_secs(5),
+        std::time::Duration::from_millis(5),
+        1.0,
+        true,
+        || {
+            let f = frames[idx.min(frames.len() - 1)].clone();
+            idx += 1;
+            Ok(f)
+        },
+    )
+    .unwrap();
+    assert!(res.changed);
+    assert!(res.settled);
+    assert!(res.max_diff_pct > 90.0);
+}
+
+#[test]
+fn mcp_inline_image_and_new_tools() {
+    let mock = spawn_mock_kvmd(false, false);
+    let tmp = std::env::temp_dir().join(format!("ipkvm-mcp-v03-{}", now_epoch_ms()));
+    std::fs::create_dir_all(&tmp).unwrap();
+    let pw_path = tmp.join("pw");
+    std::fs::write(&pw_path, "test-pw\n").unwrap();
+    #[cfg(unix)]
+    std::fs::set_permissions(&pw_path, std::fs::Permissions::from_mode(0o600)).unwrap();
+
+    let cfg: FleetConfig = toml::from_str(&format!(
+        r#"
+[defaults]
+output_dir = "{}"
+audit_log = "{}"
+
+[[devices]]
+id = "mock"
+driver = "glkvm"
+hosts = ["{mock}"]
+password_file = "{}"
+capabilities = ["read", "input"]
+"#,
+        tmp.join("shots").display(),
+        tmp.join("audit.jsonl").display(),
+        pw_path.display()
+    ))
+    .unwrap();
+    let input = concat!(
+        r#"{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}"#,
+        "\n",
+        r#"{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"kvm_screenshot","arguments":{"device":"mock","grid":true,"inline_image":true}}}"#,
+        "\n"
+    );
+    let mut reader = BufReader::new(input.as_bytes());
+    let mut out = Vec::new();
+    serve_io(&cfg, &mut reader, &mut out).unwrap();
+    let text = String::from_utf8(out).unwrap();
+    let lines: Vec<serde_json::Value> = text
+        .lines()
+        .map(|l| serde_json::from_str(l).unwrap())
+        .collect();
+    let tool_names: Vec<&str> = lines[0]["result"]["tools"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|t| t["name"].as_str())
+        .collect();
+    assert!(tool_names.contains(&"kvm_find_text"));
+    assert!(tool_names.contains(&"kvm_wait_for_change"));
+    assert_eq!(lines[1]["result"]["isError"], false);
+    let content = lines[1]["result"]["content"].as_array().unwrap();
+    assert_eq!(content.len(), 2);
+    assert_eq!(content[1]["type"], "image");
+    assert_eq!(content[1]["mimeType"], "image/jpeg");
+    let _ = std::fs::remove_dir_all(&tmp);
+}
+
+#[test]
+fn status_wake_retries_null_streamer() {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let addr = listener.local_addr().unwrap();
+    let count = Arc::new(AtomicUsize::new(0));
+    thread::spawn(move || {
+        for stream in listener.incoming().flatten() {
+            let mut stream = stream;
+            let mut buf = [0u8; 4096];
+            let n = stream.read(&mut buf).unwrap_or(0);
+            if n == 0 {
+                continue;
+            }
+            let req = String::from_utf8_lossy(&buf[..n]);
+            let path = req
+                .lines()
+                .next()
+                .and_then(|l| l.split_whitespace().nth(1))
+                .unwrap_or("/");
+            let body = if path.starts_with("/api/streamer") {
+                let c = count.fetch_add(1, Ordering::SeqCst);
+                if c == 0 {
+                    r#"{"ok":true,"result":{"streamer":null}}"#
+                } else {
+                    r#"{"ok":true,"result":{"streamer":{"hdmi":{"signal":true,"real_resolution":"1920x1080"},"source":{"resolution":{"width":1920,"height":1080}}}}}"#
+                }
+            } else {
+                r#"{"ok":true,"result":{"online":true,"connected":true,"mouse":{"absolute":true}}}"#
+            };
+            let header = format!(
+                "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+                body.len()
+            );
+            let _ = stream.write_all(header.as_bytes());
+            let _ = stream.write_all(body.as_bytes());
+        }
+    });
+    let dev = DeviceConfig {
+        id: "w1".into(),
+        aliases: vec![],
+        driver: BackendKind::Glkvm,
+        hosts: vec![format!("http://{addr}")],
+        user: "admin".into(),
+        keychain_service: None,
+        password_file: None,
+        ssh_alias: None,
+        wol_cmd: None,
+        tls_verify: Some(false),
+        capabilities: Some(vec![Capability::Read]),
+    };
+    let st = build_backend(&dev, "pw".into())
+        .unwrap()
+        .status_with_wake(true)
+        .unwrap();
+    assert_eq!(st.hdmi_signal, Some(true));
+    assert_eq!(st.resolution.as_deref(), Some("1920x1080"));
 }

@@ -1,0 +1,8 @@
+{
+  "track_id": "agentic_vision_v03_20261227",
+  "type": "feature",
+  "status": "completed",
+  "created_at": "2026-12-27T15:53:00+10:00",
+  "updated_at": "2026-12-27T15:54:00+10:00",
+  "description": "Add find-text (Tesseract TSV bounding boxes), snapshot --grid, wait-for-change/settle, status --wake, inline base64 JPEG MCP replies, doctor diagnostics, and renew-tls.sh DNS guard."
+}

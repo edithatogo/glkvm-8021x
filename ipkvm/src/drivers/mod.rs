@@ -42,6 +42,9 @@ impl MouseButton {
 /// Future v0.2 backends (`Jetkvm`, `Tinypilot`, `Redfish`) plug in here.
 pub trait KvmBackend {
     fn status(&self) -> Result<KvmStatus>;
+    fn status_with_wake(&self, _wake: bool) -> Result<KvmStatus> {
+        self.status()
+    }
     fn snapshot(&self) -> Result<Vec<u8>>;
     fn ocr_remote(&self) -> Result<Value>;
     fn paste_text(&self, text: &str) -> Result<Value>;

@@ -7,12 +7,18 @@ use ipkvm_rs::drivers::{build_backend, KvmBackend, MouseButton};
 use ipkvm_rs::policy::{
     append_audit, now_epoch_ms, require_capability, require_confirm, AuditEntry,
 };
-use ipkvm_rs::vision::{local_tesseract_ocr, save_screenshot, wait_until, NormCrop};
+use ipkvm_rs::vision::{
+    find_text_tsv, local_tesseract_ocr, render_grid_overlay, save_screenshot, wait_for_change,
+    wait_until, NormCrop,
+};
 use serde_json::json;
 use std::io::{self, Read};
 use std::path::PathBuf;
 use std::process::Command;
 use std::time::{Duration, Instant};
+
+#[cfg(unix)]
+use std::os::unix::fs::PermissionsExt;
 
 #[derive(Parser)]
 #[command(
@@ -37,16 +43,38 @@ struct Cli {
 enum Cmd {
     /// List configured IP-KVM devices
     List,
+    /// Run read-only diagnostics on config, OCR, creds, HTTPS, HID, and SSH
+    Doctor,
     /// Show HDMI/streamer/HID status
-    Status,
+    Status {
+        /// Wake idle GLKVM encoder when streamer status is null
+        #[arg(long)]
+        wake: bool,
+    },
     /// Save JPEG snapshot from HDMI capture
-    Snapshot { out: PathBuf },
+    Snapshot {
+        out: PathBuf,
+        /// Overlay a 0.1..0.9 normalized coordinate grid onto the saved JPEG
+        #[arg(long)]
+        grid: bool,
+    },
     /// Read screen text via local Tesseract (fallback to KVM OCR)
     Ocr {
         #[arg(long)]
         crop: Option<String>,
         #[arg(long)]
         remote: bool,
+    },
+    /// Locate text on screen with normalized bounding boxes via Tesseract TSV
+    FindText {
+        text: String,
+        #[arg(long)]
+        crop: Option<String>,
+        /// Optionally click the center of the first match (left|right|middle)
+        #[arg(long)]
+        click: Option<String>,
+        #[arg(long, default_value_t = 1)]
+        clicks: u32,
     },
     /// Wait until OCR text appears on screen
     WaitForText {
@@ -55,6 +83,15 @@ enum Cmd {
         timeout: u64,
         #[arg(long)]
         crop: Option<String>,
+    },
+    /// Wait until screen changes by min-diff % and optionally settles
+    WaitForChange {
+        #[arg(long, default_value_t = 30)]
+        timeout: u64,
+        #[arg(long, default_value_t = 1.0)]
+        min_diff: f64,
+        #[arg(long)]
+        no_settle: bool,
     },
     /// Type text via virtual keyboard (alias for paste)
     Type { text: Vec<String> },
@@ -129,10 +166,11 @@ fn main() -> Result<()> {
     let argv0 = std::env::args().next();
     let cli = Cli::parse();
 
-    let cfg = match cli.config {
-        Some(path) => FleetConfig::load_from_path(&path)?,
-        None => FleetConfig::load_default()?,
-    };
+    let cfg_path = cli
+        .config
+        .clone()
+        .unwrap_or_else(FleetConfig::default_config_path);
+    let cfg = FleetConfig::load_from_path(&cfg_path)?;
 
     if matches!(cli.cmd, Cmd::List) {
         let items: Vec<_> = cfg
@@ -152,12 +190,79 @@ fn main() -> Result<()> {
         return Ok(());
     }
 
+    if matches!(cli.cmd, Cmd::Doctor) {
+        return run_doctor(&cfg, &cfg_path);
+    }
+
     if matches!(cli.cmd, Cmd::Mcp) {
         return ipkvm_rs::mcp::run_stdio(&cfg);
     }
 
     let dev = cfg.resolve_device(cli.device.as_deref(), argv0.as_deref())?;
     run_device_cmd(&cfg, dev, cli.cmd)
+}
+
+fn run_doctor(cfg: &FleetConfig, cfg_path: &std::path::Path) -> Result<()> {
+    #[cfg(unix)]
+    let cfg_mode = std::fs::metadata(cfg_path)
+        .ok()
+        .map(|m| format!("{:o}", m.permissions().mode() & 0o777));
+    #[cfg(not(unix))]
+    let cfg_mode: Option<String> = None;
+
+    let tesseract_ok = Command::new("tesseract")
+        .arg("--version")
+        .output()
+        .map(|o| o.status.success())
+        .unwrap_or(false);
+
+    let mut device_reports = Vec::new();
+    for dev in &cfg.devices {
+        let creds_ok = resolve_password(dev).is_ok();
+        let (api_ok, host, hid_connected, err_msg) = if creds_ok {
+            match open_backend(dev).and_then(|b| b.status()) {
+                Ok(st) => (true, Some(st.host), st.hid_connected, None),
+                Err(e) => (false, None, None, Some(e.to_string())),
+            }
+        } else {
+            (false, None, None, Some("missing credentials".to_string()))
+        };
+        let ssh_ok = dev.ssh_alias.as_deref().map(|alias| {
+            Command::new("ssh")
+                .args([
+                    "-o",
+                    "BatchMode=yes",
+                    "-o",
+                    "ConnectTimeout=5",
+                    alias,
+                    "true",
+                ])
+                .status()
+                .map(|s| s.success())
+                .unwrap_or(false)
+        });
+        device_reports.push(json!({
+            "id": dev.id,
+            "driver": dev.driver.as_str(),
+            "creds_ok": creds_ok,
+            "api_ok": api_ok,
+            "host": host,
+            "hid_connected": hid_connected,
+            "ssh_ok": ssh_ok,
+            "error": err_msg,
+        }));
+    }
+
+    println!(
+        "{}",
+        serde_json::to_string_pretty(&json!({
+            "config_path": cfg_path.display().to_string(),
+            "config_mode": cfg_mode,
+            "tesseract_available": tesseract_ok,
+            "devices": device_reports,
+        }))?
+    );
+    Ok(())
 }
 
 fn open_backend(dev: &DeviceConfig) -> Result<Box<dyn KvmBackend>> {
@@ -176,10 +281,12 @@ fn parse_button(name: &str) -> MouseButton {
 fn run_device_cmd(cfg: &FleetConfig, dev: &DeviceConfig, cmd: Cmd) -> Result<()> {
     let start = Instant::now();
     let action_name = match &cmd {
-        Cmd::Status => "status",
+        Cmd::Status { .. } => "status",
         Cmd::Snapshot { .. } => "snapshot",
         Cmd::Ocr { .. } => "ocr",
+        Cmd::FindText { .. } => "find_text",
         Cmd::WaitForText { .. } => "wait_for_text",
+        Cmd::WaitForChange { .. } => "wait_for_change",
         Cmd::Type { .. } | Cmd::Paste { .. } => "paste",
         Cmd::Key { .. } => "key",
         Cmd::Shortcut { .. } => "shortcut",
@@ -192,19 +299,24 @@ fn run_device_cmd(cfg: &FleetConfig, dev: &DeviceConfig, cmd: Cmd) -> Result<()>
         Cmd::Msd { .. } => "msd",
         Cmd::Ssh { .. } => "ssh",
         Cmd::Api { .. } => "api",
-        Cmd::List | Cmd::Mcp => unreachable!(),
+        Cmd::List | Cmd::Doctor | Cmd::Mcp => unreachable!(),
     };
 
     let result: Result<Option<String>> = match cmd {
-        Cmd::Status => {
+        Cmd::Status { wake } => {
             require_capability(dev, cfg, Capability::Read)?;
-            let status = open_backend(dev)?.status()?;
+            let status = open_backend(dev)?.status_with_wake(wake)?;
             println!("{}", serde_json::to_string_pretty(&status)?);
             Ok(None)
         }
-        Cmd::Snapshot { out } => {
+        Cmd::Snapshot { out, grid } => {
             require_capability(dev, cfg, Capability::Read)?;
-            let bytes = open_backend(dev)?.snapshot()?;
+            let raw = open_backend(dev)?.snapshot()?;
+            let bytes = if grid {
+                render_grid_overlay(&raw)?
+            } else {
+                raw
+            };
             std::fs::write(&out, &bytes)?;
             println!("Saved {} bytes to {}", bytes.len(), out.display());
             Ok(Some(out.display().to_string()))
@@ -226,6 +338,32 @@ fn run_device_cmd(cfg: &FleetConfig, dev: &DeviceConfig, cmd: Cmd) -> Result<()>
             } else {
                 println!("{}", serde_json::to_string_pretty(&backend.ocr_remote()?)?);
             }
+            Ok(None)
+        }
+        Cmd::FindText {
+            text,
+            crop,
+            click,
+            clicks,
+        } => {
+            require_capability(dev, cfg, Capability::Read)?;
+            if click.is_some() {
+                require_capability(dev, cfg, Capability::Input)?;
+            }
+            let crop_box = match crop {
+                Some(ref s) => Some(NormCrop::parse(s)?),
+                None => None,
+            };
+            let backend = open_backend(dev)?;
+            let bytes = backend.snapshot()?;
+            let matches = find_text_tsv(&bytes, &text, crop_box)?;
+            if let (Some(ref btn), Some(first)) = (click, matches.first()) {
+                let (rx, ry) = first.center();
+                let (x, y) = normalized_to_hid(rx, ry)?;
+                backend.mouse_move_abs(x, y)?;
+                backend.mouse_button(parse_button(btn), clicks)?;
+            }
+            println!("{}", serde_json::to_string_pretty(&matches)?);
             Ok(None)
         }
         Cmd::WaitForText {
@@ -261,6 +399,40 @@ fn run_device_cmd(cfg: &FleetConfig, dev: &DeviceConfig, cmd: Cmd) -> Result<()>
             if !found {
                 return Err(anyhow!("timed out waiting for text"));
             }
+            Ok(Some(shot.display().to_string()))
+        }
+        Cmd::WaitForChange {
+            timeout,
+            min_diff,
+            no_settle,
+        } => {
+            require_capability(dev, cfg, Capability::Read)?;
+            let backend = open_backend(dev)?;
+            let baseline = backend.snapshot()?;
+            let ch = wait_for_change(
+                baseline,
+                Duration::from_secs(timeout),
+                Duration::from_millis(500),
+                min_diff,
+                !no_settle,
+                || backend.snapshot(),
+            )?;
+            let shot = save_screenshot(
+                &cfg.output_dir(),
+                &dev.id,
+                &ch.final_frame,
+                cfg.defaults.keep_screenshots,
+            )?;
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&json!({
+                    "changed": ch.changed,
+                    "settled": ch.settled,
+                    "max_diff_pct": ch.max_diff_pct,
+                    "elapsed_ms": ch.elapsed_ms,
+                    "screenshot": shot.display().to_string()
+                }))?
+            );
             Ok(Some(shot.display().to_string()))
         }
         Cmd::Type { text } => {
@@ -397,7 +569,7 @@ fn run_device_cmd(cfg: &FleetConfig, dev: &DeviceConfig, cmd: Cmd) -> Result<()>
             println!("{}", serde_json::to_string_pretty(&res)?);
             Ok(None)
         }
-        Cmd::List | Cmd::Mcp => unreachable!(),
+        Cmd::List | Cmd::Doctor | Cmd::Mcp => unreachable!(),
     };
 
     let (ok, shot) = match &result {

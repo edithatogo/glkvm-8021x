@@ -202,6 +202,15 @@ impl KvmBackend for KvmdDriver {
         })
     }
 
+    fn status_with_wake(&self, wake: bool) -> Result<KvmStatus> {
+        let st = self.status()?;
+        if wake && self.wake_on_503 && st.hdmi_signal.is_none() && st.resolution.is_none() {
+            let _ = self.wake_streamer(&st.host);
+            return self.status();
+        }
+        Ok(st)
+    }
+
     fn snapshot(&self) -> Result<Vec<u8>> {
         let (host, code, bytes) =
             self.send_with_failover(Method::GET, "/streamer/snapshot?allow_offline=1", None)?;

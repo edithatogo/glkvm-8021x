@@ -24,10 +24,13 @@ chmod 600 ~/.config/ipkvm/devices.toml
 
 ```sh
 ipkvm list
-ipkvm --kvm lab-glkvm status
-ipkvm --kvm lab-glkvm snapshot /tmp/screen.jpg
+ipkvm doctor
+ipkvm --kvm lab-glkvm status --wake
+ipkvm --kvm lab-glkvm snapshot --grid /tmp/screen.jpg
 ipkvm --kvm lab-glkvm ocr --crop 0.0,0.0,1.0,0.2
+ipkvm --kvm lab-glkvm find-text "Sign In"
 ipkvm --kvm lab-glkvm wait-for-text "Login" --timeout 30
+ipkvm --kvm lab-glkvm wait-for-change --timeout 30
 echo "$SECRET" | ipkvm --kvm lab-glkvm paste -
 ipkvm --kvm lab-glkvm mouse --rx 0.5 --ry 0.5 --click left
 ipkvm --kvm lab-glkvm wol --confirm
@@ -42,7 +45,7 @@ Symlinking `~/.local/bin/<alias> -> ~/.local/bin/ipkvm` automatically selects th
 ipkvm mcp
 ```
 
-Speaks JSON-RPC 2.0 over stdio (newline-delimited and `Content-Length` framing auto-detected), exposing `kvm_list_devices`, `kvm_status`, `kvm_screenshot`, `kvm_ocr`, `kvm_wait_for_text`, `kvm_paste`, `kvm_keystroke`, `kvm_key_hold`, `kvm_key_release`, `kvm_mouse`, `kvm_wol`, and `kvm_msd`.
+Speaks JSON-RPC 2.0 over stdio (newline-delimited and `Content-Length` framing auto-detected), exposing `kvm_list_devices`, `kvm_status` (supports `wake`), `kvm_screenshot` (supports `grid`, `inline_image`), `kvm_ocr`, `kvm_find_text`, `kvm_wait_for_text`, `kvm_wait_for_change`, `kvm_paste`, `kvm_keystroke`, `kvm_key_hold`, `kvm_key_release`, `kvm_mouse`, `kvm_wol`, and `kvm_msd`.
 
 ## Verification
 
