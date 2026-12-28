@@ -724,7 +724,7 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Vec<Valu
 
 fn open_backend(dev: &DeviceConfig) -> Result<Box<dyn KvmBackend>> {
     let pw = resolve_password(dev)?;
-    build_backend(dev, pw)
+    build_backend(dev, pw.to_string())
 }
 
 fn save_post_shot(

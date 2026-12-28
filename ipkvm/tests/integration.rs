@@ -136,7 +136,7 @@ fn creds_reject_insecure_permissions() {
         std::fs::set_permissions(&pw_file, std::fs::Permissions::from_mode(0o644)).unwrap();
         assert!(read_secret_file(&pw_file).is_err());
         std::fs::set_permissions(&pw_file, std::fs::Permissions::from_mode(0o600)).unwrap();
-        assert_eq!(read_secret_file(&pw_file).unwrap(), "super-secret");
+        assert_eq!(read_secret_file(&pw_file).unwrap().as_str(), "super-secret");
     }
     let _ = std::fs::remove_dir_all(&dir);
 }
