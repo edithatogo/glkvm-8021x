@@ -8,7 +8,7 @@
 
 ## Phase 2 — Layer 1A Protocol Simulator & Layer 1B Real Upstream KVM Containers
 - [x] **Tier 1A (done):** Digest-pinned, non-root, read-only, `cap_drop: [ALL]` 6-mode protocol simulator (`testbed/kvm-sim/`, `testbed/docker-compose.yml`) for PiKVM, GLKVM, BliKVM, JetKVM, NanoKVM, and TinyPilot.
-- [ ] **Tier 1B (next):** Boot real upstream `pikvm/kvmd` + `ustreamer`, `jetkvm/kvm`, `sipeed/NanoKVM`, `tiny-pilot/tinypilot`, and repo `agent-plane/` containers fed by deterministic `ffmpeg` `1280x720` OCR frames.
+- [~] **Tier 1B (in progress):** `glkvm-agent` real container blueprint + hardened Compose template landed in `testbed/upstream/`; remaining 5 real upstream KVM containers (`pikvm/kvmd`, `jetkvm/kvm`, `sipeed/NanoKVM`, `tiny-pilot/tinypilot`, `blikvm/blikvm`) documented with draft narrow upstream issue/PR contracts in `docs/upstream/`.
 - [x] Integrate full 802.1X netns lab (`testbed/8021x/`, `#8`) into `.github/workflows/testbed-containers.yml`.
 
 ## Phase 3 — Layer 2 Full-Kernel Virtual Hardware VM (`testbed/lima/kvm-lab.yaml`)

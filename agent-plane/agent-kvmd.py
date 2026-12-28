@@ -13,6 +13,7 @@ import json
 import os
 import signal
 import socket
+import stat
 import subprocess
 import sys
 import time
@@ -658,7 +659,7 @@ async def _serve(args: argparse.Namespace) -> None:
         sock_path.unlink()
     unix_site = web.UnixSite(runner, str(sock_path))
     await unix_site.start()
-    os.chmod(sock_path, 0o660)
+    sock_path.chmod(stat.S_IRUSR | stat.S_IWUSR)
 
     if args.bind:
         host, port_str = args.bind.rsplit(":", 1)
