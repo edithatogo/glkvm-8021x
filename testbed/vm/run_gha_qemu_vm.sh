@@ -46,7 +46,13 @@ runcmd:
   - |
     exec >/dev/ttyS0 2>&1
     set -eux
-    trap 'echo GHA_VM_TESTS_FAIL; sync; poweroff -f' ERR
+    STATUS=FAIL
+    cleanup() {
+      echo "GHA_VM_TESTS_${STATUS}"
+      sync
+      poweroff -f
+    }
+    trap cleanup EXIT
     mkdir -p /mnt/repo
     mount -t 9p -o trans=virtio,version=9p2000.L,ro repo /mnt/repo
     export DEBIAN_FRONTEND=noninteractive
@@ -60,9 +66,7 @@ runcmd:
     test -e /dev/hidg0
     sh /mnt/repo/testbed/vm/run_8021x_hwsim.sh
     python3 -m unittest discover -s /mnt/repo/testbed/vm -v
-    echo GHA_VM_TESTS_PASS
-    sync
-    poweroff -f
+    STATUS=PASS
 EOF
 
 cloud-localds "$SEED_ISO" "$WORKDIR/user-data" "$WORKDIR/meta-data"
