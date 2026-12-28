@@ -1,0 +1,263 @@
+from __future__ import annotations
+
+import json
+import pathlib
+import tempfile
+import unittest
+
+from bench import metrics, report, telemetry, tier_a, tier_b
+
+
+class TestMetrics(unittest.TestCase):
+    def test_latency_stats_empty_single_multi(self) -> None:
+        empty = metrics.compute_latency_stats([])
+        self.assertEqual(empty["count"], 0)
+        self.assertEqual(empty["p50_ms"], 0.0)
+        self.assertEqual(empty["p95_ms"], 0.0)
+        self.assertEqual(empty["mean_ms"], 0.0)
+        self.assertEqual(empty["stddev_ms"], 0.0)
+
+        single = metrics.compute_latency_stats([42.0])
+        self.assertEqual(single["count"], 1)
+        self.assertEqual(single["p50_ms"], 42.0)
+        self.assertEqual(single["p95_ms"], 42.0)
+        self.assertEqual(single["mean_ms"], 42.0)
+        self.assertEqual(single["stddev_ms"], 0.0)
+
+        multi = metrics.compute_latency_stats([10.0, 20.0, 30.0, 40.0, 100.0])
+        self.assertEqual(multi["count"], 5)
+        self.assertAlmostEqual(multi["p50_ms"], 30.0)
+        self.assertAlmostEqual(multi["p95_ms"], 88.0)
+        self.assertAlmostEqual(multi["mean_ms"], 40.0)
+        self.assertGreater(multi["stddev_ms"], 0.0)
+
+    def test_vision_and_text_token_estimators(self) -> None:
+        # 1920x1080 -> ceil(1920/512)=4, ceil(1080/512)=3 -> 12*170+85 = 2125
+        self.assertEqual(metrics.estimate_vision_tokens(1920, 1080), 2125)
+        # 1280x720 -> ceil(1280/512)=3, ceil(720/512)=2 -> 6*170+85 = 1105
+        self.assertEqual(metrics.estimate_vision_tokens(1280, 720), 1105)
+        # diff-only / skipped image upload -> 0 tokens
+        self.assertEqual(metrics.estimate_vision_tokens(0, 0), 0)
+        self.assertEqual(metrics.estimate_vision_tokens(1920, 1080, skipped=True), 0)
+
+        self.assertEqual(metrics.estimate_text_tokens(""), 0)
+        self.assertEqual(metrics.estimate_text_tokens("abcd"), 1)
+        self.assertEqual(metrics.estimate_text_tokens("abcde"), 2)
+
+    def test_efficiency_and_soc_delta(self) -> None:
+        eff = metrics.compute_efficiency(
+            successful_steps=5,
+            total_wall_seconds=30.0,
+            bytes_total=102400,
+            tokens_total=2500,
+        )
+        self.assertAlmostEqual(eff["eam"], 10.0)
+        self.assertAlmostEqual(eff["kb_per_action"], 20.0)
+        self.assertAlmostEqual(eff["tokens_per_action"], 500.0)
+
+        zero_eff = metrics.compute_efficiency(0, 10.0, 1024, 100)
+        self.assertEqual(zero_eff["eam"], 0.0)
+        self.assertIsNone(zero_eff["kb_per_action"])
+        self.assertIsNone(zero_eff["tokens_per_action"])
+
+        delta = metrics.compute_soc_delta(
+            baseline={
+                "cpu_pct": 45.0,
+                "mem_available_mib": 700.0,
+                "load_1m": 8.5,
+                "temp_c": 46.0,
+            },
+            candidate={
+                "cpu_pct": 15.0,
+                "mem_available_mib": 820.0,
+                "load_1m": 3.2,
+                "temp_c": 43.0,
+            },
+        )
+        self.assertAlmostEqual(delta["cpu_pct_saved"], 30.0)
+        self.assertAlmostEqual(delta["mem_mib_reclaimed"], 120.0)
+        self.assertAlmostEqual(delta["load_1m_delta"], -5.3)
+        self.assertAlmostEqual(delta["temp_c_delta"], -3.0)
+
+
+class TestTelemetry(unittest.TestCase):
+    def test_parse_proc_stat_and_cpu_pct(self) -> None:
+        s1 = telemetry.parse_proc_stat(
+            "cpu  100 0 100 800 0 0 0 0 0 0\ncpu0 50 0 50 400 0 0 0 0 0 0\n"
+        )
+        s2 = telemetry.parse_proc_stat(
+            "cpu  150 0 150 900 0 0 0 0 0 0\ncpu0 75 0 75 450 0 0 0 0 0 0\n"
+        )
+        self.assertAlmostEqual(telemetry.compute_cpu_pct(s1, s2), 50.0)
+        self.assertEqual(telemetry.compute_cpu_pct(s1, s1), 0.0)
+
+    def test_parse_loadavg_meminfo_and_thermal(self) -> None:
+        load = telemetry.parse_loadavg("8.49 8.41 8.35 1/204 3514\n")
+        self.assertAlmostEqual(load["load_1m"], 8.49)
+        self.assertAlmostEqual(load["load_5m"], 8.41)
+        self.assertAlmostEqual(load["load_15m"], 8.35)
+
+        mem = telemetry.parse_meminfo("MemTotal:        1009784 kB\nMemAvailable:     730524 kB\n")
+        self.assertAlmostEqual(mem["mem_total_mib"], 1009784 / 1024.0, places=2)
+        self.assertAlmostEqual(mem["mem_available_mib"], 730524 / 1024.0, places=2)
+        self.assertAlmostEqual(mem["mem_used_mib"], (1009784 - 730524) / 1024.0, places=2)
+
+        self.assertAlmostEqual(telemetry.parse_thermal_mc("44740\n"), 44.74)
+        self.assertIsNone(telemetry.parse_thermal_mc(""))
+
+
+class TestReportAndSanitizer(unittest.TestCase):
+    def test_sanitize_strips_pii_and_rejects_leaks(self) -> None:
+        dirty = {
+            "host": "node.example.ts.net",
+            "ip": "192.0.2.42",
+            "ip6": "2001:db8::1",
+            "path": "/Users/alice/secret/file.txt",
+            "note": "ssh user@198.51.100.7",
+        }
+        clean = report.sanitize_obj(dirty)
+        dumped = json.dumps(clean)
+        self.assertNotIn("192.0.2.42", dumped)
+        self.assertNotIn("198.51.100.7", dumped)
+        self.assertNotIn("2001:db8::1", dumped)
+        self.assertNotIn(".ts.net", dumped)
+        self.assertNotIn("/Users/alice", dumped)
+        report.assert_no_privacy_leaks(dumped)
+
+        with self.assertRaises(ValueError):
+            report.assert_no_privacy_leaks("leaked 192.0.2.99 here")
+        with self.assertRaises(ValueError):
+            report.assert_no_privacy_leaks("leaked box.tail1234.ts.net here")
+
+    def test_write_reports_and_export_baseline(self) -> None:
+        sample = {
+            "schema_version": 1,
+            "device_profile": "GL-RM1V2 / RV1126BP",
+            "tier_a": {
+                "modes": {
+                    "human": {"cpu_pct": 40.0, "mem_available_mib": 700.0, "load_1m": 5.0},
+                    "agent": {"cpu_pct": 12.0, "mem_available_mib": 820.0, "load_1m": 2.0},
+                },
+                "soc_delta_agent_vs_human": {
+                    "cpu_pct_saved": 28.0,
+                    "mem_mib_reclaimed": 120.0,
+                    "load_1m_delta": -3.0,
+                    "temp_c_delta": None,
+                },
+                "captures": [
+                    {
+                        "method": "ipkvm_snapshot",
+                        "mode": "human",
+                        "status": "ok",
+                        "latency": {"p50_ms": 120.0, "p95_ms": 180.0, "mean_ms": 125.0, "count": 5},
+                        "bytes_mean": 45000.0,
+                        "tokens_mean": 2125.0,
+                    }
+                ],
+            },
+            "tier_b": None,
+        }
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = pathlib.Path(td) / "out"
+            base_dir = pathlib.Path(td) / "baselines"
+            report.write_reports(sample, out_dir)
+            self.assertTrue((out_dir / "report.json").exists())
+            self.assertTrue((out_dir / "summary.csv").exists())
+            self.assertTrue((out_dir / "report.md").exists())
+            loaded = json.loads((out_dir / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(loaded["schema_version"], 1)
+
+            md = (out_dir / "report.md").read_text(encoding="utf-8")
+            self.assertIn("ipkvm_snapshot", md)
+
+            json_path, md_path = report.export_baseline(sample, base_dir, "rm1v2-test")
+            self.assertTrue(json_path.exists())
+            self.assertTrue(md_path.exists())
+            report.assert_no_privacy_leaks(json_path.read_text(encoding="utf-8"))
+            report.assert_no_privacy_leaks(md_path.read_text(encoding="utf-8"))
+
+
+class TestTierA(unittest.TestCase):
+    def test_mock_mode_sweep_order_and_restore(self) -> None:
+        calls: list[str] = []
+
+        def recorder(mode: str) -> dict[str, bool]:
+            calls.append(mode)
+            return {
+                "gl_pion": mode != "agent",
+                "janus": mode != "agent",
+                "kvmd_media": mode != "agent",
+            }
+
+        res = tier_a.run_tier_a(
+            device="mock",
+            ssh_alias="mock-ssh",
+            trials=3,
+            warmup=1,
+            mock=True,
+            skip_browser=True,
+            mode_hook=recorder,
+        )
+        self.assertEqual(calls, ["human", "hybrid", "agent", "human"])
+        self.assertTrue(res["restored_human"])
+        self.assertTrue(res["encoder_woken"])
+        self.assertEqual(set(res["modes"].keys()), {"human", "hybrid", "agent"})
+        self.assertIn("soc_delta_agent_vs_human", res)
+        methods = {c["method"] for c in res["captures"]}
+        self.assertIn("agent_kvm_screen_diff_only", methods)
+        self.assertIn("ipkvm_snapshot", methods)
+        pw_entry = next(c for c in res["captures"] if c["method"] == "browser_screenshot")
+        self.assertEqual(pw_entry["status"], "skipped_no_playwright")
+
+    def test_tier_a_restores_human_on_exception(self) -> None:
+        calls: list[str] = []
+
+        def failing_mode(mode: str) -> dict[str, bool]:
+            calls.append(mode)
+            if mode == "agent":
+                raise RuntimeError("boom in agent mode")
+            return {"gl_pion": True, "janus": True, "kvmd_media": True}
+
+        with self.assertRaises(RuntimeError):
+            tier_a.run_tier_a(
+                device="mock",
+                ssh_alias="mock-ssh",
+                trials=2,
+                warmup=0,
+                mock=True,
+                skip_browser=True,
+                mode_hook=failing_mode,
+            )
+        self.assertEqual(calls[-1], "human")
+
+
+class TestTierB(unittest.TestCase):
+    def test_live_tier_b_requires_allow_hid(self) -> None:
+        with self.assertRaises(PermissionError):
+            tier_b.run_tier_b(device="nas", ssh_alias="glkvm-ts", mock=False, allow_hid=False)
+
+    def test_mock_tier_b_all_four_profiles_and_safety(self) -> None:
+        res = tier_b.run_tier_b(device="mock", ssh_alias="mock-ssh", mock=True, allow_hid=False)
+        names = [p["name"] for p in res["profiles"]]
+        self.assertEqual(
+            names,
+            [
+                "non_agentic_browser",
+                "ipkvm_blind",
+                "ipkvm_vision",
+                "agent_plane_exclusive",
+            ],
+        )
+        agent_prof = res["profiles"][-1]
+        self.assertEqual(agent_prof["successful_steps"], 5)
+        self.assertGreater(agent_prof["efficiency"]["eam"], 0.0)
+        self.assertLess(
+            agent_prof["efficiency"]["tokens_per_action"],
+            res["profiles"][0]["efficiency"]["tokens_per_action"],
+        )
+        self.assertTrue(res["safety_gates"]["capslock_guard_verified"])
+        self.assertTrue(res["safety_gates"]["web_hid_423_verified"])
+
+
+if __name__ == "__main__":
+    unittest.main()

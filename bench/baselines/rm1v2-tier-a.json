@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "20261228-042118",
+  "device_profile": "GL-RM1V2 / RV1126BP",
+  "mock": false,
+  "tier_a": {
+    "encoder_woken": true,
+    "hdmi_signal": true,
+    "resolution": "1920x1080",
+    "restored_human": false,
+    "restore_services": {
+      "gl_pion": false,
+      "janus": false,
+      "kvmd_media": true
+    },
+    "modes": {
+      "human": {
+        "cpu_pct": 13.98,
+        "load_1m": 8.81,
+        "mem_total_mib": 986.12,
+        "mem_available_mib": 709.48,
+        "mem_used_mib": 276.64,
+        "temp_c": 45.33
+      },
+      "hybrid": {
+        "cpu_pct": 13.28,
+        "load_1m": 8.99,
+        "mem_total_mib": 986.12,
+        "mem_available_mib": 777.18,
+        "mem_used_mib": 208.94,
+        "temp_c": 44.7
+      },
+      "agent": {
+        "cpu_pct": 7.29,
+        "load_1m": 9.05,
+        "mem_total_mib": 986.12,
+        "mem_available_mib": 807.31,
+        "mem_used_mib": 178.8,
+        "temp_c": 44.17
+      }
+    },
+    "soc_delta_agent_vs_human": {
+      "cpu_pct_saved": 6.69,
+      "mem_mib_reclaimed": 97.83,
+      "load_1m_delta": 0.24,
+      "temp_c_delta": -1.16
+    },
+    "captures": [
+      {
+        "method": "browser_screenshot",
+        "mode": "human",
+        "status": "skipped_no_playwright",
+        "latency": {
+          "count": 0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 0.0,
+          "stddev_ms": 0.0
+        },
+        "bytes_mean": 0.0,
+        "tokens_mean": 0.0,
+        "note": ""
+      },
+      {
+        "method": "ipkvm_snapshot",
+        "mode": "human",
+        "status": "ok",
+        "latency": {
+          "count": 5,
+          "p50_ms": 244.856,
+          "p95_ms": 281.683,
+          "mean_ms": 252.226,
+          "stddev_ms": 19.32
+        },
+        "bytes_mean": 428415.2,
+        "tokens_mean": 2125.0,
+        "note": ""
+      },
+      {
+        "method": "ipkvm_snapshot_grid",
+        "mode": "human",
+        "status": "ok",
+        "latency": {
+          "count": 5,
+          "p50_ms": 294.369,
+          "p95_ms": 362.36,
+          "mean_ms": 292.783,
+          "stddev_ms": 50.984
+        },
+        "bytes_mean": 571669.4,
+        "tokens_mean": 2125.0,
+        "note": ""
+      },
+      {
+        "method": "ipkvm_ocr_crop",
+        "mode": "human",
+        "status": "ok",
+        "latency": {
+          "count": 5,
+          "p50_ms": 1111.088,
+          "p95_ms": 2306.774,
+          "mean_ms": 1401.578,
+          "stddev_ms": 600.0
+        },
+        "bytes_mean": 3881.0,
+        "tokens_mean": 970.0,
+        "note": ""
+      },
+      {
+        "method": "agent_kvm_screen_diff_only",
+        "mode": "human",
+        "status": "unavailable",
+        "latency": {
+          "count": 0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 0.0,
+          "stddev_ms": 0.0
+        },
+        "bytes_mean": 0.0,
+        "tokens_mean": 0.0,
+        "note": "Command ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10', 'glkvm-ts', 'agent-kvm screen --diff-only --json'] returned non-zero exit status 1."
+      },
+      {
+        "method": "browser_screenshot",
+        "mode": "hybrid",
+        "status": "skipped_no_playwright",
+        "latency": {
+          "count": 0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 0.0,
+          "stddev_ms": 0.0
+        },
+        "bytes_mean": 0.0,
+        "tokens_mean": 0.0,
+        "note": ""
+      },
+      {
+        "method": "ipkvm_snapshot",
+        "mode": "hybrid",
+        "status": "ok",
+        "latency": {
+          "count": 5,
+          "p50_ms": 276.348,
+          "p95_ms": 318.957,
+          "mean_ms": 259.708,
+          "stddev_ms": 47.861
+        },
+        "bytes_mean": 428415.2,
+        "tokens_mean": 2125.0,
+        "note": ""
+      },
+      {
+        "method": "ipkvm_snapshot_grid",
+        "mode": "hybrid",
+        "status": "ok",
+        "latency": {
+          "count": 5,
+          "p50_ms": 297.327,
+          "p95_ms": 332.748,
+          "mean_ms": 293.656,
+          "stddev_ms": 32.664
+        },
+        "bytes_mean": 571665.6,
+        "tokens_mean": 2125.0,
+        "note": ""
+      },
+      {
+        "method": "ipkvm_ocr_crop",
+        "mode": "hybrid",
+        "status": "ok",
+        "latency": {
+          "count": 5,
+          "p50_ms": 1080.646,
+          "p95_ms": 1173.285,
+          "mean_ms": 1110.365,
+          "stddev_ms": 44.75
+        },
+        "bytes_mean": 3881.0,
+        "tokens_mean": 970.0,
+        "note": ""
+      },
+      {
+        "method": "agent_kvm_screen_diff_only",
+        "mode": "hybrid",
+        "status": "unavailable",
+        "latency": {
+          "count": 0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 0.0,
+          "stddev_ms": 0.0
+        },
+        "bytes_mean": 0.0,
+        "tokens_mean": 0.0,
+        "note": "Command ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10', 'glkvm-ts', 'agent-kvm screen --diff-only --json'] returned non-zero exit status 1."
+      },
+      {
+        "method": "browser_screenshot",
+        "mode": "agent",
+        "status": "skipped_no_playwright",
+        "latency": {
+          "count": 0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 0.0,
+          "stddev_ms": 0.0
+        },
+        "bytes_mean": 0.0,
+        "tokens_mean": 0.0,
+        "note": ""
+      },
+      {
+        "method": "ipkvm_snapshot",
+        "mode": "agent",
+        "status": "ok",
+        "latency": {
+          "count": 5,
+          "p50_ms": 294.117,
+          "p95_ms": 338.795,
+          "mean_ms": 278.166,
+          "stddev_ms": 48.814
+        },
+        "bytes_mean": 428415.2,
+        "tokens_mean": 2125.0,
+        "note": ""
+      },
+      {
+        "method": "ipkvm_snapshot_grid",
+        "mode": "agent",
+        "status": "ok",
+        "latency": {
+          "count": 5,
+          "p50_ms": 297.134,
+          "p95_ms": 344.649,
+          "mean_ms": 283.198,
+          "stddev_ms": 49.468
+        },
+        "bytes_mean": 571665.6,
+        "tokens_mean": 2125.0,
+        "note": ""
+      },
+      {
+        "method": "ipkvm_ocr_crop",
+        "mode": "agent",
+        "status": "ok",
+        "latency": {
+          "count": 5,
+          "p50_ms": 1046.575,
+          "p95_ms": 1101.884,
+          "mean_ms": 1054.668,
+          "stddev_ms": 32.327
+        },
+        "bytes_mean": 3881.0,
+        "tokens_mean": 970.0,
+        "note": ""
+      },
+      {
+        "method": "agent_kvm_screen_diff_only",
+        "mode": "agent",
+        "status": "unavailable",
+        "latency": {
+          "count": 0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 0.0,
+          "stddev_ms": 0.0
+        },
+        "bytes_mean": 0.0,
+        "tokens_mean": 0.0,
+        "note": "Command ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10', 'glkvm-ts', 'agent-kvm screen --diff-only --json'] returned non-zero exit status 1."
+      }
+    ]
+  },
+  "tier_b": null
+}

@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""CLI entrypoint for the Tier A + Tier B IP-KVM efficiency benchmark suite."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from bench import report, tier_a, tier_b
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="run_bench",
+        description="Compare non-agentic vs agentic IP-KVM setups (Tier A + Tier B).",
+    )
+    parser.add_argument("--tier", choices=["a", "b", "all"], default="a")
+    parser.add_argument("--device", required=True, help="Target ipkvm device id (e.g. nas)")
+    parser.add_argument("--ssh-alias", default="", help="SSH alias for KVM telemetry/agent-kvm")
+    parser.add_argument("--device-profile", default="GL-RM1V2 / RV1126BP")
+    parser.add_argument("--trials", type=int, default=20)
+    parser.add_argument("--warmup", type=int, default=3)
+    parser.add_argument("--mock", action="store_true", help="Run deterministic mock mode")
+    parser.add_argument(
+        "--allow-hid",
+        action="store_true",
+        help="Explicit opt-in to send live HID events during Tier B",
+    )
+    parser.add_argument("--skip-browser", action="store_true", default=True)
+    parser.add_argument(
+        "--out", default="", help="Output directory (defaults to bench/results/<ts>)"
+    )
+    parser.add_argument(
+        "--export-baseline",
+        default="",
+        help="Write sanitized summary to bench/baselines/<name>.{json,md}",
+    )
+    args = parser.parse_args(argv)
+
+    ts = datetime.now(UTC).strftime("%Y%m%d-%H%M%S")
+    repo_root = Path(__file__).resolve().parent.parent
+    out_dir = Path(args.out) if args.out else repo_root / "bench" / "results" / ts
+    ssh_alias = args.ssh_alias or args.device
+
+    data: dict[str, Any] = {
+        "schema_version": 1,
+        "timestamp_utc": ts,
+        "device_profile": args.device_profile,
+        "mock": bool(args.mock),
+        "tier_a": None,
+        "tier_b": None,
+    }
+
+    if args.tier in ("a", "all"):
+        data["tier_a"] = tier_a.run_tier_a(
+            device=args.device,
+            ssh_alias=ssh_alias,
+            trials=args.trials,
+            warmup=args.warmup,
+            mock=args.mock,
+            skip_browser=args.skip_browser,
+        )
+    if args.tier in ("b", "all"):
+        data["tier_b"] = tier_b.run_tier_b(
+            device=args.device,
+            ssh_alias=ssh_alias,
+            mock=args.mock,
+            allow_hid=args.allow_hid,
+        )
+
+    report.write_reports(data, out_dir)
+    print(f"Wrote benchmark reports to {out_dir}")
+    if args.export_baseline:
+        json_path, md_path = report.export_baseline(
+            data, repo_root / "bench" / "baselines", args.export_baseline
+        )
+        print(f"Exported sanitized baseline: {json_path}, {md_path}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

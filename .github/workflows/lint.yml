@@ -57,10 +57,11 @@ jobs:
             sh -n "$f"
             shellcheck -s sh "$f"
           done
-          ruff check agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py
-          ruff format --check agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py
-          python3 -m py_compile agent-plane/agent-kvmd.py agent-plane/agent-kvm
+          ruff check agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py bench/
+          ruff format --check agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py bench/
+          python3 -m py_compile agent-plane/agent-kvmd.py agent-plane/agent-kvm bench/*.py
           python3 -m unittest discover -s agent-plane -v
+          python3 -m unittest discover -s bench -v
 
   dependency-review:
     if: github.event_name == 'pull_request'

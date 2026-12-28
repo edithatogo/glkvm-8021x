@@ -26,5 +26,5 @@
 - [x] **Track: Property-based testing (`proptest`), mutation testing (`cargo-mutants`), `ruff`/`shfmt` CI, profiling, and CodeQL `#14`**
   *Link: [./tracks/assurance_mutants_proptest_profile_20261227/index.md](./tracks/assurance_mutants_proptest_profile_20261227/index.md)*
 
-- [ ] **Track: Agentic vs non-agentic IP-KVM efficiency benchmark (`bench/`, Tier A + Tier B)**
+- [x] **Track: Agentic vs non-agentic IP-KVM efficiency benchmark (`bench/`, Tier A + Tier B)**
   *Link: [./tracks/kvm_efficiency_benchmark_20261228/index.md](./tracks/kvm_efficiency_benchmark_20261228/index.md)*

@@ -9,6 +9,7 @@ ipkvm/target/
 ipkvm/fuzz/target/
 ipkvm/mutants.out/
 ipkvm/mutants.out.old/
+bench/results/
 *.bak
 audit.jsonl
 devices.toml
