@@ -33,6 +33,16 @@ setup_usb_gadget() {
 
 setup_usb_gadget
 
+start_virtual_video_feed() {
+  if [ "${1:-}" = "--start-video" ] && command -v ffmpeg >/dev/null 2>&1 && [ -e /dev/video0 ]; then
+    ffmpeg -re -f lavfi -i testsrc2=size=1280x720:rate=15 \
+      -f v4l2 -pix_fmt yuv420p /dev/video0 >/tmp/ipkvm-sim-ffmpeg.log 2>&1 &
+    echo "Started synthetic ffmpeg feed on /dev/video0 (pid=$!)"
+  fi
+}
+
+start_virtual_video_feed "${1:-}"
+
 echo "v4l2 nodes:"
 ls -l /dev/video* 2>/dev/null || echo "none"
 echo "hid gadget nodes:"

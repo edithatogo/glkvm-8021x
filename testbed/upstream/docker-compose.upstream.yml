@@ -12,3 +12,33 @@ services:
     environment:
       AGENT_KVM_SKIP_SYS: "1"
       AGENT_KVM_STATE_DIR: /run/agent-kvm
+
+  pikvm:
+    build: ./pikvm
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  jetkvm:
+    build: ./jetkvm
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  nanokvm:
+    build: ./nanokvm
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  tinypilot:
+    build: ./tinypilot
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  blikvm:
+    build: ./blikvm
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
