@@ -624,5 +624,61 @@ class TestAgentKvmdUnixSocketE2E(unittest.TestCase):
         asyncio.run(run_scenario())
 
 
+@unittest.skipUnless(HAS_AIOHTTP_AND_PIL, "aiohttp/PIL not installed locally")
+class TestAgentKvmdFailClosed(unittest.TestCase):
+    def test_kill_fails_closed_when_mode_ctl_breaks(self) -> None:
+        import argparse
+        import asyncio
+
+        web = importlib.import_module("aiohttp.web")
+
+        async def run() -> None:
+            with tempfile.TemporaryDirectory() as td:
+                td_path = pathlib.Path(td)
+                token = td_path / "api.token"
+                token.write_text("tok\n", encoding="utf-8")
+                bad_ctl = td_path / "mode-ctl"
+                bad_ctl.write_text("#!/bin/sh\necho boom >&2\nexit 7\n", encoding="utf-8")
+                args = argparse.Namespace(
+                    unix_sock=str(td_path / "api.sock"),
+                    kvmd_sock=str(td_path / "missing-kvmd.sock"),
+                    ustreamer_sock=str(td_path / "none.sock"),
+                    mode_ctl=str(bad_ctl),
+                    state_dir=str(td_path / "state"),
+                    token_file=str(token),
+                    wol_cmd="",
+                    bind="",
+                    audit_file=str(td_path / "audit.jsonl"),
+                    msd_allowlist=str(td_path / "msd"),
+                    serial_dev="",
+                )
+                runner = web.AppRunner(mod._create_app(args))
+                await runner.setup()
+                site = web.UnixSite(runner, args.unix_sock)
+                await site.start()
+                try:
+                    code, raw = await asyncio.to_thread(
+                        mod.unix_http_request,
+                        args.unix_sock,
+                        "POST",
+                        "/kill",
+                        body=b"{}",
+                        headers={
+                            "Content-Type": "application/json",
+                            "Authorization": "Bearer tok",
+                        },
+                    )
+                    self.assertEqual(code, 500)
+                    res = json.loads(raw)
+                    self.assertFalse(res["ok"])
+                    self.assertFalse(res["result"]["mode_reverted"])
+                    self.assertEqual(res["result"]["mode"], "unknown")
+                    self.assertTrue(mod.verify_chained_audit(pathlib.Path(args.audit_file)))
+                finally:
+                    await runner.cleanup()
+
+        asyncio.run(run())
+
+
 if __name__ == "__main__":
     unittest.main()

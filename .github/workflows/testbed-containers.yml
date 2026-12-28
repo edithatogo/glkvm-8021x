@@ -46,7 +46,7 @@ jobs:
         run: |
           out=$(docker compose -f testbed/upstream/docker-compose.upstream.yml run --build --rm glkvm-agent 2>&1)
           printf '%s\n' "$out"
-          if printf '%s\n' "$out" | grep -qi 'skipped'; then
+          if grep -qi 'skipped' <<<"$out"; then
             echo "FAIL: glkvm-agent container skipped one or more tests" >&2
             exit 1
           fi

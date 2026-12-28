@@ -110,9 +110,11 @@ jobs:
           f05="ipkvm-${GITHUB_REF_NAME}.f05.json"
           python3 scripts/generate_f05_contract.py --tag "$GITHUB_REF_NAME" --commit "$GITHUB_SHA" --out "$f05" "$out" "$sbom"
           shasum -a 256 "$f05" > "${f05}.sha256"
-          echo "archive=$out" >> "$GITHUB_OUTPUT"
-          echo "sbom=$sbom" >> "$GITHUB_OUTPUT"
-          echo "f05=$f05" >> "$GITHUB_OUTPUT"
+          {
+            echo "archive=$out"
+            echo "sbom=$sbom"
+            echo "f05=$f05"
+          } >> "$GITHUB_OUTPUT"
       - name: Attest build provenance (Sigstore)
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:

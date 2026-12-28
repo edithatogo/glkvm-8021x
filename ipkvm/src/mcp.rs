@@ -12,7 +12,7 @@ use crate::vision::{
 };
 use anyhow::{Result, anyhow};
 use serde_json::{Value, json};
-use std::io::{self, BufRead, BufReader, Write};
+use std::io::{self, BufRead, Write};
 use std::process::Command;
 use std::time::{Duration, Instant};
 
@@ -23,7 +23,7 @@ const MCP_INSTRUCTIONS: &str = "Out-of-band hardware IP-KVM control. Rules: (1) 
 pub fn run_stdio(cfg: &FleetConfig) -> Result<()> {
     let stdin = io::stdin();
     let stdout = io::stdout();
-    let mut reader = BufReader::new(stdin.lock());
+    let mut reader = stdin.lock();
     let mut writer = stdout.lock();
     serve_io(cfg, &mut reader, &mut writer)
 }

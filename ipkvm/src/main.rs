@@ -238,8 +238,7 @@ fn run_doctor(cfg: &FleetConfig, cfg_path: &std::path::Path) -> Result<()> {
     let tesseract_ok = Command::new("tesseract")
         .arg("--version")
         .output()
-        .map(|o| o.status.success())
-        .unwrap_or(false);
+        .is_ok_and(|o| o.status.success());
 
     let mut device_reports = Vec::new();
     for dev in &cfg.devices {
@@ -263,8 +262,7 @@ fn run_doctor(cfg: &FleetConfig, cfg_path: &std::path::Path) -> Result<()> {
                     "true",
                 ])
                 .status()
-                .map(|s| s.success())
-                .unwrap_or(false)
+                .is_ok_and(|s| s.success())
         });
         device_reports.push(json!({
             "id": dev.id,

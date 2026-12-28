@@ -34,7 +34,7 @@ class TestPyMutants(unittest.TestCase):
                 "        self.assertTrue(calc.is_pos(1))\n",
                 encoding="utf-8",
             )
-            old_cwd = os.getcwd()
+            old_cwd = pathlib.Path.cwd()
             try:
                 os.chdir(root)
                 rc = mod.main(

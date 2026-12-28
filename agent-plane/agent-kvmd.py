@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import contextlib
 import hashlib
 import hmac
 import http.client
@@ -202,11 +203,11 @@ def validate_msd_mount(image: str, force: bool, allowlist_dir: Path | None = Non
         rel = os.path.relpath(norm, root_str)
     elif norm.startswith(raw_root_str + os.sep):
         rel = os.path.relpath(norm, raw_root_str)
-    elif not os.path.isabs(image):
+    elif not Path(image).is_absolute():
         rel = norm
     else:
         raise ValueError(f"msd image must reside under allowlist {root_str}")
-    joined = os.path.normpath(os.path.join(root_str, rel))
+    joined = os.path.normpath(os.path.join(root_str, rel))  # noqa: PTH118 - string-only sandbox check
     if not joined.startswith(root_str + os.sep):
         raise ValueError(f"msd image escapes allowlist {root_str}")
     resolved = os.path.realpath(joined)
@@ -334,7 +335,7 @@ def validate_out_path(raw: str, allowed_root: Path | None = None) -> Path:
         rel = os.path.relpath(norm, raw_root_str)
     else:
         raise ValueError(f"out path must reside under {root_str}")
-    joined = os.path.normpath(os.path.join(root_str, rel))
+    joined = os.path.normpath(os.path.join(root_str, rel))  # noqa: PTH118 - string-only sandbox check
     if not joined.startswith(root_str + os.sep):
         raise ValueError(f"out path must reside under {root_str}")
     resolved = os.path.realpath(joined)
@@ -424,14 +425,10 @@ def compute_diff_and_rect_from_luma(
         if abs(a[i] - b[i]) > threshold:
             changed += 1
             y, x = divmod(i, width)
-            if x < min_x:
-                min_x = x
-            if x > max_x:
-                max_x = x
-            if y < min_y:
-                min_y = y
-            if y > max_y:
-                max_y = y
+            min_x = min(min_x, x)
+            max_x = max(max_x, x)
+            min_y = min(min_y, y)
+            max_y = max(max_y, y)
     pct = (changed / float(total)) * 100.0 if total else 0.0
     if changed == 0 or max_x < min_x or max_y < min_y:
         return pct, None
@@ -514,7 +511,8 @@ def _create_app(args: argparse.Namespace) -> Any:
         ):
             try:
                 proc = subprocess.run(
-                    [
+                    check=False,
+                    args=[
                         "/usr/bin/ustreamer-dump",
                         "--sink",
                         "kvmd::ustreamer::jpeg",
@@ -613,6 +611,7 @@ def _create_app(args: argparse.Namespace) -> Any:
     def _run_mode_ctl(*ctl_args: str) -> dict[str, Any]:
         proc = subprocess.run(  # noqa: S603
             ["/bin/sh", args.mode_ctl, *ctl_args, "--json"],
+            check=False,
             capture_output=True,
             text=True,
             timeout=15,
@@ -630,7 +629,7 @@ def _create_app(args: argparse.Namespace) -> Any:
         try:
             payload = json.loads(data)
             return payload.get("result", {}).get("keyboard", {}).get("leds", {}).get("caps")
-        except Exception:
+        except (OSError, ValueError, AttributeError):
             return None
 
     def _kvmd_post(
@@ -715,7 +714,7 @@ def _create_app(args: argparse.Namespace) -> Any:
                     except RuntimeError as exc:
                         last_err = exc
                 await ws.close()
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - aiohttp/ws errors vary; fall back to snapshot
             # Mock or older kvmd may close/reject /ws before upgrading; still retry snapshot once.
             if last_err is None:
                 last_err = RuntimeError(str(exc))
@@ -785,10 +784,8 @@ def _create_app(args: argparse.Namespace) -> Any:
         return web.json_response({"ok": True, "result": res})
 
     def _release_all_hid() -> None:
-        try:
+        with contextlib.suppress(OSError):
             _kvmd_post("/hid/reset")
-        except OSError:
-            pass
 
     def _audit(action: str, ok: bool, detail: str = "") -> None:
         entry: dict[str, Any] = {
@@ -803,10 +800,8 @@ def _create_app(args: argparse.Namespace) -> Any:
         audit_file = getattr(args, "audit_file", "")
         if not audit_file:
             return
-        try:
+        with contextlib.suppress(OSError):
             append_chained_audit(Path(audit_file), entry)
-        except OSError:
-            pass
 
     async def handle_bundle_latest(_request: Any) -> Any:
         return web.json_response({"ok": True, "result": ring.snapshot()})
@@ -863,7 +858,7 @@ def _create_app(args: argparse.Namespace) -> Any:
                 unix_http_request, args.kvmd_sock, "GET", "/streamer", None, _kvmd_headers(), 5.0
             )
             parsed = json.loads(data.decode("utf-8", "replace")) if code == 200 else {}
-        except Exception:
+        except (OSError, ValueError):
             parsed = {}
         hdmi = ((parsed.get("result") or {}).get("streamer") or {}).get("hdmi") or {}
         source = ((parsed.get("result") or {}).get("streamer") or {}).get("source") or {}
@@ -898,7 +893,7 @@ def _create_app(args: argparse.Namespace) -> Any:
         mode_reverted = True
         try:
             mode_res = await asyncio.to_thread(_run_mode_ctl, "preempt")
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - any ctl failure must fail closed, not crash
             mode_reverted = False
             mode_res = {"mode": "unknown", "error": str(exc)}
         _audit("kill", mode_reverted, "" if mode_reverted else "preempt_failed")
@@ -1143,12 +1138,10 @@ async def _serve(args: argparse.Namespace) -> None:
     try:
         await stop_event.wait()
     finally:
-        try:
+        with contextlib.suppress(OSError):
             await asyncio.to_thread(
                 unix_http_request, args.kvmd_sock, "POST", "/hid/reset", None, None, 2.0
             )
-        except OSError:
-            pass
         await runner.cleanup()
 
 

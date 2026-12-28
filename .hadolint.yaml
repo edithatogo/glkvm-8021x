@@ -1,0 +1,4 @@
+# Base images are digest-pinned; exact apt version pins break on routine mirror updates.
+ignored:
+  - DL3008
+failure-threshold: warning

@@ -12,12 +12,12 @@ class TestMaintenanceWorkflow(unittest.TestCase):
         caller = WORKFLOW.read_text(encoding="utf-8")
         events, jobs = caller.split("\npermissions:\n  contents: read\n")
         triggers = events.split("\non:\n")[1]
-        self.assertEqual(re.findall(r"^  ([\w-]+):", triggers, re.M), ["workflow_dispatch"])
+        self.assertEqual(re.findall(r"^  ([\w-]+):", triggers, re.MULTILINE), ["workflow_dispatch"])
         self.assertIn("github.event.repository.private == false &&", jobs)
         self.assertIn("github.actor_id == github.repository_owner_id &&", jobs)
         self.assertIn("github.triggering_actor == github.repository_owner &&", jobs)
         self.assertIn("github.event.repository.default_branch", jobs)
-        (pin,) = re.findall(r"local-agent-maintenance\.yml@([0-9a-f]{40})$", jobs, re.M)
+        (pin,) = re.findall(r"local-agent-maintenance\.yml@([0-9a-f]{40})$", jobs, re.MULTILINE)
         self.assertIn(f"standards_ref: '{pin}'", jobs)
         self.assertNotIn("secrets:", jobs)
 

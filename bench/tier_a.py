@@ -3,16 +3,17 @@
 from __future__ import annotations
 
 import json
-import os
 import signal
 import subprocess
 import tempfile
 import time
-from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from bench import metrics, telemetry
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 _TELEMETRY_SCRIPT = (
     "cat /proc/stat; echo '---LOAD---'; cat /proc/loadavg; "
@@ -154,8 +155,8 @@ def _run_live_captures(
         )
 
     with tempfile.TemporaryDirectory() as td:
-        snap_path = os.path.join(td, "snap.jpg")
-        grid_path = os.path.join(td, "grid.jpg")
+        snap_path = str(Path(td) / "snap.jpg")
+        grid_path = str(Path(td) / "grid.jpg")
 
         def run_snapshot(out_path: str, grid: bool = False) -> tuple[int, int]:
             cmd = [ipkvm, "-d", device, "snapshot", out_path]
@@ -205,7 +206,7 @@ def _run_live_captures(
                     )
                 lat, bmean, tmean = _time_capture(fn, trials=trials, warmup=warmup)
                 entries.append(_capture_entry(method, mode, "ok", lat, bmean, tmean))
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001 - any capture failure is reported as unavailable
                 entries.append(_capture_entry(method, mode, "unavailable", note=str(exc)))
     return entries
 
@@ -343,7 +344,7 @@ def run_tier_a(
                     restored_human = all(restore_state.values())
                     if restored_human:
                         break
-                except Exception:  # noqa: S110
+                except Exception:  # noqa: BLE001, S110 - best-effort restore retry loop
                     pass
 
     soc_delta = metrics.compute_soc_delta(modes["human"], modes["agent"])

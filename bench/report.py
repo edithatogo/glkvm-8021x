@@ -5,8 +5,10 @@ from __future__ import annotations
 import csv
 import json
 import re
-from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 _IPV4_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 _IPV6_RE = re.compile(
@@ -41,8 +43,7 @@ def sanitize_text(text: str) -> str:
     out = _SSID_RE.sub(r"\1=<ssid>", out)
     out = _CERT_CN_RE.sub(r"\1=<cn>", out)
     out = _IPV4_RE.sub("<ip>", out)
-    out = _IPV6_RE.sub("<ip6>", out)
-    return out
+    return _IPV6_RE.sub("<ip6>", out)
 
 
 def sanitize_obj(obj: Any) -> Any:
@@ -205,12 +206,12 @@ def render_markdown(data: dict[str, Any]) -> str:
                 "| --- | ---: | ---: | ---: | --- |",
             ]
         )
-        for cell in fm.get("profiles", []):
-            lines.append(
-                f"| `{cell.get('profile')}` | {cell.get('dropped_frames')} | "
-                f"{_fmt_num(cell.get('hid_error_rate'))} | "
-                f"{_fmt_num(cell.get('reauth_recovery_ms'))} | {cell.get('passed')} |"
-            )
+        lines.extend(
+            f"| `{cell.get('profile')}` | {cell.get('dropped_frames')} | "
+            f"{_fmt_num(cell.get('hid_error_rate'))} | "
+            f"{_fmt_num(cell.get('reauth_recovery_ms'))} | {cell.get('passed')} |"
+            for cell in fm.get("profiles", [])
+        )
         lines.append("")
 
     soak = data.get("soak")
@@ -243,11 +244,11 @@ def render_markdown(data: dict[str, Any]) -> str:
                 "| --- | ---: | --- | ---: |",
             ]
         )
-        for ev in chaos.get("events", []):
-            lines.append(
-                f"| `{ev.get('fault')}` | {_fmt_num(ev.get('watchdog_trigger_delay_ms'))} | "
-                f"{ev.get('rollback_verified')} | {_fmt_num(ev.get('mttr_ms'))} |"
-            )
+        lines.extend(
+            f"| `{ev.get('fault')}` | {_fmt_num(ev.get('watchdog_trigger_delay_ms'))} | "
+            f"{ev.get('rollback_verified')} | {_fmt_num(ev.get('mttr_ms'))} |"
+            for ev in chaos.get("events", [])
+        )
         lines.append("")
 
     layered = data.get("layered")

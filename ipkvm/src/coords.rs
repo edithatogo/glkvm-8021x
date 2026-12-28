@@ -21,8 +21,8 @@ pub fn pixel_to_hid(px: u32, py: u32, width: u32, height: u32) -> Result<(i32, i
     if width == 0 || height == 0 {
         return Err(anyhow!("screen dimensions must be non-zero"));
     }
-    let rx = (px as f64 / width as f64).clamp(0.0, 1.0);
-    let ry = (py as f64 / height as f64).clamp(0.0, 1.0);
+    let rx = (f64::from(px) / f64::from(width)).clamp(0.0, 1.0);
+    let ry = (f64::from(py) / f64::from(height)).clamp(0.0, 1.0);
     normalized_to_hid(rx, ry)
 }
 

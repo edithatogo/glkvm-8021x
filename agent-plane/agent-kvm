@@ -38,7 +38,7 @@ def call(
         raw = resp.read().decode("utf-8", "replace")
         try:
             data = json.loads(raw)
-        except Exception:
+        except ValueError:
             data = {"raw": raw}
         return resp.status, data
     finally:

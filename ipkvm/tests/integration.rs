@@ -199,7 +199,7 @@ fn vision_diff_crop_and_prune() {
     assert!(frame_diff_pct(&a, &b).unwrap() > 90.0);
 
     let cropped = crop_to_png(&a, NormCrop::parse("0.0,0.0,0.5,0.5").unwrap()).unwrap();
-    assert!(!cropped.is_empty());
+    assert_ne!(cropped, [] as [u8; 0]);
 
     let dir = std::env::temp_dir().join(format!("ipkvm-prune-test-{}", now_epoch_ms()));
     for i in 0..4u64 {
@@ -392,7 +392,7 @@ fn grid_overlay_and_inline_jpeg() {
     assert!(frame_diff_pct(&base, &gridded).unwrap() > 1.0);
 
     let b64 = encode_inline_jpeg(&base, 16).unwrap();
-    assert!(!b64.is_empty());
+    assert_ne!(b64, "");
 }
 
 #[test]
