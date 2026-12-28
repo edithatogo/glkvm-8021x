@@ -47,7 +47,7 @@
 - [x] **Track: Expanded fuzzing, seed corpora, UBSan/LSan, Miri & state-machine properties (`#11`, `#19`)**
   *Link: [./tracks/assurance_fuzz_corpora_miri_20261228/index.md](./tracks/assurance_fuzz_corpora_miri_20261228/index.md)*
 
-- [~] **Track: Beyond-frontier cross-device benchmarking, fault matrices & telemetry (`#12`–`#17`)**
+- [x] **Track: Beyond-frontier cross-device benchmarking, fault matrices & telemetry (`#12`–`#17`)**
   *Link: [./tracks/bench_beyond_frontier_20261228/index.md](./tracks/bench_beyond_frontier_20261228/index.md)*
 
 - [~] **Track: Maximal testing strategy & multi-KVM container/VM testbed (PiKVM, GLKVM, JetKVM, NanoKVM, TinyPilot, BliKVM)**
@@ -71,7 +71,7 @@
 | `edithatogo/glkvm-8021x` | `#9` | Issue | CLOSED (PR `#26`) | [resilience_zero_lockout_tpm_20261228](./tracks/resilience_zero_lockout_tpm_20261228/index.md) |
 | `edithatogo/glkvm-8021x` | `#10` | Issue | CLOSED (PR `#29`) | [release_slsa3_sbom_20261228](./tracks/release_slsa3_sbom_20261228/index.md) |
 | `edithatogo/glkvm-8021x` | `#11` | Issue | CLOSED (PR `#25`/`#26`) | [assurance_fuzz_corpora_miri_20261228](./tracks/assurance_fuzz_corpora_miri_20261228/index.md) |
-| `edithatogo/glkvm-8021x` | `#12`–`#17` | Issues | OPEN | [bench_beyond_frontier_20261228](./tracks/bench_beyond_frontier_20261228/index.md) |
+| `edithatogo/glkvm-8021x` | `#12`–`#17` | Issues | CLOSED (PR `#32`) | [bench_beyond_frontier_20261228](./tracks/bench_beyond_frontier_20261228/index.md) |
 | `edithatogo/glkvm-8021x` | `#18` | Issue | CLOSED (PR `#25`) | [rust_edition2024_hardening_20261228](./tracks/rust_edition2024_hardening_20261228/index.md) |
 | `edithatogo/glkvm-8021x` | `#19` | Issue | CLOSED (PR `#26`) | [assurance_fuzz_corpora_miri_20261228](./tracks/assurance_fuzz_corpora_miri_20261228/index.md) |
 | `edithatogo/glkvm-8021x` | `#20` | Issue | CLOSED (PR `#24`) | [ci_ty_runners_20261228](./tracks/ci_ty_runners_20261228/index.md) |

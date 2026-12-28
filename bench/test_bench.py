@@ -38,6 +38,8 @@ class TestMetrics(unittest.TestCase):
         self.assertEqual(metrics.estimate_vision_tokens(1280, 720), 1105)
         # diff-only / skipped image upload -> 0 tokens
         self.assertEqual(metrics.estimate_vision_tokens(0, 0), 0)
+        self.assertEqual(metrics.estimate_vision_tokens(0, 100), 0)
+        self.assertEqual(metrics.estimate_vision_tokens(100, 0), 0)
         self.assertEqual(metrics.estimate_vision_tokens(1920, 1080, skipped=True), 0)
 
         self.assertEqual(metrics.estimate_text_tokens(""), 0)
@@ -62,6 +64,8 @@ class TestMetrics(unittest.TestCase):
         self.assertEqual(zero_eff["eam"], 0.0)
         self.assertIsNone(zero_eff["kb_per_action"])
         self.assertIsNone(zero_eff["tokens_per_action"])
+        zero_wall = metrics.compute_efficiency(1, 0.0, 1024, 100)
+        self.assertEqual(zero_wall["eam"], 0.0)
 
         delta = metrics.compute_soc_delta(
             baseline={
@@ -326,16 +330,36 @@ class TestBeyondFrontier(unittest.TestCase):
             hid_return_ms=3.0,
         )
         self.assertEqual(g2g["total_ms"], 34.0)
+        zero_g2g = metrics.compute_glass_to_glass_breakdown(
+            capture_ms=0.0, encode_ms=0.0, transport_ms=0.0, decode_ms=0.0, hid_return_ms=0.0
+        )
+        self.assertEqual(zero_g2g["total_ms"], 0.0)
         with self.assertRaises(ValueError):
             metrics.compute_glass_to_glass_breakdown(
                 capture_ms=-1.0, encode_ms=1.0, transport_ms=1.0, decode_ms=1.0, hid_return_ms=1.0
             )
+        partial = metrics.compute_glass_to_glass_breakdown(
+            capture_ms=5.0,
+            encode_ms=None,
+            transport_ms=12.0,
+            decode_ms=None,
+            hid_return_ms=3.0,
+        )
+        self.assertIsNone(partial["total_ms"])
+        self.assertEqual(partial["missing_stages"], ["encode_ms", "decode_ms"])
 
     def test_scenes_and_baseline_metadata_validation(self) -> None:
         from bench import scenes
 
         corpus = scenes.list_scenes()
-        self.assertGreaterEqual(len(corpus), 4)
+        ids = {s["id"] for s in corpus}
+        for required in (
+            "static_text",
+            "terminal_scroll",
+            "bios_uefi_transition",
+            "high_motion_video",
+        ):
+            self.assertIn(required, ids)
         valid = scenes.validate_baseline_metadata(
             {
                 "device": "mock-kvm",
@@ -353,9 +377,19 @@ class TestBeyondFrontier(unittest.TestCase):
         from bench import fault_chaos
 
         fm = fault_chaos.run_fault_matrix(device="mock", mock=True)
-        self.assertEqual(len(fm["profiles"]), 4)
+        self.assertEqual(len(fm["profiles"]), 6)
+        self.assertTrue(fm["all_passed"])
+        for cell in fm["profiles"]:
+            self.assertIn("dropped_frames", cell)
+            self.assertIn("hid_error_rate", cell)
+            self.assertIn("reauth_recovery_ms", cell)
+            self.assertIn("auth_transitions", cell)
+            self.assertIn("rate ", cell["tc_cmd"])
         soak = fault_chaos.run_soak(device="mock", mock=True)
         self.assertFalse(soak["drift"]["drift_detected"])
+        self.assertGreaterEqual(soak["max_jitter_spike_ms"], 0.0)
+        self.assertIn("cpu_pct", soak["samples"][0])
+        self.assertIn("p999_ms", soak["latency"])
         drifted = fault_chaos.detect_soak_drift(
             [
                 {"rss_mib": 20.0, "fd_count": 10.0, "temp_c": 45.0},
@@ -371,6 +405,64 @@ class TestBeyondFrontier(unittest.TestCase):
         )
         self.assertTrue(chaos["restored_human"])
         self.assertEqual(calls, ["agent", "human"])
+        faults = {e["fault"] for e in chaos["events"]}
+        self.assertEqual(faults, {"uplink_flap", "bad_8021x_profile", "power_cut"})
+        for ev in chaos["events"]:
+            self.assertIn("watchdog_trigger_delay_ms", ev)
+            self.assertTrue(ev["rollback_verified"])
+
+    def test_run_bench_cli_all_profiles_and_baselines(self) -> None:
+        from bench import run_bench, scenes
+
+        with tempfile.TemporaryDirectory() as td:
+            base = pathlib.Path(td)
+            for tier, key in (
+                ("all", "glass_to_glass"),
+                ("fault-matrix", "fault_matrix"),
+                ("soak", "soak"),
+                ("chaos", "chaos"),
+            ):
+                out_dir = base / tier
+                rc = run_bench.main(
+                    [
+                        "--tier",
+                        tier,
+                        "--device",
+                        "mock",
+                        "--mock",
+                        "--telemetry",
+                        "syslog" if tier == "all" else "off",
+                        "--out",
+                        str(out_dir),
+                    ]
+                )
+                self.assertEqual(rc, 0)
+                payload = json.loads((out_dir / "report.json").read_text(encoding="utf-8"))
+                self.assertIsNotNone(payload[key])
+                md = (out_dir / "report.md").read_text(encoding="utf-8")
+                self.assertIn("Baseline Metadata", md)
+                if tier == "all":
+                    g2g = payload["glass_to_glass"]
+                    for stage in (
+                        "capture_ms",
+                        "encode_ms",
+                        "transport_ms",
+                        "decode_ms",
+                        "hid_return_ms",
+                        "total_ms",
+                    ):
+                        self.assertIn(stage, g2g)
+                    self.assertIn("telemetry_event", payload)
+
+        baselines_dir = pathlib.Path(__file__).resolve().parent / "baselines"
+        for fpath in sorted(baselines_dir.iterdir()):
+            if fpath.suffix not in (".json", ".md"):
+                continue
+            text = fpath.read_text(encoding="utf-8")
+            report.assert_no_privacy_leaks(text)
+            if fpath.suffix == ".json" and fpath.name != "rm1v2-tier-a.json":
+                parsed = json.loads(text)
+                scenes.validate_baseline_metadata(parsed["baseline_metadata"])
 
     def test_otel_default_off_and_formatters(self) -> None:
         from bench import otel

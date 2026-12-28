@@ -139,6 +139,91 @@ def render_markdown(data: dict[str, Any]) -> str:
                 f"{_fmt_num(eff.get('tokens_per_action'))} |"
             )
         lines.append("")
+
+    meta = data.get("baseline_metadata")
+    if meta:
+        lines.extend(
+            [
+                "## Baseline Metadata",
+                "",
+                "| Device | Firmware | Codec | Resolution | Network Mode |",
+                "| --- | --- | --- | --- | --- |",
+                f"| {meta.get('device')} | `{meta.get('firmware_version')}` | "
+                f"`{meta.get('codec')}` | `{meta.get('resolution')}` | "
+                f"`{meta.get('network_mode')}` |",
+                "",
+            ]
+        )
+
+    g2g = data.get("glass_to_glass")
+    if g2g:
+        lines.extend(
+            [
+                "## Glass-to-Glass Latency Breakdown",
+                "",
+                "| capture_ms | encode_ms | transport_ms | decode_ms | hid_return_ms | total_ms |",
+                "| ---: | ---: | ---: | ---: | ---: | ---: |",
+                f"| {_fmt_num(g2g.get('capture_ms'))} | {_fmt_num(g2g.get('encode_ms'))} | "
+                f"{_fmt_num(g2g.get('transport_ms'))} | {_fmt_num(g2g.get('decode_ms'))} | "
+                f"{_fmt_num(g2g.get('hid_return_ms'))} | {_fmt_num(g2g.get('total_ms'))} |",
+                "",
+            ]
+        )
+
+    fm = data.get("fault_matrix")
+    if fm:
+        lines.extend(
+            [
+                "## Fault Matrix (tc/netem & 802.1X)",
+                "",
+                "| Profile | Dropped Frames | HID Error Rate | Reauth Recovery (ms) | Passed |",
+                "| --- | ---: | ---: | ---: | --- |",
+            ]
+        )
+        for cell in fm.get("profiles", []):
+            lines.append(
+                f"| `{cell.get('profile')}` | {cell.get('dropped_frames')} | "
+                f"{_fmt_num(cell.get('hid_error_rate'))} | "
+                f"{_fmt_num(cell.get('reauth_recovery_ms'))} | {cell.get('passed')} |"
+            )
+        lines.append("")
+
+    soak = data.get("soak")
+    if soak:
+        lat = soak.get("latency", {})
+        drift = soak.get("drift", {})
+        lines.extend(
+            [
+                "## Tail-Latency & Thermal Soak",
+                "",
+                "| p50 (ms) | p95 (ms) | p99 (ms) | p99.9 (ms) | Max Jitter (ms) "
+                "| RSS Growth (MiB) | FD Growth | Peak Temp (°C) | Drift |",
+                "| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+                f"| {_fmt_num(lat.get('p50_ms'))} | {_fmt_num(lat.get('p95_ms'))} | "
+                f"{_fmt_num(lat.get('p99_ms'))} | {_fmt_num(lat.get('p999_ms'))} | "
+                f"{_fmt_num(soak.get('max_jitter_spike_ms'))} | "
+                f"{_fmt_num(drift.get('rss_growth_mib'))} | {_fmt_num(drift.get('fd_growth'))} | "
+                f"{_fmt_num(drift.get('peak_temp_c'))} | {drift.get('drift_detected')} |",
+                "",
+            ]
+        )
+
+    chaos = data.get("chaos")
+    if chaos:
+        lines.extend(
+            [
+                "## Zero-Lockout Chaos & MTTR",
+                "",
+                "| Fault | Watchdog Delay (ms) | Rollback Verified | MTTR (ms) |",
+                "| --- | ---: | --- | ---: |",
+            ]
+        )
+        for ev in chaos.get("events", []):
+            lines.append(
+                f"| `{ev.get('fault')}` | {_fmt_num(ev.get('watchdog_trigger_delay_ms'))} | "
+                f"{ev.get('rollback_verified')} | {_fmt_num(ev.get('mttr_ms'))} |"
+            )
+        lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
 

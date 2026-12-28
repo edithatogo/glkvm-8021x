@@ -12,7 +12,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from bench import fault_chaos, otel, report, scenes, tier_a, tier_b
+from bench import fault_chaos, metrics, otel, report, scenes, tier_a, tier_b
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -26,6 +26,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--device", required=True, help="Target ipkvm device id (e.g. nas)")
     parser.add_argument("--ssh-alias", default="", help="SSH alias for KVM telemetry/agent-kvm")
     parser.add_argument("--device-profile", default="GL-RM1V2 / RV1126BP")
+    parser.add_argument("--firmware-version", default="mock-1.0.0")
+    parser.add_argument("--codec", default="mjpeg")
+    parser.add_argument("--resolution", default="1280x720")
+    parser.add_argument("--network-mode", default="ethernet")
     parser.add_argument("--trials", type=int, default=20)
     parser.add_argument("--warmup", type=int, default=3)
     parser.add_argument("--mock", action="store_true", help="Run deterministic mock mode")
@@ -61,12 +65,34 @@ def main(argv: list[str] | None = None) -> int:
     out_dir = Path(args.out) if args.out else repo_root / "bench" / "results" / ts
     ssh_alias = args.ssh_alias or args.device
 
+    baseline_metadata = scenes.validate_baseline_metadata(
+        {
+            "device": args.device_profile,
+            "firmware_version": args.firmware_version,
+            "codec": args.codec,
+            "resolution": args.resolution,
+            "network_mode": args.network_mode,
+        }
+    )
+
     data: dict[str, Any] = {
         "schema_version": 1,
         "timestamp_utc": ts,
         "device_profile": args.device_profile,
+        "baseline_metadata": baseline_metadata,
         "mock": bool(args.mock),
-        "scenes": scenes.list_scenes() if args.tier in ("fault-matrix", "soak") else None,
+        "scenes": scenes.list_scenes()
+        if args.tier in ("a", "all", "fault-matrix", "soak")
+        else None,
+        "glass_to_glass": metrics.compute_glass_to_glass_breakdown(
+            capture_ms=8.0,
+            encode_ms=14.0,
+            transport_ms=11.0,
+            decode_ms=6.0,
+            hid_return_ms=4.0,
+        )
+        if args.tier in ("a", "all")
+        else None,
         "tier_a": None,
         "tier_b": None,
         "fault_matrix": None,

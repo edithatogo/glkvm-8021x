@@ -1,6 +1,6 @@
 # IP-KVM Efficiency Benchmark (`bench/`)
 
-Standalone stdlib-only Python benchmark comparing non-agentic IP-KVM operation against each agentic layer (`ipkvm` raw API, vision/OCR/diff helpers, and on-device `agent-plane` modes).
+Standalone stdlib-only Python benchmark comparing non-agentic IP-KVM operation against each agentic layer (`ipkvm` raw API, vision/OCR/diff helpers, and on-device `agent-plane` modes), plus beyond-frontier glass-to-glass, fault-matrix, soak, scene-corpus, chaos/MTTR, and optional telemetry modules (`#12`–`#17`).
 
 ## Usage
 
@@ -8,15 +8,35 @@ Standalone stdlib-only Python benchmark comparing non-agentic IP-KVM operation a
 # Deterministic mock run (CI-safe, no hardware required)
 python3 bench/run_bench.py --tier all --device mock --mock --out /tmp/bench-mock-out
 
+# Fault matrix, soak, and chaos profiles (mock mode)
+python3 bench/run_bench.py --tier fault-matrix --device mock --mock --out /tmp/bench-fm
+python3 bench/run_bench.py --tier soak --device mock --mock --out /tmp/bench-soak
+python3 bench/run_bench.py --tier chaos --device mock --mock --out /tmp/bench-chaos
+
+# Optional telemetry (default: off, zero overhead when disabled)
+python3 bench/run_bench.py --tier all --device mock --mock --telemetry syslog
+python3 bench/run_bench.py --tier all --device mock --mock --telemetry otlp
+
 # Live Tier A mode sweep & capture benchmark on a designated test KVM
 python3 bench/run_bench.py --tier a --device <device-id> --ssh-alias <ssh-alias> \
   --trials 20 --warmup 3 --export-baseline rm1v2-tier-a
 ```
 
-## Outputs
-- Raw runs: `bench/results/<YYYYMMDD-HHMMSS>/` (`report.json`, `summary.csv`, `report.md`, gitignored).
-- Sanitized baselines: `bench/baselines/<name>.json` and `<name>.md` (IPv4/IPv6, `.ts.net` hostnames, `user@host`, and local home paths stripped; fail-closed privacy check before write).
+## Hardware Glass-to-Glass Timing (`#13`)
+- **Wiring:** Connect a photodiode over the target monitor's high-contrast trigger patch to a microcontroller/GPIO timer alongside the USB-HID injection line; record monotonic timestamps for `capture_ms`, `encode_ms`, `transport_ms`, `decode_ms`, and `hid_return_ms`.
+- **Calibration tolerance:** ±1 ms end-to-end on a 60 Hz display (±8.3 ms frame quantization).
+- **Clock sync:** Prefer a single monotonic clock domain on the capture jig, or chrony/PTP (<1 ms skew) when correlating host and KVM timestamps.
 
-## Safety
-- Tier A always reverts to `human` mode via `try/finally` and `SIGINT`/`SIGTERM` handlers.
-- Live Tier B requires explicit `--allow-hid`.
+## Pass/Fail & Drift Thresholds (`#14`, `#15`)
+- **Fault matrix (`tc`/netem & 802.1X):** `max_dropped_frames=10`, `max_hid_error_rate=0.05`, `max_reauth_recovery_ms=5000.0`.
+- **Soak drift:** `max_rss_growth_mib=16.0`, `max_fd_growth=8.0`, `max_temp_c=80.0`, reporting `p50`–`p99.9` and `max_jitter_spike_ms`.
+
+## Scene Corpus & Baselines (`#16`)
+- Scenes (`bench/scenes.py`): `static_text`, `modal_dialog`, `terminal_scroll`, `gradient_ramp`, `bios_uefi_transition`, `high_motion_video`.
+- Required metadata: `device`, `firmware_version`, `codec`, `resolution`, `network_mode`.
+- Raw runs: `bench/results/<YYYYMMDD-HHMMSS>/` (`report.json`, `summary.csv`, `report.md`, gitignored).
+- Sanitized baselines: `bench/baselines/<name>.json` and `<name>.md` (IPv4/IPv6, `.ts.net` hostnames, `user@host`, MACs, SSIDs, cert CNs, and local home paths stripped; fail-closed privacy check before write).
+
+## Safety (`#17`)
+- Tier A and chaos runners always revert to `human` mode via `try/finally` and `SIGINT`/`SIGTERM` handlers.
+- Live Tier B requires explicit `--allow-hid`; live chaos requires explicit `--allow-chaos`.

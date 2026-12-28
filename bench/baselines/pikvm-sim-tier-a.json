@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "20261228-092726",
+  "device_profile": "PiKVM / kvmd-sim",
+  "baseline_metadata": {
+    "device": "PiKVM / kvmd-sim",
+    "firmware_version": "kvmd-19605c0b",
+    "codec": "mjpeg",
+    "resolution": "1280x720",
+    "network_mode": "ethernet"
+  },
+  "mock": true,
+  "scenes": [
+    {
+      "id": "static_text",
+      "description": "High-contrast BIOS/console text for OCR accuracy and idle diff baseline.",
+      "resolution": "1280x720",
+      "expected_tokens": [
+        "IPKVM-TESTBED",
+        "READY"
+      ],
+      "expected_diff_pct": 0.0
+    },
+    {
+      "id": "modal_dialog",
+      "description": "Centered confirmation modal for crop and dirty-rect tests.",
+      "resolution": "1280x720",
+      "expected_tokens": [
+        "CONFIRM",
+        "CANCEL"
+      ],
+      "expected_diff_pct": 18.0
+    },
+    {
+      "id": "terminal_scroll",
+      "description": "Monospace terminal scroll for stabilization and latency tracking.",
+      "resolution": "1280x720",
+      "expected_tokens": [
+        "STATUS",
+        "OK"
+      ],
+      "expected_diff_pct": 42.0
+    },
+    {
+      "id": "gradient_ramp",
+      "description": "Smooth gradient frame stressing encoder bitrate and quantization.",
+      "resolution": "1280x720",
+      "expected_tokens": [],
+      "expected_diff_pct": 5.0
+    },
+    {
+      "id": "bios_uefi_transition",
+      "description": "BIOS/UEFI mode-switch and boot menu frame changes for pre-OS recovery.",
+      "resolution": "1280x720",
+      "expected_tokens": [
+        "BIOS",
+        "BOOT"
+      ],
+      "expected_diff_pct": 65.0
+    },
+    {
+      "id": "high_motion_video",
+      "description": "Full-motion frame sequence stressing capture FPS and tail latency.",
+      "resolution": "1280x720",
+      "expected_tokens": [],
+      "expected_diff_pct": 85.0
+    }
+  ],
+  "glass_to_glass": {
+    "capture_ms": 8.0,
+    "encode_ms": 14.0,
+    "transport_ms": 11.0,
+    "decode_ms": 6.0,
+    "hid_return_ms": 4.0,
+    "total_ms": 43.0
+  },
+  "tier_a": {
+    "encoder_woken": true,
+    "hdmi_signal": true,
+    "resolution": "1920x1080",
+    "restored_human": true,
+    "restore_services": {
+      "gl_pion": true,
+      "janus": true,
+      "kvmd_media": true
+    },
+    "modes": {
+      "human": {
+        "cpu_pct": 38.0,
+        "load_1m": 8.2,
+        "mem_available_mib": 710.0,
+        "temp_c": 45.0
+      },
+      "hybrid": {
+        "cpu_pct": 35.0,
+        "load_1m": 7.8,
+        "mem_available_mib": 715.0,
+        "temp_c": 44.8
+      },
+      "agent": {
+        "cpu_pct": 11.0,
+        "load_1m": 2.9,
+        "mem_available_mib": 830.0,
+        "temp_c": 42.1
+      }
+    },
+    "soc_delta_agent_vs_human": {
+      "cpu_pct_saved": 27.0,
+      "mem_mib_reclaimed": 120.0,
+      "load_1m_delta": -5.3,
+      "temp_c_delta": -2.9
+    },
+    "captures": [
+      {
+        "method": "browser_screenshot",
+        "mode": "human",
+        "status": "skipped_no_playwright",
+        "latency": {
+          "count": 0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "p999_ms": 0.0,
+          "mean_ms": 0.0,
+          "stddev_ms": 0.0
+        },
+        "bytes_mean": 0.0,
+        "tokens_mean": 0.0,
+        "note": ""
+      },
+      {
+        "method": "ipkvm_snapshot",
+        "mode": "human",
+        "status": "ok",
+        "latency": {
+          "count": 20,
+          "p50_ms": 119.5,
+          "p95_ms": 128.05,
+          "p99_ms": 128.81,
+          "p999_ms": 128.981,
+          "mean_ms": 119.5,
+          "stddev_ms": 5.766
+        },
+        "bytes_mean": 82000.0,
+        "tokens_mean": 2125.0,
+        "note": ""
+      },
+      {
+        "method": "ipkvm_snapshot_grid",
+        "mode": "human",
+        "status": "ok",
+        "latency": {
+          "count": 20,
+          "p50_ms": 159.5,
+          "p95_ms": 168.05,
+          "p99_ms": 168.81,
+          "p999_ms": 168.981,
+          "mean_ms": 159.5,
+          "stddev_ms": 5.766
+        },
+        "bytes_mean": 94000.0,
+        "tokens_mean": 1105.0,
+        "note": ""
+      },
+      {
+        "method": "ipkvm_ocr_crop",
+        "mode": "human",
+        "status": "ok",
+        "latency": {
+          "count": 20,
+          "p50_ms": 239.5,
+          "p95_ms": 248.05,
+          "p99_ms": 248.81,
+          "p999_ms": 248.981,
+          "mean_ms": 239.5,
+          "stddev_ms": 5.766
+        },
+        "bytes_mean": 240.0,
+        "tokens_mean": 60.0,
+        "note": ""
+      },
+      {
+        "method": "agent_kvm_screen_diff_only",
+        "mode": "human",
+        "status": "ok",
+        "latency": {
+          "count": 20,
+          "p50_ms": 47.5,
+          "p95_ms": 56.05,
+          "p99_ms": 56.81,
+          "p999_ms": 56.981,
+          "mean_ms": 47.5,
+          "stddev_ms": 5.766
+        },
+        "bytes_mean": 180.0,
+        "tokens_mean": 45.0,
+        "note": ""
+      },
+      {
+        "method": "browser_screenshot",
+        "mode": "hybrid",
+        "status": "skipped_no_playwright",
+        "latency": {
+          "count": 0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "p999_ms": 0.0,
+          "mean_ms": 0.0,
+          "stddev_ms": 0.0
+        },
+        "bytes_mean": 0.0,
+        "tokens_mean": 0.0,
+        "note": ""
+      },
+      {
+        "method": "ipkvm_snapshot",
+        "mode": "hybrid",
+        "status": "ok",
+        "latency": {
+          "count": 20,
+          "p50_ms": 119.5,
+          "p95_ms": 128.05,
+          "p99_ms": 128.81,
+          "p999_ms": 128.981,
+          "mean_ms": 119.5,
+          "stddev_ms": 5.766
+        },
+        "bytes_mean": 82000.0,
+        "tokens_mean": 2125.0,
+        "note": ""
+      },
+      {
+        "method": "ipkvm_snapshot_grid",
+        "mode": "hybrid",
+        "status": "ok",
+        "latency": {
+          "count": 20,
+          "p50_ms": 159.5,
+          "p95_ms": 168.05,
+          "p99_ms": 168.81,
+          "p999_ms": 168.981,
+          "mean_ms": 159.5,
+          "stddev_ms": 5.766
+        },
+        "bytes_mean": 94000.0,
+        "tokens_mean": 1105.0,
+        "note": ""
+      },
+      {
+        "method": "ipkvm_ocr_crop",
+        "mode": "hybrid",
+        "status": "ok",
+        "latency": {
+          "count": 20,
+          "p50_ms": 239.5,
+          "p95_ms": 248.05,
+          "p99_ms": 248.81,
+          "p999_ms": 248.981,
+          "mean_ms": 239.5,
+          "stddev_ms": 5.766
+        },
+        "bytes_mean": 240.0,
+        "tokens_mean": 60.0,
+        "note": ""
+      },
+      {
+        "method": "agent_kvm_screen_diff_only",
+        "mode": "hybrid",
+        "status": "ok",
+        "latency": {
+          "count": 20,
+          "p50_ms": 47.5,
+          "p95_ms": 56.05,
+          "p99_ms": 56.81,
+          "p999_ms": 56.981,
+          "mean_ms": 47.5,
+          "stddev_ms": 5.766
+        },
+        "bytes_mean": 180.0,
+        "tokens_mean": 45.0,
+        "note": ""
+      },
+      {
+        "method": "browser_screenshot",
+        "mode": "agent",
+        "status": "skipped_no_playwright",
+        "latency": {
+          "count": 0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "p999_ms": 0.0,
+          "mean_ms": 0.0,
+          "stddev_ms": 0.0
+        },
+        "bytes_mean": 0.0,
+        "tokens_mean": 0.0,
+        "note": ""
+      },
+      {
+        "method": "ipkvm_snapshot",
+        "mode": "agent",
+        "status": "ok",
+        "latency": {
+          "count": 20,
+          "p50_ms": 104.5,
+          "p95_ms": 113.05,
+          "p99_ms": 113.81,
+          "p999_ms": 113.981,
+          "mean_ms": 104.5,
+          "stddev_ms": 5.766
+        },
+        "bytes_mean": 82000.0,
+        "tokens_mean": 2125.0,
+        "note": ""
+      },
+      {
+        "method": "ipkvm_snapshot_grid",
+        "mode": "agent",
+        "status": "ok",
+        "latency": {
+          "count": 20,
+          "p50_ms": 144.5,
+          "p95_ms": 153.05,
+          "p99_ms": 153.81,
+          "p999_ms": 153.981,
+          "mean_ms": 144.5,
+          "stddev_ms": 5.766
+        },
+        "bytes_mean": 94000.0,
+        "tokens_mean": 1105.0,
+        "note": ""
+      },
+      {
+        "method": "ipkvm_ocr_crop",
+        "mode": "agent",
+        "status": "ok",
+        "latency": {
+          "count": 20,
+          "p50_ms": 224.5,
+          "p95_ms": 233.05,
+          "p99_ms": 233.81,
+          "p999_ms": 233.981,
+          "mean_ms": 224.5,
+          "stddev_ms": 5.766
+        },
+        "bytes_mean": 240.0,
+        "tokens_mean": 60.0,
+        "note": ""
+      },
+      {
+        "method": "agent_kvm_screen_diff_only",
+        "mode": "agent",
+        "status": "ok",
+        "latency": {
+          "count": 20,
+          "p50_ms": 47.5,
+          "p95_ms": 56.05,
+          "p99_ms": 56.81,
+          "p999_ms": 56.981,
+          "mean_ms": 47.5,
+          "stddev_ms": 5.766
+        },
+        "bytes_mean": 180.0,
+        "tokens_mean": 45.0,
+        "note": ""
+      }
+    ]
+  },
+  "tier_b": {
+    "task": "5_step_ui_locate_click_type_settle_verify",
+    "profiles": [
+      {
+        "name": "non_agentic_browser",
+        "mode": "human",
+        "status": "mock_ok",
+        "successful_steps": 5,
+        "total_steps": 5,
+        "retries": 1,
+        "total_wall_seconds": 18.5,
+        "bytes_total": 520000,
+        "tokens_total": 12750,
+        "efficiency": {
+          "eam": 16.216,
+          "kb_per_action": 101.562,
+          "tokens_per_action": 2550.0
+        }
+      },
+      {
+        "name": "ipkvm_blind",
+        "mode": "human",
+        "status": "mock_ok",
+        "successful_steps": 5,
+        "total_steps": 5,
+        "retries": 1,
+        "total_wall_seconds": 14.2,
+        "bytes_total": 460000,
+        "tokens_total": 10625,
+        "efficiency": {
+          "eam": 21.127,
+          "kb_per_action": 89.844,
+          "tokens_per_action": 2125.0
+        }
+      },
+      {
+        "name": "ipkvm_vision",
+        "mode": "hybrid",
+        "status": "mock_ok",
+        "successful_steps": 5,
+        "total_steps": 5,
+        "retries": 0,
+        "total_wall_seconds": 7.6,
+        "bytes_total": 148000,
+        "tokens_total": 1255,
+        "efficiency": {
+          "eam": 39.474,
+          "kb_per_action": 28.906,
+          "tokens_per_action": 251.0
+        }
+      },
+      {
+        "name": "agent_plane_exclusive",
+        "mode": "agent",
+        "status": "mock_ok",
+        "successful_steps": 5,
+        "total_steps": 5,
+        "retries": 0,
+        "total_wall_seconds": 4.9,
+        "bytes_total": 4200,
+        "tokens_total": 200,
+        "efficiency": {
+          "eam": 61.224,
+          "kb_per_action": 0.82,
+          "tokens_per_action": 40.0
+        }
+      }
+    ],
+    "safety_gates": {
+      "capslock_guard_verified": true,
+      "web_hid_423_verified": true
+    }
+  },
+  "fault_matrix": null,
+  "soak": null,
+  "chaos": null
+}
