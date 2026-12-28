@@ -50,6 +50,10 @@ jobs:
 
   supply-chain-evidence:
     needs: [gate, advisory-audit, dependency-policy]
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     uses: edithatogo/repository-standards/.github/workflows/supply-chain-evidence.yml@17dd98be1b5e9851b19c79e0b6d622bd420e1992
     with:
       artifact-path: ipkvm/Cargo.lock

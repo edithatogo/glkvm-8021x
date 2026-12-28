@@ -48,9 +48,11 @@ runcmd:
     set -eux
     STATUS=FAIL
     cleanup() {
-      echo "GHA_VM_TESTS_${STATUS}"
-      sync
-      poweroff -f
+      rc=$?
+      echo "GHA_VM_TESTS_RC=${rc}" >/dev/ttyS0
+      echo "GHA_VM_TESTS_${STATUS}" >/dev/ttyS0
+      sync || true
+      /sbin/poweroff -f || true
     }
     trap cleanup EXIT
     mkdir -p /mnt/repo
@@ -72,7 +74,7 @@ EOF
 cloud-localds "$SEED_ISO" "$WORKDIR/user-data" "$WORKDIR/meta-data"
 
 echo "Booting QEMU Layer 2 VM..."
-timeout 900 qemu-system-x86_64 \
+timeout 600 qemu-system-x86_64 \
   -enable-kvm \
   -cpu host \
   -m 2048 \
