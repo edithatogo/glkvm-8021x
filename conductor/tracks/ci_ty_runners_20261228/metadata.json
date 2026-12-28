@@ -1,0 +1,10 @@
+{
+  "track_id": "ci_ty_runners_20261228",
+  "type": "chore",
+  "status": "in_progress",
+  "created_at": "2026-12-28T17:05:00+10:00",
+  "updated_at": "2026-12-28T17:05:00+10:00",
+  "issues": [6, 20],
+  "prs": [24],
+  "description": "Add SHA-256-verified Astral ty static type checking for agent-plane/ and bench/, and upgrade CI runners from ubuntu-24.04 to ubuntu-26.04."
+}
