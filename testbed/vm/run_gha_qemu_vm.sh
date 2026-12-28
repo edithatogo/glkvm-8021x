@@ -95,7 +95,7 @@ timeout 600 qemu-system-x86_64 \
   -virtfs "local,path=$REPO_ROOT,mount_tag=repo,security_model=none,readonly=on" |
   tee "$LOG_FILE"
 
-if ! grep -q '^GHA_VM_TESTS_PASS$' "$LOG_FILE"; then
+if ! tr -d '\r' <"$LOG_FILE" | grep -q '^GHA_VM_TESTS_PASS$'; then
   echo "FAIL: VM did not emit GHA_VM_TESTS_PASS" >&2
   exit 1
 fi
