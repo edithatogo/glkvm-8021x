@@ -187,11 +187,19 @@ def _run_live_captures(
 
         for method, fn in (
             ("ipkvm_snapshot", lambda: run_snapshot(snap_path, False)),
+            ("agent_kvm_screen_diff_only", run_agent_screen),
             ("ipkvm_snapshot_grid", lambda: run_snapshot(grid_path, True)),
             ("ipkvm_ocr_crop", run_ocr),
-            ("agent_kvm_screen_diff_only", run_agent_screen),
         ):
             try:
+                if method == "agent_kvm_screen_diff_only":
+                    # Wake idle GLKVM encoder right before agent-kvm samples /dev/shm.
+                    subprocess.run(  # noqa: S603
+                        [ipkvm, "-d", device, "status", "--wake"],
+                        capture_output=True,
+                        timeout=15,
+                        check=False,
+                    )
                 lat, bmean, tmean = _time_capture(fn, trials=trials, warmup=warmup)
                 entries.append(_capture_entry(method, mode, "ok", lat, bmean, tmean))
             except Exception as exc:

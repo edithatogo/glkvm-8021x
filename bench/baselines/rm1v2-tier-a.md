@@ -4,26 +4,26 @@
 
 | Mode | CPU % | Mem Avail (MiB) | Load 1m | Temp (°C) |
 | --- | ---: | ---: | ---: | ---: |
-| `human` | 13.98 | 709.48 | 8.81 | 45.33 |
-| `hybrid` | 13.28 | 777.18 | 8.99 | 44.70 |
-| `agent` | 7.29 | 807.31 | 9.05 | 44.17 |
+| `human` | 12.34 | 705.05 | 8.59 | 46.51 |
+| `hybrid` | 11.73 | 760.48 | 8.86 | 46.34 |
+| `agent` | 8.13 | 805.17 | 9.25 | 45.15 |
 
-**Agent vs Human headroom:** CPU saved `6.69%`, RAM reclaimed `97.83 MiB`, Load 1m delta `0.24`, Temp delta `-1.16 °C`.
+**Agent vs Human headroom:** CPU saved `4.21%`, RAM reclaimed `100.12 MiB`, Load 1m delta `0.66`, Temp delta `-1.36 °C`.
 
 | Method | Mode | Status | p50 (ms) | p95 (ms) | Mean (ms) | Bytes/call | Est. Tokens |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | `browser_screenshot` | `human` | skipped_no_playwright | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| `ipkvm_snapshot` | `human` | ok | 244.86 | 281.68 | 252.23 | 428415.20 | 2125.00 |
-| `ipkvm_snapshot_grid` | `human` | ok | 294.37 | 362.36 | 292.78 | 571669.40 | 2125.00 |
-| `ipkvm_ocr_crop` | `human` | ok | 1111.09 | 2306.77 | 1401.58 | 3881.00 | 970.00 |
+| `ipkvm_snapshot` | `human` | ok | 304.97 | 364.67 | 317.49 | 428415.20 | 2125.00 |
 | `agent_kvm_screen_diff_only` | `human` | unavailable | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `ipkvm_snapshot_grid` | `human` | ok | 336.75 | 421.79 | 343.52 | 571665.60 | 2125.00 |
+| `ipkvm_ocr_crop` | `human` | ok | 1124.22 | 1240.61 | 1140.96 | 3881.00 | 970.00 |
 | `browser_screenshot` | `hybrid` | skipped_no_playwright | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| `ipkvm_snapshot` | `hybrid` | ok | 276.35 | 318.96 | 259.71 | 428415.20 | 2125.00 |
-| `ipkvm_snapshot_grid` | `hybrid` | ok | 297.33 | 332.75 | 293.66 | 571665.60 | 2125.00 |
-| `ipkvm_ocr_crop` | `hybrid` | ok | 1080.65 | 1173.29 | 1110.37 | 3881.00 | 970.00 |
+| `ipkvm_snapshot` | `hybrid` | ok | 345.38 | 366.59 | 321.11 | 428415.20 | 2125.00 |
 | `agent_kvm_screen_diff_only` | `hybrid` | unavailable | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `ipkvm_snapshot_grid` | `hybrid` | ok | 303.77 | 367.98 | 316.57 | 571669.40 | 2125.00 |
+| `ipkvm_ocr_crop` | `hybrid` | ok | 1166.32 | 1221.03 | 1171.91 | 3881.00 | 970.00 |
 | `browser_screenshot` | `agent` | skipped_no_playwright | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| `ipkvm_snapshot` | `agent` | ok | 294.12 | 338.80 | 278.17 | 428415.20 | 2125.00 |
-| `ipkvm_snapshot_grid` | `agent` | ok | 297.13 | 344.65 | 283.20 | 571665.60 | 2125.00 |
-| `ipkvm_ocr_crop` | `agent` | ok | 1046.58 | 1101.88 | 1054.67 | 3881.00 | 970.00 |
+| `ipkvm_snapshot` | `agent` | ok | 274.25 | 333.52 | 288.22 | 428415.20 | 2125.00 |
 | `agent_kvm_screen_diff_only` | `agent` | unavailable | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `ipkvm_snapshot_grid` | `agent` | ok | 352.56 | 401.72 | 341.13 | 571665.60 | 2125.00 |
+| `ipkvm_ocr_crop` | `agent` | ok | 1271.34 | 1308.35 | 1257.50 | 3881.00 | 970.00 |
