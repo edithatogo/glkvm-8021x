@@ -7,6 +7,7 @@ import argparse
 import asyncio
 import hmac
 import http.client
+import importlib
 import io
 import json
 import os
@@ -180,8 +181,8 @@ def unix_http_request(
 
 
 def _create_app(args: argparse.Namespace) -> Any:
-    from aiohttp import web
-    from PIL import Image
+    web: Any = importlib.import_module("aiohttp.web")
+    Image: Any = importlib.import_module("PIL.Image")
 
     state: dict[str, Any] = {
         "last_frame": None,
@@ -589,7 +590,7 @@ def _create_app(args: argparse.Namespace) -> Any:
 
 
 async def _serve(args: argparse.Namespace) -> None:
-    from aiohttp import web
+    web: Any = importlib.import_module("aiohttp.web")
 
     app = _create_app(args)
     runner = web.AppRunner(app)

@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
       - name: Check ShellCheck version
         run: shellcheck --version
-      - name: Install verified shfmt and ruff
+      - name: Install verified shfmt, ruff, and ty
         run: |
           tools="$(mktemp -d "$RUNNER_TEMP/lint-tools.XXXXXXXX")"
           curl --fail --silent --show-error --location --retry 2 --max-time 120 \
@@ -46,6 +46,15 @@ jobs:
             "$tools/ruff.tar.gz" | sha256sum --check --status
           tar -xzOf "$tools/ruff.tar.gz" ruff-x86_64-unknown-linux-gnu/ruff > "$tools/ruff"
           chmod 0755 "$tools/ruff"
+          curl --fail --silent --show-error --location --retry 2 --max-time 120 \
+            --proto '=https' --proto-redir '=https' \
+            https://github.com/astral-sh/ty/releases/download/1.5.0/ty-x86_64-unknown-linux-gnu.tar.gz \
+            -o "$tools/ty.tar.gz"
+          printf '%s  %s\n' \
+            de0fbbcdecc1de7c6afc6f27719e342786113836ee1dc493c998b5a311e95e2e \
+            "$tools/ty.tar.gz" | sha256sum --check --status
+          tar -xzOf "$tools/ty.tar.gz" ty-x86_64-unknown-linux-gnu/ty > "$tools/ty"
+          chmod 0755 "$tools/ty"
           echo "$tools" >> "$GITHUB_PATH"
       - name: Check shell formatting (shfmt)
         run: |
@@ -62,13 +71,14 @@ jobs:
           done
           ruff check agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py bench/
           ruff format --check agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py bench/
+          ty check --python-version 3.12 agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py bench/
           python3 -m py_compile agent-plane/agent-kvmd.py agent-plane/agent-kvm bench/*.py
           python3 -m unittest discover -s agent-plane -v
           python3 -m unittest discover -s bench -v
 
   dependency-review:
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
       - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
