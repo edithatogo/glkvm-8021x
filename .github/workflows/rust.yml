@@ -18,6 +18,30 @@ defaults:
     working-directory: ipkvm
 
 jobs:
+  changes:
+    name: Detect ipkvm changes
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    outputs:
+      ipkvm: ${{ steps.filter.outputs.ipkvm }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: filter
+        working-directory: .
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if git diff --name-only "$BASE_SHA" "$HEAD_SHA" | grep -q '^ipkvm/'; then
+            echo "ipkvm=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ipkvm=false" >> "$GITHUB_OUTPUT"
+          fi
+
   rust:
     runs-on: ubuntu-26.04
     timeout-minutes: 20
@@ -44,6 +68,8 @@ jobs:
 
   msrv:
     name: MSRV check (1.85)
+    needs: changes
+    if: always() && (github.event_name != 'pull_request' || needs.changes.outputs.ipkvm == 'true')
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
@@ -57,6 +83,8 @@ jobs:
 
   miri:
     name: Miri (pure-Rust modules)
+    needs: changes
+    if: always() && (github.event_name != 'pull_request' || needs.changes.outputs.ipkvm == 'true')
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     env:
