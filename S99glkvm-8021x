@@ -37,7 +37,18 @@ start)
     fi
 
     if [ "$FOUND" -eq 1 ]; then
-      "$DIR/apply.sh" && touch "$CONFIRM_FILE"
+      if "$DIR/apply.sh"; then
+        touch "$CONFIRM_FILE"
+        # Drop stale loopback entries left by stopped connmand so libc MAXNS=3
+        # does not block DHCP-supplied nameservers on /etc/resolv.conf.
+        if [ -f /etc/resolv.conf ]; then
+          _tmp=$(mktemp)
+          grep -vE '^nameserver (127\.0\.0\.1|::1)$' /etc/resolv.conf >"$_tmp" || true
+          [ -s "$_tmp" ] && cat "$_tmp" >/etc/resolv.conf
+          rm -f "$_tmp"
+        fi
+        [ -f /tmp/glkvm-8021x-udhcpc.pid ] && kill -USR1 "$(cat /tmp/glkvm-8021x-udhcpc.pid)" 2>/dev/null || true
+      fi
     fi
   ) </dev/null >/dev/null 2>&1 &
   ;;
