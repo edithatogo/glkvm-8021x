@@ -17,6 +17,9 @@ _IPV6_RE = re.compile(
 _TS_HOST_RE = re.compile(r"\b[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.ts\.net\b")
 _USER_HOST_RE = re.compile(r"\b[a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\b")
 _LOCAL_PATH_RE = re.compile(r"/(?:Users|home)/[^\s\"',)]+")
+_MAC_RE = re.compile(r"\b(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}\b")
+_SSID_RE = re.compile(r'(?i)\b(ssid)\s*[:=]\s*(?:"[^"]*"|\x27[^\x27]*\x27|[^\s,;]+)')
+_CERT_CN_RE = re.compile(r'(?i)\b(CN)\s*=\s*([^\s,;/"\x27]+)')
 
 _PRIVACY_CHECKS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("ipv4", _IPV4_RE),
@@ -24,6 +27,9 @@ _PRIVACY_CHECKS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("ts_net_hostname", _TS_HOST_RE),
     ("user_host", _USER_HOST_RE),
     ("local_home_path", _LOCAL_PATH_RE),
+    ("mac_address", _MAC_RE),
+    ("wifi_ssid", re.compile(r"(?i)\bssid\s*[:=]\s*(?!<ssid>)[^\s,;]+")),
+    ("cert_cn", re.compile(r'(?i)\bCN\s*=\s*(?!<cn>)[^\s,;/"\x27]+')),
 )
 
 
@@ -31,6 +37,9 @@ def sanitize_text(text: str) -> str:
     out = _TS_HOST_RE.sub("<host>", text)
     out = _USER_HOST_RE.sub("<user>@<host>", out)
     out = _LOCAL_PATH_RE.sub("<local-path>", out)
+    out = _MAC_RE.sub("<mac>", out)
+    out = _SSID_RE.sub(r"\1=<ssid>", out)
+    out = _CERT_CN_RE.sub(r"\1=<cn>", out)
     out = _IPV4_RE.sub("<ip>", out)
     out = _IPV6_RE.sub("<ip6>", out)
     return out
