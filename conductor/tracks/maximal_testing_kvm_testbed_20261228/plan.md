@@ -8,13 +8,13 @@
 
 ## Phase 2 — Layer 1A Protocol Simulator & Layer 1B Real Upstream KVM Containers
 - [x] **Tier 1A (done):** Digest-pinned, non-root, read-only, `cap_drop: [ALL]` 6-mode protocol simulator (`testbed/kvm-sim/`, `testbed/docker-compose.yml`) for PiKVM, GLKVM, BliKVM, JetKVM, NanoKVM, and TinyPilot.
-- [x] **Tier 1B Dockerfiles & Compose:** Digest-pinned, upstream-SHA-pinned, non-root (`USER 65532:65532`) blueprints for all 6 platforms in `testbed/upstream/` + draft narrow upstream issue/PR contracts in `docs/upstream/`.
+- [x] **Tier 1B Dockerfiles & Compose:** Digest-pinned, SHA256-verified upstream-tarball containers for all 6 platforms in `testbed/upstream/` (`glkvm-agent` full E2E with pinned `aiohttp` + `pillow`; 5 contract-verifying containers using `verify_upstream_contracts.py`) wired into `.github/workflows/testbed-containers.yml` (PR `glkvm-agent`) and `.github/workflows/testbed-upstream.yml` (all 6).
 - [x] Integrate full 802.1X netns lab (`testbed/8021x/`, `#8`) into `.github/workflows/testbed-containers.yml`.
 
 ## Phase 3 — Layer 2 Full-Kernel Virtual Hardware VM (`testbed/lima/kvm-lab.yaml`)
 - [x] Add `testbed/lima/kvm-lab.yaml` provisioning template, `setup_virtual_hw.sh`, `hid_verifier.py` + unit tests, `run_8021x_hwsim.sh`, and `run_netem_chaos.sh`.
 - [x] Add `configfs` USB gadget descriptor creation in `testbed/vm/setup_virtual_hw.sh`.
-- [x] Add weekly Layer 2 VM/netem/HID smoke CI workflow `.github/workflows/testbed-vm.yml`.
+- [x] Add weekly/PR-triggered Layer 2 VM/netem/HID smoke CI workflow `.github/workflows/testbed-vm.yml` including nested-KVM QEMU job (`testbed/vm/run_gha_qemu_vm.sh`).
 - [x] Add optional `--start-video` `ffmpeg`→`/dev/video0` feed helper in `testbed/vm/setup_virtual_hw.sh`.
 
 ## Phase 4 — Cross-KVM `KvmBackend` Drivers & Unified Conformance Matrix

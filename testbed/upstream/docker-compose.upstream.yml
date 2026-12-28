@@ -14,31 +14,41 @@ services:
       AGENT_KVM_STATE_DIR: /run/agent-kvm
 
   pikvm:
-    build: ./pikvm
+    build:
+      context: .
+      dockerfile: pikvm/Dockerfile
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
 
   jetkvm:
-    build: ./jetkvm
+    build:
+      context: .
+      dockerfile: jetkvm/Dockerfile
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
 
   nanokvm:
-    build: ./nanokvm
+    build:
+      context: .
+      dockerfile: nanokvm/Dockerfile
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
 
   tinypilot:
-    build: ./tinypilot
+    build:
+      context: .
+      dockerfile: tinypilot/Dockerfile
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
 
   blikvm:
-    build: ./blikvm
+    build:
+      context: .
+      dockerfile: blikvm/Dockerfile
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]

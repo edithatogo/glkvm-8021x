@@ -64,6 +64,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Install aiohttp and Pillow for agent-plane E2E coverage
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-aiohttp python3-pil
       - name: Install hash-pinned coverage and run Python suites
         run: |
           req="$(mktemp "$RUNNER_TEMP/cov-req.XXXXXX.txt")"
@@ -79,6 +83,7 @@ jobs:
           coverage run --append --source=agent-plane,bench,scripts,testbed -m unittest discover -s scripts
           coverage run --append --source=agent-plane,bench,scripts,testbed -m unittest discover -s testbed/kvm-sim
           coverage run --append --source=agent-plane,bench,scripts,testbed -m unittest discover -s testbed/vm
+          coverage run --append --source=agent-plane,bench,scripts,testbed -m unittest discover -s testbed/upstream
           coverage xml -o coverage.xml
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
