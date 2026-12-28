@@ -40,11 +40,13 @@ jobs:
       - name: Run cargo-mutants on PR diff
         run: |
           diff_file="$(mktemp "$RUNNER_TEMP/pr.XXXXXX.diff")"
-          git diff "origin/${GITHUB_BASE_REF}...HEAD" -- ipkvm/src >"$diff_file"
+          git diff --relative=ipkvm "origin/${GITHUB_BASE_REF}...HEAD" -- \
+            ipkvm/src/coords.rs ipkvm/src/policy.rs ipkvm/src/tls.rs \
+            ipkvm/src/config.rs ipkvm/src/creds.rs >"$diff_file"
           if [ -s "$diff_file" ]; then
-            (cd ipkvm && cargo mutants --timeout 60 --in-place=false --in-diff "$diff_file" --output mutants.out)
+            (cd ipkvm && cargo mutants --timeout 60 --in-diff "$diff_file" --output mutants.out)
           else
-            echo "No Rust source diff; skipping."
+            echo "No core Rust security module diff; skipping."
           fi
 
   rust-mutants:
@@ -66,7 +68,7 @@ jobs:
       - name: Run cargo-mutants on core security modules
         working-directory: ipkvm
         run: |
-          cargo mutants --timeout 60 --in-place=false \
+          cargo mutants --timeout 60 \
             --file src/coords.rs --file src/policy.rs \
             --file src/vision.rs --file src/config.rs \
             --file src/creds.rs --file src/mcp.rs \

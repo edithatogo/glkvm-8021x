@@ -1,0 +1,14 @@
+services:
+  glkvm-agent:
+    build:
+      context: ../..
+      dockerfile: testbed/upstream/glkvm-agent/Dockerfile
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp
+      - /run/agent-kvm
+    environment:
+      AGENT_KVM_SKIP_SYS: "1"
+      AGENT_KVM_STATE_DIR: /run/agent-kvm

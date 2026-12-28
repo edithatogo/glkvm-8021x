@@ -116,6 +116,23 @@ def _make_handler(state: SimState) -> type[http.server.BaseHTTPRequestHandler]:
                         },
                     )
                     return
+                if path == "/api/streamer":
+                    self._send_json(
+                        200,
+                        {
+                            "ok": True,
+                            "result": {
+                                "streamer": {
+                                    "hdmi": {"signal": True, "real_resolution": "1280x720"},
+                                    "source": {
+                                        "online": True,
+                                        "resolution": {"width": 1280, "height": 720},
+                                    },
+                                }
+                            },
+                        },
+                    )
+                    return
                 if path == "/api/streamer/snapshot":
                     self._send_jpeg()
                     return

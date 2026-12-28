@@ -3,6 +3,7 @@ import importlib.util
 import json
 import os
 import pathlib
+import stat
 import subprocess
 import tempfile
 import time
@@ -224,7 +225,7 @@ class TestAgentKvmdUnixSocketE2E(unittest.TestCase):
                     f'#!/bin/sh\ntouch "{mode_ctl_called}"\necho \'{{"mode":"human"}}\'\n',
                     encoding="utf-8",
                 )
-                os.chmod(mode_ctl, 0o700)
+                mode_ctl.chmod(stat.S_IRUSR | stat.S_IWUSR | stat.S_IXUSR)
 
                 # Mock kvmd Unix HTTP server on its own thread (like real kvmd process).
                 kvmd_server = _UnixThreadingServer(str(kvmd_sock), _MockKvmdHandler)
