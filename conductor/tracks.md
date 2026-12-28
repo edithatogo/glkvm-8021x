@@ -69,7 +69,7 @@
 | `edithatogo/glkvm-8021x` | `#7` | Issue | CLOSED (PR `#25`) | [rust_edition2024_hardening_20261228](./tracks/rust_edition2024_hardening_20261228/index.md) |
 | `edithatogo/glkvm-8021x` | `#8` | Issue | CLOSED (PR `#26`/`#27`) | [ci_8021x_integration_harness_20261228](./tracks/ci_8021x_integration_harness_20261228/index.md) |
 | `edithatogo/glkvm-8021x` | `#9` | Issue | CLOSED (PR `#26`) | [resilience_zero_lockout_tpm_20261228](./tracks/resilience_zero_lockout_tpm_20261228/index.md) |
-| `edithatogo/glkvm-8021x` | `#10` | Issue | OPEN | [release_slsa3_sbom_20261228](./tracks/release_slsa3_sbom_20261228/index.md) |
+| `edithatogo/glkvm-8021x` | `#10` | Issue | CLOSED (PR `#29`) | [release_slsa3_sbom_20261228](./tracks/release_slsa3_sbom_20261228/index.md) |
 | `edithatogo/glkvm-8021x` | `#11` | Issue | CLOSED (PR `#25`/`#26`) | [assurance_fuzz_corpora_miri_20261228](./tracks/assurance_fuzz_corpora_miri_20261228/index.md) |
 | `edithatogo/glkvm-8021x` | `#12`–`#17` | Issues | OPEN | [bench_beyond_frontier_20261228](./tracks/bench_beyond_frontier_20261228/index.md) |
 | `edithatogo/glkvm-8021x` | `#18` | Issue | CLOSED (PR `#25`) | [rust_edition2024_hardening_20261228](./tracks/rust_edition2024_hardening_20261228/index.md) |
@@ -79,4 +79,6 @@
 | `edithatogo/glkvm-8021x` | `#8`, `#11`, `#12`–`#17`, `#19` | Coordination | OPEN | [maximal_testing_kvm_testbed_20261228](./tracks/maximal_testing_kvm_testbed_20261228/index.md) — coverage, mutation & multi-KVM container/VM conformance |
 | `gl-inet/glkvm` | `#183` | Issue | OPEN | [eduroam_hardening_20261224](./tracks/eduroam_hardening_20261224/index.md) |
 | `gl-inet/glkvm` | `#184` | PR | OPEN (`MERGEABLE`) | [eduroam_hardening_20261224](./tracks/eduroam_hardening_20261224/index.md) |
+| `gl-inet/glkvm` | `#185` / `#186` | Issue / PR | OPEN | [resilience_zero_lockout_tpm_20261228](./tracks/resilience_zero_lockout_tpm_20261228/index.md) — atomic stale loopback DNS cleanup |
+| `gl-inet/glkvm` | `#187` / `#188` | Issue / PR | OPEN | [dual_mode_agent_plane_20261227](./tracks/dual_mode_agent_plane_20261227/index.md) — opt-in dual-mode `agent-plane` |
 | `GLiNet-Community-Scripts/Issues` | `#2` | Issue | OPEN | [eduroam_hardening_20261224](./tracks/eduroam_hardening_20261224/index.md) |
