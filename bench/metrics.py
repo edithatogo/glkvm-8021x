@@ -47,25 +47,38 @@ def compute_latency_stats(samples_ms: list[float]) -> dict[str, Any]:
 
 def compute_glass_to_glass_breakdown(
     *,
-    capture_ms: float,
-    encode_ms: float,
-    transport_ms: float,
-    decode_ms: float,
-    hid_return_ms: float,
-) -> dict[str, float]:
+    capture_ms: float | None,
+    encode_ms: float | None,
+    transport_ms: float | None,
+    decode_ms: float | None,
+    hid_return_ms: float | None,
+) -> dict[str, Any]:
     """Compute per-stage and total glass-to-glass latency breakdown (#13)."""
-    stages = {
-        "capture_ms": float(capture_ms),
-        "encode_ms": float(encode_ms),
-        "transport_ms": float(transport_ms),
-        "decode_ms": float(decode_ms),
-        "hid_return_ms": float(hid_return_ms),
+    raw_stages: dict[str, float | None] = {
+        "capture_ms": capture_ms,
+        "encode_ms": encode_ms,
+        "transport_ms": transport_ms,
+        "decode_ms": decode_ms,
+        "hid_return_ms": hid_return_ms,
     }
-    for key, val in stages.items():
-        if val < 0.0 or not math.isfinite(val):
+    missing = [key for key, val in raw_stages.items() if val is None]
+    out: dict[str, Any] = {}
+    total = 0.0
+    for key, val in raw_stages.items():
+        if val is None:
+            out[key] = None
+            continue
+        fval = float(val)
+        if fval < 0.0 or not math.isfinite(fval):
             raise ValueError(f"{key} must be a finite non-negative number")
-    total_ms = sum(stages.values())
-    return {**{k: round(v, 3) for k, v in stages.items()}, "total_ms": round(total_ms, 3)}
+        out[key] = round(fval, 3)
+        total += fval
+    if missing:
+        out["total_ms"] = None
+        out["missing_stages"] = missing
+    else:
+        out["total_ms"] = round(total, 3)
+    return out
 
 
 def estimate_vision_tokens(width: int, height: int, *, skipped: bool = False) -> int:

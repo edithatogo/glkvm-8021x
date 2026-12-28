@@ -41,6 +41,20 @@ SCENE_CORPUS: tuple[dict[str, Any], ...] = (
         "expected_tokens": [],
         "expected_diff_pct": 5.0,
     },
+    {
+        "id": "bios_uefi_transition",
+        "description": "BIOS/UEFI mode-switch and boot menu frame changes for pre-OS recovery.",
+        "resolution": "1280x720",
+        "expected_tokens": ["BIOS", "BOOT"],
+        "expected_diff_pct": 65.0,
+    },
+    {
+        "id": "high_motion_video",
+        "description": "Full-motion frame sequence stressing capture FPS and tail latency.",
+        "resolution": "1280x720",
+        "expected_tokens": [],
+        "expected_diff_pct": 85.0,
+    },
 )
 
 
