@@ -1,0 +1,8 @@
+{
+  "track_id": "agentic_fastpath_replay_20261228",
+  "type": "feature",
+  "status": "completed",
+  "created_at": "2026-12-28T22:16:00+10:00",
+  "updated_at": "2026-12-28T22:16:00+10:00",
+  "description": "pHash VLM suppression gate, compact post-action verification receipts with bounded retries, <=2 MiB ring-buffer failure bundles, and optional EDID presets plus Serial-over-USB console tail (PRs 4 & 6)."
+}

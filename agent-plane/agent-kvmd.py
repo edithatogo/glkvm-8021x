@@ -5,10 +5,12 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import hmac
 import http.client
 import importlib
 import io
+import ipaddress
 import json
 import os
 import signal
@@ -25,6 +27,257 @@ from typing import Any
 
 ALLOWED_MOUSE_BUTTONS = frozenset({"left", "right", "middle"})
 ALLOWED_ATX_ACTIONS = frozenset({"status", "power-short", "power-long", "reset"})
+ALLOWED_EDID_PRESETS = frozenset({"1080p60", "1080p30", "720p60", "4k30", "headless_1080p"})
+_BUNDLE_REDACTED_KEYS = frozenset({"password", "token", "text", "keystrokes", "authorization"})
+RING_BUFFER_MAX_BYTES = 2 * 1024 * 1024  # 2 MiB hard cap for RV1126BP RAM budget.
+
+
+def should_invoke_vlm(
+    diff_pct: float,
+    age_ms: float,
+    *,
+    diff_threshold: float = 1.0,
+    max_stale_ms: float = 15000.0,
+    dhash: str = "",
+) -> dict[str, Any]:
+    """Suppress redundant VLM calls on static screens unless max_stale_ms expires."""
+    if diff_pct >= diff_threshold:
+        reason = "visual_delta"
+        invoke = True
+    elif age_ms >= max_stale_ms:
+        reason = "stale_timeout"
+        invoke = True
+    else:
+        reason = "static_suppressed"
+        invoke = False
+    return {
+        "invoke_vlm": invoke,
+        "reason": reason,
+        "diff_pct": round(float(diff_pct), 3),
+        "dhash": dhash,
+    }
+
+
+def build_action_receipt(
+    *,
+    ok: bool,
+    pre_hash: str | None,
+    post_hash: str | None,
+    diff_pct: float,
+    signal_state: str,
+    capture_gen: int,
+    retries: int = 0,
+) -> dict[str, Any]:
+    """Build compact verification receipt returned on mutating HID/ATX calls."""
+    return {
+        "ok": bool(ok),
+        "pre_hash": pre_hash,
+        "post_hash": post_hash,
+        "diff_pct": round(float(diff_pct), 3),
+        "signal_state": signal_state,
+        "capture_gen": int(capture_gen),
+        "retries": int(retries),
+    }
+
+
+class FailureRingBuffer:
+    """Fixed-size <= 2 MiB in-memory ring buffer with automatic secret/keystroke redaction."""
+
+    def __init__(self, max_bytes: int = RING_BUFFER_MAX_BYTES) -> None:
+        self.max_bytes = max(0, min(int(max_bytes), RING_BUFFER_MAX_BYTES))
+        self._items: list[tuple[int, dict[str, Any]]] = []
+        self._used_bytes = 0
+
+    @classmethod
+    def _redact(cls, obj: Any) -> Any:
+        if isinstance(obj, dict):
+            return {
+                k: ("<redacted>" if str(k).lower() in _BUNDLE_REDACTED_KEYS else cls._redact(v))
+                for k, v in obj.items()
+            }
+        if isinstance(obj, list):
+            return [cls._redact(v) for v in obj]
+        return obj
+
+    def push(self, event: dict[str, Any]) -> None:
+        safe = self._redact(event)
+        size = len(json.dumps(safe, separators=(",", ":")).encode("utf-8"))
+        if size > self.max_bytes:
+            return
+        while self._items and self._used_bytes + size > self.max_bytes:
+            old_size, _ = self._items.pop(0)
+            self._used_bytes -= old_size
+        self._items.append((size, safe))
+        self._used_bytes += size
+
+    def snapshot(self) -> dict[str, Any]:
+        return {
+            "byte_size": self._used_bytes,
+            "max_bytes": self.max_bytes,
+            "count": len(self._items),
+            "events": [item for _, item in self._items],
+        }
+
+
+def validate_edid_preset(preset: str) -> str:
+    clean = preset.strip().lower()
+    if clean not in ALLOWED_EDID_PRESETS:
+        raise ValueError(f"unsupported EDID preset: {preset!r}")
+    return clean
+
+
+def route_fast_path(
+    screen_text: str,
+    signal_state: str,
+    serial_tail: str = "",
+) -> str:
+    """Route text-heavy/BIOS/GRUB/TTY/panic screens to serial or OCR before VLM fallback."""
+    if serial_tail.strip():
+        return "serial"
+    low = screen_text.lower()
+    if any(
+        tok in low
+        for tok in ("kernel panic", "gnu grub", "uefi", "bios", "login:", "tty", "systemctl")
+    ):
+        return "ocr"
+    if signal_state in ("no-cable", "no-signal", "unsupported-mode"):
+        return "signal_only"
+    return "vlm"
+
+
+CAPABILITY_TIER_ORDER: dict[str, int] = {
+    "observe": 1,
+    "read": 1,
+    "operate": 2,
+    "input": 2,
+    "interrupt": 3,
+    "mutate": 4,
+    "destroy": 5,
+    "power": 5,
+}
+GENESIS_HASH = "0" * 64
+
+
+def classify_signal_state(
+    hdmi_signal: bool | None,
+    resolution: str | None = None,
+    cable_present: bool | None = None,
+    unsupported_mode: bool | None = None,
+) -> str:
+    """Distinguish no-cable, no-signal, unsupported-mode, active-signal, and unknown."""
+    if cable_present is False:
+        return "no-cable"
+    if unsupported_mode is True:
+        return "unsupported-mode"
+    if hdmi_signal is True:
+        return "active-signal"
+    if hdmi_signal is False:
+        return "no-signal"
+    if resolution and resolution not in ("0x0", "unknown"):
+        return "active-signal"
+    return "unknown"
+
+
+def check_capability_tier(granted: str, required: str) -> None:
+    """Enforce 5-tier policy hierarchy (backward-compatible with legacy read/input/power)."""
+    g = CAPABILITY_TIER_ORDER.get(granted.lower())
+    r = CAPABILITY_TIER_ORDER.get(required.lower())
+    if g is None or r is None:
+        raise ValueError(f"unknown capability tier: granted={granted!r} required={required!r}")
+    if g < r:
+        raise PermissionError(f"capability '{granted}' cannot satisfy required tier '{required}'")
+
+
+def validate_msd_mount(image: str, force: bool, allowlist_dir: Path | None = None) -> Path:
+    """Gate MSD ISO mounting behind --force and an explicit allowlist directory."""
+    if not force:
+        raise PermissionError("msd mount requires force=true / --force")
+    if not image or "\x00" in image:
+        raise ValueError("invalid msd image path")
+    root = allowlist_dir or Path("/var/lib/kvmd/msd")
+    root_str = os.path.realpath(str(root))
+    raw_root_str = os.path.normpath(str(root))
+    norm = os.path.normpath(image)
+    if norm.startswith(root_str + os.sep):
+        rel = os.path.relpath(norm, root_str)
+    elif norm.startswith(raw_root_str + os.sep):
+        rel = os.path.relpath(norm, raw_root_str)
+    elif not os.path.isabs(image):
+        rel = norm
+    else:
+        raise ValueError(f"msd image must reside under allowlist {root_str}")
+    joined = os.path.normpath(os.path.join(root_str, rel))
+    if not joined.startswith(root_str + os.sep):
+        raise ValueError(f"msd image escapes allowlist {root_str}")
+    resolved = os.path.realpath(joined)
+    if not resolved.startswith(root_str + os.sep):
+        raise ValueError(f"msd image escapes allowlist {root_str}")
+    return Path(resolved)
+
+
+def validate_magic_hotkey(keys: list[str], force: bool) -> list[str]:
+    """Require force=true for SysRq chords so agents cannot accidentally trigger kernel panic."""
+    cleaned = [str(k).strip() for k in keys if str(k).strip()]
+    if not cleaned:
+        raise ValueError("keys required")
+    if any("sysrq" in k.lower() for k in cleaned) and not force:
+        raise PermissionError("SysRq magic hotkey requires force=true / --force")
+    return cleaned
+
+
+def check_coordinate_gen(expected_gen: int | None, current_gen: int) -> None:
+    """Reject stale absolute clicks when capture resolution/generation has drifted."""
+    if expected_gen is not None and int(expected_gen) != int(current_gen):
+        raise RuntimeError(
+            f"coordinate_drift: expected_gen={expected_gen} current_gen={current_gen}"
+        )
+
+
+def compute_audit_hash(prev_hash: str, entry: dict[str, Any]) -> str:
+    canonical = json.dumps(entry, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(f"{prev_hash}\n{canonical}".encode()).hexdigest()
+
+
+def append_chained_audit(path: Path, entry: dict[str, Any]) -> dict[str, Any]:
+    """Append a metadata-only SHA-256 hash-chained JSONL audit entry (chmod 0600)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    prev_hash = GENESIS_HASH
+    if path.exists():
+        for line in reversed(path.read_text(encoding="utf-8").splitlines()):
+            if not line.strip():
+                continue
+            try:
+                prev_hash = str(json.loads(line).get("entry_hash", GENESIS_HASH))
+                break
+            except (json.JSONDecodeError, ValueError):
+                prev_hash = GENESIS_HASH
+    payload = {k: v for k, v in entry.items() if k != "entry_hash"}
+    payload["prev_hash"] = prev_hash
+    payload["entry_hash"] = compute_audit_hash(prev_hash, payload)
+    flags = os.O_WRONLY | os.O_CREAT | os.O_APPEND | getattr(os, "O_NOFOLLOW", 0)
+    fd = os.open(str(path), flags, 0o600)
+    with os.fdopen(fd, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(payload, sort_keys=True, separators=(",", ":")) + "\n")
+    return payload
+
+
+def verify_chained_audit(path: Path) -> bool:
+    if not path.exists():
+        return True
+    expected_prev = GENESIS_HASH
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        obj = json.loads(line)
+        prev = obj.get("prev_hash")
+        recorded = obj.get("entry_hash")
+        if prev != expected_prev or not recorded:
+            return False
+        payload = {k: v for k, v in obj.items() if k != "entry_hash"}
+        if compute_audit_hash(prev, payload) != recorded:
+            return False
+        expected_prev = recorded
+    return True
 
 
 def read_mode_fast(state_dir: Path) -> str:
@@ -42,6 +295,30 @@ def write_bytes_nofollow(path: Path, data: bytes) -> None:
     fd = os.open(str(path), flags, 0o600)
     with os.fdopen(fd, "wb") as handle:
         handle.write(data)
+
+
+def validate_bind_address(bind: str) -> tuple[str, int]:
+    """Overlay-agnostic bind check: loopback/private/CGNAT/ULA/link-local IP literals only.
+
+    Covers Tailscale, Headscale, NetBird (100.64.0.0/10), ZeroTier and LAN ranges; refuses
+    wildcard and public addresses so the control plane is never exposed to the internet.
+    """
+    host, sep, port_str = bind.rpartition(":")
+    if not sep or not host or not port_str.isdigit():
+        raise ValueError("bind must be IP:PORT")
+    port = int(port_str)
+    if not 1 <= port <= 65535:
+        raise ValueError("bind port out of range")
+    try:
+        ip = ipaddress.ip_address(host.strip("[]"))
+    except ValueError as exc:
+        raise ValueError("bind host must be an IP literal") from exc
+    cgnat = ipaddress.ip_network("100.64.0.0/10")
+    if ip.is_unspecified or not (
+        ip.is_loopback or ip.is_private or ip.is_link_local or (ip.version == 4 and ip in cgnat)
+    ):
+        raise ValueError("bind must be a loopback/private/overlay address, not wildcard or public")
+    return str(ip), port
 
 
 def validate_out_path(raw: str, allowed_root: Path | None = None) -> Path:
@@ -137,6 +414,8 @@ def compute_diff_and_rect_from_luma(
     """Return (diff_pct, normalized_dirty_rect_or_None) for two equal-sized grayscale buffers."""
     if len(a) != len(b) or width <= 0 or height <= 0:
         raise ValueError("invalid frame buffers")
+    if a == b:
+        return 0.0, None
     total = len(a)
     changed = 0
     min_x, min_y = width, height
@@ -206,8 +485,12 @@ def _create_app(args: argparse.Namespace) -> Any:
         "last_frame": None,
         "last_size": (1920, 1080),
         "last_dhash": None,
+        "last_vlm_ts_ms": 0.0,
+        "capture_gen": 1,
+        "lease_epoch": 0,
         "token": None,
     }
+    ring = FailureRingBuffer()
 
     if args.token_file and Path(args.token_file).exists():
         state["token"] = Path(args.token_file).read_text(encoding="utf-8").strip()
@@ -276,6 +559,8 @@ def _create_app(args: argparse.Namespace) -> Any:
     ) -> dict[str, Any]:
         img = Image.open(io.BytesIO(raw)).convert("L")
         w, h = img.size
+        if (w, h) != state["last_size"]:
+            state["capture_gen"] = int(state["capture_gen"]) + 1
         state["last_size"] = (w, h)
         if crop:
             rx, ry, rw, rh = crop
@@ -318,6 +603,7 @@ def _create_app(args: argparse.Namespace) -> Any:
         return {
             "width": w,
             "height": h,
+            "capture_gen": state["capture_gen"],
             "dhash": dhash,
             "diff_pct": round(diff_pct, 3),
             "dirty_rect": dirty_rect,
@@ -498,8 +784,149 @@ def _create_app(args: argparse.Namespace) -> Any:
         res = await asyncio.to_thread(_wait_stable, timeout_ms, threshold, crop)
         return web.json_response({"ok": True, "result": res})
 
+    def _release_all_hid() -> None:
+        try:
+            _kvmd_post("/hid/reset")
+        except OSError:
+            pass
+
+    def _audit(action: str, ok: bool, detail: str = "") -> None:
+        entry: dict[str, Any] = {
+            "ts_epoch_ms": int(time.time() * 1000),
+            "action": action,
+            "ok": ok,
+            "lease_epoch": state["lease_epoch"],
+        }
+        if detail:
+            entry["detail"] = detail
+        ring.push(entry)
+        audit_file = getattr(args, "audit_file", "")
+        if not audit_file:
+            return
+        try:
+            append_chained_audit(Path(audit_file), entry)
+        except OSError:
+            pass
+
+    async def handle_bundle_latest(_request: Any) -> Any:
+        return web.json_response({"ok": True, "result": ring.snapshot()})
+
+    async def handle_edid(request: Any) -> Any:
+        if request.method == "GET":
+            code, data = await asyncio.to_thread(
+                unix_http_request, args.kvmd_sock, "GET", "/streamer", None, _kvmd_headers(), 5.0
+            )
+            return web.Response(status=code, body=data, content_type="application/json")
+        body = await request.json()
+        try:
+            preset = validate_edid_preset(str(body.get("preset", "")))
+        except ValueError as exc:
+            return web.json_response({"ok": False, "error": str(exc)}, status=400)
+        _audit("edid_set", False, f"unsupported_backend:{preset}")
+        return web.json_response(
+            {
+                "ok": False,
+                "error": "edid_preset_not_supported_on_backend",
+                "result": {"preset": preset, "applied": False},
+            },
+            status=501,
+        )
+
+    async def handle_serial(_request: Any) -> Any:
+        serial_dev = getattr(args, "serial_dev", "")
+        if not serial_dev:
+            return web.json_response({"ok": True, "result": {"available": False, "tail": ""}})
+        p = Path(serial_dev)
+        if not p.exists():
+            return web.json_response({"ok": False, "error": "serial_dev_missing"}, status=503)
+
+        def _read_tail() -> str:
+            with p.open("rb") as fh:
+                try:
+                    fh.seek(0, os.SEEK_END)
+                    end = fh.tell()
+                    fh.seek(max(0, end - 4096), os.SEEK_SET)
+                    return fh.read(4096).decode("utf-8", errors="replace")
+                except OSError:
+                    # Non-seekable char device/FIFO: bounded single read.
+                    return fh.read(4096).decode("utf-8", errors="replace")
+
+        try:
+            tail = await asyncio.to_thread(_read_tail)
+        except OSError as exc:
+            return web.json_response({"ok": False, "error": str(exc)}, status=503)
+        return web.json_response({"ok": True, "result": {"available": True, "tail": tail}})
+
+    async def handle_signal(_request: Any) -> Any:
+        try:
+            code, data = await asyncio.to_thread(
+                unix_http_request, args.kvmd_sock, "GET", "/streamer", None, _kvmd_headers(), 5.0
+            )
+            parsed = json.loads(data.decode("utf-8", "replace")) if code == 200 else {}
+        except Exception:
+            parsed = {}
+        hdmi = ((parsed.get("result") or {}).get("streamer") or {}).get("hdmi") or {}
+        source = ((parsed.get("result") or {}).get("streamer") or {}).get("source") or {}
+        res_obj = source.get("resolution") or {}
+        resolution = (
+            f"{res_obj['width']}x{res_obj['height']}"
+            if "width" in res_obj and "height" in res_obj
+            else hdmi.get("real_resolution")
+        )
+        sig_state = classify_signal_state(
+            hdmi.get("signal"),
+            resolution,
+            hdmi.get("cable"),
+            hdmi.get("unsupported") or hdmi.get("unsupported_mode"),
+        )
+        return web.json_response(
+            {
+                "ok": True,
+                "result": {
+                    "signal_state": sig_state,
+                    "hdmi_signal": hdmi.get("signal"),
+                    "resolution": resolution,
+                    "capture_gen": state["capture_gen"],
+                },
+            }
+        )
+
+    async def handle_kill(_request: Any) -> Any:
+        state["lease_epoch"] = int(state["lease_epoch"]) + 1
+        await asyncio.to_thread(_release_all_hid)
+        mode_res: dict[str, Any] = {}
+        mode_reverted = True
+        try:
+            mode_res = await asyncio.to_thread(_run_mode_ctl, "preempt")
+        except Exception as exc:
+            mode_reverted = False
+            mode_res = {"mode": "unknown", "error": str(exc)}
+        _audit("kill", mode_reverted, "" if mode_reverted else "preempt_failed")
+        return web.json_response(
+            {
+                "ok": mode_reverted,
+                "result": {
+                    "killed": True,
+                    "mode_reverted": mode_reverted,
+                    "lease_epoch": state["lease_epoch"],
+                    "mode": mode_res.get("mode", "unknown"),
+                },
+            },
+            status=200 if mode_reverted else 500,
+        )
+
     async def handle_click(request: Any) -> Any:
         body = await request.json()
+        try:
+            check_coordinate_gen(body.get("capture_gen"), int(state["capture_gen"]))
+        except ValueError as exc:
+            return web.json_response({"ok": False, "error": str(exc)}, status=400)
+        except RuntimeError as exc:
+            _audit("click", False, "coordinate_drift")
+            return web.json_response(
+                {"ok": False, "error": str(exc), "capture_gen": state["capture_gen"]},
+                status=409,
+            )
         w, h = state["last_size"]
         hx, hy = scale_coords(float(body["x"]), float(body["y"]), w, h)
         try:
@@ -551,14 +978,25 @@ def _create_app(args: argparse.Namespace) -> Any:
 
     async def handle_key_chord(request: Any) -> Any:
         body = await request.json()
-        keys = [str(k) for k in body.get("keys", [])]
-        if not keys:
-            return web.json_response({"ok": False, "error": "keys required"}, status=400)
+        try:
+            keys = validate_magic_hotkey(list(body.get("keys", [])), bool(body.get("force", False)))
+        except ValueError as exc:
+            return web.json_response({"ok": False, "error": str(exc)}, status=400)
+        except PermissionError as exc:
+            _audit("key_chord", False, "sysrq_denied")
+            return web.json_response({"ok": False, "error": str(exc)}, status=403)
         joined = ",".join(keys)
-        code, _ = await asyncio.to_thread(
-            _kvmd_post, f"/hid/events/send_shortcut?keys={encode_kvmd_query(joined)}"
-        )
+        try:
+            code, _ = await asyncio.to_thread(
+                _kvmd_post, f"/hid/events/send_shortcut?keys={encode_kvmd_query(joined)}"
+            )
+        except Exception:
+            await asyncio.to_thread(_release_all_hid)
+            _audit("key_chord", False, "hid_error_released")
+            raise
         if code != 200:
+            await asyncio.to_thread(_release_all_hid)
+            _audit("key_chord", False, f"http_{code}_released")
             return web.json_response(
                 {"ok": False, "error": f"shortcut failed HTTP {code}"}, status=502
             )
@@ -567,6 +1005,7 @@ def _create_app(args: argparse.Namespace) -> Any:
             res["settle"] = await asyncio.to_thread(
                 _wait_stable, int(body.get("timeout_ms", 3000)), 1.0, None
             )
+        _audit("key_chord", True)
         return web.json_response({"ok": True, "result": res})
 
     async def handle_atx(request: Any) -> Any:
@@ -600,11 +1039,13 @@ def _create_app(args: argparse.Namespace) -> Any:
         try:
             check_atx_force(action, force)
         except PermissionError as exc:
+            _audit(f"atx_{action}", False, "force_required")
             return web.json_response({"ok": False, "error": str(exc)}, status=403)
         if action == "power-short" and not glatx_devs and wol_available:
             proc = await asyncio.to_thread(
                 subprocess.run, [wol_cmd], capture_output=True, text=True, timeout=10
             )
+            _audit("atx_power-short", proc.returncode == 0, "wol")
             return web.json_response(
                 {
                     "ok": proc.returncode == 0,
@@ -612,12 +1053,14 @@ def _create_app(args: argparse.Namespace) -> Any:
                 }
             )
         if not glatx_devs:
+            _audit(f"atx_{action}", False, "no_glatx")
             return web.json_response(
                 {"ok": False, "error": "no glatx serial dongle attached"}, status=503
             )
         code, data = await asyncio.to_thread(
             _kvmd_post, f"/atx/click?button={encode_kvmd_query(action)}"
         )
+        _audit(f"atx_{action}", code == 200)
         return web.json_response({"ok": code == 200, "result": data.decode("utf-8", "replace")})
 
     async def handle_msd(request: Any) -> Any:
@@ -629,17 +1072,31 @@ def _create_app(args: argparse.Namespace) -> Any:
         body = await request.json()
         action = str(body.get("action", "unmount"))
         if action == "mount":
-            image = str(body.get("image", ""))
+            try:
+                allowlist = Path(getattr(args, "msd_allowlist", "/var/lib/kvmd/msd"))
+                safe_img = validate_msd_mount(
+                    str(body.get("image", "")), bool(body.get("force", False)), allowlist
+                )
+            except PermissionError as exc:
+                _audit("msd_mount", False, "force_required")
+                return web.json_response({"ok": False, "error": str(exc)}, status=403)
+            except ValueError as exc:
+                _audit("msd_mount", False, "allowlist_denied")
+                return web.json_response({"ok": False, "error": str(exc)}, status=400)
             await asyncio.to_thread(
-                _kvmd_post, f"/msd/set_params?image={encode_kvmd_query(image)}&cdrom=true"
+                _kvmd_post, f"/msd/set_params?image={encode_kvmd_query(str(safe_img))}&cdrom=true"
             )
             code, data = await asyncio.to_thread(_kvmd_post, "/msd/set_connected?connected=true")
+            _audit("msd_mount", code == 200)
         else:
             code, data = await asyncio.to_thread(_kvmd_post, "/msd/set_connected?connected=false")
+            _audit("msd_unmount", code == 200)
         return web.Response(status=code, body=data, content_type="application/json")
 
     app = web.Application(middlewares=[auth_mw])
     app.router.add_get("/health", handle_health)
+    app.router.add_get("/signal", handle_signal)
+    app.router.add_post("/kill", handle_kill)
     app.router.add_get("/mode", handle_mode_get)
     app.router.add_post("/mode", handle_mode_post)
     app.router.add_post("/heartbeat", handle_heartbeat)
@@ -652,6 +1109,10 @@ def _create_app(args: argparse.Namespace) -> Any:
     app.router.add_post("/atx", handle_atx)
     app.router.add_get("/msd", handle_msd)
     app.router.add_post("/msd", handle_msd)
+    app.router.add_get("/bundle/latest", handle_bundle_latest)
+    app.router.add_get("/edid", handle_edid)
+    app.router.add_post("/edid", handle_edid)
+    app.router.add_get("/serial", handle_serial)
     return app
 
 
@@ -671,16 +1132,24 @@ async def _serve(args: argparse.Namespace) -> None:
     sock_path.chmod(stat.S_IRUSR | stat.S_IWUSR)
 
     if args.bind:
-        host, port_str = args.bind.rsplit(":", 1)
-        tcp_site = web.TCPSite(runner, host, int(port_str))
+        host, port = validate_bind_address(args.bind)
+        tcp_site = web.TCPSite(runner, host, port)
         await tcp_site.start()
 
     stop_event = asyncio.Event()
     loop = asyncio.get_running_loop()
     for sig in (signal.SIGINT, signal.SIGTERM):
         loop.add_signal_handler(sig, stop_event.set)
-    await stop_event.wait()
-    await runner.cleanup()
+    try:
+        await stop_event.wait()
+    finally:
+        try:
+            await asyncio.to_thread(
+                unix_http_request, args.kvmd_sock, "POST", "/hid/reset", None, None, 2.0
+            )
+        except OSError:
+            pass
+        await runner.cleanup()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -693,9 +1162,14 @@ def main(argv: list[str] | None = None) -> int:
         "--state-dir", default=os.environ.get("AGENT_KVM_STATE_DIR", "/run/agent-kvm")
     )
     parser.add_argument("--token-file", default="/userdata/nas-kvm-custom/agent-plane/api.token")
+    parser.add_argument("--audit-file", default="")
+    parser.add_argument("--msd-allowlist", default="/var/lib/kvmd/msd")
+    parser.add_argument("--serial-dev", default="")
     parser.add_argument("--wol-cmd", default="")
     parser.add_argument(
-        "--bind", default="", help="Optional private IP:PORT (e.g. Tailscale IP:8765)"
+        "--bind",
+        default="",
+        help="Optional overlay/private IP:PORT (Tailscale, Headscale, NetBird, ZeroTier, LAN)",
     )
     args = parser.parse_args(argv)
     asyncio.run(_serve(args))

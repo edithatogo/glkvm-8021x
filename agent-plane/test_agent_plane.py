@@ -107,6 +107,151 @@ class TestAgentPlaneHelpers(unittest.TestCase):
             mod.write_bytes_nofollow(real_out, b"ok")
             self.assertEqual(real_out.read_bytes(), b"ok")
 
+    def test_signal_state_tiers_msd_audit_and_drift_helpers(self) -> None:
+        self.assertEqual(mod.classify_signal_state(False, None, False, None), "no-cable")
+        self.assertEqual(mod.classify_signal_state(False, None, True, True), "unsupported-mode")
+        self.assertEqual(mod.classify_signal_state(False, None, True, None), "no-signal")
+        self.assertEqual(mod.classify_signal_state(True, "1920x1080", None, None), "active-signal")
+        self.assertEqual(mod.classify_signal_state(None, None, None, None), "unknown")
+
+        mod.check_capability_tier("power", "destroy")
+        mod.check_capability_tier("input", "operate")
+        mod.check_capability_tier("read", "observe")
+        with self.assertRaises(PermissionError):
+            mod.check_capability_tier("operate", "destroy")
+        with self.assertRaises(ValueError):
+            mod.check_capability_tier("bogus", "observe")
+
+        with tempfile.TemporaryDirectory(dir="/tmp") as td:
+            allow = pathlib.Path(td) / "msd"
+            allow.mkdir()
+            iso = allow / "installer.iso"
+            iso.write_bytes(b"iso")
+            with self.assertRaises(PermissionError):
+                mod.validate_msd_mount(str(iso), False, allow)
+            with self.assertRaises(ValueError):
+                mod.validate_msd_mount("/etc/passwd", True, allow)
+            self.assertEqual(mod.validate_msd_mount("installer.iso", True, allow), iso.resolve())
+
+            audit = pathlib.Path(td) / "audit.jsonl"
+            mod.append_chained_audit(audit, {"action": "status", "ok": True})
+            mod.append_chained_audit(audit, {"action": "click", "ok": True})
+            self.assertTrue(mod.verify_chained_audit(audit))
+            audit.write_text(audit.read_text("utf-8").replace("click", "reset"), encoding="utf-8")
+            self.assertFalse(mod.verify_chained_audit(audit))
+
+        with self.assertRaises(PermissionError):
+            mod.validate_magic_hotkey(["AltLeft", "SysRq", "b"], False)
+        self.assertEqual(
+            mod.validate_magic_hotkey(["AltLeft", "SysRq", "b"], True),
+            ["AltLeft", "SysRq", "b"],
+        )
+        with self.assertRaises(RuntimeError):
+            mod.check_coordinate_gen(1, 2)
+        mod.check_coordinate_gen(2, 2)
+        mod.check_coordinate_gen(None, 2)
+
+    def test_kvm_mode_ctl_preempt_bumps_epoch_and_restores_human(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            state_dir = pathlib.Path(td) / "state"
+            nginx_dir = pathlib.Path(td) / "nginx"
+            nginx_pid = pathlib.Path(td) / "nginx.pid"
+            env = {
+                **os.environ,
+                "AGENT_KVM_STATE_DIR": str(state_dir),
+                "AGENT_KVM_NGINX_EXTRA_DIR": str(nginx_dir),
+                "AGENT_KVM_NGINX_PID": str(nginx_pid),
+                "AGENT_KVM_SKIP_SYS": "1",
+            }
+            subprocess.run(["/bin/sh", str(CTL_PATH), "agent"], env=env, check=True)
+            out = subprocess.run(
+                ["/bin/sh", str(CTL_PATH), "preempt", "--json"],
+                env=env,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            status = json.loads(out.stdout.strip())
+            self.assertEqual(status["mode"], "human")
+            self.assertEqual((state_dir / "preempt_epoch").read_text("utf-8").strip(), "1")
+
+    def test_phash_gate_receipt_ring_buffer_edid_and_fastpath(self) -> None:
+        # Static frame suppressed before max_stale_ms, forced after.
+        suppressed = mod.should_invoke_vlm(0.2, 1000.0, dhash="abcd")
+        self.assertFalse(suppressed["invoke_vlm"])
+        self.assertEqual(suppressed["reason"], "static_suppressed")
+        stale = mod.should_invoke_vlm(0.2, 20000.0, max_stale_ms=15000.0, dhash="abcd")
+        self.assertTrue(stale["invoke_vlm"])
+        self.assertEqual(stale["reason"], "stale_timeout")
+        delta = mod.should_invoke_vlm(2.5, 100.0, diff_threshold=1.0, dhash="1234")
+        self.assertTrue(delta["invoke_vlm"])
+        self.assertEqual(delta["reason"], "visual_delta")
+
+        # Fast-path identical buffer short-circuit.
+        buf = [42] * 100
+        self.assertEqual(mod.compute_diff_and_rect_from_luma(buf, list(buf), 10, 10), (0.0, None))
+
+        # Action receipt schema.
+        rcpt = mod.build_action_receipt(
+            ok=True,
+            pre_hash="aaa",
+            post_hash="bbb",
+            diff_pct=3.4567,
+            signal_state="active-signal",
+            capture_gen=2,
+            retries=1,
+        )
+        self.assertEqual(rcpt["diff_pct"], 3.457)
+        self.assertEqual(rcpt["capture_gen"], 2)
+        self.assertEqual(rcpt["retries"], 1)
+
+        # Ring buffer redaction and eviction cap.
+        ring = mod.FailureRingBuffer(max_bytes=160)
+        ring.push({"action": "type", "text": "secret-pass", "password": "pw"})
+        ring.push({"action": "click", "x": 10})
+        ring.push({"action": "click", "x": 20})
+        snap = ring.snapshot()
+        self.assertLessEqual(snap["byte_size"], 160)
+        self.assertNotIn("secret-pass", json.dumps(snap))
+        self.assertNotIn('"pw"', json.dumps(snap))
+
+        # EDID allowlist & fast-path routing.
+        self.assertEqual(mod.validate_edid_preset("1080p60"), "1080p60")
+        with self.assertRaises(ValueError):
+            mod.validate_edid_preset("../../evil")
+        self.assertEqual(mod.route_fast_path("", "active-signal", "Linux version 6.x"), "serial")
+        self.assertEqual(mod.route_fast_path("GNU GRUB version 2.12", "active-signal"), "ocr")
+        self.assertEqual(mod.route_fast_path("", "no-signal"), "signal_only")
+        self.assertEqual(mod.route_fast_path("Dashboard ready", "active-signal"), "vlm")
+
+    def test_bind_address_is_overlay_agnostic_but_never_public(self) -> None:
+        for ok in (
+            "127.0.0.1:8765",
+            "100.64.1.2:8765",
+            "100.127.255.254:1",
+            "10.1.2.3:80",
+            "192.168.1.5:8765",
+            "172.20.0.9:8765",
+            "[fd7a:115c::1]:8765",
+            "169.254.1.1:9",
+        ):
+            host, port = mod.validate_bind_address(ok)
+            self.assertTrue(host)
+            self.assertGreater(port, 0)
+        for bad in (
+            "0.0.0.0:8765",
+            "8.8.8.8:8765",
+            "[::]:8765",
+            "example.com:80",
+            "100.128.0.1:80",
+            "10.0.0.1",
+            "10.0.0.1:0",
+            "10.0.0.1:70000",
+            ":80",
+        ):
+            with self.assertRaises(ValueError, msg=bad):
+                mod.validate_bind_address(bad)
+
     def test_kvm_mode_ctl_watchdog_auto_reverts(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             state_dir = pathlib.Path(td) / "state"

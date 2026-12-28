@@ -176,6 +176,8 @@ fn policy_and_audit_redaction() {
             duration_ms: 10,
             detail: None,
             screenshot: None,
+            prev_hash: None,
+            entry_hash: None,
         },
     )
     .unwrap();
@@ -308,6 +310,8 @@ fn policy_paste_limit_rate_limit_and_exit_codes() {
                 duration_ms: 1,
                 detail: None,
                 screenshot: None,
+                prev_hash: None,
+                entry_hash: None,
             },
         )
         .unwrap();
@@ -575,6 +579,8 @@ fn ocr_prompt_injection_and_audit_jsonl_safety() {
         duration_ms: 5,
         detail: Some("{\"injected\":true}\nline2\x1b[2J"),
         screenshot: None,
+        prev_hash: None,
+        entry_hash: None,
     };
     append_audit(&log_path, &entry).unwrap();
     let content = std::fs::read_to_string(&log_path).unwrap();

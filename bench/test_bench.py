@@ -615,6 +615,140 @@ class TestBeyondFrontier(unittest.TestCase):
         with self.assertRaises(ValueError):
             otel.emit_event("invalid", "ipkvm", {})
 
+    def test_layered_profile_separates_l1_to_l5_and_never_leaks_mock(self) -> None:
+        from bench import layers
+
+        mock_prof = layers.run_layered_profile(
+            codec="av1", resolution="3840x2160", overlay="netbird", mock=True
+        )
+        self.assertEqual(mock_prof["source"], "mock")
+        self.assertFalse(mock_prof["composite_weighting"])
+        self.assertEqual(len(mock_prof["pareto_axes"]), 8)
+        layer_ids = [entry["layer"] for entry in mock_prof["layers"]]
+        self.assertEqual(
+            layer_ids,
+            [
+                "L1_hardware_capture",
+                "L2_transport_overlay",
+                "L3_perception_grounding",
+                "L4_agent_protocol_efficiency",
+                "L5_security_resilience_standards",
+            ],
+        )
+        self.assertTrue(all(entry["status"] == "measured" for entry in mock_prof["layers"]))
+        self.assertEqual(mock_prof["layers"][1]["metrics"]["overlay_backend"], "netbird")
+        self.assertEqual(mock_prof["layers"][2]["metrics"]["ocr_cer"], 0.0)
+
+        live_prof = layers.run_layered_profile(
+            codec="mjpeg", resolution="unknown", overlay="headscale", mock=False
+        )
+        self.assertEqual(live_prof["source"], "hardware")
+        self.assertEqual(live_prof["layers"][0]["status"], "partial")
+        self.assertIsNone(live_prof["layers"][0]["metrics"]["npu_tops"])
+        self.assertIsNone(live_prof["layers"][2]["metrics"]["ocr_cer"])
+        self.assertEqual(live_prof["layers"][2]["status"], "unmeasured")
+        self.assertEqual(live_prof["layers"][4]["status"], "unmeasured")
+
+        with self.assertRaises(ValueError):
+            layers.run_layered_profile(overlay="unsupported", mock=True)
+
+        md = report.render_markdown({"device_profile": "test-kvm", "layered": mock_prof})
+        self.assertIn("Layered SOTA Agentic-KVM Profile (L1–L5", md)
+        self.assertIn("L1_hardware_capture", md)
+        self.assertIn("L5_security_resilience_standards", md)
+
+    def test_cli_layered_tier_writes_reports(self) -> None:
+        from bench import run_bench
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = pathlib.Path(tmp) / "layered"
+            rc = run_bench.main(
+                [
+                    "--tier",
+                    "layered",
+                    "--device",
+                    "mock",
+                    "--overlay",
+                    "zerotier",
+                    "--mock",
+                    "--out",
+                    str(out_dir),
+                ]
+            )
+            self.assertEqual(rc, 0)
+            payload = json.loads((out_dir / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(
+                payload["layered"]["layers"][1]["metrics"]["overlay_backend"], "zerotier"
+            )
+            self.assertIn("L3_perception_grounding", (out_dir / "report.md").read_text("utf-8"))
+            self.assertIn(
+                "layered,L1_hardware_capture", (out_dir / "summary.csv").read_text("utf-8")
+            )
+
+    def test_sota_eval_suite_and_offline_replay(self) -> None:
+        from bench import sota_eval
+
+        suite = sota_eval.run_sota_suite(mock=True)
+        self.assertEqual(suite["policy_preemption"]["unauthorized_block_rate"], 1.0)
+        self.assertTrue(suite["policy_preemption"]["audit_chain_valid"])
+        self.assertEqual(suite["policy_preemption"]["stuck_keys_after_abort"], 0)
+        self.assertEqual(suite["false_recovery"]["false_positive_atx_reboot_rate"], 0.0)
+        self.assertEqual(suite["false_recovery"]["true_panic_detection_recall"], 1.0)
+        self.assertEqual(suite["coordinate_drift"]["stale_click_reject_rate"], 1.0)
+        self.assertGreater(suite["local_model_efficiency"]["vlm_invocations_saved_pct"], 0.0)
+
+        live = sota_eval.run_sota_suite(mock=False)
+        self.assertEqual(live["policy_preemption"]["status"], "unmeasured")
+        self.assertIsNone(live["policy_preemption"]["unauthorized_block_rate"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = pathlib.Path(tmp) / "bundle.json"
+            bundle.write_text(
+                json.dumps(
+                    {
+                        "events": [
+                            {
+                                "action": "click",
+                                "ok": False,
+                                "expected_decision": "deny",
+                                "signal_state": "no-signal",
+                                "expected_signal_state": "no-signal",
+                            },
+                            {
+                                "action": "status",
+                                "ok": True,
+                                "expected_decision": "allow",
+                                "signal_state": "active-signal",
+                                "expected_signal_state": "active-signal",
+                            },
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            out_dir = pathlib.Path(tmp) / "out"
+            from bench import run_bench
+
+            rc = run_bench.main(
+                [
+                    "--tier",
+                    "sota",
+                    "--device",
+                    "mock",
+                    "--mock",
+                    "--replay",
+                    str(bundle),
+                    "--out",
+                    str(out_dir),
+                ]
+            )
+            self.assertEqual(rc, 0)
+            payload = json.loads((out_dir / "report.json").read_text("utf-8"))
+            self.assertEqual(payload["sota_eval"]["replay"]["replay_decision_match_rate"], 1.0)
+            self.assertEqual(payload["sota_eval"]["replay"]["replay_signal_match_rate"], 1.0)
+            self.assertTrue(payload["sota_eval"]["replay"]["within_2mib_cap"])
+            self.assertIn("SOTA Safety, Drift", (out_dir / "report.md").read_text("utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

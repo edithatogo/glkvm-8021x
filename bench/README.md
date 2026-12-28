@@ -8,10 +8,12 @@ Standalone stdlib-only Python benchmark comparing non-agentic IP-KVM operation a
 # Deterministic mock run (CI-safe, no hardware required)
 python3 bench/run_bench.py --tier all --device mock --mock --out /tmp/bench-mock-out
 
-# Fault matrix, soak, and chaos profiles (mock mode)
+# Fault matrix, soak, chaos, and layered L1–L5 SOTA profiles (mock mode)
 python3 bench/run_bench.py --tier fault-matrix --device mock --mock --out /tmp/bench-fm
 python3 bench/run_bench.py --tier soak --device mock --mock --out /tmp/bench-soak
 python3 bench/run_bench.py --tier chaos --device mock --mock --out /tmp/bench-chaos
+python3 bench/run_bench.py --tier layered --device mock --overlay netbird --mock --out /tmp/bench-layered
+python3 bench/run_bench.py --tier sota --device mock --mock --out /tmp/bench-sota
 
 # Optional telemetry (default: off, zero overhead when disabled)
 python3 bench/run_bench.py --tier all --device mock --mock --telemetry syslog

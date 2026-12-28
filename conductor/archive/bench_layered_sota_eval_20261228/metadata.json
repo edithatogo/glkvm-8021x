@@ -1,0 +1,8 @@
+{
+  "track_id": "bench_layered_sota_eval_20261228",
+  "type": "feature",
+  "status": "completed",
+  "created_at": "2026-12-28T22:16:00+10:00",
+  "updated_at": "2026-12-28T22:16:00+10:00",
+  "description": "Separated L1-L5 SOTA benchmark layers (bench/layers.py), policy/preemption latency, false-recovery resilience, coordinate drift accuracy, local-model fast-path efficiency, and offline failure-bundle replay (PR 5)."
+}

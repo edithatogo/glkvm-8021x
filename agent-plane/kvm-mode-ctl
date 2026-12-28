@@ -164,11 +164,18 @@ watchdog)
 		fi
 	fi
 	;;
+preempt)
+	_epoch_file="$STATE_DIR/preempt_epoch"
+	_prev=$(cat "$_epoch_file" 2>/dev/null || echo 0)
+	echo $((_prev + 1)) >"$_epoch_file"
+	set_human
+	print_status "${1:-}"
+	;;
 status)
 	print_status "${1:-}"
 	;;
 *)
-	echo "Usage: kvm-mode-ctl {human|hybrid|agent [--ttl SECS]|status|heartbeat|watchdog} [--json]" >&2
+	echo "Usage: kvm-mode-ctl {human|hybrid|agent [--ttl SECS]|preempt|status|heartbeat|watchdog} [--json]" >&2
 	exit 1
 	;;
 esac

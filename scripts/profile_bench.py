@@ -25,7 +25,7 @@ def _top_stats(profiler: cProfile.Profile, limit: int = 8) -> list[dict[str, Any
     stats.sort_stats("cumtime")
     rows: list[dict[str, Any]] = []
     # pstats.Stats exposes internal stats dict keyed by (filename, line, funcname).
-    raw_stats: dict[Any, Any] = stats.stats  # type: ignore[attr-defined]
+    raw_stats: dict[Any, Any] = getattr(stats, "stats")  # noqa: B009
     ranked = sorted(raw_stats.items(), key=lambda kv: kv[1][3], reverse=True)
     for (fname, line, func), (cc, nc, tt, ct, _callers) in ranked[:limit]:
         rows.append(

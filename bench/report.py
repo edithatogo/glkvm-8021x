@@ -249,6 +249,52 @@ def render_markdown(data: dict[str, Any]) -> str:
                 f"{ev.get('rollback_verified')} | {_fmt_num(ev.get('mttr_ms'))} |"
             )
         lines.append("")
+
+    layered = data.get("layered")
+    if layered:
+        lines.extend(
+            [
+                "## Layered SOTA Agentic-KVM Profile (L1–L5, No Composite Weighting)",
+                "",
+                f"- **Source:** `{layered.get('source')}`",
+                f"- **Pareto axes:** `{', '.join(layered.get('pareto_axes', []))}`",
+                "",
+            ]
+        )
+        for layer in layered.get("layers", []):
+            lines.extend(
+                [
+                    f"### {layer.get('layer')} — {layer.get('label')} (`{layer.get('status')}`)",
+                    "",
+                    "| Metric | Value | SOTA Target |",
+                    "| --- | --- | --- |",
+                ]
+            )
+            targets = layer.get("sota_targets") or {}
+            for key, val in (layer.get("metrics") or {}).items():
+                lines.append(f"| `{key}` | `{_fmt_num(val)}` | `{_fmt_num(targets.get(key))}` |")
+            lines.append("")
+
+    sota = data.get("sota_eval")
+    if sota:
+        lines.extend(["## SOTA Safety, Drift, Fast-Path & Replay Evaluations", ""])
+        for section in (
+            "policy_preemption",
+            "false_recovery",
+            "coordinate_drift",
+            "local_model_efficiency",
+            "replay",
+        ):
+            block = sota.get(section)
+            if not block:
+                continue
+            lines.extend([f"### `{section}` (`{block.get('status')}`)", ""])
+            lines.extend(["| Metric | Value |", "| --- | --- |"])
+            for k, v in block.items():
+                if k in ("source", "status"):
+                    continue
+                lines.append(f"| `{k}` | `{_fmt_num(v)}` |")
+            lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -289,6 +335,20 @@ def write_reports(data: dict[str, Any], out_dir: Path) -> None:
                     "",
                     eff.get("kb_per_action", ""),
                     eff.get("tokens_per_action", ""),
+                ]
+            )
+        layered = data.get("layered") or {}
+        for layer in layered.get("layers", []):
+            writer.writerow(
+                [
+                    "layered",
+                    layer.get("layer", ""),
+                    layered.get("source", ""),
+                    layer.get("status", ""),
+                    "",
+                    "",
+                    "",
+                    "",
                 ]
             )
 

@@ -717,6 +717,8 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Vec<Valu
             duration_ms: start.elapsed().as_millis(),
             detail,
             screenshot: shot_opt,
+            prev_hash: None,
+            entry_hash: None,
         },
     );
     res.map(|(blocks, _)| blocks)

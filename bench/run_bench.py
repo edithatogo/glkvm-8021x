@@ -12,7 +12,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from bench import fault_chaos, metrics, otel, report, scenes, tier_a, tier_b
+from bench import fault_chaos, layers, metrics, otel, report, scenes, sota_eval, tier_a, tier_b
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -21,7 +21,20 @@ def main(argv: list[str] | None = None) -> int:
         description="Compare non-agentic vs agentic IP-KVM setups (Tier A/B + beyond-frontier).",
     )
     parser.add_argument(
-        "--tier", choices=["a", "b", "all", "fault-matrix", "soak", "chaos"], default="a"
+        "--tier",
+        choices=["a", "b", "all", "fault-matrix", "soak", "chaos", "layered", "sota"],
+        default="a",
+    )
+    parser.add_argument(
+        "--replay",
+        default="",
+        help="Optional failure-bundle JSON path for offline replay determinism evaluation",
+    )
+    parser.add_argument(
+        "--overlay",
+        choices=list(layers.OVERLAY_BACKENDS),
+        default="lan",
+        help="Overlay backend label recorded in L2_transport_overlay",
     )
     parser.add_argument("--device", required=True, help="Target ipkvm device id (e.g. nas)")
     parser.add_argument("--ssh-alias", default="", help="SSH alias for KVM telemetry/agent-kvm")
@@ -106,6 +119,8 @@ def main(argv: list[str] | None = None) -> int:
         "fault_matrix": None,
         "soak": None,
         "chaos": None,
+        "layered": None,
+        "sota_eval": None,
     }
 
     if args.tier in ("a", "all"):
@@ -132,6 +147,18 @@ def main(argv: list[str] | None = None) -> int:
     if args.tier == "chaos":
         data["chaos"] = fault_chaos.run_chaos_mttr(
             device=args.device, mock=args.mock, allow_chaos=args.allow_chaos
+        )
+    if args.tier in ("layered", "all"):
+        data["layered"] = layers.run_layered_profile(
+            codec=args.codec,
+            resolution=resolution,
+            overlay=args.overlay,
+            mock=args.mock,
+        )
+    if args.tier in ("sota", "all") or args.replay:
+        data["sota_eval"] = sota_eval.run_sota_suite(
+            mock=args.mock,
+            replay_path=Path(args.replay) if args.replay else None,
         )
 
     event = otel.emit_event(args.telemetry, "ipkvm-bench", {"tier": args.tier, "mock": args.mock})
