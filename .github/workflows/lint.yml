@@ -89,6 +89,8 @@ jobs:
         with:
           fail-on-severity: low
           fail-on-scopes: runtime, development, unknown
+          # pillow 13.0.0 (latest, no patch yet): ImageMath unused in agent-plane/
+          allow-ghsas: GHSA-rr9w-vmjp-9cg9
           comment-summary-in-pr: never
           show-openssf-scorecard: false
           retry-on-snapshot-warnings: true
