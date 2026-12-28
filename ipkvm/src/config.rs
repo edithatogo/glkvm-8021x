@@ -6,9 +6,47 @@ use std::path::{Path, PathBuf};
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Capability {
+    // Legacy v1 tiers (preserved for backward compatibility).
     Read,
     Input,
     Power,
+    // 5-tier policy model (Observe < Operate < Interrupt < Mutate < Destroy).
+    Observe,
+    Operate,
+    Interrupt,
+    Mutate,
+    Destroy,
+}
+
+impl Capability {
+    /// Check whether holding `self` satisfies a required capability tier.
+    pub fn satisfies(self, needed: Capability) -> bool {
+        if self == needed {
+            return true;
+        }
+        matches!(
+            (self, needed),
+            (Capability::Read, Capability::Observe)
+                | (Capability::Observe, Capability::Read)
+                | (
+                    Capability::Input,
+                    Capability::Operate | Capability::Observe | Capability::Read
+                )
+                | (
+                    Capability::Operate,
+                    Capability::Input | Capability::Observe | Capability::Read
+                )
+                | (
+                    Capability::Power,
+                    Capability::Interrupt | Capability::Destroy | Capability::Mutate
+                )
+                | (Capability::Interrupt, Capability::Power)
+                | (
+                    Capability::Destroy,
+                    Capability::Power | Capability::Interrupt
+                )
+        )
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

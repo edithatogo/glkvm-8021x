@@ -178,12 +178,26 @@ impl KvmBackend for KvmdDriver {
                     .map(str::to_string)
             });
 
+        let hdmi_signal = hdmi.get("signal").and_then(Value::as_bool);
+        let cable_present = hdmi.get("cable").and_then(Value::as_bool);
+        let unsupported_mode = hdmi
+            .get("unsupported")
+            .and_then(Value::as_bool)
+            .or_else(|| hdmi.get("unsupported_mode").and_then(Value::as_bool));
+        let signal_state = super::classify_signal_state(
+            hdmi_signal,
+            resolution.as_deref(),
+            cable_present,
+            unsupported_mode,
+        );
+
         Ok(KvmStatus {
             device_id: self.device.id.clone(),
             driver: self.device.driver.as_str().to_string(),
             host,
             online: true,
-            hdmi_signal: hdmi.get("signal").and_then(Value::as_bool),
+            hdmi_signal,
+            signal_state,
             resolution,
             hid_online: hid.get("online").and_then(Value::as_bool),
             hid_connected: hid.get("connected").and_then(Value::as_bool),
@@ -299,6 +313,10 @@ impl KvmBackend for KvmdDriver {
 
     fn msd_unmount(&self) -> Result<Value> {
         self.request_json(Method::POST, "/msd/set_connected?connected=false", None)
+    }
+
+    fn release_all(&self) -> Result<Value> {
+        self.request_json(Method::POST, "/hid/reset", None)
     }
 
     fn raw_api(&self, method: &str, path: &str, json_body: Option<&str>) -> Result<Value> {

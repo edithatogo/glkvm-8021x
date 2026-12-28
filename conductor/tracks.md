@@ -82,3 +82,5 @@
 | `gl-inet/glkvm` | `#185` / `#186` | Issue / PR | OPEN | [resilience_zero_lockout_tpm_20261228](./tracks/resilience_zero_lockout_tpm_20261228/index.md) — atomic stale loopback DNS cleanup |
 | `gl-inet/glkvm` | `#187` / `#188` | Issue / PR | OPEN | [dual_mode_agent_plane_20261227](./tracks/dual_mode_agent_plane_20261227/index.md) — opt-in dual-mode `agent-plane` |
 | `GLiNet-Community-Scripts/Issues` | `#2` | Issue | OPEN | [eduroam_hardening_20261224](./tracks/eduroam_hardening_20261224/index.md) |
+
+---

@@ -12,7 +12,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from bench import fault_chaos, metrics, otel, report, scenes, tier_a, tier_b
+from bench import fault_chaos, layers, metrics, otel, report, scenes, sota_eval, tier_a, tier_b
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -21,14 +21,27 @@ def main(argv: list[str] | None = None) -> int:
         description="Compare non-agentic vs agentic IP-KVM setups (Tier A/B + beyond-frontier).",
     )
     parser.add_argument(
-        "--tier", choices=["a", "b", "all", "fault-matrix", "soak", "chaos"], default="a"
+        "--tier",
+        choices=["a", "b", "all", "fault-matrix", "soak", "chaos", "layered", "sota"],
+        default="a",
+    )
+    parser.add_argument(
+        "--replay",
+        default="",
+        help="Optional failure-bundle JSON path for offline replay determinism evaluation",
+    )
+    parser.add_argument(
+        "--overlay",
+        choices=list(layers.OVERLAY_BACKENDS),
+        default="lan",
+        help="Overlay backend label recorded in L2_transport_overlay",
     )
     parser.add_argument("--device", required=True, help="Target ipkvm device id (e.g. nas)")
     parser.add_argument("--ssh-alias", default="", help="SSH alias for KVM telemetry/agent-kvm")
     parser.add_argument("--device-profile", default="GL-RM1V2 / RV1126BP")
-    parser.add_argument("--firmware-version", default="mock-1.0.0")
+    parser.add_argument("--firmware-version", default="")
     parser.add_argument("--codec", default="mjpeg")
-    parser.add_argument("--resolution", default="1280x720")
+    parser.add_argument("--resolution", default="")
     parser.add_argument("--network-mode", default="ethernet")
     parser.add_argument("--trials", type=int, default=20)
     parser.add_argument("--warmup", type=int, default=3)
@@ -42,6 +55,11 @@ def main(argv: list[str] | None = None) -> int:
         "--allow-chaos",
         action="store_true",
         help="Explicit opt-in for destructive chaos/MTTR fault injection",
+    )
+    parser.add_argument(
+        "--wake-input",
+        action="store_true",
+        help="Explicit opt-in harmless ShiftLeft tap to wake a host screensaver before Tier A",
     )
     parser.add_argument(
         "--telemetry",
@@ -65,12 +83,14 @@ def main(argv: list[str] | None = None) -> int:
     out_dir = Path(args.out) if args.out else repo_root / "bench" / "results" / ts
     ssh_alias = args.ssh_alias or args.device
 
+    fw_version = args.firmware_version or ("mock-1.0.0" if args.mock else "unknown")
+    resolution = args.resolution or ("1280x720" if args.mock else "unknown")
     baseline_metadata = scenes.validate_baseline_metadata(
         {
             "device": args.device_profile,
-            "firmware_version": args.firmware_version,
+            "firmware_version": fw_version,
             "codec": args.codec,
-            "resolution": args.resolution,
+            "resolution": resolution,
             "network_mode": args.network_mode,
         }
     )
@@ -78,6 +98,7 @@ def main(argv: list[str] | None = None) -> int:
     data: dict[str, Any] = {
         "schema_version": 1,
         "timestamp_utc": ts,
+        "source": "mock" if args.mock else "hardware",
         "device_profile": args.device_profile,
         "baseline_metadata": baseline_metadata,
         "mock": bool(args.mock),
@@ -91,13 +112,15 @@ def main(argv: list[str] | None = None) -> int:
             decode_ms=6.0,
             hid_return_ms=4.0,
         )
-        if args.tier in ("a", "all")
+        if args.mock and args.tier in ("a", "all")
         else None,
         "tier_a": None,
         "tier_b": None,
         "fault_matrix": None,
         "soak": None,
         "chaos": None,
+        "layered": None,
+        "sota_eval": None,
     }
 
     if args.tier in ("a", "all"):
@@ -108,6 +131,7 @@ def main(argv: list[str] | None = None) -> int:
             warmup=args.warmup,
             mock=args.mock,
             skip_browser=args.skip_browser,
+            wake_input=args.wake_input,
         )
     if args.tier in ("b", "all"):
         data["tier_b"] = tier_b.run_tier_b(
@@ -123,6 +147,18 @@ def main(argv: list[str] | None = None) -> int:
     if args.tier == "chaos":
         data["chaos"] = fault_chaos.run_chaos_mttr(
             device=args.device, mock=args.mock, allow_chaos=args.allow_chaos
+        )
+    if args.tier in ("layered", "all"):
+        data["layered"] = layers.run_layered_profile(
+            codec=args.codec,
+            resolution=resolution,
+            overlay=args.overlay,
+            mock=args.mock,
+        )
+    if args.tier in ("sota", "all") or args.replay:
+        data["sota_eval"] = sota_eval.run_sota_suite(
+            mock=args.mock,
+            replay_path=Path(args.replay) if args.replay else None,
         )
 
     event = otel.emit_event(args.telemetry, "ipkvm-bench", {"tier": args.tier, "mock": args.mock})

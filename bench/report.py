@@ -77,6 +77,31 @@ def render_markdown(data: dict[str, Any]) -> str:
     tier_a = data.get("tier_a")
     if tier_a:
         lines.extend(["## Tier A — Mode & Capture Micro-Benchmark", ""])
+        delta = tier_a.get("soc_delta_agent_vs_human") or {}
+        agent_caps = [c for c in tier_a.get("captures", []) if c.get("mode") == "agent"]
+        ok_caps = [c for c in agent_caps if c.get("status") == "ok"]
+        if ok_caps:
+            fastest = min(ok_caps, key=lambda c: float(c.get("latency", {}).get("p50_ms", 0.0)))
+            flat = fastest.get("latency", {})
+            src = data.get("source", "mock" if data.get("mock") else "hardware")
+            p50 = _fmt_num(flat.get("p50_ms"))
+            p95 = _fmt_num(flat.get("p95_ms"))
+            bmean = _fmt_num(fastest.get("bytes_mean"))
+            tmean = _fmt_num(fastest.get("tokens_mean"))
+            lines.extend(
+                [
+                    "### Pareto Summary (No Composite Weighting)",
+                    "",
+                    f"- **Source:** `{src}`",
+                    f"- **Fastest `agent` method:** `{fastest.get('method')}` — "
+                    f"p50 `{p50} ms`, p95 `{p95} ms`, `{bmean} B`, `{tmean} tok`",
+                    f"- **Headroom reclaimed (`agent` vs `human`):** "
+                    f"CPU `{_fmt_num(delta.get('cpu_pct_saved'))}%`, "
+                    f"RAM `{_fmt_num(delta.get('mem_mib_reclaimed'))} MiB`",
+                    f"- **Zero-lockout restore:** `restored_human={tier_a.get('restored_human')}`",
+                    "",
+                ]
+            )
         modes = tier_a.get("modes", {})
         if modes:
             lines.extend(
@@ -224,6 +249,52 @@ def render_markdown(data: dict[str, Any]) -> str:
                 f"{ev.get('rollback_verified')} | {_fmt_num(ev.get('mttr_ms'))} |"
             )
         lines.append("")
+
+    layered = data.get("layered")
+    if layered:
+        lines.extend(
+            [
+                "## Layered SOTA Agentic-KVM Profile (L1–L5, No Composite Weighting)",
+                "",
+                f"- **Source:** `{layered.get('source')}`",
+                f"- **Pareto axes:** `{', '.join(layered.get('pareto_axes', []))}`",
+                "",
+            ]
+        )
+        for layer in layered.get("layers", []):
+            lines.extend(
+                [
+                    f"### {layer.get('layer')} — {layer.get('label')} (`{layer.get('status')}`)",
+                    "",
+                    "| Metric | Value | SOTA Target |",
+                    "| --- | --- | --- |",
+                ]
+            )
+            targets = layer.get("sota_targets") or {}
+            for key, val in (layer.get("metrics") or {}).items():
+                lines.append(f"| `{key}` | `{_fmt_num(val)}` | `{_fmt_num(targets.get(key))}` |")
+            lines.append("")
+
+    sota = data.get("sota_eval")
+    if sota:
+        lines.extend(["## SOTA Safety, Drift, Fast-Path & Replay Evaluations", ""])
+        for section in (
+            "policy_preemption",
+            "false_recovery",
+            "coordinate_drift",
+            "local_model_efficiency",
+            "replay",
+        ):
+            block = sota.get(section)
+            if not block:
+                continue
+            lines.extend([f"### `{section}` (`{block.get('status')}`)", ""])
+            lines.extend(["| Metric | Value |", "| --- | --- |"])
+            for k, v in block.items():
+                if k in ("source", "status"):
+                    continue
+                lines.append(f"| `{k}` | `{_fmt_num(v)}` |")
+            lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -264,6 +335,20 @@ def write_reports(data: dict[str, Any], out_dir: Path) -> None:
                     "",
                     eff.get("kb_per_action", ""),
                     eff.get("tokens_per_action", ""),
+                ]
+            )
+        layered = data.get("layered") or {}
+        for layer in layered.get("layers", []):
+            writer.writerow(
+                [
+                    "layered",
+                    layer.get("layer", ""),
+                    layered.get("source", ""),
+                    layer.get("status", ""),
+                    "",
+                    "",
+                    "",
+                    "",
                 ]
             )
 

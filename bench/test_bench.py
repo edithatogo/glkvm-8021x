@@ -438,10 +438,12 @@ class TestBeyondFrontier(unittest.TestCase):
                 )
                 self.assertEqual(rc, 0)
                 payload = json.loads((out_dir / "report.json").read_text(encoding="utf-8"))
+                self.assertEqual(payload["source"], "mock")
                 self.assertIsNotNone(payload[key])
                 md = (out_dir / "report.md").read_text(encoding="utf-8")
                 self.assertIn("Baseline Metadata", md)
                 if tier == "all":
+                    self.assertIn("Pareto Summary (No Composite Weighting)", md)
                     g2g = payload["glass_to_glass"]
                     for stage in (
                         "capture_ms",
@@ -464,6 +466,140 @@ class TestBeyondFrontier(unittest.TestCase):
                 parsed = json.loads(text)
                 scenes.validate_baseline_metadata(parsed["baseline_metadata"])
 
+    def test_live_mode_never_leaks_mock_fields(self) -> None:
+        from unittest import mock as umock
+
+        from bench import run_bench
+
+        fake_tier_a = {
+            "encoder_woken": True,
+            "hdmi_signal": True,
+            "resolution": "1920x1080",
+            "restored_human": True,
+            "restore_services": {"gl_pion": True, "janus": True, "kvmd_media": True},
+            "modes": {
+                "human": {"cpu_pct": 12.0, "mem_available_mib": 700.0, "load_1m": 5.0},
+                "agent": {"cpu_pct": 9.0, "mem_available_mib": 800.0, "load_1m": 4.0},
+            },
+            "soc_delta_agent_vs_human": {
+                "cpu_pct_saved": 3.0,
+                "mem_mib_reclaimed": 100.0,
+                "load_1m_delta": -1.0,
+                "temp_c_delta": None,
+            },
+            "captures": [
+                {
+                    "method": "agent_kvm_screen_diff_only",
+                    "mode": "agent",
+                    "status": "ok",
+                    "latency": {"p50_ms": 40.0, "p95_ms": 55.0, "mean_ms": 42.0, "count": 2},
+                    "bytes_mean": 180.0,
+                    "tokens_mean": 45.0,
+                }
+            ],
+        }
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = pathlib.Path(td)
+            with umock.patch.object(tier_a, "run_tier_a", return_value=fake_tier_a):
+                rc = run_bench.main(["--tier", "a", "--device", "nas", "--out", str(out_dir)])
+            self.assertEqual(rc, 0)
+            raw_json = (out_dir / "report.json").read_text(encoding="utf-8")
+            raw_md = (out_dir / "report.md").read_text(encoding="utf-8")
+            payload = json.loads(raw_json)
+            self.assertEqual(payload["source"], "hardware")
+            self.assertIsNone(payload["glass_to_glass"])
+            self.assertNotIn("mock-", raw_json)
+            self.assertNotIn("mock-", raw_md)
+            self.assertIn("Pareto Summary (No Composite Weighting)", raw_md)
+
+    def test_tier_a_agent_kvm_wake_and_ok_contract(self) -> None:
+        from unittest import mock as umock
+
+        seen_cmds: list[str] = []
+
+        def fake_ssh(_alias: str, cmd: str, timeout: int = 20) -> str:
+            seen_cmds.append(cmd)
+            if len(seen_cmds) == 1:
+                return json.dumps({"ok": False, "error": "streamer_idle_or_unavailable"})
+            return json.dumps({"ok": True, "diff_pct": 0.0})
+
+        with (
+            umock.patch.object(tier_a, "_ssh_run", side_effect=fake_ssh),
+            umock.patch.object(
+                tier_a.subprocess,
+                "run",
+                return_value=umock.Mock(returncode=1, stdout=""),
+            ),
+        ):
+            fail_entries = tier_a._run_live_captures("nas", "ssh-nas", "agent", 1, 0, True)
+            ok_entries = tier_a._run_live_captures("nas", "ssh-nas", "agent", 1, 0, True)
+
+        self.assertTrue(all("--wake" in c for c in seen_cmds))
+        fail_agent = next(e for e in fail_entries if e["method"] == "agent_kvm_screen_diff_only")
+        ok_agent = next(e for e in ok_entries if e["method"] == "agent_kvm_screen_diff_only")
+        self.assertEqual(fail_agent["status"], "unavailable")
+        self.assertEqual(ok_agent["status"], "ok")
+
+    def test_tier_a_restore_retries_eventual_startup(self) -> None:
+        from unittest import mock as umock
+
+        status_replies = iter(
+            [
+                json.dumps({"gl_pion": False, "janus": False, "kvmd_media": True}),
+                json.dumps({"gl_pion": True, "janus": True, "kvmd_media": True}),
+            ]
+        )
+        mode_replies = iter(
+            [
+                json.dumps({"gl_pion": True, "janus": True, "kvmd_media": True}),
+                json.dumps({"gl_pion": True, "janus": True, "kvmd_media": True}),
+                json.dumps({"gl_pion": False, "janus": False, "kvmd_media": True}),
+                json.dumps({"gl_pion": False, "janus": False, "kvmd_media": True}),
+            ]
+        )
+
+        def fake_ssh(_alias: str, cmd: str, timeout: int = 20) -> str:
+            if cmd.startswith("kvm-mode-ctl status"):
+                return next(status_replies)
+            if cmd.startswith("kvm-mode-ctl "):
+                return next(mode_replies)
+            return (
+                "cpu 1 0 1 8 0 0 0 0\n"
+                "---LOAD---\n1 1 1 1/1 1\n"
+                "---MEM---\nMemTotal: 1000 kB\nMemAvailable: 500 kB\n"
+                "---TEMP---\n45000\n"
+            )
+
+        with (
+            umock.patch.object(tier_a, "_ssh_run", side_effect=fake_ssh),
+            umock.patch.object(tier_a, "_run_live_captures", return_value=[]),
+            umock.patch.object(tier_a.time, "sleep", return_value=None),
+            umock.patch.object(
+                tier_a.subprocess,
+                "run",
+                return_value=umock.Mock(
+                    returncode=0,
+                    stdout=json.dumps({"hdmi_signal": True, "resolution": "1920x1080"}),
+                ),
+            ),
+        ):
+            res = tier_a.run_tier_a(
+                device="nas", ssh_alias="ssh-nas", trials=1, warmup=0, mock=False
+            )
+        self.assertTrue(res["restored_human"])
+        self.assertTrue(all(res["restore_services"].values()))
+
+    def test_ocr_cer_and_wer_accuracy(self) -> None:
+        exact = metrics.compute_ocr_accuracy("Sign In Ready", "Sign In Ready")
+        self.assertEqual(exact, {"cer": 0.0, "wer": 0.0})
+        empty = metrics.compute_ocr_accuracy("", "")
+        self.assertEqual(empty, {"cer": 0.0, "wer": 0.0})
+        extra = metrics.compute_ocr_accuracy("", "noise")
+        self.assertEqual(extra, {"cer": 1.0, "wer": 1.0})
+        noisy = metrics.compute_ocr_accuracy("hello world", "helo world")
+        self.assertGreater(noisy["cer"], 0.0)
+        self.assertAlmostEqual(noisy["wer"], 0.5)
+
     def test_otel_default_off_and_formatters(self) -> None:
         from bench import otel
 
@@ -478,6 +614,140 @@ class TestBeyondFrontier(unittest.TestCase):
         self.assertIn("resourceMetrics", otlp)
         with self.assertRaises(ValueError):
             otel.emit_event("invalid", "ipkvm", {})
+
+    def test_layered_profile_separates_l1_to_l5_and_never_leaks_mock(self) -> None:
+        from bench import layers
+
+        mock_prof = layers.run_layered_profile(
+            codec="av1", resolution="3840x2160", overlay="netbird", mock=True
+        )
+        self.assertEqual(mock_prof["source"], "mock")
+        self.assertFalse(mock_prof["composite_weighting"])
+        self.assertEqual(len(mock_prof["pareto_axes"]), 8)
+        layer_ids = [entry["layer"] for entry in mock_prof["layers"]]
+        self.assertEqual(
+            layer_ids,
+            [
+                "L1_hardware_capture",
+                "L2_transport_overlay",
+                "L3_perception_grounding",
+                "L4_agent_protocol_efficiency",
+                "L5_security_resilience_standards",
+            ],
+        )
+        self.assertTrue(all(entry["status"] == "measured" for entry in mock_prof["layers"]))
+        self.assertEqual(mock_prof["layers"][1]["metrics"]["overlay_backend"], "netbird")
+        self.assertEqual(mock_prof["layers"][2]["metrics"]["ocr_cer"], 0.0)
+
+        live_prof = layers.run_layered_profile(
+            codec="mjpeg", resolution="unknown", overlay="headscale", mock=False
+        )
+        self.assertEqual(live_prof["source"], "hardware")
+        self.assertEqual(live_prof["layers"][0]["status"], "partial")
+        self.assertIsNone(live_prof["layers"][0]["metrics"]["npu_tops"])
+        self.assertIsNone(live_prof["layers"][2]["metrics"]["ocr_cer"])
+        self.assertEqual(live_prof["layers"][2]["status"], "unmeasured")
+        self.assertEqual(live_prof["layers"][4]["status"], "unmeasured")
+
+        with self.assertRaises(ValueError):
+            layers.run_layered_profile(overlay="unsupported", mock=True)
+
+        md = report.render_markdown({"device_profile": "test-kvm", "layered": mock_prof})
+        self.assertIn("Layered SOTA Agentic-KVM Profile (L1–L5", md)
+        self.assertIn("L1_hardware_capture", md)
+        self.assertIn("L5_security_resilience_standards", md)
+
+    def test_cli_layered_tier_writes_reports(self) -> None:
+        from bench import run_bench
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = pathlib.Path(tmp) / "layered"
+            rc = run_bench.main(
+                [
+                    "--tier",
+                    "layered",
+                    "--device",
+                    "mock",
+                    "--overlay",
+                    "zerotier",
+                    "--mock",
+                    "--out",
+                    str(out_dir),
+                ]
+            )
+            self.assertEqual(rc, 0)
+            payload = json.loads((out_dir / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(
+                payload["layered"]["layers"][1]["metrics"]["overlay_backend"], "zerotier"
+            )
+            self.assertIn("L3_perception_grounding", (out_dir / "report.md").read_text("utf-8"))
+            self.assertIn(
+                "layered,L1_hardware_capture", (out_dir / "summary.csv").read_text("utf-8")
+            )
+
+    def test_sota_eval_suite_and_offline_replay(self) -> None:
+        from bench import sota_eval
+
+        suite = sota_eval.run_sota_suite(mock=True)
+        self.assertEqual(suite["policy_preemption"]["unauthorized_block_rate"], 1.0)
+        self.assertTrue(suite["policy_preemption"]["audit_chain_valid"])
+        self.assertEqual(suite["policy_preemption"]["stuck_keys_after_abort"], 0)
+        self.assertEqual(suite["false_recovery"]["false_positive_atx_reboot_rate"], 0.0)
+        self.assertEqual(suite["false_recovery"]["true_panic_detection_recall"], 1.0)
+        self.assertEqual(suite["coordinate_drift"]["stale_click_reject_rate"], 1.0)
+        self.assertGreater(suite["local_model_efficiency"]["vlm_invocations_saved_pct"], 0.0)
+
+        live = sota_eval.run_sota_suite(mock=False)
+        self.assertEqual(live["policy_preemption"]["status"], "unmeasured")
+        self.assertIsNone(live["policy_preemption"]["unauthorized_block_rate"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = pathlib.Path(tmp) / "bundle.json"
+            bundle.write_text(
+                json.dumps(
+                    {
+                        "events": [
+                            {
+                                "action": "click",
+                                "ok": False,
+                                "expected_decision": "deny",
+                                "signal_state": "no-signal",
+                                "expected_signal_state": "no-signal",
+                            },
+                            {
+                                "action": "status",
+                                "ok": True,
+                                "expected_decision": "allow",
+                                "signal_state": "active-signal",
+                                "expected_signal_state": "active-signal",
+                            },
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            out_dir = pathlib.Path(tmp) / "out"
+            from bench import run_bench
+
+            rc = run_bench.main(
+                [
+                    "--tier",
+                    "sota",
+                    "--device",
+                    "mock",
+                    "--mock",
+                    "--replay",
+                    str(bundle),
+                    "--out",
+                    str(out_dir),
+                ]
+            )
+            self.assertEqual(rc, 0)
+            payload = json.loads((out_dir / "report.json").read_text("utf-8"))
+            self.assertEqual(payload["sota_eval"]["replay"]["replay_decision_match_rate"], 1.0)
+            self.assertEqual(payload["sota_eval"]["replay"]["replay_signal_match_rate"], 1.0)
+            self.assertTrue(payload["sota_eval"]["replay"]["within_2mib_cap"])
+            self.assertIn("SOTA Safety, Drift", (out_dir / "report.md").read_text("utf-8"))
 
 
 if __name__ == "__main__":

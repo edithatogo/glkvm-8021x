@@ -9,6 +9,40 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use zeroize::Zeroizing;
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum SignalState {
+    NoCable,
+    NoSignal,
+    UnsupportedMode,
+    ActiveSignal,
+    #[default]
+    Unknown,
+}
+
+/// Classify granular video signal state without collapsing cable/mode errors into "dead host".
+pub fn classify_signal_state(
+    hdmi_signal: Option<bool>,
+    resolution: Option<&str>,
+    cable_present: Option<bool>,
+    unsupported_mode: Option<bool>,
+) -> SignalState {
+    if cable_present == Some(false) {
+        return SignalState::NoCable;
+    }
+    if unsupported_mode == Some(true) {
+        return SignalState::UnsupportedMode;
+    }
+    match hdmi_signal {
+        Some(true) => SignalState::ActiveSignal,
+        Some(false) => SignalState::NoSignal,
+        None if resolution.is_some_and(|r| !r.is_empty() && r != "0x0" && r != "unknown") => {
+            SignalState::ActiveSignal
+        }
+        None => SignalState::Unknown,
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct KvmStatus {
     pub device_id: String,
@@ -16,6 +50,8 @@ pub struct KvmStatus {
     pub host: String,
     pub online: bool,
     pub hdmi_signal: Option<bool>,
+    #[serde(default)]
+    pub signal_state: SignalState,
     pub resolution: Option<String>,
     pub hid_online: Option<bool>,
     pub hid_connected: Option<bool>,
@@ -55,6 +91,9 @@ pub trait KvmBackend {
     fn key_tap(&self, key: &str) -> Result<Value>;
     fn shortcut(&self, keys: &[String]) -> Result<Value>;
     fn key_state(&self, key: &str, pressed: bool) -> Result<Value>;
+    fn release_all(&self) -> Result<Value> {
+        Ok(serde_json::json!({ "ok": true, "noop": true }))
+    }
     fn mouse_move_abs(&self, x: i32, y: i32) -> Result<Value>;
     fn mouse_button(&self, button: MouseButton, clicks: u32) -> Result<Value>;
     fn mouse_wheel(&self, dy: i32) -> Result<Value>;
@@ -78,5 +117,38 @@ pub fn build_backend(
             dev.clone(),
             password,
         ))),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn classify_signal_state_distinguishes_all_cases() {
+        assert_eq!(
+            classify_signal_state(Some(false), None, Some(false), None),
+            SignalState::NoCable
+        );
+        assert_eq!(
+            classify_signal_state(Some(false), None, Some(true), Some(true)),
+            SignalState::UnsupportedMode
+        );
+        assert_eq!(
+            classify_signal_state(Some(false), None, Some(true), None),
+            SignalState::NoSignal
+        );
+        assert_eq!(
+            classify_signal_state(Some(true), Some("1920x1080"), None, None),
+            SignalState::ActiveSignal
+        );
+        assert_eq!(
+            classify_signal_state(None, Some("1280x720"), None, None),
+            SignalState::ActiveSignal
+        );
+        assert_eq!(
+            classify_signal_state(None, None, None, None),
+            SignalState::Unknown
+        );
     }
 }

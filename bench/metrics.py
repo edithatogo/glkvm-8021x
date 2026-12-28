@@ -143,3 +143,35 @@ def compute_soc_delta(
         "load_1m_delta": _diff_opt(baseline.get("load_1m"), candidate.get("load_1m")),
         "temp_c_delta": _diff_opt(baseline.get("temp_c"), candidate.get("temp_c")),
     }
+
+
+def _levenshtein(a: list[str] | str, b: list[str] | str) -> int:
+    if len(a) < len(b):
+        a, b = b, a
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, start=1):
+        curr = [i]
+        for j, cb in enumerate(b, start=1):
+            cost = 0 if ca == cb else 1
+            curr.append(min(curr[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost))
+        prev = curr
+    return prev[-1]
+
+
+def compute_ocr_accuracy(reference: str, hypothesis: str) -> dict[str, float]:
+    """Compute Character Error Rate (CER) and Word Error Rate (WER) for OCR evaluation."""
+    ref_c = reference.strip()
+    hyp_c = hypothesis.strip()
+    cer = (
+        0.0
+        if not ref_c and not hyp_c
+        else (1.0 if not ref_c else _levenshtein(ref_c, hyp_c) / len(ref_c))
+    )
+    ref_w = ref_c.split()
+    hyp_w = hyp_c.split()
+    wer = (
+        0.0
+        if not ref_w and not hyp_w
+        else (1.0 if not ref_w else _levenshtein(ref_w, hyp_w) / len(ref_w))
+    )
+    return {"cer": round(cer, 4), "wer": round(wer, 4)}

@@ -1,0 +1,8 @@
+{
+  "track_id": "overlay_vpn_alternatives_20261228",
+  "type": "docs",
+  "status": "completed",
+  "created_at": "2026-12-28T22:16:00+10:00",
+  "updated_at": "2026-12-28T22:16:00+10:00",
+  "description": "Roadmap only (not yet implemented): overlay-agnostic remote access docs and testbed notes for Headscale, NetBird, ZeroTier, and Octelium gateway without bundling VPN daemons."
+}

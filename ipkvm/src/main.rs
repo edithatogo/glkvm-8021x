@@ -705,6 +705,8 @@ fn run_device_cmd(
             duration_ms: start.elapsed().as_millis(),
             detail: None,
             screenshot: shot,
+            prev_hash: None,
+            entry_hash: None,
         },
     );
     result.map(|_| ())

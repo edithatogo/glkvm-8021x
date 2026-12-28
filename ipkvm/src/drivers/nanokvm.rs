@@ -126,6 +126,12 @@ impl KvmBackend for NanoKvmDriver {
                 .unwrap_or_default(),
             online: data.get("online").and_then(|v| v.as_bool()).unwrap_or(true),
             hdmi_signal: data.get("hdmi").and_then(|v| v.as_bool()),
+            signal_state: super::classify_signal_state(
+                data.get("hdmi").and_then(|v| v.as_bool()),
+                data.get("resolution").and_then(|v| v.as_str()),
+                data.get("cable").and_then(|v| v.as_bool()),
+                data.get("unsupported_mode").and_then(|v| v.as_bool()),
+            ),
             resolution: data
                 .get("resolution")
                 .and_then(|v| v.as_str())
