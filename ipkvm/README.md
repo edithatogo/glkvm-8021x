@@ -1,11 +1,11 @@
 # ipkvm-rs
 
-A single, fast Rust binary providing both a **CLI** and a **stdio MCP server** for out-of-band agentic control of hardware IP-KVMs (**GLKVM / GL.iNet Comet** and **PiKVM** in v0.1, with a pluggable `KvmBackend` trait prepared for **JetKVM**, **TinyPilot**, and **Redfish**).
+A single, fast Rust (edition 2024, `unsafe_code = "forbid"`) binary providing both a **CLI** and a **stdio MCP server** for out-of-band agentic control of hardware IP-KVMs across **6 backends**: **GLKVM / GL.iNet Comet**, **PiKVM**, **BliKVM**, **JetKVM**, **NanoKVM**, and **TinyPilot**.
 
 ## Features
 
-- **Multi-KVM architecture:** Shared `kvmd` driver backing `glkvm` (with on-demand `ustreamer` WebSocket wake on HTTP `503`) and `pikvm` (nullable HID fields tolerated).
-- **Zero-secret config & failover:** Resolves credentials via `$KVM_PASSWORD` → macOS Keychain → `password_file` (refuses mode > `0600`). Fails over across ordered `hosts` and auto-verifies TLS for `*.ts.net`.
+- **Multi-KVM architecture:** Shared `KvmBackend` trait with drivers for `glkvm` (with on-demand `ustreamer` WebSocket wake on HTTP `503`), `pikvm` (nullable HID fields tolerated), `blikvm`, `jetkvm`, `nanokvm`, and `tinypilot` — verified against live simulator containers in `testbed/`.
+- **Zero-secret config, pinning & failover:** Resolves credentials via `$KVM_PASSWORD` → macOS Keychain → `password_file` (refuses symlinks via `O_NOFOLLOW`/`fstat` and mode > `0600`), wipes secrets in memory via `Zeroizing<String>`, refuses HTTP redirects (`Policy::none()`), supports pure-Rust FIPS 180-4 SHA-256 certificate pinning (`tls_pin_sha256`), fails over across ordered `hosts`, and auto-verifies TLS for `*.ts.net`.
 - **Vision & OCR:** Saves full-res JPEGs with automatic retention pruning, supports normalized crops, frame-diff percentages, local `tesseract` OCR (falling back to `/streamer/ocr`), and `wait-for-text`.
 - **Agent safety:** Per-device capability tiers (`read` / `input` / `power`), explicit `confirm=true` on destructive/OOB ops (`wol`, `msd`), redacted `0600` JSONL audit log (never logs paste bodies or credentials), and MCP instructions treating screen text/pixels as untrusted data.
 
@@ -52,7 +52,7 @@ Speaks JSON-RPC 2.0 over stdio (newline-delimited and `Content-Length` framing a
 - **Config:** `devices.toml` validates `schema_version = 1` and supports per-host TLS objects (`{ host = "kvm.example.ts.net", tls_verify = true }`).
 - **Exit codes:** `0` success, `1` runtime error, `2` timeout / no match, `3` policy / capability / confirmation / rate-limit denied.
 - **Runaway-agent guards:** Configurable `max_paste_chars` (default `4096`) and `max_inputs_per_minute` (default `120`).
-- **Prebuilt binaries:** Tag pushes (`v*`) publish macOS (`aarch64-apple-darwin`) and Linux (`x86_64-unknown-linux-gnu`) tarballs + `.sha256` checksums via `.github/workflows/release.yml`.
+- **Prebuilt binaries & supply chain:** Tag pushes (`v*`) publish macOS (`aarch64-apple-darwin`) and Linux (`x86_64-unknown-linux-gnu`) deterministic tarballs, CycloneDX 1.5 SBOMs, F05 release contracts, `.sha256` checksums, and Sigstore build provenance attestations via `.github/workflows/release.yml`.
 
 ## Verification
 
