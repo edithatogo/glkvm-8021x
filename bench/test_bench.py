@@ -312,5 +312,81 @@ class TestTierB(unittest.TestCase):
                     report.assert_no_privacy_leaks(sample)
 
 
+class TestBeyondFrontier(unittest.TestCase):
+    def test_tail_latency_and_glass_to_glass(self) -> None:
+        stats = metrics.compute_latency_stats([float(x) for x in range(1, 101)])
+        self.assertIn("p99_ms", stats)
+        self.assertIn("p999_ms", stats)
+        self.assertGreaterEqual(stats["p999_ms"], stats["p99_ms"])
+        g2g = metrics.compute_glass_to_glass_breakdown(
+            capture_ms=5.0,
+            encode_ms=10.0,
+            transport_ms=12.0,
+            decode_ms=4.0,
+            hid_return_ms=3.0,
+        )
+        self.assertEqual(g2g["total_ms"], 34.0)
+        with self.assertRaises(ValueError):
+            metrics.compute_glass_to_glass_breakdown(
+                capture_ms=-1.0, encode_ms=1.0, transport_ms=1.0, decode_ms=1.0, hid_return_ms=1.0
+            )
+
+    def test_scenes_and_baseline_metadata_validation(self) -> None:
+        from bench import scenes
+
+        corpus = scenes.list_scenes()
+        self.assertGreaterEqual(len(corpus), 4)
+        valid = scenes.validate_baseline_metadata(
+            {
+                "device": "mock-kvm",
+                "firmware_version": "1.0.0",
+                "codec": "mjpeg",
+                "resolution": "1280x720",
+                "network_mode": "ethernet",
+            }
+        )
+        self.assertEqual(valid["codec"], "mjpeg")
+        with self.assertRaises(ValueError):
+            scenes.validate_baseline_metadata({"device": "mock-kvm"})
+
+    def test_fault_matrix_soak_and_chaos_gates(self) -> None:
+        from bench import fault_chaos
+
+        fm = fault_chaos.run_fault_matrix(device="mock", mock=True)
+        self.assertEqual(len(fm["profiles"]), 4)
+        soak = fault_chaos.run_soak(device="mock", mock=True)
+        self.assertFalse(soak["drift"]["drift_detected"])
+        drifted = fault_chaos.detect_soak_drift(
+            [
+                {"rss_mib": 20.0, "fd_count": 10.0, "temp_c": 45.0},
+                {"rss_mib": 60.0, "fd_count": 10.0, "temp_c": 45.0},
+            ]
+        )
+        self.assertTrue(drifted["drift_detected"])
+        with self.assertRaises(PermissionError):
+            fault_chaos.run_chaos_mttr(device="nas", mock=False, allow_chaos=False)
+        calls: list[str] = []
+        chaos = fault_chaos.run_chaos_mttr(
+            device="mock", mock=True, allow_chaos=False, mode_hook=calls.append
+        )
+        self.assertTrue(chaos["restored_human"])
+        self.assertEqual(calls, ["agent", "human"])
+
+    def test_otel_default_off_and_formatters(self) -> None:
+        from bench import otel
+
+        self.assertIsNone(otel.emit_event("off", "ipkvm", {"latency_ms": 12.0}))
+        line = otel.emit_event("syslog", "ipkvm", {"latency_ms": 12.0})
+        self.assertIsInstance(line, str)
+        assert isinstance(line, str)
+        self.assertIn("latency_ms=12.0", line)
+        otlp = otel.emit_event("otlp", "ipkvm", {"latency_ms": 12.0})
+        self.assertIsInstance(otlp, dict)
+        assert isinstance(otlp, dict)
+        self.assertIn("resourceMetrics", otlp)
+        with self.assertRaises(ValueError):
+            otel.emit_event("invalid", "ipkvm", {})
+
+
 if __name__ == "__main__":
     unittest.main()

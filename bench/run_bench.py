@@ -12,15 +12,17 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from bench import report, tier_a, tier_b
+from bench import fault_chaos, otel, report, scenes, tier_a, tier_b
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="run_bench",
-        description="Compare non-agentic vs agentic IP-KVM setups (Tier A + Tier B).",
+        description="Compare non-agentic vs agentic IP-KVM setups (Tier A/B + beyond-frontier).",
     )
-    parser.add_argument("--tier", choices=["a", "b", "all"], default="a")
+    parser.add_argument(
+        "--tier", choices=["a", "b", "all", "fault-matrix", "soak", "chaos"], default="a"
+    )
     parser.add_argument("--device", required=True, help="Target ipkvm device id (e.g. nas)")
     parser.add_argument("--ssh-alias", default="", help="SSH alias for KVM telemetry/agent-kvm")
     parser.add_argument("--device-profile", default="GL-RM1V2 / RV1126BP")
@@ -31,6 +33,17 @@ def main(argv: list[str] | None = None) -> int:
         "--allow-hid",
         action="store_true",
         help="Explicit opt-in to send live HID events during Tier B",
+    )
+    parser.add_argument(
+        "--allow-chaos",
+        action="store_true",
+        help="Explicit opt-in for destructive chaos/MTTR fault injection",
+    )
+    parser.add_argument(
+        "--telemetry",
+        choices=["off", "syslog", "otlp"],
+        default="off",
+        help="Optional telemetry emitter (default: off, zero overhead)",
     )
     parser.add_argument("--skip-browser", action="store_true", default=True)
     parser.add_argument(
@@ -53,8 +66,12 @@ def main(argv: list[str] | None = None) -> int:
         "timestamp_utc": ts,
         "device_profile": args.device_profile,
         "mock": bool(args.mock),
+        "scenes": scenes.list_scenes() if args.tier in ("fault-matrix", "soak") else None,
         "tier_a": None,
         "tier_b": None,
+        "fault_matrix": None,
+        "soak": None,
+        "chaos": None,
     }
 
     if args.tier in ("a", "all"):
@@ -73,6 +90,18 @@ def main(argv: list[str] | None = None) -> int:
             mock=args.mock,
             allow_hid=args.allow_hid,
         )
+    if args.tier == "fault-matrix":
+        data["fault_matrix"] = fault_chaos.run_fault_matrix(device=args.device, mock=args.mock)
+    if args.tier == "soak":
+        data["soak"] = fault_chaos.run_soak(device=args.device, mock=args.mock)
+    if args.tier == "chaos":
+        data["chaos"] = fault_chaos.run_chaos_mttr(
+            device=args.device, mock=args.mock, allow_chaos=args.allow_chaos
+        )
+
+    event = otel.emit_event(args.telemetry, "ipkvm-bench", {"tier": args.tier, "mock": args.mock})
+    if event is not None:
+        data["telemetry_event"] = event
 
     report.write_reports(data, out_dir)
     print(f"Wrote benchmark reports to {out_dir}")

@@ -1,5 +1,6 @@
 # Plan: Virtualized 802.1X + KVM Integration Harness (#8)
 
-- [ ] Task: Design FreeRADIUS + `hostapd` + `veth` netns topology and ephemeral test CA/certs
-- [ ] Task: Implement automated EAP-TLS auth, re-auth, dynamic VLAN, and cert-expiry recovery tests
-- [ ] Task: Wire harness into GitHub Actions on PRs touching 802.1X scripts or CI config
+- [x] Task: Design FreeRADIUS + `hostapd` + `veth` netns topology and ephemeral test CA/certs (`testbed/8021x/`)
+- [x] Task: Execute full wired `hostapd` + `wpa_supplicant` EAP-TLS handshake inside `run_8021x_e2e.sh`
+- [x] Task: Add adversarial rogue-CN / evil-twin rejection (`domain_suffix_match`) and untrusted-CA rejection assertions
+- [x] Task: Wire `lab-8021x` container execution directly into `.github/workflows/testbed-containers.yml`

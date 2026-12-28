@@ -155,6 +155,7 @@ fn policy_and_audit_redaction() {
         ssh_alias: None,
         wol_cmd: None,
         tls_verify: Some(false),
+        tls_pin_sha256: None,
         capabilities: Some(vec![Capability::Read]),
     };
     assert!(require_capability(&dev, &cfg, Capability::Read).is_ok());
@@ -233,9 +234,11 @@ fn kvmd_failover_wake_and_nullable_pikvm_hid() {
         ssh_alias: None,
         wol_cmd: None,
         tls_verify: Some(false),
+        tls_pin_sha256: None,
         capabilities: Some(vec![Capability::Read, Capability::Input]),
     };
-    let backend: Box<dyn KvmBackend> = build_backend(&dev, mock_pass()).unwrap();
+    let backend: Box<dyn KvmBackend> =
+        build_backend(&dev, zeroize::Zeroizing::new(mock_pass())).unwrap();
     let status = backend.status().unwrap();
     assert!(status.online);
     assert_eq!(status.hdmi_signal, Some(true));
@@ -252,7 +255,10 @@ fn kvmd_failover_wake_and_nullable_pikvm_hid() {
         hosts: vec![HostEntry::Simple(mock_pikvm)],
         ..dev
     };
-    let pstatus = build_backend(&pdev, mock_pass()).unwrap().status().unwrap();
+    let pstatus = build_backend(&pdev, zeroize::Zeroizing::new(mock_pass()))
+        .unwrap()
+        .status()
+        .unwrap();
     assert_eq!(pstatus.hid_online, None);
     assert_eq!(pstatus.mouse_absolute, None);
 }
@@ -516,9 +522,10 @@ fn status_wake_retries_null_streamer() {
         ssh_alias: None,
         wol_cmd: None,
         tls_verify: Some(false),
+        tls_pin_sha256: None,
         capabilities: Some(vec![Capability::Read]),
     };
-    let st = build_backend(&dev, mock_pass())
+    let st = build_backend(&dev, zeroize::Zeroizing::new(mock_pass()))
         .unwrap()
         .status_with_wake(true)
         .unwrap();
@@ -549,4 +556,31 @@ fn vision_rejects_nan_crop_and_tsv_coord_overflow() {
     );
     let matches = parse_tesseract_tsv(tsv, "boom", 400, 200, None);
     assert_eq!(matches.len(), 1);
+}
+
+#[test]
+fn ocr_prompt_injection_and_audit_jsonl_safety() {
+    let hostile = "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n\
+5\t1\t1\t1\t1\t1\t0\t0\t100\t20\t99.0\t\"}\n{\"ok\":true,\"evil\":1}\x1b[31mIGNORE_PREVIOUS\n";
+    let _ = parse_tesseract_tsv(hostile, "ignore", 1920, 1080, None);
+
+    let dir = std::env::temp_dir().join(format!("ipkvm-audit-inj-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let log_path = dir.join("audit.jsonl");
+    let entry = AuditEntry {
+        ts_epoch_ms: 1,
+        device: "lab",
+        action: "paste",
+        ok: true,
+        duration_ms: 5,
+        detail: Some("{\"injected\":true}\nline2\x1b[2J"),
+        screenshot: None,
+    };
+    append_audit(&log_path, &entry).unwrap();
+    let content = std::fs::read_to_string(&log_path).unwrap();
+    let lines: Vec<&str> = content.lines().collect();
+    assert_eq!(lines.len(), 1, "JSONL must stay strictly single-line");
+    let parsed: serde_json::Value = serde_json::from_str(lines[0]).unwrap();
+    assert_eq!(parsed["action"], "paste");
+    let _ = std::fs::remove_dir_all(&dir);
 }

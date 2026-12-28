@@ -1,5 +1,7 @@
 #!/bin/sh
-if [ -d /userdata/glkvm-8021x ]; then
+if [ -n "${GLKVM_DATA_DIR:-}" ]; then
+  DIR="$GLKVM_DATA_DIR"
+elif [ -d /userdata/glkvm-8021x ]; then
   DIR=/userdata/glkvm-8021x
 else
   DIR=/etc/kvmd/user/glkvm-8021x
@@ -12,16 +14,55 @@ ENV_FILE="$DIR/state.env"
 IFACE="${IFACE:-wlan0}"
 TARGET_SSID="${SSID:-eduroam}"
 CONFIRM_FILE=/tmp/glkvm-8021x-confirm
+BOOT_FAIL_FILE="$DIR/.boot_fail_count"
+BOOT_FAIL_MAX="${BOOT_FAIL_MAX:-3}"
+RESOLV_CONF="${GLKVM_RESOLV_CONF:-/etc/resolv.conf}"
+
+read_fail_count() {
+  _val=$(cat "$BOOT_FAIL_FILE" 2>/dev/null || echo 0)
+  case "$_val" in
+  '' | *[!0-9]*) echo 0 ;;
+  *) echo "$_val" ;;
+  esac
+}
+
+write_fail_count() {
+  _dir=$(dirname "$BOOT_FAIL_FILE")
+  _tmp=$(mktemp "${_dir}/.bfc.XXXXXX")
+  printf '%s\n' "$1" >"$_tmp"
+  chmod 600 "$_tmp"
+  mv -f "$_tmp" "$BOOT_FAIL_FILE"
+}
+
+strip_loopback_dns() {
+  if [ -f "$RESOLV_CONF" ]; then
+    _rdir=$(dirname "$RESOLV_CONF")
+    _tmp=$(mktemp "${_rdir}/.resolv.XXXXXX")
+    grep -vE '^nameserver (127\.0\.0\.1|::1)$' "$RESOLV_CONF" >"$_tmp" || true
+    if [ -s "$_tmp" ]; then
+      chmod 644 "$_tmp"
+      mv -f "$_tmp" "$RESOLV_CONF"
+    else
+      rm -f "$_tmp"
+    fi
+  fi
+}
 
 case "${1:-start}" in
 start)
   [ -x "$DIR/harden.sh" ] && [ -f "$DIR/.harden-enabled" ] && "$DIR/harden.sh" >/tmp/glkvm-8021x-harden-boot.log 2>&1 || true
   (
-    sleep 12
+    [ "${GLKVM_BOOT_NO_SLEEP:-0}" = "1" ] || sleep 12
     ETH_IP=$(ip -4 -br addr 2>/dev/null | awk '$1=="eth0" && $3!=""{print $3}' || true)
     [ -n "$ETH_IP" ] && exit 0
     CUR_SSID=$(wpa_cli -i "$IFACE" status 2>/dev/null | awk -F= '/^ssid=/{print $2}' || true)
     [ "$CUR_SSID" = "$TARGET_SSID" ] && exit 0
+
+    _fails=$(read_fail_count)
+    if [ "$_fails" -ge "$BOOT_FAIL_MAX" ]; then
+      [ -x "$DIR/rollback.sh" ] && "$DIR/rollback.sh" >/tmp/glkvm-8021x-bootloop-rollback.log 2>&1 || true
+      exit 0
+    fi
 
     FOUND=0
     if wpa_cli -i "$IFACE" scan_results 2>/dev/null | grep -Fq "$TARGET_SSID"; then
@@ -32,26 +73,33 @@ start)
           FOUND=1
           break
         fi
-        sleep 3
+        [ "${GLKVM_BOOT_NO_SLEEP:-0}" = "1" ] || sleep 3
       done
     fi
 
     if [ "$FOUND" -eq 1 ]; then
+      write_fail_count "$((_fails + 1))"
       if "$DIR/apply.sh"; then
+        write_fail_count 0
         touch "$CONFIRM_FILE"
         # Drop stale loopback entries left by stopped connmand so libc MAXNS=3
         # does not block DHCP-supplied nameservers on /etc/resolv.conf.
-        if [ -f /etc/resolv.conf ]; then
-          _tmp=$(mktemp)
-          grep -vE '^nameserver (127\.0\.0\.1|::1)$' /etc/resolv.conf >"$_tmp" || true
-          [ -s "$_tmp" ] && cat "$_tmp" >/etc/resolv.conf
-          rm -f "$_tmp"
-        fi
+        strip_loopback_dns
         [ -f /tmp/glkvm-8021x-udhcpc.pid ] && kill -USR1 "$(cat /tmp/glkvm-8021x-udhcpc.pid)" 2>/dev/null || true
       fi
     fi
   ) </dev/null >/dev/null 2>&1 &
   ;;
-stop)
+strip-dns)
+  strip_loopback_dns
   ;;
+check-boot-guard)
+  _fails=$(read_fail_count)
+  if [ "$_fails" -ge "$BOOT_FAIL_MAX" ]; then
+    echo "BOOT_GUARD_TRIPPED:$_fails"
+    exit 1
+  fi
+  echo "BOOT_GUARD_OK:$_fails"
+  ;;
+stop) ;;
 esac

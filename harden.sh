@@ -26,11 +26,23 @@ done
 [ -d /etc/dropbear ] && chmod 700 /etc/dropbear
 [ -f /etc/kvmd/user/htpasswd ] && chmod 600 /etc/kvmd/user/htpasswd
 
+# Dropbear and cloud config writers use sibling temp files + rename for power-loss safety.
+atomic_write() {
+  _dest="$1"
+  _mode="$2"
+  _content="$3"
+  _dir=$(dirname "$_dest")
+  _tmp=$(mktemp "${_dir}/.tmp.XXXXXX")
+  printf '%s' "$_content" >"$_tmp"
+  chmod "$_mode" "$_tmp"
+  mv -f "$_tmp" "$_dest"
+}
+
 # Disable SSH password auth only if at least one authorized key is installed.
 if [ -s /root/.ssh/authorized_keys ]; then
   mkdir -p /etc/default
-  echo 'DROPBEAR_ARGS="-s -g"' >/etc/default/dropbear
-  chmod 644 /etc/default/dropbear
+  atomic_write /etc/default/dropbear 644 'DROPBEAR_ARGS="-s -g"
+'
   if ! pgrep -f '^/usr/sbin/dropbear .*-s' >/dev/null 2>&1; then
     /etc/init.d/S50dropbear restart
   fi
@@ -46,10 +58,10 @@ if [ -f /etc/glinet/gl-cloud.conf ] && command -v jq >/dev/null 2>&1; then
     cp -a /etc/glinet/gl-cloud.conf "$SCRIPT_DIR/backups/gl-cloud.conf"
   fi
   if [ "$(jq -r '.enable' /etc/glinet/gl-cloud.conf 2>/dev/null)" = "true" ]; then
-    tmp=$(mktemp)
+    tmp=$(mktemp /etc/glinet/.gl-cloud.tmp.XXXXXX)
     jq '.enable = false' /etc/glinet/gl-cloud.conf >"$tmp"
     chmod --reference=/etc/glinet/gl-cloud.conf "$tmp" 2>/dev/null || chmod 600 "$tmp"
-    mv "$tmp" /etc/glinet/gl-cloud.conf
+    mv -f "$tmp" /etc/glinet/gl-cloud.conf
   fi
 fi
 [ -x /etc/init.d/S99gl-cloud ] && /etc/init.d/S99gl-cloud stop >/dev/null 2>&1 || true

@@ -1,0 +1,71 @@
+services:
+  pikvm:
+    build: ./kvm-sim
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      KVM_MODE: pikvm
+      KVM_USER: admin
+      KVM_PASS: test-pass
+    ports: ["18081:8080"]
+
+  glkvm:
+    build: ./kvm-sim
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      KVM_MODE: glkvm
+      KVM_USER: admin
+      KVM_PASS: test-pass
+    ports: ["18082:8080"]
+
+  blikvm:
+    build: ./kvm-sim
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      KVM_MODE: blikvm
+      KVM_USER: admin
+      KVM_PASS: test-pass
+    ports: ["18083:8080"]
+
+  jetkvm:
+    build: ./kvm-sim
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      KVM_MODE: jetkvm
+      KVM_USER: admin
+      KVM_PASS: test-pass
+    ports: ["18084:8080"]
+
+  nanokvm:
+    build: ./kvm-sim
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      KVM_MODE: nanokvm
+      KVM_USER: admin
+      KVM_PASS: test-pass
+    ports: ["18085:8080"]
+
+  tinypilot:
+    build: ./kvm-sim
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      KVM_MODE: tinypilot
+      KVM_USER: admin
+      KVM_PASS: test-pass
+    ports: ["18086:8080"]
+
+  lab-8021x:
+    profiles: ["8021x"]
+    build: ./8021x
+    privileged: true

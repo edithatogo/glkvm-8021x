@@ -1,9 +1,13 @@
+pub mod jetkvm;
 pub mod kvmd;
+pub mod nanokvm;
+pub mod tinypilot;
 
 use crate::config::{BackendKind, DeviceConfig};
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use zeroize::Zeroizing;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct KvmStatus {
@@ -60,12 +64,19 @@ pub trait KvmBackend {
     fn raw_api(&self, method: &str, path: &str, json_body: Option<&str>) -> Result<Value>;
 }
 
-pub fn build_backend(dev: &DeviceConfig, password: String) -> Result<Box<dyn KvmBackend>> {
+pub fn build_backend(
+    dev: &DeviceConfig,
+    password: Zeroizing<String>,
+) -> Result<Box<dyn KvmBackend>> {
     match dev.driver {
-        BackendKind::Glkvm | BackendKind::Pikvm => Ok(Box::new(kvmd::KvmdDriver::new(
+        BackendKind::Glkvm | BackendKind::Pikvm | BackendKind::Blikvm => Ok(Box::new(
+            kvmd::KvmdDriver::new(dev.clone(), password, dev.driver == BackendKind::Glkvm),
+        )),
+        BackendKind::Jetkvm => Ok(Box::new(jetkvm::JetKvmDriver::new(dev.clone(), password))),
+        BackendKind::Nanokvm => Ok(Box::new(nanokvm::NanoKvmDriver::new(dev.clone(), password))),
+        BackendKind::Tinypilot => Ok(Box::new(tinypilot::TinyPilotDriver::new(
             dev.clone(),
             password,
-            dev.driver == BackendKind::Glkvm,
         ))),
     }
 }

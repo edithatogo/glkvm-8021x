@@ -1,9 +1,12 @@
 {
   "track_id": "assurance_fuzz_corpora_miri_20261228",
   "type": "security",
-  "status": "new",
+  "status": "completed",
   "created_at": "2026-12-28T17:05:00+10:00",
-  "updated_at": "2026-12-28T17:05:00+10:00",
-  "issues": [11, 19],
+  "updated_at": "2026-12-28T17:35:00+10:00",
+  "issues": [
+    11,
+    19
+  ],
   "description": "Checked-in fuzz seed corpora, UBSan/LSan sanitizers in cflite.yml, agent-plane/shell parser fuzz targets, Miri checks, state-machine proptest invariants, and CI MSRV enforcement (follow-up to #7)."
 }

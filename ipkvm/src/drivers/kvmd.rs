@@ -4,25 +4,23 @@ use crate::drivers::{KvmBackend, KvmStatus, MouseButton};
 use anyhow::{Context, Result, anyhow};
 use reqwest::Method;
 use reqwest::blocking::{Client, Response};
-use rustls::client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier};
-use rustls::pki_types::{CertificateDer, ServerName, UnixTime};
-use rustls::{ClientConfig, DigitallySignedStruct, RootCertStore, SignatureScheme};
 use serde_json::{Value, json};
 use std::sync::Arc;
 use std::time::Duration;
 use tungstenite::Connector;
 use tungstenite::client::IntoClientRequest;
+use zeroize::Zeroizing;
 
 pub struct KvmdDriver {
     device: DeviceConfig,
-    password: String,
+    password: Zeroizing<String>,
     wake_on_503: bool,
     timeout: Duration,
     connect_timeout: Duration,
 }
 
 impl KvmdDriver {
-    pub fn new(device: DeviceConfig, password: String, wake_on_503: bool) -> Self {
+    pub fn new(device: DeviceConfig, password: Zeroizing<String>, wake_on_503: bool) -> Self {
         Self {
             device,
             password,
@@ -58,13 +56,7 @@ impl KvmdDriver {
     }
 
     fn http_client(&self, host: &str) -> Result<Client> {
-        let verify = self.device.verify_tls_for_host(host);
-        Client::builder()
-            .danger_accept_invalid_certs(!verify)
-            .connect_timeout(self.connect_timeout)
-            .timeout(self.timeout)
-            .build()
-            .context("failed to build HTTP client")
+        crate::tls::build_http_client(&self.device, host, self.connect_timeout, self.timeout)
     }
 
     fn send_with_failover(
@@ -86,7 +78,7 @@ impl KvmdDriver {
             let mut req = client
                 .request(method.clone(), &url)
                 .header("X-KVMD-User", &self.device.user)
-                .header("X-KVMD-Passwd", &self.password);
+                .header("X-KVMD-Passwd", self.password.as_str());
             if let Some((ref bytes, ctype)) = body {
                 req = req.header("Content-Type", ctype).body(bytes.clone());
             }
@@ -130,13 +122,13 @@ impl KvmdDriver {
         req.headers_mut()
             .insert("X-KVMD-User", self.device.user.parse()?);
         req.headers_mut()
-            .insert("X-KVMD-Passwd", self.password.parse()?);
+            .insert("X-KVMD-Passwd", self.password.as_str().parse()?);
 
         let verify = self.device.verify_tls_for_host(host);
         let ws_result = if Self::base_url(host).starts_with("http://") {
             tungstenite::connect(req)
         } else {
-            let connector = build_ws_connector(verify)?;
+            let connector = build_ws_connector(verify, self.device.tls_pin_sha256.as_deref())?;
             let stream = connect_tcp_for_ws(host, self.connect_timeout)?;
             let _ = stream.set_read_timeout(Some(Duration::from_secs(2)));
             let _ = stream.set_write_timeout(Some(Duration::from_secs(2)));
@@ -355,69 +347,7 @@ fn connect_tcp_for_ws(host: &str, timeout: Duration) -> Result<std::net::TcpStre
         .with_context(|| format!("TCP connect failed for {addr}"))
 }
 
-fn crypto_provider() -> rustls::crypto::CryptoProvider {
-    rustls::crypto::aws_lc_rs::default_provider()
-}
-
-fn build_ws_connector(verify: bool) -> Result<Connector> {
-    if verify {
-        let mut roots = RootCertStore::empty();
-        for cert in rustls_native_certs::load_native_certs().certs {
-            let _ = roots.add(cert);
-        }
-        let cfg = ClientConfig::builder_with_provider(Arc::new(crypto_provider()))
-            .with_safe_default_protocol_versions()
-            .context("tls protocol versions")?
-            .with_root_certificates(roots)
-            .with_no_client_auth();
-        Ok(Connector::Rustls(Arc::new(cfg)))
-    } else {
-        let cfg = ClientConfig::builder_with_provider(Arc::new(crypto_provider()))
-            .with_safe_default_protocol_versions()
-            .context("tls protocol versions")?
-            .dangerous()
-            .with_custom_certificate_verifier(Arc::new(InsecureVerifier))
-            .with_no_client_auth();
-        Ok(Connector::Rustls(Arc::new(cfg)))
-    }
-}
-
-#[derive(Debug)]
-struct InsecureVerifier;
-
-impl ServerCertVerifier for InsecureVerifier {
-    fn verify_server_cert(
-        &self,
-        _end_entity: &CertificateDer<'_>,
-        _intermediates: &[CertificateDer<'_>],
-        _server_name: &ServerName<'_>,
-        _ocsp_response: &[u8],
-        _now: UnixTime,
-    ) -> std::result::Result<ServerCertVerified, rustls::Error> {
-        Ok(ServerCertVerified::assertion())
-    }
-
-    fn verify_tls12_signature(
-        &self,
-        _message: &[u8],
-        _cert: &CertificateDer<'_>,
-        _dss: &DigitallySignedStruct,
-    ) -> std::result::Result<HandshakeSignatureValid, rustls::Error> {
-        Ok(HandshakeSignatureValid::assertion())
-    }
-
-    fn verify_tls13_signature(
-        &self,
-        _message: &[u8],
-        _cert: &CertificateDer<'_>,
-        _dss: &DigitallySignedStruct,
-    ) -> std::result::Result<HandshakeSignatureValid, rustls::Error> {
-        Ok(HandshakeSignatureValid::assertion())
-    }
-
-    fn supported_verify_schemes(&self) -> Vec<SignatureScheme> {
-        crypto_provider()
-            .signature_verification_algorithms
-            .supported_schemes()
-    }
+fn build_ws_connector(verify: bool, pin_sha256: Option<&str>) -> Result<Connector> {
+    let cfg = crate::tls::build_rustls_config(verify, pin_sha256)?;
+    Ok(Connector::Rustls(Arc::new(cfg)))
 }

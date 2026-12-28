@@ -22,7 +22,15 @@ def _percentile(sorted_vals: list[float], pct: float) -> float:
 
 def compute_latency_stats(samples_ms: list[float]) -> dict[str, Any]:
     if not samples_ms:
-        return {"count": 0, "p50_ms": 0.0, "p95_ms": 0.0, "mean_ms": 0.0, "stddev_ms": 0.0}
+        return {
+            "count": 0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0,
+            "p999_ms": 0.0,
+            "mean_ms": 0.0,
+            "stddev_ms": 0.0,
+        }
     ordered = sorted(float(x) for x in samples_ms)
     mean = statistics.fmean(ordered)
     stddev = statistics.pstdev(ordered) if len(ordered) > 1 else 0.0
@@ -30,9 +38,34 @@ def compute_latency_stats(samples_ms: list[float]) -> dict[str, Any]:
         "count": len(ordered),
         "p50_ms": round(_percentile(ordered, 0.50), 3),
         "p95_ms": round(_percentile(ordered, 0.95), 3),
+        "p99_ms": round(_percentile(ordered, 0.99), 3),
+        "p999_ms": round(_percentile(ordered, 0.999), 3),
         "mean_ms": round(mean, 3),
         "stddev_ms": round(stddev, 3),
     }
+
+
+def compute_glass_to_glass_breakdown(
+    *,
+    capture_ms: float,
+    encode_ms: float,
+    transport_ms: float,
+    decode_ms: float,
+    hid_return_ms: float,
+) -> dict[str, float]:
+    """Compute per-stage and total glass-to-glass latency breakdown (#13)."""
+    stages = {
+        "capture_ms": float(capture_ms),
+        "encode_ms": float(encode_ms),
+        "transport_ms": float(transport_ms),
+        "decode_ms": float(decode_ms),
+        "hid_return_ms": float(hid_return_ms),
+    }
+    for key, val in stages.items():
+        if val < 0.0 or not math.isfinite(val):
+            raise ValueError(f"{key} must be a finite non-negative number")
+    total_ms = sum(stages.values())
+    return {**{k: round(v, 3) for k, v in stages.items()}, "total_ms": round(total_ms, 3)}
 
 
 def estimate_vision_tokens(width: int, height: int, *, skipped: bool = False) -> int:

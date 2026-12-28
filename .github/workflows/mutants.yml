@@ -1,0 +1,79 @@
+name: Mutation Testing (Weekly & PR Diff)
+
+on:
+  pull_request:
+    paths:
+      - ipkvm/src/**
+  schedule:
+    - cron: '41 5 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mutants-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+jobs:
+  rust-mutants-diff:
+    if: github.event_name == 'pull_request'
+    name: cargo-mutants (--in-diff)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - uses: taiki-e/install-action@b36b4e6350e00acc48a8ae693c5e5a637a0b4786 # v2.91.11
+        with:
+          tool: cargo-mutants
+      - name: Run cargo-mutants on PR diff
+        run: |
+          diff_file="$(mktemp "$RUNNER_TEMP/pr.XXXXXX.diff")"
+          git diff "origin/${GITHUB_BASE_REF}...HEAD" -- ipkvm/src >"$diff_file"
+          if [ -s "$diff_file" ]; then
+            (cd ipkvm && cargo mutants --timeout 60 --in-place=false --in-diff "$diff_file" --output mutants.out)
+          else
+            echo "No Rust source diff; skipping."
+          fi
+
+  rust-mutants:
+    if: github.event_name != 'pull_request'
+    name: cargo-mutants sweep (ipkvm)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - uses: taiki-e/install-action@b36b4e6350e00acc48a8ae693c5e5a637a0b4786 # v2.91.11
+        with:
+          tool: cargo-mutants
+      - name: Run cargo-mutants on core security modules
+        working-directory: ipkvm
+        run: |
+          cargo mutants --timeout 60 --in-place=false \
+            --file src/coords.rs --file src/policy.rs \
+            --file src/vision.rs --file src/config.rs \
+            --file src/creds.rs --file src/mcp.rs \
+            --file src/tls.rs \
+            --output mutants.out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: cargo-mutants-report
+          path: ipkvm/mutants.out

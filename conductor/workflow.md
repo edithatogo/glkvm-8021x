@@ -331,3 +331,14 @@ A task is complete when:
 - Document lessons learned
 - Optimize for user happiness
 - Keep things simple and maintainable
+
+## Security Engineering Quality Gate
+
+Before merging changes touching `ipkvm/`, `agent-plane/`, `testbed/`, or `.github/workflows/`, verify:
+
+- [ ] **Pinning:** All GitHub Actions are pinned to 40-char commit SHAs, Docker base images to immutable `sha256` digests, and Python installs to exact versions with `--require-hashes`.
+- [ ] **No credentialed HTTP redirects:** Every HTTP client sending `X-KVMD-Passwd` or `Authorization: Bearer` uses `Policy::none()` (no redirect following).
+- [ ] **Secret zeroization:** Credentials remain wrapped in `Zeroizing<String>` end-to-end; zero secrets logged or committed.
+- [ ] **TOCTOU-safe file I/O:** Secret reads and untrusted output writes use `O_NOFOLLOW` + regular-file checks or sibling temp-file + `chmod` + atomic `mv`.
+- [ ] **Hardened containers:** Testbed simulator containers run non-root (`USER 65532:65532`), `read_only: true`, `cap_drop: [ALL]`, and `no-new-privileges:true`.
+- [ ] **Threat-model delta:** New trust boundaries, drivers, or parsers are reflected in [docs/THREAT_MODEL.md](../docs/THREAT_MODEL.md).

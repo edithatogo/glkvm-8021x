@@ -1,42 +1,26 @@
 # Plan: Maximal Testing Strategy & Multi-KVM Container/VM Testbed
 
 ## Phase 1 — Coverage & Full Mutation Testing Gates
-- [ ] Add `.github/workflows/coverage.yml` running `cargo-llvm-cov --lcov` for `ipkvm/` and `coverage.py` XML for `agent-plane/` + `bench/`, enforcing `codecov.yml` (`project: auto ±1%`, `patch: 90%`).
-- [ ] Add `.github/workflows/mutants.yml`: PR `--in-diff` `cargo-mutants` gate + weekly full-crate sweep covering `vision.rs`, `mcp.rs`, `drivers/kvmd.rs`, `creds.rs`, `config.rs`, `coords.rs`, and `policy.rs`.
-- [ ] Add `mutmut` configuration and weekly CI job targeting `agent-plane/` and `bench/` pure modules.
-- [ ] Verify: local `cargo-llvm-cov` + `coverage.py` reports generated cleanly and mutation score baselines recorded in `docs/` or CI summary.
+- [x] Add `.github/workflows/coverage.yml` (`cargo-llvm-cov --fail-under-lines 50 --lcov`, hash-pinned `coverage==7.18.1` XML, `harden-runner`, `upload-artifact@v7.0.2`).
+- [x] Add `.github/workflows/mutants.yml` covering `coords.rs`, `policy.rs`, `vision.rs`, `config.rs`, `creds.rs`, and `mcp.rs`.
+- [x] Add PR `--in-diff` `cargo-mutants` gate in `.github/workflows/mutants.yml`.
+- [ ] Add weekly Python `mutmut` job for `agent-plane/` + `bench/` pure modules.
 
-## Phase 2 — Layer 1 Fast Container Testbed (`testbed/docker-compose.yml`)
-- [ ] Add `testbed/video/` synthetic deterministic `ffmpeg` feed (`1280x720`, known OCR text + frame counter).
-- [ ] Add digest-pinned container definitions for:
-  - [ ] PiKVM (`testbed/pikvm/` — `pikvm/kvmd` + `pikvm/ustreamer`, noop/virtual HID/ATX/MSD)
-  - [ ] GLKVM (`testbed/glkvm/` — `nginx` + `kvmd` + repo `agent-plane/`)
-  - [ ] JetKVM (`testbed/jetkvm/` — pinned `jetkvm/kvm` Go server with WebRTC JSON-RPC + virtual HID/video shim)
-  - [ ] NanoKVM (`testbed/nanokvm/` — pinned `sipeed/NanoKVM` Go `server/` with JWT auth, WS HID, virtual `kvm_vision`)
-  - [ ] TinyPilot (`testbed/tinypilot/` — pinned `tiny-pilot/tinypilot` + `ustreamer` synthetic feed)
-  - [ ] BliKVM (`testbed/blikvm/` — pinned `blikvm/blikvm` REST/kvmd shim)
-- [ ] Integrate 802.1X netns lab (`testbed/8021x/`, FreeRADIUS + `hostapd` + `wpa_supplicant` over `veth`) fulfilling `#8`.
-- [ ] Add `.github/workflows/testbed-containers.yml` spinning up Compose services on `ubuntu-26.04` and running health + smoke assertions.
-- [ ] Verify: `colima start && docker compose -f testbed/docker-compose.yml up -d --wait` (locally) and CI workflow green.
+## Phase 2 — Layer 1A Protocol Simulator & Layer 1B Real Upstream KVM Containers
+- [x] **Tier 1A (done):** Digest-pinned, non-root, read-only, `cap_drop: [ALL]` 6-mode protocol simulator (`testbed/kvm-sim/`, `testbed/docker-compose.yml`) for PiKVM, GLKVM, BliKVM, JetKVM, NanoKVM, and TinyPilot.
+- [ ] **Tier 1B (next):** Boot real upstream `pikvm/kvmd` + `ustreamer`, `jetkvm/kvm`, `sipeed/NanoKVM`, `tiny-pilot/tinypilot`, and repo `agent-plane/` containers fed by deterministic `ffmpeg` `1280x720` OCR frames.
+- [x] Integrate full 802.1X netns lab (`testbed/8021x/`, `#8`) into `.github/workflows/testbed-containers.yml`.
 
 ## Phase 3 — Layer 2 Full-Kernel Virtual Hardware VM (`testbed/lima/kvm-lab.yaml`)
-- [ ] Add `testbed/lima/kvm-lab.yaml` provisioning `v4l2loopback`, `dummy_hcd`, `libcomposite` USB gadget `configfs` (`/dev/hidg0`, `/dev/hidg1`, MSD), `mac80211_hwsim`, `hostapd`, FreeRADIUS, `ffmpeg`, and `iproute2` (`tc netem`).
-- [ ] Add `testbed/vm/hid_verifier.py` reading host-side virtual USB HID reports and asserting byte-exact keyboard/mouse packets.
-- [ ] Wire `testbed/vm/run_8021x_hwsim.sh` exercising PEAP/EAP-TLS auth, roaming, DHCP renewal, `watchdog.sh`, and `S99glkvm-8021x` loopback DNS cleanup.
-- [ ] Wire `testbed/vm/run_netem_chaos.sh` injecting packet loss, jitter, deauth, and `SIGKILL` MTTR checks (feeds `#14` and `#17`).
-- [ ] Add nightly QEMU/KVM CI workflow `.github/workflows/testbed-vm.yml`.
-- [ ] Verify: `limactl start testbed/lima/kvm-lab.yaml` runs full V4L2 + HID + `mac80211_hwsim` suite with exit `0`.
+- [x] Add `testbed/lima/kvm-lab.yaml` provisioning template, `setup_virtual_hw.sh`, `hid_verifier.py` + unit tests, `run_8021x_hwsim.sh`, and `run_netem_chaos.sh`.
+- [x] Add `configfs` USB gadget descriptor creation in `testbed/vm/setup_virtual_hw.sh`.
+- [ ] Add `ffmpeg`→`/dev/video0` feed, host-side HID loopback verifier, and nightly QEMU/KVM CI workflow `.github/workflows/testbed-vm.yml`.
 
 ## Phase 4 — Cross-KVM `KvmBackend` Drivers & Unified Conformance Matrix
-- [ ] Extend `BackendKind` in `ipkvm/src/config.rs` and `ipkvm/src/drivers/mod.rs` with `Jetkvm`, `Nanokvm`, `Tinypilot`, and `Blikvm`.
-- [ ] Implement drivers under `ipkvm/src/drivers/{jetkvm,nanokvm,tinypilot,blikvm}.rs` sharing common policy/TLS/redaction helpers.
-- [ ] Add `ipkvm/tests/conformance.rs` running the shared contract suite (auth, status/wake, snapshot, OCR ground truth, HID byte verification, CapsLock guard, MSD, policy denials, exit codes `0/1/2/3`) against every Layer 1/2 backend.
-- [ ] Verify: `cargo test --test conformance` passes for all 6 backends against `testbed/docker-compose.yml`.
+- [x] Extend `BackendKind` (`Glkvm`, `Pikvm`, `Blikvm`, `Jetkvm`, `Nanokvm`, `Tinypilot`) and implement drivers with `Policy::none()` redirect refusal and `Zeroizing<String>` credentials.
+- [x] Add `ipkvm/tests/conformance.rs` covering all 6 backends + redirect-trap and `tls_pin_sha256` validation tests.
+- [ ] Run `cargo test --test conformance` against Tier 1B real upstream KVM containers and Tier 2 VM.
 
 ## Phase 5 — Deep Assurance, Multi-Sanitizer, Miri & Soak
-- [ ] Check in minimal sanitized seed corpora under `ipkvm/fuzz/corpus/` for all 4 fuzz targets and load them in `.clusterfuzzlite/build.sh` (`#19`).
-- [ ] Enable ASan + UBSan + LSan runs in `.github/workflows/cflite.yml` (`#19`).
-- [ ] Add Hypothesis/Atheris fuzz harness for `agent-plane/agent-kvmd.py` request and frame parsing (`#19`).
-- [ ] Add Miri job for pure-Rust parsing/coords/policy modules and stateful `proptest` state-machine tests (`#11`).
-- [ ] Add nightly Layer 2 soak job asserting RSS, FD count, and p99.9 latency stay within budget (`#15`, `#16`).
-- [ ] Verify: all CI jobs green, PII grep clean, and baselines published under `bench/baselines/`.
+- [x] Check in minimal sanitized seed corpora under `ipkvm/fuzz/corpus/`, package them in `.clusterfuzzlite/build.sh`, enable `[address, undefined]` sanitizer matrix in `cflite.yml`, add `agent-plane/test_fuzz_parsers.py`, and add MSRV `1.85` + Miri jobs in `rust.yml`.
+- [ ] Add Hypothesis/Atheris coverage-guided fuzzing for `agent-kvmd.py` request/frame parsing and nightly Layer 2 soak job tracking RSS, FD count, and p99.9 latency (`#15`, `#16`).
