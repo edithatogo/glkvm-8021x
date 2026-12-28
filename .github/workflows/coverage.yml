@@ -4,6 +4,13 @@ on:
   push:
     branches: [main]
   pull_request:
+    paths:
+      - ipkvm/**
+      - agent-plane/**
+      - bench/**
+      - scripts/**
+      - testbed/**
+      - .github/workflows/coverage.yml
   workflow_dispatch:
 
 permissions:
