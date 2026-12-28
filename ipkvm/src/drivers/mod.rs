@@ -125,6 +125,31 @@ mod tests {
     use super::*;
 
     #[test]
+    fn signal_state_serializes_kebab_case_and_defaults_unknown() {
+        assert_eq!(SignalState::default(), SignalState::Unknown);
+        assert_eq!(
+            serde_json::to_string(&SignalState::UnsupportedMode).unwrap(),
+            "\"unsupported-mode\""
+        );
+        assert_eq!(
+            serde_json::to_string(&SignalState::NoCable).unwrap(),
+            "\"no-cable\""
+        );
+        // Placeholder resolutions do not count as active signal.
+        for res in ["", "0x0", "unknown"] {
+            assert_eq!(
+                classify_signal_state(None, Some(res), None, None),
+                SignalState::Unknown
+            );
+        }
+        // Explicit no-cable wins over a stale active hdmi flag.
+        assert_eq!(
+            classify_signal_state(Some(true), Some("1920x1080"), Some(false), None),
+            SignalState::NoCable
+        );
+    }
+
+    #[test]
     fn classify_signal_state_distinguishes_all_cases() {
         assert_eq!(
             classify_signal_state(Some(false), None, Some(false), None),

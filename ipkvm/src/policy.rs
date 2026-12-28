@@ -256,6 +256,58 @@ mod tests {
     }
 
     #[test]
+    fn audit_chain_edge_cases() {
+        let dir = std::env::temp_dir().join(format!("ipkvm_audit_edge_{}", now_epoch_ms()));
+        let _ = fs::create_dir_all(&dir);
+        // Missing file verifies as true; genesis hash used when log absent.
+        let missing = dir.join("missing.jsonl");
+        assert!(verify_audit_chain(&missing).unwrap());
+        assert_eq!(read_last_audit_hash(&missing), "0".repeat(64));
+        // Legacy lines without hashes fail verification (fail closed).
+        let legacy = dir.join("legacy.jsonl");
+        fs::write(&legacy, "{\"action\":\"x\"}\n").unwrap();
+        assert!(!verify_audit_chain(&legacy).unwrap());
+        // prev_hash present but entry_hash missing fails.
+        let partial = dir.join("partial.jsonl");
+        fs::write(
+            &partial,
+            format!("{{\"prev_hash\":\"{}\"}}\n", "0".repeat(64)),
+        )
+        .unwrap();
+        assert!(!verify_audit_chain(&partial).unwrap());
+        // Wrong prev_hash fails.
+        let wrong = dir.join("wrong.jsonl");
+        fs::write(&wrong, "{\"prev_hash\":\"abc\",\"entry_hash\":\"def\"}\n").unwrap();
+        assert!(!verify_audit_chain(&wrong).unwrap());
+        // Appending after a non-JSON trailing line still chains from the last good hash.
+        let log = dir.join("mixed.jsonl");
+        let entry = AuditEntry {
+            ts_epoch_ms: 1,
+            device: "nas",
+            action: "status",
+            ok: true,
+            duration_ms: 1,
+            detail: None,
+            screenshot: None,
+            prev_hash: None,
+            entry_hash: None,
+        };
+        append_audit(&log, &entry).unwrap();
+        let first = read_last_audit_hash(&log);
+        assert_ne!(first, "0".repeat(64));
+        let mut f = OpenOptions::new().append(true).open(&log).unwrap();
+        writeln!(f, "not-json").unwrap();
+        assert_eq!(read_last_audit_hash(&log), first);
+        // Capability checks cross-map legacy and 5-tier names.
+        assert!(Capability::Observe.satisfies(Capability::Read));
+        assert!(Capability::Operate.satisfies(Capability::Input));
+        assert!(Capability::Destroy.satisfies(Capability::Power));
+        assert!(Capability::Interrupt.satisfies(Capability::Power));
+        assert!(!Capability::Mutate.satisfies(Capability::Destroy));
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
     fn audit_chain_detects_tampering() {
         let dir = std::env::temp_dir().join(format!("ipkvm_audit_test_{}", now_epoch_ms()));
         let _ = fs::create_dir_all(&dir);

@@ -252,6 +252,64 @@ class TestAgentPlaneHelpers(unittest.TestCase):
             with self.assertRaises(ValueError, msg=bad):
                 mod.validate_bind_address(bad)
 
+    def test_helper_edge_branches_for_patch_coverage(self) -> None:
+        # classify_signal_state resolution fallback.
+        self.assertEqual(mod.classify_signal_state(None, "1280x720"), "active-signal")
+        self.assertEqual(mod.classify_signal_state(None, "0x0"), "unknown")
+
+        # Ring buffer: oversize event dropped, eviction keeps newest, nested redaction.
+        ring = mod.FailureRingBuffer(max_bytes=-5)
+        self.assertEqual(ring.max_bytes, 0)
+        ring.push({"a": 1})
+        self.assertEqual(ring.snapshot()["count"], 0)
+        ring = mod.FailureRingBuffer(max_bytes=120)
+        for i in range(10):
+            ring.push({"i": i, "nested": [{"Token": "t"}], "pad": "p" * 20})
+        snap = ring.snapshot()
+        self.assertLessEqual(snap["byte_size"], 120)
+        self.assertEqual(snap["events"][-1]["i"], 9)
+        self.assertEqual(snap["events"][-1]["nested"][0]["Token"], "<redacted>")
+
+        with tempfile.TemporaryDirectory(dir="/tmp") as td:
+            allow = pathlib.Path(td) / "msd"
+            allow.mkdir()
+            (allow / "a.iso").write_bytes(b"x")
+            # Absolute path already inside allowlist, relative path, traversal, NUL, empty.
+            self.assertEqual(
+                mod.validate_msd_mount(str(allow / "a.iso"), True, allow),
+                (allow / "a.iso").resolve(),
+            )
+            for bad in ("../outside.iso", "sub/../../outside.iso", "", "a\x00.iso", "/etc/hosts"):
+                with self.assertRaises(ValueError, msg=repr(bad)):
+                    mod.validate_msd_mount(bad, True, allow)
+            link = allow / "escape.iso"
+            link.symlink_to("/etc/hosts")
+            with self.assertRaises(ValueError):
+                mod.validate_msd_mount("escape.iso", True, allow)
+
+            # Audit chain: blank/corrupt lines tolerated on append, tampered prev detected.
+            audit = pathlib.Path(td) / "chain.jsonl"
+            self.assertTrue(mod.verify_chained_audit(audit))
+            audit.write_text("\nnot-json\n", encoding="utf-8")
+            first = mod.append_chained_audit(audit, {"action": "x", "ok": True})
+            self.assertEqual(first["prev_hash"], mod.GENESIS_HASH)
+            second = mod.append_chained_audit(audit, {"action": "y", "ok": True})
+            self.assertEqual(second["prev_hash"], first["entry_hash"])
+            audit.write_text(json.dumps({"action": "z", "ok": True}) + "\n", encoding="utf-8")
+            self.assertFalse(mod.verify_chained_audit(audit))
+
+        # validate_out_path / parse_crop rejection branches.
+        with self.assertRaises(ValueError):
+            mod.validate_out_path("/tmp/../etc/x")
+        with self.assertRaises(ValueError):
+            mod.parse_crop("1.5,0,1,1")
+        # Identical-vs-different frames and empty-buffer percentage.
+        self.assertEqual(mod.compute_diff_and_rect_from_luma([], [], 1, 1), (0.0, None))
+        pct, rect = mod.compute_diff_and_rect_from_luma([0, 0], [255, 0], 2, 1)
+        self.assertEqual(pct, 50.0)
+        assert rect is not None
+        self.assertEqual(rect["rw"], 0.5)
+
     def test_kvm_mode_ctl_watchdog_auto_reverts(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             state_dir = pathlib.Path(td) / "state"
@@ -386,7 +444,13 @@ class TestAgentKvmdUnixSocketE2E(unittest.TestCase):
                     token_file=str(token_file),
                     wol_cmd="",
                     bind="",
+                    audit_file=str(td_path / "audit.jsonl"),
+                    msd_allowlist=str(td_path / "msd"),
+                    serial_dev=str(td_path / "serial.log"),
                 )
+                (td_path / "msd").mkdir()
+                (td_path / "msd" / "ok.iso").write_bytes(b"iso")
+                (td_path / "serial.log").write_text("x" * 5000 + "LINUX-TAIL", encoding="utf-8")
                 api_app = mod._create_app(args)
                 api_runner = web.AppRunner(api_app)
                 await api_runner.setup()
@@ -451,6 +515,86 @@ class TestAgentKvmdUnixSocketE2E(unittest.TestCase):
                         req, "POST", "/atx", {"action": "reset", "force": False}
                     )
                     self.assertEqual(code, 403)
+
+                    # --- Safety / diagnostics endpoints ---
+                    code, raw = await asyncio.to_thread(req, "GET", "/signal")
+                    self.assertEqual(code, 200)
+                    sig = json.loads(raw)["result"]
+                    self.assertEqual(sig["signal_state"], "unknown")
+                    gen = sig["capture_gen"]
+
+                    code, _ = await asyncio.to_thread(
+                        req, "POST", "/click", {"x": 0.5, "y": 0.5, "capture_gen": gen + 99}
+                    )
+                    self.assertEqual(code, 409)
+                    code, _ = await asyncio.to_thread(
+                        req, "POST", "/click", {"x": 0.5, "y": 0.5, "capture_gen": "abc"}
+                    )
+                    self.assertEqual(code, 400)
+
+                    code, _ = await asyncio.to_thread(req, "POST", "/key-chord", {"keys": []})
+                    self.assertEqual(code, 400)
+                    code, _ = await asyncio.to_thread(
+                        req, "POST", "/key-chord", {"keys": ["AltLeft", "SysRq", "b"]}
+                    )
+                    self.assertEqual(code, 403)
+                    code, _ = await asyncio.to_thread(
+                        req,
+                        "POST",
+                        "/key-chord",
+                        {"keys": ["AltLeft", "SysRq", "b"], "force": True},
+                    )
+                    self.assertEqual(code, 200)
+
+                    code, _ = await asyncio.to_thread(
+                        req, "POST", "/msd", {"action": "mount", "image": "ok.iso"}
+                    )
+                    self.assertEqual(code, 403)
+                    code, _ = await asyncio.to_thread(
+                        req,
+                        "POST",
+                        "/msd",
+                        {"action": "mount", "image": "/etc/passwd", "force": True},
+                    )
+                    self.assertEqual(code, 400)
+                    code, _ = await asyncio.to_thread(
+                        req, "POST", "/msd", {"action": "mount", "image": "ok.iso", "force": True}
+                    )
+                    self.assertEqual(code, 200)
+                    code, _ = await asyncio.to_thread(req, "POST", "/msd", {"action": "unmount"})
+                    self.assertEqual(code, 200)
+
+                    code, _ = await asyncio.to_thread(req, "GET", "/edid")
+                    self.assertEqual(code, 200)
+                    code, _ = await asyncio.to_thread(
+                        req, "POST", "/edid", {"preset": "../../evil"}
+                    )
+                    self.assertEqual(code, 400)
+                    code, _ = await asyncio.to_thread(req, "POST", "/edid", {"preset": "1080p60"})
+                    self.assertEqual(code, 501)
+
+                    code, raw = await asyncio.to_thread(req, "GET", "/serial")
+                    self.assertEqual(code, 200)
+                    tail = json.loads(raw)["result"]["tail"]
+                    self.assertTrue(tail.endswith("LINUX-TAIL"))
+                    self.assertLessEqual(len(tail), 4096)
+                    (td_path / "serial.log").unlink()
+                    code, _ = await asyncio.to_thread(req, "GET", "/serial")
+                    self.assertEqual(code, 503)
+
+                    code, raw = await asyncio.to_thread(req, "GET", "/bundle/latest")
+                    self.assertEqual(code, 200)
+                    bundle = json.loads(raw)["result"]
+                    self.assertGreater(bundle["count"], 0)
+                    self.assertLessEqual(bundle["byte_size"], bundle["max_bytes"])
+
+                    code, raw = await asyncio.to_thread(req, "POST", "/kill", {})
+                    self.assertEqual(code, 200)
+                    killed = json.loads(raw)["result"]
+                    self.assertTrue(killed["killed"])
+                    self.assertEqual(killed["lease_epoch"], 1)
+                    self.assertEqual(killed["mode"], "human")
+                    self.assertTrue(mod.verify_chained_audit(td_path / "audit.jsonl"))
 
                     # TCP auth check
                     tcp_site = web.TCPSite(api_runner, "127.0.0.1", 0)
