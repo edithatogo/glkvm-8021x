@@ -26,6 +26,15 @@ ALLOWED_MOUSE_BUTTONS = frozenset({"left", "right", "middle"})
 ALLOWED_ATX_ACTIONS = frozenset({"status", "power-short", "power-long", "reset"})
 
 
+def read_mode_fast(state_dir: Path) -> str:
+    """Read current KVM mode directly from state dir without spawning kvm-mode-ctl."""
+    try:
+        raw = (state_dir / "mode").read_text(encoding="utf-8").strip()
+    except OSError:
+        return "human"
+    return raw or "human"
+
+
 def validate_out_path(raw: str, allowed_root: Path | None = None) -> Path:
     if "\x00" in raw:
         raise ValueError("invalid NUL byte in path")
@@ -379,8 +388,41 @@ def _create_app(args: argparse.Namespace) -> Any:
             return web.json_response({"ok": False, "error": "unauthorized"}, status=401)
         return await handler(request)
 
+    async def _wake_and_capture() -> bytes:
+        aiohttp: Any = importlib.import_module("aiohttp")
+        timeout = aiohttp.ClientTimeout(total=4.0)
+        connector = aiohttp.UnixConnector(path=args.kvmd_sock)
+        last_err: RuntimeError | None = None
+        try:
+            async with (
+                aiohttp.ClientSession(connector=connector, timeout=timeout) as session,
+                session.ws_connect(
+                    "http://localhost/ws?stream=1",
+                    headers=_kvmd_headers(),
+                    heartbeat=1.0,
+                ) as ws,
+            ):
+                for _ in range(6):
+                    await asyncio.sleep(0.25)
+                    try:
+                        raw = await asyncio.to_thread(_capture_jpeg)
+                        await ws.close()
+                        return raw
+                    except RuntimeError as exc:
+                        last_err = exc
+                await ws.close()
+        except Exception as exc:
+            # Mock or older kvmd may close/reject /ws before upgrading; still retry snapshot once.
+            if last_err is None:
+                last_err = RuntimeError(str(exc))
+        try:
+            return await asyncio.to_thread(_capture_jpeg)
+        except RuntimeError as exc:
+            raise exc if last_err is None else RuntimeError(str(exc)) from exc
+
     async def handle_health(_request: Any) -> Any:
-        mode = (await asyncio.to_thread(_run_mode_ctl, "status")).get("mode")
+        state_dir = Path(getattr(args, "state_dir", "/run/agent-kvm"))
+        mode = read_mode_fast(state_dir)
         return web.json_response({"ok": True, "service": "agent-kvmd", "mode": mode})
 
     async def handle_mode_get(_request: Any) -> Any:
@@ -407,6 +449,7 @@ def _create_app(args: argparse.Namespace) -> Any:
 
     async def handle_screen(request: Any) -> Any:
         crop = parse_crop(request.query.get("crop"))
+        wake = request.query.get("wake", "").lower() in ("1", "true", "yes")
         out_raw = request.query.get("out")
         out_path: Path | None = None
         if out_raw:
@@ -417,7 +460,12 @@ def _create_app(args: argparse.Namespace) -> Any:
         try:
             raw = await asyncio.to_thread(_capture_jpeg)
         except RuntimeError as exc:
-            return web.json_response({"ok": False, "error": str(exc)}, status=503)
+            if not wake:
+                return web.json_response({"ok": False, "error": str(exc)}, status=503)
+            try:
+                raw = await _wake_and_capture()
+            except RuntimeError as retry_exc:
+                return web.json_response({"ok": False, "error": str(retry_exc)}, status=503)
         info = await asyncio.to_thread(_analyze_frame, raw, crop)
         if out_path is not None:
             await asyncio.to_thread(out_path.write_bytes, raw)
@@ -623,6 +671,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--kvmd-sock", default="/run/kvmd/kvmd.sock")
     parser.add_argument("--ustreamer-sock", default="/run/kvmd/ustreamer.sock")
     parser.add_argument("--mode-ctl", default="/usr/bin/kvm-mode-ctl")
+    parser.add_argument(
+        "--state-dir", default=os.environ.get("AGENT_KVM_STATE_DIR", "/run/agent-kvm")
+    )
     parser.add_argument("--token-file", default="/userdata/nas-kvm-custom/agent-plane/api.token")
     parser.add_argument("--wol-cmd", default="")
     parser.add_argument(
