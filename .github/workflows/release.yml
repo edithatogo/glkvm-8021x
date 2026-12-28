@@ -7,6 +7,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
 jobs:
   build:
     permissions:
@@ -30,7 +38,6 @@ jobs:
         working-directory: ipkvm
         run: cargo build --release --locked --target ${{ matrix.target }}
       - name: Package tarball and checksum
-        shell: bash
         run: |
           out="ipkvm-${GITHUB_REF_NAME}-${{ matrix.target }}.tar.gz"
           tar -C "ipkvm/target/${{ matrix.target }}/release" -czf "$out" ipkvm
