@@ -1,17 +1,17 @@
 use crate::config::DeviceConfig;
 use crate::coords::clamp_hid;
 use crate::drivers::{KvmBackend, KvmStatus, MouseButton};
-use anyhow::{anyhow, Context, Result};
-use reqwest::blocking::{Client, Response};
+use anyhow::{Context, Result, anyhow};
 use reqwest::Method;
+use reqwest::blocking::{Client, Response};
 use rustls::client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier};
 use rustls::pki_types::{CertificateDer, ServerName, UnixTime};
 use rustls::{ClientConfig, DigitallySignedStruct, RootCertStore, SignatureScheme};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::sync::Arc;
 use std::time::Duration;
-use tungstenite::client::IntoClientRequest;
 use tungstenite::Connector;
+use tungstenite::client::IntoClientRequest;
 
 pub struct KvmdDriver {
     device: DeviceConfig,

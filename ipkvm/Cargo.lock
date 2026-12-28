@@ -613,7 +613,7 @@ version = "0.1.22"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a"
 dependencies = [
- "base64 0.23.1",
+ "base64",
  "bytes",
  "futures-channel",
  "futures-util",
@@ -766,9 +766,10 @@ name = "ipkvm-rs"
 version = "1.0.0"
 dependencies = [
  "anyhow",
- "base64 0.23.1",
+ "base64",
  "clap",
  "image",
+ "libc",
  "proptest",
  "reqwest",
  "rustls",
@@ -777,6 +778,7 @@ dependencies = [
  "serde_json",
  "toml",
  "tungstenite",
+ "zeroize",
 ]
 
 [[package]]
@@ -1180,7 +1182,7 @@ version = "0.13.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029"
 dependencies = [
- "base64 0.23.1",
+ "base64",
  "bytes",
  "futures-channel",
  "futures-core",

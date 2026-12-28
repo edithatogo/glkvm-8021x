@@ -2,20 +2,20 @@ use image::{DynamicImage, ImageFormat, Rgb, RgbImage};
 use ipkvm_rs::config::{BackendKind, Capability, DeviceConfig, FleetConfig, HostEntry};
 use ipkvm_rs::coords::{normalized_to_hid, pixel_to_hid};
 use ipkvm_rs::creds::read_secret_file;
-use ipkvm_rs::drivers::{build_backend, KvmBackend};
+use ipkvm_rs::drivers::{KvmBackend, build_backend};
 use ipkvm_rs::mcp::serve_io;
 use ipkvm_rs::policy::{
-    append_audit, check_input_rate_limit, check_paste_limit, exit_code_for_error, now_epoch_ms,
-    require_capability, require_confirm, AuditEntry, TimeoutError,
+    AuditEntry, TimeoutError, append_audit, check_input_rate_limit, check_paste_limit,
+    exit_code_for_error, now_epoch_ms, require_capability, require_confirm,
 };
 use ipkvm_rs::vision::{
-    crop_to_png, encode_inline_jpeg, frame_diff_pct, parse_tesseract_tsv, prune_screenshots,
-    render_grid_overlay, save_screenshot, wait_for_change, NormCrop,
+    NormCrop, crop_to_png, encode_inline_jpeg, frame_diff_pct, parse_tesseract_tsv,
+    prune_screenshots, render_grid_overlay, save_screenshot, wait_for_change,
 };
 use std::io::{BufReader, Read, Write};
 use std::net::TcpListener;
-use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::thread;
 
 #[cfg(unix)]
@@ -136,7 +136,7 @@ fn creds_reject_insecure_permissions() {
         std::fs::set_permissions(&pw_file, std::fs::Permissions::from_mode(0o644)).unwrap();
         assert!(read_secret_file(&pw_file).is_err());
         std::fs::set_permissions(&pw_file, std::fs::Permissions::from_mode(0o600)).unwrap();
-        assert_eq!(read_secret_file(&pw_file).unwrap(), "super-secret");
+        assert_eq!(read_secret_file(&pw_file).unwrap().as_str(), "super-secret");
     }
     let _ = std::fs::remove_dir_all(&dir);
 }
