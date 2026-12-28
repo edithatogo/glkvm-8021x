@@ -1,20 +1,21 @@
 use crate::config::DeviceConfig;
 use crate::drivers::{KvmBackend, KvmStatus, MouseButton};
-use anyhow::{anyhow, Context, Result};
-use reqwest::blocking::{Client, Response};
+use anyhow::{Context, Result, anyhow};
 use reqwest::Method;
-use serde_json::{json, Value};
+use reqwest::blocking::{Client, Response};
+use serde_json::{Value, json};
 use std::time::Duration;
+use zeroize::Zeroizing;
 
 /// JetKVM JSON-RPC 2.0 control-bridge driver.
 pub struct JetKvmDriver {
     device: DeviceConfig,
-    token: String,
+    token: Zeroizing<String>,
     timeout: Duration,
 }
 
 impl JetKvmDriver {
-    pub fn new(device: DeviceConfig, token: String) -> Self {
+    pub fn new(device: DeviceConfig, token: Zeroizing<String>) -> Self {
         Self {
             device,
             token,
@@ -33,6 +34,7 @@ impl JetKvmDriver {
     fn client(&self, host: &str) -> Result<Client> {
         Client::builder()
             .danger_accept_invalid_certs(!self.device.verify_tls_for_host(host))
+            .redirect(reqwest::redirect::Policy::none())
             .connect_timeout(Duration::from_secs(5))
             .timeout(self.timeout)
             .build()
@@ -66,7 +68,7 @@ impl JetKvmDriver {
             let url = format!("{}{}", Self::base_url(host), path);
             let mut req = client
                 .request(method.clone(), &url)
-                .bearer_auth(&self.token);
+                .bearer_auth(self.token.as_str());
             if let Some(ref payload) = body {
                 req = req.json(payload);
             }

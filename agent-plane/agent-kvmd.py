@@ -35,6 +35,14 @@ def read_mode_fast(state_dir: Path) -> str:
     return raw or "human"
 
 
+def write_bytes_nofollow(path: Path, data: bytes) -> None:
+    """Write bytes without following symlinks and with owner-only mode 0600."""
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0)
+    fd = os.open(str(path), flags, 0o600)
+    with os.fdopen(fd, "wb") as handle:
+        handle.write(data)
+
+
 def validate_out_path(raw: str, allowed_root: Path | None = None) -> Path:
     if "\x00" in raw:
         raise ValueError("invalid NUL byte in path")
@@ -468,7 +476,7 @@ def _create_app(args: argparse.Namespace) -> Any:
                 return web.json_response({"ok": False, "error": str(retry_exc)}, status=503)
         info = await asyncio.to_thread(_analyze_frame, raw, crop)
         if out_path is not None:
-            await asyncio.to_thread(out_path.write_bytes, raw)
+            await asyncio.to_thread(write_bytes_nofollow, out_path, raw)
             info["out"] = str(out_path)
         return web.json_response({"ok": True, "result": info})
 

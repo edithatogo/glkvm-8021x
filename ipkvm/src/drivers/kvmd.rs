@@ -12,17 +12,18 @@ use std::sync::Arc;
 use std::time::Duration;
 use tungstenite::Connector;
 use tungstenite::client::IntoClientRequest;
+use zeroize::Zeroizing;
 
 pub struct KvmdDriver {
     device: DeviceConfig,
-    password: String,
+    password: Zeroizing<String>,
     wake_on_503: bool,
     timeout: Duration,
     connect_timeout: Duration,
 }
 
 impl KvmdDriver {
-    pub fn new(device: DeviceConfig, password: String, wake_on_503: bool) -> Self {
+    pub fn new(device: DeviceConfig, password: Zeroizing<String>, wake_on_503: bool) -> Self {
         Self {
             device,
             password,
@@ -61,6 +62,7 @@ impl KvmdDriver {
         let verify = self.device.verify_tls_for_host(host);
         Client::builder()
             .danger_accept_invalid_certs(!verify)
+            .redirect(reqwest::redirect::Policy::none())
             .connect_timeout(self.connect_timeout)
             .timeout(self.timeout)
             .build()
@@ -86,7 +88,7 @@ impl KvmdDriver {
             let mut req = client
                 .request(method.clone(), &url)
                 .header("X-KVMD-User", &self.device.user)
-                .header("X-KVMD-Passwd", &self.password);
+                .header("X-KVMD-Passwd", self.password.as_str());
             if let Some((ref bytes, ctype)) = body {
                 req = req.header("Content-Type", ctype).body(bytes.clone());
             }

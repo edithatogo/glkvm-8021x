@@ -155,6 +155,7 @@ fn policy_and_audit_redaction() {
         ssh_alias: None,
         wol_cmd: None,
         tls_verify: Some(false),
+        tls_pin_sha256: None,
         capabilities: Some(vec![Capability::Read]),
     };
     assert!(require_capability(&dev, &cfg, Capability::Read).is_ok());
@@ -233,9 +234,11 @@ fn kvmd_failover_wake_and_nullable_pikvm_hid() {
         ssh_alias: None,
         wol_cmd: None,
         tls_verify: Some(false),
+        tls_pin_sha256: None,
         capabilities: Some(vec![Capability::Read, Capability::Input]),
     };
-    let backend: Box<dyn KvmBackend> = build_backend(&dev, mock_pass()).unwrap();
+    let backend: Box<dyn KvmBackend> =
+        build_backend(&dev, zeroize::Zeroizing::new(mock_pass())).unwrap();
     let status = backend.status().unwrap();
     assert!(status.online);
     assert_eq!(status.hdmi_signal, Some(true));
@@ -252,7 +255,10 @@ fn kvmd_failover_wake_and_nullable_pikvm_hid() {
         hosts: vec![HostEntry::Simple(mock_pikvm)],
         ..dev
     };
-    let pstatus = build_backend(&pdev, mock_pass()).unwrap().status().unwrap();
+    let pstatus = build_backend(&pdev, zeroize::Zeroizing::new(mock_pass()))
+        .unwrap()
+        .status()
+        .unwrap();
     assert_eq!(pstatus.hid_online, None);
     assert_eq!(pstatus.mouse_absolute, None);
 }
@@ -516,9 +522,10 @@ fn status_wake_retries_null_streamer() {
         ssh_alias: None,
         wol_cmd: None,
         tls_verify: Some(false),
+        tls_pin_sha256: None,
         capabilities: Some(vec![Capability::Read]),
     };
-    let st = build_backend(&dev, mock_pass())
+    let st = build_backend(&dev, zeroize::Zeroizing::new(mock_pass()))
         .unwrap()
         .status_with_wake(true)
         .unwrap();

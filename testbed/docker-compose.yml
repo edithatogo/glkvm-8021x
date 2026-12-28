@@ -1,6 +1,9 @@
 services:
   pikvm:
     build: ./kvm-sim
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     environment:
       KVM_MODE: pikvm
       KVM_USER: admin
@@ -9,6 +12,9 @@ services:
 
   glkvm:
     build: ./kvm-sim
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     environment:
       KVM_MODE: glkvm
       KVM_USER: admin
@@ -17,6 +23,9 @@ services:
 
   blikvm:
     build: ./kvm-sim
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     environment:
       KVM_MODE: blikvm
       KVM_USER: admin
@@ -25,6 +34,9 @@ services:
 
   jetkvm:
     build: ./kvm-sim
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     environment:
       KVM_MODE: jetkvm
       KVM_USER: admin
@@ -33,6 +45,9 @@ services:
 
   nanokvm:
     build: ./kvm-sim
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     environment:
       KVM_MODE: nanokvm
       KVM_USER: admin
@@ -41,6 +56,9 @@ services:
 
   tinypilot:
     build: ./kvm-sim
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     environment:
       KVM_MODE: tinypilot
       KVM_USER: admin

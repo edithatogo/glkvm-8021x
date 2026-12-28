@@ -292,7 +292,7 @@ fn run_doctor(cfg: &FleetConfig, cfg_path: &std::path::Path) -> Result<()> {
 
 fn open_backend(dev: &DeviceConfig) -> Result<Box<dyn KvmBackend>> {
     let pw = resolve_password(dev)?;
-    build_backend(dev, pw.to_string())
+    build_backend(dev, pw)
 }
 
 fn parse_button(name: &str) -> MouseButton {

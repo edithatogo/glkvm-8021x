@@ -1,21 +1,22 @@
 use crate::config::DeviceConfig;
 use crate::drivers::{KvmBackend, KvmStatus, MouseButton};
-use anyhow::{anyhow, Context, Result};
-use reqwest::blocking::{Client, Response};
+use anyhow::{Context, Result, anyhow};
 use reqwest::Method;
-use serde_json::{json, Value};
+use reqwest::blocking::{Client, Response};
+use serde_json::{Value, json};
 use std::sync::Mutex;
 use std::time::Duration;
+use zeroize::Zeroizing;
 
 pub struct NanoKvmDriver {
     device: DeviceConfig,
-    password: String,
-    token: Mutex<Option<String>>,
+    password: Zeroizing<String>,
+    token: Mutex<Option<Zeroizing<String>>>,
     timeout: Duration,
 }
 
 impl NanoKvmDriver {
-    pub fn new(device: DeviceConfig, password: String) -> Self {
+    pub fn new(device: DeviceConfig, password: Zeroizing<String>) -> Self {
         Self {
             device,
             password,
@@ -35,33 +36,35 @@ impl NanoKvmDriver {
     fn client(&self, host: &str) -> Result<Client> {
         Client::builder()
             .danger_accept_invalid_certs(!self.device.verify_tls_for_host(host))
+            .redirect(reqwest::redirect::Policy::none())
             .connect_timeout(Duration::from_secs(5))
             .timeout(self.timeout)
             .build()
             .context("failed to build HTTP client")
     }
 
-    fn ensure_token(&self, host: &str) -> Result<String> {
-        if let Some(tok) = self.token.lock().unwrap().clone() {
+    fn ensure_token(&self, host: &str) -> Result<Zeroizing<String>> {
+        if let Some(tok) = self.token.lock().unwrap_or_else(|e| e.into_inner()).clone() {
             return Ok(tok);
         }
         let client = self.client(host)?;
         let url = format!("{}/api/auth/login", Self::base_url(host));
         let resp = client
             .post(&url)
-            .json(&json!({ "username": self.device.user, "password": self.password }))
+            .json(&json!({ "username": self.device.user, "password": self.password.as_str() }))
             .send()
             .context("NanoKVM login request failed")?;
         if !resp.status().is_success() {
             return Err(anyhow!("NanoKVM login HTTP {}", resp.status().as_u16()));
         }
         let val: Value = resp.json()?;
-        let tok = val
-            .pointer("/data/token")
-            .and_then(|v| v.as_str())
-            .ok_or_else(|| anyhow!("NanoKVM login response missing token"))?
-            .to_string();
-        *self.token.lock().unwrap() = Some(tok.clone());
+        let tok = Zeroizing::new(
+            val.pointer("/data/token")
+                .and_then(|v| v.as_str())
+                .ok_or_else(|| anyhow!("NanoKVM login response missing token"))?
+                .to_string(),
+        );
+        *self.token.lock().unwrap_or_else(|e| e.into_inner()) = Some(tok.clone());
         Ok(tok)
     }
 
@@ -84,7 +87,9 @@ impl NanoKvmDriver {
                 }
             };
             let url = format!("{}{}", Self::base_url(host), path);
-            let mut req = client.request(method.clone(), &url).bearer_auth(&tok);
+            let mut req = client
+                .request(method.clone(), &url)
+                .bearer_auth(tok.as_str());
             if let Some(ref payload) = body {
                 req = req.json(payload);
             }

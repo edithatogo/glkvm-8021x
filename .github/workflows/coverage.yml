@@ -25,6 +25,9 @@ jobs:
       contents: read
       id-token: write
     steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -34,16 +37,16 @@ jobs:
       - uses: taiki-e/install-action@b36b4e6350e00acc48a8ae693c5e5a637a0b4786 # v2.91.11
         with:
           tool: cargo-llvm-cov
-      - name: Generate Rust LCOV report
+      - name: Generate Rust LCOV report (floor 50%)
         working-directory: ipkvm
-        run: cargo llvm-cov --all-targets --lcov --output-path lcov.info
+        run: cargo llvm-cov --all-targets --fail-under-lines 50 --lcov --output-path lcov.info
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           use_oidc: true
           files: ipkvm/lcov.info
           flags: rust
           fail_ci_if_error: false
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: rust-lcov
           path: ipkvm/lcov.info
@@ -55,12 +58,22 @@ jobs:
       contents: read
       id-token: write
     steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install coverage and run Python suites
+      - name: Install hash-pinned coverage and run Python suites
         run: |
-          python3 -m pip install --quiet coverage
+          req="$(mktemp "$RUNNER_TEMP/cov-req.XXXXXX.txt")"
+          cat >"$req" <<'EOF'
+          coverage==7.18.1 \
+              --hash=sha256:a7932ac79214a137152d1512cf39c428d84be0c9310bbef7a1f9e52a4a05d049 \
+              --hash=sha256:486a562b751ef2c6126841d18bfdea0b74ad499ddebf2ed9b0ed229102f85610 \
+              --hash=sha256:27d352937b4b1de611490c8f40576798ca006c8838a7e322d6dd3c03519f6139
+          EOF
+          python3 -m pip install --quiet --require-hashes --no-deps -r "$req"
           coverage run --source=agent-plane,bench,scripts,testbed -m unittest discover -s agent-plane
           coverage run --append --source=agent-plane,bench,scripts,testbed -m unittest discover -s bench
           coverage run --append --source=agent-plane,bench,scripts,testbed -m unittest discover -s scripts
@@ -73,7 +86,7 @@ jobs:
           files: coverage.xml
           flags: python
           fail_ci_if_error: false
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: python-coverage-xml
           path: coverage.xml

@@ -150,6 +150,8 @@ pub struct DeviceConfig {
     #[serde(default)]
     pub tls_verify: Option<bool>,
     #[serde(default)]
+    pub tls_pin_sha256: Option<String>,
+    #[serde(default)]
     pub capabilities: Option<Vec<Capability>>,
 }
 
@@ -216,6 +218,17 @@ impl FleetConfig {
                 "unsupported schema_version {} (expected 1)",
                 self.schema_version
             ));
+        }
+        for dev in &self.devices {
+            if let Some(pin) = dev.tls_pin_sha256.as_deref() {
+                let compact: String = pin.chars().filter(|c| *c != ':').collect();
+                if compact.len() != 64 || !compact.chars().all(|c| c.is_ascii_hexdigit()) {
+                    return Err(anyhow!(
+                        "invalid tls_pin_sha256 for device '{}': expected 64 hex chars",
+                        dev.id
+                    ));
+                }
+            }
         }
         Ok(())
     }

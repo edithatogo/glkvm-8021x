@@ -1,9 +1,12 @@
-use ipkvm_rs::config::{BackendKind, DeviceConfig, HostEntry};
-use ipkvm_rs::drivers::{build_backend, MouseButton};
+use ipkvm_rs::config::{BackendKind, DeviceConfig, FleetConfig, HostEntry};
+use ipkvm_rs::drivers::{MouseButton, build_backend};
 use std::collections::HashMap;
 use std::io::{Read, Write};
 use std::net::TcpListener;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::thread;
+use zeroize::Zeroizing;
 
 fn runtime_pass() -> String {
     std::env::current_dir()
@@ -131,9 +134,10 @@ fn conformance_all_six_backends() {
             ssh_alias: None,
             wol_cmd: None,
             tls_verify: Some(false),
+            tls_pin_sha256: None,
             capabilities: None,
         };
-        let backend = build_backend(&dev, pass.clone()).unwrap();
+        let backend = build_backend(&dev, Zeroizing::new(pass.clone())).unwrap();
         let status = backend.status().unwrap();
         assert!(status.online, "{:?} should report online", kind);
         assert_eq!(status.driver, kind.as_str());
@@ -152,4 +156,84 @@ fn conformance_all_six_backends() {
 
         drop(handle);
     }
+}
+
+#[test]
+fn drivers_refuse_http_redirects_without_leaking_credentials() {
+    let trap = TcpListener::bind("127.0.0.1:0").unwrap();
+    let trap_addr = trap.local_addr().unwrap();
+    trap.set_nonblocking(true).unwrap();
+    let trap_hits = Arc::new(AtomicUsize::new(0));
+    let trap_hits_bg = Arc::clone(&trap_hits);
+    let _trap_thread = thread::spawn(move || {
+        let mut buf = [0u8; 1024];
+        for _ in 0..40 {
+            if let Ok((mut s, _)) = trap.accept() {
+                let _ = s.read(&mut buf);
+                trap_hits_bg.fetch_add(1, Ordering::SeqCst);
+            }
+            thread::sleep(std::time::Duration::from_millis(10));
+        }
+    });
+
+    for kind in [
+        BackendKind::Pikvm,
+        BackendKind::Tinypilot,
+        BackendKind::Jetkvm,
+    ] {
+        let redir = TcpListener::bind("127.0.0.1:0").unwrap();
+        let redir_addr = redir.local_addr().unwrap();
+        let target = format!("http://{trap_addr}/steal");
+        let h = thread::spawn(move || {
+            if let Ok((mut s, _)) = redir.accept() {
+                let mut buf = [0u8; 2048];
+                let _ = s.read(&mut buf);
+                let resp = format!(
+                    "HTTP/1.1 302 Found\r\nLocation: {target}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+                );
+                let _ = s.write_all(resp.as_bytes());
+            }
+        });
+        let dev = DeviceConfig {
+            id: format!("redir-{}", kind.as_str()),
+            aliases: vec![],
+            driver: kind,
+            hosts: vec![HostEntry::Simple(format!("http://{redir_addr}"))],
+            user: "admin".to_string(),
+            keychain_service: None,
+            password_file: None,
+            ssh_alias: None,
+            wol_cmd: None,
+            tls_verify: Some(false),
+            tls_pin_sha256: None,
+            capabilities: None,
+        };
+        let backend = build_backend(&dev, Zeroizing::new(runtime_pass())).unwrap();
+        assert!(
+            backend.status().is_err(),
+            "{:?} must refuse 302 redirects",
+            kind
+        );
+        let _ = h.join();
+    }
+    thread::sleep(std::time::Duration::from_millis(100));
+    assert_eq!(
+        trap_hits.load(Ordering::SeqCst),
+        0,
+        "redirect trap listener must receive 0 requests"
+    );
+}
+
+#[test]
+fn config_rejects_malformed_tls_pin_sha256() {
+    let valid_pin = "ab".repeat(32);
+    let ok_toml = format!(
+        "schema_version = 1\n[[devices]]\nid = \"d\"\ndriver = \"pikvm\"\nhosts = [\"https://kvm.local\"]\ntls_pin_sha256 = \"{valid_pin}\"\n"
+    );
+    let cfg: FleetConfig = toml::from_str(&ok_toml).unwrap();
+    assert!(cfg.validate().is_ok());
+
+    let bad_toml = "schema_version = 1\n[[devices]]\nid = \"d\"\ndriver = \"pikvm\"\nhosts = [\"https://kvm.local\"]\ntls_pin_sha256 = \"not-hex\"\n";
+    let bad_cfg: FleetConfig = toml::from_str(bad_toml).unwrap();
+    assert!(bad_cfg.validate().is_err());
 }

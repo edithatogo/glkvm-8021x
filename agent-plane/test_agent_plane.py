@@ -93,6 +93,19 @@ class TestAgentPlaneHelpers(unittest.TestCase):
             (state_dir / "mode").write_text("   \n", encoding="utf-8")
             self.assertEqual(mod.read_mode_fast(state_dir), "human")
 
+    def test_write_bytes_nofollow_rejects_symlink(self) -> None:
+        with tempfile.TemporaryDirectory(dir="/tmp") as td:
+            target = pathlib.Path(td) / "target.bin"
+            target.write_bytes(b"original")
+            link = pathlib.Path(td) / "link.bin"
+            link.symlink_to(target)
+            with self.assertRaises(OSError):
+                mod.write_bytes_nofollow(link, b"overwritten")
+            self.assertEqual(target.read_bytes(), b"original")
+            real_out = pathlib.Path(td) / "real.bin"
+            mod.write_bytes_nofollow(real_out, b"ok")
+            self.assertEqual(real_out.read_bytes(), b"ok")
+
     def test_kvm_mode_ctl_watchdog_auto_reverts(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             state_dir = pathlib.Path(td) / "state"
