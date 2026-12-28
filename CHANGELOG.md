@@ -7,10 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-28
+
 ### Added
-- Conductor track cross-references for open GitHub issues (`#6`–`#20`) and upstream PRs/issues.
+- Multi-KVM drivers (`jetkvm`, `nanokvm`, `tinypilot`, `blikvm`) with shared conformance suite (`ipkvm/tests/conformance.rs`).
+- Pure-Rust FIPS 180-4 SHA-256 certificate pinning (`ipkvm/src/tls.rs`) wired across all HTTP drivers and `kvmd` WebSocket transport.
+- Cross-platform reproducible release tarballs (`scripts/deterministic_tar.py`), CycloneDX 1.5 SBOM with dependency graph (`scripts/generate_sbom.py`), F05 release contract (`scripts/generate_f05_contract.py`), `supply-chain-evidence.yml`, and `supply-chain-rust.yml` (`cargo-geiger`).
+- Virtualized 802.1X + KVM container/VM testbeds (`testbed/kvm-sim/`, `testbed/8021x/`, `testbed/upstream/` Tier 1B Dockerfiles, `testbed/vm/setup_virtual_hw.sh --start-video`).
+- Beyond-frontier `bench/` metrics (`p99`/`p999`, glass-to-glass breakdown, scenes, fault/chaos matrix, default-off OTel exporter).
+- Fuzz seed corpora, ASan/UBSan ClusterFuzzLite, MSRV `1.85` + Miri CI, coverage/mutation workflows (`scripts/py_mutants.py`), Trivy/OpenGrep scans, and `docs/THREAT_MODEL.md`.
 - Astral `ty` static type checking for `agent-plane/` and `bench/` and `ubuntu-26.04` CI runners (`#24`).
 - Repository-standards parity files: `CHANGELOG.md`, `.pre-commit-config.yaml`, `codecov.yml`, and `ipkvm/rust-toolchain.toml`.
+- Submitted upstream narrow issues + PRs to `gl-inet/glkvm` (`#185`/`#186` loopback DNS cleanup, `#187`/`#188` opt-in `agent-plane`).
+
+### Fixed
+- Upgraded `ipkvm` to Rust edition 2024 with `unsafe_code = "forbid"`, `zeroize` credential wiping, `O_NOFOLLOW`/`fstat` TOCTOU protection, and HTTP `Policy::none()` redirect refusal.
+- Atomic `write_bytes_nofollow` (`O_NOFOLLOW`, `0o600`) in `agent-plane/agent-kvmd.py`, fast `/health` reads, and `screen --wake` via `/ws?stream=1`.
+- Atomic `apply.sh`/`harden.sh` writes and 3-strike boot-loop guard in `S99glkvm-8021x`.
+- Remediated OpenGrep, Trivy, zizmor `template-injection`, and CodeQL findings across workflows and scripts.
 
 ## [1.0.0] - 2026-12-28
 
