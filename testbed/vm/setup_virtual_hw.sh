@@ -8,6 +8,9 @@ modprobe dummy_hcd || true
 modprobe libcomposite || true
 
 setup_usb_gadget() {
+  if [ -d /sys/kernel/config ] && command -v mountpoint >/dev/null 2>&1; then
+    mountpoint -q /sys/kernel/config || mount -t configfs none /sys/kernel/config 2>/dev/null || true
+  fi
   _gdir=/sys/kernel/config/usb_gadget/ipkvm_sim
   [ -d /sys/kernel/config/usb_gadget ] || return 0
   [ -d /sys/class/udc ] || return 0
@@ -26,6 +29,8 @@ setup_usb_gadget() {
   echo 1 >"$_gdir/functions/hid.usb0/protocol"
   echo 1 >"$_gdir/functions/hid.usb0/subclass"
   echo 8 >"$_gdir/functions/hid.usb0/report_length"
+  # Standard 63-byte USB HID boot keyboard report descriptor (required before binding UDC).
+  printf '\005\001\011\006\241\001\005\007\031\340\051\347\025\000\045\001\165\001\225\010\201\002\225\001\165\010\201\003\225\005\165\001\005\010\031\001\051\005\221\002\225\001\165\003\221\003\225\006\165\010\025\000\045\145\005\007\031\000\051\145\201\000\300' >"$_gdir/functions/hid.usb0/report_desc"
   ln -s "$_gdir/functions/hid.usb0" "$_gdir/configs/c.1/" 2>/dev/null || true
 
   echo "$_udc" >"$_gdir/UDC" 2>/dev/null || true
