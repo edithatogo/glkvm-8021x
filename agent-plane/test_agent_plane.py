@@ -1,3 +1,4 @@
+import importlib
 import importlib.util
 import json
 import os
@@ -82,6 +83,16 @@ class TestAgentPlaneHelpers(unittest.TestCase):
         with self.assertRaises(ValueError):
             mod.validate_atx_action("reset&x=1")
 
+    def test_read_mode_fast_reads_state_files_without_subprocess(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            state_dir = pathlib.Path(td) / "state"
+            self.assertEqual(mod.read_mode_fast(state_dir), "human")
+            state_dir.mkdir(parents=True)
+            (state_dir / "mode").write_text("agent\n", encoding="utf-8")
+            self.assertEqual(mod.read_mode_fast(state_dir), "agent")
+            (state_dir / "mode").write_text("   \n", encoding="utf-8")
+            self.assertEqual(mod.read_mode_fast(state_dir), "human")
+
     def test_kvm_mode_ctl_watchdog_auto_reverts(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             state_dir = pathlib.Path(td) / "state"
@@ -125,26 +136,43 @@ class TestAgentKvmdUnixSocketE2E(unittest.TestCase):
         import socketserver
         import threading
 
-        from aiohttp import web
-        from PIL import Image
+        web = importlib.import_module("aiohttp.web")
+        Image = importlib.import_module("PIL.Image")
 
         buf = io.BytesIO()
         Image.new("RGB", (32, 24), (20, 80, 160)).save(buf, format="JPEG")
         jpg_bytes = buf.getvalue()
         seen_paths: list[str] = []
+        snapshot_calls = 0
+        ws_woke = False
 
         class _MockKvmdHandler(http.server.BaseHTTPRequestHandler):
             def log_message(self, format: str, *args: object) -> None:
                 pass
 
             def _reply(self) -> None:
+                nonlocal snapshot_calls, ws_woke
                 seen_paths.append(self.path)
-                if self.path.startswith("/streamer/snapshot"):
-                    self.send_response(200)
-                    self.send_header("Content-Type", "image/jpeg")
-                    self.send_header("Content-Length", str(len(jpg_bytes)))
+                if self.path.startswith("/ws"):
+                    ws_woke = True
+                    self.send_response(426)
+                    self.send_header("Content-Length", "0")
                     self.end_headers()
-                    self.wfile.write(jpg_bytes)
+                elif self.path.startswith("/streamer/snapshot"):
+                    snapshot_calls += 1
+                    if snapshot_calls == 1:
+                        body = b'{"ok":false,"error":"streamer_idle"}'
+                        self.send_response(503)
+                        self.send_header("Content-Type", "application/json")
+                        self.send_header("Content-Length", str(len(body)))
+                        self.end_headers()
+                        self.wfile.write(body)
+                    else:
+                        self.send_response(200)
+                        self.send_header("Content-Type", "image/jpeg")
+                        self.send_header("Content-Length", str(len(jpg_bytes)))
+                        self.end_headers()
+                        self.wfile.write(jpg_bytes)
                 else:
                     body = b'{"ok":true,"result":{}}'
                     self.send_response(200)
@@ -173,9 +201,16 @@ class TestAgentKvmdUnixSocketE2E(unittest.TestCase):
                 token_file = td_path / "api.token"
                 token_file.write_text("e2e-secret-token\n", encoding="utf-8")
 
-                # Mock mode-ctl script
+                # Mock mode-ctl script that records invocations.
+                state_dir = td_path / "state"
+                state_dir.mkdir(parents=True)
+                (state_dir / "mode").write_text("hybrid\n", encoding="utf-8")
+                mode_ctl_called = td_path / "mode_ctl_called"
                 mode_ctl = td_path / "mode-ctl"
-                mode_ctl.write_text('#!/bin/sh\necho \'{"mode":"human"}\'\n', encoding="utf-8")
+                mode_ctl.write_text(
+                    f'#!/bin/sh\ntouch "{mode_ctl_called}"\necho \'{{"mode":"human"}}\'\n',
+                    encoding="utf-8",
+                )
                 os.chmod(mode_ctl, 0o700)
 
                 # Mock kvmd Unix HTTP server on its own thread (like real kvmd process).
@@ -188,6 +223,7 @@ class TestAgentKvmdUnixSocketE2E(unittest.TestCase):
                     kvmd_sock=str(kvmd_sock),
                     ustreamer_sock=str(td_path / "none.sock"),
                     mode_ctl=str(mode_ctl),
+                    state_dir=str(state_dir),
                     token_file=str(token_file),
                     wol_cmd="",
                     bind="",
@@ -209,11 +245,21 @@ class TestAgentKvmdUnixSocketE2E(unittest.TestCase):
                             str(api_sock), method, path, body=raw_body, headers=hdrs
                         )
 
-                    code, _ = await asyncio.to_thread(req, "GET", "/health")
+                    code, health_raw = await asyncio.to_thread(req, "GET", "/health")
                     self.assertEqual(code, 200)
+                    self.assertEqual(json.loads(health_raw)["mode"], "hybrid")
+                    self.assertFalse(
+                        mode_ctl_called.exists(), "GET /health should not invoke mode-ctl"
+                    )
 
                     code, _ = await asyncio.to_thread(req, "GET", "/screen?out=/etc/passwd")
                     self.assertEqual(code, 400)
+
+                    # First snapshot returns 503; wake=1 should touch /ws and retry once.
+                    code, _ = await asyncio.to_thread(req, "GET", "/screen?wake=1")
+                    self.assertEqual(code, 200)
+                    self.assertTrue(ws_woke, "expected /screen?wake=1 to touch /ws")
+                    self.assertEqual(snapshot_calls, 2)
 
                     ok_out = "/tmp/test_ap_e2e.jpg"
                     try:

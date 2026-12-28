@@ -29,7 +29,7 @@
 - [x] **Track: Agentic vs non-agentic IP-KVM efficiency benchmark (`bench/`, Tier A + Tier B)**
   *Link: [./tracks/kvm_efficiency_benchmark_20261228/index.md](./tracks/kvm_efficiency_benchmark_20261228/index.md)*
 
-- [~] **Track: CI Astral `ty` typing & `ubuntu-26.04` runner upgrade (`#6`, `#20`, PR `#24`)**
+- [x] **Track: CI Astral `ty` typing & `ubuntu-26.04` runner upgrade (`#6`, `#20`, PR `#24`)**
   *Link: [./tracks/ci_ty_runners_20261228/index.md](./tracks/ci_ty_runners_20261228/index.md)*
 
 - [~] **Track: Rust edition 2024, credential `zeroize`, TOCTOU & safety lints (`#7`, `#18`, PR `#25`)**
@@ -59,7 +59,7 @@
 | `edithatogo/glkvm-8021x` | `#2` | Issue | OPEN | Dependency Dashboard (Renovate) — tracks `#6` / `ci_ty_runners_20261228` |
 | `edithatogo/glkvm-8021x` | `#4` | Issue | CLOSED (PR `#23`) | Completed — `base64` 0.23 bump (`951d456`) |
 | `edithatogo/glkvm-8021x` | `#5` | Issue | CLOSED (PR `#23`) | Completed — `zizmor-action` v0.9.2 (`951d456`) |
-| `edithatogo/glkvm-8021x` | `#6` | Issue | OPEN (PR `#24`) | [ci_ty_runners_20261228](./tracks/ci_ty_runners_20261228/index.md) |
+| `edithatogo/glkvm-8021x` | `#6` | Issue | CLOSED (PR `#24`) | [ci_ty_runners_20261228](./tracks/ci_ty_runners_20261228/index.md) |
 | `edithatogo/glkvm-8021x` | `#7` | Issue | OPEN (PR `#25`) | [rust_edition2024_hardening_20261228](./tracks/rust_edition2024_hardening_20261228/index.md) |
 | `edithatogo/glkvm-8021x` | `#8` | Issue | OPEN | [ci_8021x_integration_harness_20261228](./tracks/ci_8021x_integration_harness_20261228/index.md) |
 | `edithatogo/glkvm-8021x` | `#9` | Issue | OPEN | [resilience_zero_lockout_tpm_20261228](./tracks/resilience_zero_lockout_tpm_20261228/index.md) |
@@ -68,7 +68,7 @@
 | `edithatogo/glkvm-8021x` | `#12`–`#17` | Issues | OPEN | [bench_beyond_frontier_20261228](./tracks/bench_beyond_frontier_20261228/index.md) |
 | `edithatogo/glkvm-8021x` | `#18` | Issue | OPEN (PR `#25`) | [rust_edition2024_hardening_20261228](./tracks/rust_edition2024_hardening_20261228/index.md) |
 | `edithatogo/glkvm-8021x` | `#19` | Issue | OPEN | [assurance_fuzz_corpora_miri_20261228](./tracks/assurance_fuzz_corpora_miri_20261228/index.md) |
-| `edithatogo/glkvm-8021x` | `#20` | Issue | OPEN (PR `#24`) | [ci_ty_runners_20261228](./tracks/ci_ty_runners_20261228/index.md) |
+| `edithatogo/glkvm-8021x` | `#20` | Issue | CLOSED (PR `#24`) | [ci_ty_runners_20261228](./tracks/ci_ty_runners_20261228/index.md) |
 | `edithatogo/glkvm-8021x` | `#21` | Issue | CLOSED (PR `#23`) | Completed — `bench/baselines/` privacy regression fixture (`951d456`) |
 | `gl-inet/glkvm` | `#183` | Issue | OPEN | [eduroam_hardening_20261224](./tracks/eduroam_hardening_20261224/index.md) |
 | `gl-inet/glkvm` | `#184` | PR | OPEN (`MERGEABLE`) | [eduroam_hardening_20261224](./tracks/eduroam_hardening_20261224/index.md) |

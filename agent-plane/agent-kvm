@@ -67,6 +67,7 @@ def main(argv: list[str] | None = None) -> int:
     p_scr.add_argument("--diff-only", action="store_true")
     p_scr.add_argument("--crop", default="")
     p_scr.add_argument("--out", default="")
+    p_scr.add_argument("--wake", action="store_true")
     p_scr.add_argument("--json", action="store_true")
 
     p_clk = sub.add_parser("click")
@@ -119,6 +120,8 @@ def main(argv: list[str] | None = None) -> int:
             q["crop"] = args.crop
         if args.out and not args.diff_only:
             q["out"] = args.out
+        if args.wake:
+            q["wake"] = "1"
         qs = f"?{urllib.parse.urlencode(q)}" if q else ""
         code, data = call("GET", f"/screen{qs}")
     elif args.cmd == "click":

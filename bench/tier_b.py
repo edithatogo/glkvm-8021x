@@ -15,7 +15,7 @@ PROFILE_NAMES = (
 
 
 def _mock_profiles() -> list[dict[str, Any]]:
-    raw = [
+    raw: list[dict[str, Any]] = [
         {
             "name": "non_agentic_browser",
             "mode": "human",

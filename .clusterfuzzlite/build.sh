@@ -1,4 +1,5 @@
 #!/bin/bash -eu
+export RUSTUP_TOOLCHAIN="${RUSTUP_TOOLCHAIN:-$(rustup default | awk '{print $1}')}"
 cd "$SRC/glkvm-8021x/ipkvm"
 cargo fuzz build -O
 for target in fuzz_mcp_io fuzz_tesseract_tsv fuzz_config_toml fuzz_vision_image; do

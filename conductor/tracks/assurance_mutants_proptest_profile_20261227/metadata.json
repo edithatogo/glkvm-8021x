@@ -1,0 +1,8 @@
+{
+  "track_id": "assurance_mutants_proptest_profile_20261227",
+  "type": "test",
+  "status": "completed",
+  "created_at": "2026-12-27T19:46:00+10:00",
+  "updated_at": "2026-12-27T19:46:00+10:00",
+  "description": "Property-based testing (proptest), mutation testing (cargo-mutants), ruff/shfmt CI, profiling, and CodeQL #14 remediation."
+}
