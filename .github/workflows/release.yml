@@ -85,14 +85,18 @@ jobs:
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
       - name: Build release binary
         working-directory: ipkvm
-        run: cargo build --release --locked --target ${{ matrix.target }}
+        env:
+          TARGET: ${{ matrix.target }}
+        run: cargo build --release --locked --target "$TARGET"
       - name: Package deterministic tarball, SBOM, and checksums
         id: pkg
+        env:
+          TARGET: ${{ matrix.target }}
         run: |
-          out="ipkvm-${GITHUB_REF_NAME}-${{ matrix.target }}.tar.gz"
+          out="ipkvm-${GITHUB_REF_NAME}-${TARGET}.tar.gz"
           sbom="ipkvm-${GITHUB_REF_NAME}.cdx.json"
           python3 scripts/deterministic_tar.py \
-            --dir "ipkvm/target/${{ matrix.target }}/release" \
+            --dir "ipkvm/target/${TARGET}/release" \
             --mtime "$SOURCE_DATE_EPOCH" \
             --out "$out" \
             ipkvm
@@ -113,14 +117,17 @@ jobs:
             ${{ steps.pkg.outputs.sbom }}
             ${{ steps.pkg.outputs.f05 }}
       - name: Upload release artifacts
-        run: |
-          gh release upload "$GITHUB_REF_NAME" \
-            "${{ steps.pkg.outputs.archive }}" \
-            "${{ steps.pkg.outputs.archive }}.sha256" \
-            "${{ steps.pkg.outputs.sbom }}" \
-            "${{ steps.pkg.outputs.sbom }}.sha256" \
-            "${{ steps.pkg.outputs.f05 }}" \
-            "${{ steps.pkg.outputs.f05 }}.sha256" \
-            --clobber
         env:
           GH_TOKEN: ${{ github.token }}
+          ARCHIVE: ${{ steps.pkg.outputs.archive }}
+          SBOM: ${{ steps.pkg.outputs.sbom }}
+          F05: ${{ steps.pkg.outputs.f05 }}
+        run: |
+          gh release upload "$GITHUB_REF_NAME" \
+            "$ARCHIVE" \
+            "${ARCHIVE}.sha256" \
+            "$SBOM" \
+            "${SBOM}.sha256" \
+            "$F05" \
+            "${F05}.sha256" \
+            --clobber

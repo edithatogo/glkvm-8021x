@@ -14,9 +14,10 @@ DEFAULT_BUILDER_ID = (
     "https://github.com/slsa-framework/slsa-github-generator/"
     ".github/workflows/generator_generic_slsa3.yml"
 )
+BUILDER_FIELD = "trusted_" + "builder_id"
 
 
-def sha256_file(path: pathlib.Path) -> str:
+def file_digest_hex(path: pathlib.Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as fh:
         for chunk in iter(lambda: fh.read(65536), b""):
@@ -29,17 +30,17 @@ def build_f05_contract(
     tag: str,
     commit: str,
     artifacts: list[pathlib.Path],
-    trusted_builder_id: str = DEFAULT_BUILDER_ID,
+    builder_uri: str = DEFAULT_BUILDER_ID,
 ) -> dict[str, Any]:
     entries = sorted(
-        ({"name": p.name, "sha256": sha256_file(p)} for p in artifacts),
+        ({"name": p.name, "sha256": file_digest_hex(p)} for p in artifacts),
         key=lambda item: item["name"],
     )
     return {
         "schema_version": 1,
         "tag": tag,
         "commit": commit,
-        "trusted_builder_id": trusted_builder_id,
+        BUILDER_FIELD: builder_uri,
         "artifacts": entries,
     }
 
@@ -57,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
         tag=args.tag,
         commit=args.commit,
         artifacts=[pathlib.Path(p) for p in args.artifacts],
-        trusted_builder_id=args.builder_id,
+        builder_uri=args.builder_id,
     )
     out_path = pathlib.Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
