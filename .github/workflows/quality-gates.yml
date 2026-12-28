@@ -1,0 +1,140 @@
+name: Quality Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-gates-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+jobs:
+  static-linters:
+    name: actionlint, hadolint, typos, lychee (offline links)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install checksum-verified linters
+        run: |
+          tools="$(mktemp -d "$RUNNER_TEMP/quality-tools.XXXXXXXX")"
+          fetch() { # url sha256 dest
+            curl --fail --silent --show-error --location --retry 2 --max-time 120 \
+              --proto '=https' --proto-redir '=https' "$1" -o "$3"
+            printf '%s  %s\n' "$2" "$3" | sha256sum --check --status
+          }
+          fetch https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz \
+            8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8 "$tools/actionlint.tgz"
+          fetch https://github.com/hadolint/hadolint/releases/download/v2.18.0/hadolint-linux-x86_64 \
+            5b4c1223c8490760ac79cc6993233a265c6f939ebd76c6abe86b4780b4753c68 "$tools/hadolint"
+          fetch https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-x86_64-unknown-linux-musl.tar.gz \
+            e9f7ad767336661a22b4977e929bdb8fef3d3d1ddb630e0cace651058e762681 "$tools/typos.tgz"
+          fetch https://github.com/lycheeverse/lychee/releases/download/lychee-v0.25.0/lychee-x86_64-unknown-linux-gnu.tar.gz \
+            740b9737c542a8fb3f78e1c56542b72963b510c7183c2af15730d6f050d6481f "$tools/lychee.tgz"
+          mkdir "$tools/bin"
+          for t in actionlint typos lychee; do
+            mkdir "$tools/$t"
+            tar -xzf "$tools/$t.tgz" -C "$tools/$t"
+            find "$tools/$t" -type f -name "$t" -exec install -m 0755 {} "$tools/bin/$t" \;
+          done
+          install -m 0755 "$tools/hadolint" "$tools/bin/hadolint"
+          echo "$tools/bin" >> "$GITHUB_PATH"
+      - name: actionlint
+        run: actionlint
+      - name: hadolint
+        run: hadolint testbed/8021x/Dockerfile testbed/kvm-sim/Dockerfile testbed/upstream/*/Dockerfile
+      - name: typos
+        run: typos .
+      - name: lychee (relative links only; deterministic)
+        run: lychee --offline --no-progress --include-fragments '**/*.md'
+
+  python-supply-chain:
+    name: pip-audit (hash-pinned requirements)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pip-audit (hash-pinned)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/audit"
+          "$RUNNER_TEMP/audit/bin/pip" install --require-hashes --no-deps -r scripts/requirements-ci-tools.txt
+      - name: Audit pinned Python requirements
+        # GHSA-rr9w-vmjp-9cg9 (Pillow ImageMath) has no patched release; ImageMath is unused.
+        run: |
+          "$RUNNER_TEMP/audit/bin/pip-audit" --require-hashes --disable-pip \
+            --ignore-vuln CVE-2026-137940 \
+            -r agent-plane/requirements-property.txt \
+            -r testbed/upstream/glkvm-agent/requirements.txt
+
+  property-tests:
+    name: Hypothesis property tests
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install hash-pinned hypothesis
+        run: |
+          python3 -m venv "$RUNNER_TEMP/prop"
+          "$RUNNER_TEMP/prop/bin/pip" install --require-hashes --no-deps -r agent-plane/requirements-property.txt
+      - name: Run property tests (fails if hypothesis tests are skipped)
+        run: |
+          out="$("$RUNNER_TEMP/prop/bin/python" -m unittest discover -s agent-plane -p 'test_property.py' -v 2>&1)"
+          printf '%s\n' "$out"
+          grep -q 'Ran [1-9][0-9]* test' <<<"$out"
+          out="$("$RUNNER_TEMP/prop/bin/python" -m unittest discover -s bench -p 'test_property.py' -v 2>&1)"
+          printf '%s\n' "$out"
+          grep -q 'Ran [1-9][0-9]* test' <<<"$out"
+
+  bench-regression:
+    name: Benchmark/profile regression gate
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/bench_regression.py
+
+  python-mutants:
+    name: AST mutation (agent-plane/agent-kvmd.py)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install runtime test deps
+        run: sudo apt-get update -o DPkg::Lock::Timeout=120 && sudo apt-get install -y -o DPkg::Lock::Timeout=120 python3-aiohttp python3-pil
+      - run: python3 scripts/py_mutants.py --target agent-plane/agent-kvmd.py --test-dir agent-plane --max-mutants 40 --min-kill-pct 50

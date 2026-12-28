@@ -2,8 +2,39 @@ line-length = 100
 target-version = "py312"
 
 [lint]
-select = ["E", "F", "W", "I", "S", "B", "UP"]
+select = [
+  "E", "F", "W", "I", "S", "B", "UP",
+  "SIM", "RUF", "PERF", "PTH", "C4", "PL", "BLE", "ASYNC", "C90",
+  "A", "T20", "DTZ", "ERA", "TC", "RET", "ARG", "PIE", "FURB",
+]
+ignore = [
+  "PLR2004", # magic values: protocol constants (HTTP codes, HID ranges) are clearer inline
+  "PLC0415", # deliberate lazy imports keep agent-plane stdlib-only without aiohttp/Pillow
+]
+
+allowed-confusables = ["–", "—"]
+
+[lint.mccabe]
+max-complexity = 20
+
+[lint.pylint]
+max-args = 8
+max-positional-args = 8
+max-branches = 20
+max-returns = 8
+max-statements = 120
 
 [lint.per-file-ignores]
-"agent-plane/test_*.py" = ["S101", "S108", "S603", "S607"]
-"bench/test_*.py" = ["S101", "S108", "S603", "S607"]
+"agent-plane/test_*.py" = ["S101", "S108", "S603", "S607", "ARG", "PLR0915", "C901", "A002", "ASYNC240"]
+"bench/test_*.py" = ["S101", "S108", "S603", "S607", "ARG", "PLR0915", "C901"]
+"scripts/test_*.py" = ["S101", "S108", "S603", "S607", "ARG", "PLR0915", "C901"]
+"testbed/**/test_*.py" = ["S101", "S108", "S603", "S607", "ARG", "PLR0915", "C901"]
+# Closure-based aiohttp app factory and HTTP simulator dispatchers are intentionally flat.
+"agent-plane/agent-kvmd.py" = ["C901", "PLR0915", "ASYNC240"]
+"testbed/kvm-sim/server.py" = ["C901", "PLR0911", "PLR0912", "PLR0915", "A002", "ARG002"]
+"bench/report.py" = ["C901", "PLR0912"]
+# CLI entrypoints legitimately print to stdout.
+"bench/run_bench.py" = ["T201"]
+"scripts/*.py" = ["T201"]
+"agent-plane/agent-kvm" = ["T201"]
+"testbed/**/*.py" = ["T201"]

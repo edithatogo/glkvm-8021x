@@ -311,9 +311,8 @@ class TestTierB(unittest.TestCase):
             ("ssid", "leaked ssid=PrivateNet"),
             ("cert_cn", "leaked CN=device-secret.internal"),
         ):
-            with self.subTest(label=label):
-                with self.assertRaises(ValueError):
-                    report.assert_no_privacy_leaks(sample)
+            with self.subTest(label=label), self.assertRaises(ValueError):
+                report.assert_no_privacy_leaks(sample)
 
 
 class TestBeyondFrontier(unittest.TestCase):

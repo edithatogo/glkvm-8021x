@@ -85,8 +85,7 @@ pub fn save_screenshot(dir: &Path, device_id: &str, bytes: &[u8], keep: usize) -
         .with_context(|| format!("failed to create screenshot dir {}", dev_dir.display()))?;
     let ts = SystemTime::now()
         .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_millis())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_millis());
     let path = dev_dir.join(format!("{ts}.jpg"));
     fs::write(&path, bytes)
         .with_context(|| format!("failed to write screenshot {}", path.display()))?;
@@ -98,7 +97,7 @@ pub fn save_screenshot(dir: &Path, device_id: &str, bytes: &[u8], keep: usize) -
 
 pub fn prune_screenshots(dev_dir: &Path, keep: usize) -> Result<()> {
     let mut entries: Vec<_> = fs::read_dir(dev_dir)?
-        .filter_map(|e| e.ok())
+        .filter_map(std::result::Result::ok)
         .map(|e| e.path())
         .filter(|p| p.extension().and_then(|s| s.to_str()) == Some("jpg"))
         .collect();
@@ -117,12 +116,12 @@ pub fn prune_screenshots(dev_dir: &Path, keep: usize) -> Result<()> {
 pub fn crop_to_png(bytes: &[u8], crop: NormCrop) -> Result<Vec<u8>> {
     let img = image::load_from_memory(bytes).context("failed to decode image")?;
     let (w, h) = (img.width(), img.height());
-    let x = ((crop.rx * w as f64).round() as u32).min(w.saturating_sub(1));
-    let y = ((crop.ry * h as f64).round() as u32).min(h.saturating_sub(1));
-    let cw = ((crop.rw * w as f64).round() as u32)
+    let x = ((crop.rx * f64::from(w)).round() as u32).min(w.saturating_sub(1));
+    let y = ((crop.ry * f64::from(h)).round() as u32).min(h.saturating_sub(1));
+    let cw = ((crop.rw * f64::from(w)).round() as u32)
         .max(1)
         .min(w.saturating_sub(x));
-    let ch = ((crop.rh * h as f64).round() as u32)
+    let ch = ((crop.rh * f64::from(h)).round() as u32)
         .max(1)
         .min(h.saturating_sub(y));
     let cropped = img.crop_imm(x, y, cw, ch);
@@ -149,7 +148,7 @@ pub fn frame_diff_pct(a: &[u8], b: &[u8]) -> Result<f64> {
         .as_raw()
         .iter()
         .zip(img_b.as_raw().iter())
-        .filter(|(pa, pb)| (**pa as i16 - **pb as i16).unsigned_abs() > 12)
+        .filter(|(pa, pb)| (i16::from(**pa) - i16::from(**pb)).unsigned_abs() > 12)
         .count();
     Ok((changed as f64 / total as f64) * 100.0)
 }
@@ -166,8 +165,7 @@ pub fn local_tesseract_ocr(bytes: &[u8], crop: Option<NormCrop>) -> Result<Optio
     };
     let ts = SystemTime::now()
         .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     let tmp = std::env::temp_dir().join(format!("ipkvm-ocr-{ts}.img"));
     fs::write(&tmp, &data)?;
     let out = Command::new("tesseract")
@@ -305,10 +303,10 @@ fn build_match(
     img_h: u32,
     crop: Option<NormCrop>,
 ) -> TextMatch {
-    let lrx = min_l as f64 / img_w as f64;
-    let lry = min_t as f64 / img_h as f64;
-    let lrw = max_r.saturating_sub(min_l) as f64 / img_w as f64;
-    let lrh = max_b.saturating_sub(min_t) as f64 / img_h as f64;
+    let lrx = f64::from(min_l) / f64::from(img_w);
+    let lry = f64::from(min_t) / f64::from(img_h);
+    let lrw = f64::from(max_r.saturating_sub(min_l)) / f64::from(img_w);
+    let lrh = f64::from(max_b.saturating_sub(min_t)) / f64::from(img_h);
     let (rx, ry, rw, rh) = if let Some(c) = crop {
         (c.rx + lrx * c.rw, c.ry + lry * c.rh, lrw * c.rw, lrh * c.rh)
     } else {
@@ -340,8 +338,7 @@ pub fn find_text_tsv(bytes: &[u8], needle: &str, crop: Option<NormCrop>) -> Resu
     let (w, h) = img.dimensions();
     let ts = SystemTime::now()
         .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     let tmp = std::env::temp_dir().join(format!("ipkvm-tsv-{ts}.img"));
     fs::write(&tmp, &data)?;
     let out = Command::new("tesseract")
@@ -372,11 +369,13 @@ pub fn render_grid_overlay(bytes: &[u8]) -> Result<Vec<u8>> {
     let line_color = [0u8, 220u8, 255u8];
 
     for step in 1..=9 {
-        let gx = ((w as f64 * (step as f64 / 10.0)).round() as u32).min(w.saturating_sub(1));
+        let gx =
+            ((f64::from(w) * (f64::from(step) / 10.0)).round() as u32).min(w.saturating_sub(1));
         for y in 0..h {
             blend_pixel(&mut rgb, gx, y, line_color, 0.45);
         }
-        let gy = ((h as f64 * (step as f64 / 10.0)).round() as u32).min(h.saturating_sub(1));
+        let gy =
+            ((f64::from(h) * (f64::from(step) / 10.0)).round() as u32).min(h.saturating_sub(1));
         for x in 0..w {
             blend_pixel(&mut rgb, x, gy, line_color, 0.45);
         }
@@ -394,7 +393,7 @@ pub fn render_grid_overlay(bytes: &[u8]) -> Result<Vec<u8>> {
 fn blend_pixel(img: &mut RgbImage, x: u32, y: u32, color: [u8; 3], alpha: f32) {
     let p = img.get_pixel_mut(x, y);
     for (dst, src) in p.0.iter_mut().zip(color.iter()) {
-        *dst = ((*dst as f32) * (1.0 - alpha) + (*src as f32) * alpha).round() as u8;
+        *dst = (f32::from(*dst) * (1.0 - alpha) + f32::from(*src) * alpha).round() as u8;
     }
 }
 
@@ -455,7 +454,8 @@ fn glyph_3x5(c: char) -> [u8; 5] {
 pub fn encode_inline_jpeg(bytes: &[u8], max_width: u32) -> Result<String> {
     let img = image::load_from_memory(bytes).context("failed to decode image for inline encode")?;
     let resized = if img.width() > max_width {
-        let new_h = ((img.height() as u64 * max_width as u64) / img.width() as u64).max(1) as u32;
+        let new_h = ((u64::from(img.height()) * u64::from(max_width)) / u64::from(img.width()))
+            .max(1) as u32;
         img.resize_exact(max_width, new_h, FilterType::Triangle)
     } else {
         img

@@ -14,8 +14,7 @@ use std::os::unix::fs::PermissionsExt;
 fn unique_tmp(tag: &str) -> PathBuf {
     let ns = SystemTime::now()
         .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     let dir = std::env::temp_dir().join(format!("ipkvm-cli-e2e-{tag}-{ns}"));
     std::fs::create_dir_all(&dir).unwrap();
     dir

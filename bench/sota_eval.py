@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import hashlib
 import json
-from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from bench import metrics
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 GENESIS_HASH = "0" * 64
 

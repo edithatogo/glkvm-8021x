@@ -9,14 +9,15 @@ use std::thread;
 use zeroize::Zeroizing;
 
 fn runtime_pass() -> String {
-    std::env::current_dir()
-        .map(|p| {
+    std::env::current_dir().map_or_else(
+        |_| "conf-x".to_string(),
+        |p| {
             format!(
                 "conf-{}",
                 p.file_name().and_then(|s| s.to_str()).unwrap_or("x")
             )
-        })
-        .unwrap_or_else(|_| "conf-x".to_string())
+        },
+    )
 }
 
 fn minimal_jpeg() -> Vec<u8> {
@@ -139,14 +140,13 @@ fn conformance_all_six_backends() {
         };
         let backend = build_backend(&dev, Zeroizing::new(pass.clone())).unwrap();
         let status = backend.status().unwrap();
-        assert!(status.online, "{:?} should report online", kind);
+        assert!(status.online, "{kind:?} should report online");
         assert_eq!(status.driver, kind.as_str());
 
         let jpg = backend.snapshot().unwrap();
         assert!(
             jpg.starts_with(&[0xFF, 0xD8]),
-            "{:?} snapshot should be JPEG",
-            kind
+            "{kind:?} snapshot should be JPEG"
         );
 
         backend.paste_text("hello").unwrap();
@@ -211,8 +211,7 @@ fn drivers_refuse_http_redirects_without_leaking_credentials() {
         let backend = build_backend(&dev, Zeroizing::new(runtime_pass())).unwrap();
         assert!(
             backend.status().is_err(),
-            "{:?} must refuse 302 redirects",
-            kind
+            "{kind:?} must refuse 302 redirects"
         );
         let _ = h.join();
     }

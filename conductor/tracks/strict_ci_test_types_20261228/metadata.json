@@ -1,0 +1,8 @@
+{
+  "track_id": "strict_ci_test_types_20261228",
+  "type": "chore",
+  "status": "completed",
+  "created_at": "2026-12-28T23:15:00+10:00",
+  "updated_at": "2026-12-28T23:15:00+10:00",
+  "description": "Maximal ruff/clippy strictness plus JSON-schema contract, negative-path, snapshot, property, Python mutation, benchmark-regression tests and extra CI linters/gates."
+}

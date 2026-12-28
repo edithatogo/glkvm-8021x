@@ -61,6 +61,7 @@ def run_mutations(
             proc = subprocess.run(  # noqa: S603
                 [sys.executable, "-m", "unittest", "discover", "-s", str(rel_test)],
                 cwd=tmp_root,
+                check=False,
                 capture_output=True,
                 timeout=30,
             )

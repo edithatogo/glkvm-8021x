@@ -38,7 +38,12 @@ impl NanoKvmDriver {
     }
 
     fn ensure_token(&self, host: &str) -> Result<Zeroizing<String>> {
-        if let Some(tok) = self.token.lock().unwrap_or_else(|e| e.into_inner()).clone() {
+        if let Some(tok) = self
+            .token
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone()
+        {
             return Ok(tok);
         }
         let client = self.client(host)?;
@@ -58,7 +63,10 @@ impl NanoKvmDriver {
                 .ok_or_else(|| anyhow!("NanoKVM login response missing token"))?
                 .to_string(),
         );
-        *self.token.lock().unwrap_or_else(|e| e.into_inner()) = Some(tok.clone());
+        *self
+            .token
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner) = Some(tok.clone());
         Ok(tok)
     }
 
@@ -124,13 +132,17 @@ impl KvmBackend for NanoKvmDriver {
                 .first()
                 .map(|h| h.host_str().to_string())
                 .unwrap_or_default(),
-            online: data.get("online").and_then(|v| v.as_bool()).unwrap_or(true),
-            hdmi_signal: data.get("hdmi").and_then(|v| v.as_bool()),
+            online: data
+                .get("online")
+                .and_then(serde_json::Value::as_bool)
+                .unwrap_or(true),
+            hdmi_signal: data.get("hdmi").and_then(serde_json::Value::as_bool),
             signal_state: super::classify_signal_state(
-                data.get("hdmi").and_then(|v| v.as_bool()),
+                data.get("hdmi").and_then(serde_json::Value::as_bool),
                 data.get("resolution").and_then(|v| v.as_str()),
-                data.get("cable").and_then(|v| v.as_bool()),
-                data.get("unsupported_mode").and_then(|v| v.as_bool()),
+                data.get("cable").and_then(serde_json::Value::as_bool),
+                data.get("unsupported_mode")
+                    .and_then(serde_json::Value::as_bool),
             ),
             resolution: data
                 .get("resolution")
@@ -139,7 +151,7 @@ impl KvmBackend for NanoKvmDriver {
             hid_online: Some(true),
             hid_connected: Some(true),
             mouse_absolute: Some(true),
-            caps_lock: data.get("capsLock").and_then(|v| v.as_bool()),
+            caps_lock: data.get("capsLock").and_then(serde_json::Value::as_bool),
             raw,
         })
     }

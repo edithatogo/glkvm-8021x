@@ -54,7 +54,7 @@ def build_cyclonedx_sbom(
             if len(parts) >= 2 and parts[1][0:1].isdigit():
                 depends_on.append(f"{dep_name}@{parts[1]}")
             elif dep_name in by_name:
-                depends_on.append(sorted(by_name[dep_name])[0])
+                depends_on.append(min(by_name[dep_name]))
         dependencies.append({"ref": bom_ref, "dependsOn": sorted(set(depends_on))})
 
     components.sort(key=lambda c: (c["name"], c["version"]))

@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import signal
 import threading
-from collections.abc import Callable
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from bench import metrics
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 NETEM_PROFILES: tuple[dict[str, Any], ...] = (
     {"name": "clean", "loss_pct": 0.0, "delay_ms": 0.0, "jitter_ms": 0.0, "bandwidth_mbps": 100.0},

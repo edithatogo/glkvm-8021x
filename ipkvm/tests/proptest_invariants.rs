@@ -42,8 +42,8 @@ proptest! {
         px_frac in 0.0f64..=1.0,
         py_frac in 0.0f64..=1.0,
     ) {
-        let px = ((px_frac * w as f64).round() as u32).min(w);
-        let py = ((py_frac * h as f64).round() as u32).min(h);
+        let px = ((px_frac * f64::from(w)).round() as u32).min(w);
+        let py = ((py_frac * f64::from(h)).round() as u32).min(h);
         let (x, y) = pixel_to_hid(px, py, w, h).unwrap();
         prop_assert!((-32768..=32767).contains(&x));
         prop_assert!((-32768..=32767).contains(&y));

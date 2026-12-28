@@ -86,16 +86,15 @@ pub fn check_input_rate_limit(audit_path: &Path, device: &str, max_per_min: usiz
     if max_per_min == 0 || !audit_path.exists() {
         return Ok(());
     }
-    let raw = match fs::read_to_string(audit_path) {
-        Ok(s) => s,
-        Err(_) => return Ok(()),
+    let Ok(raw) = fs::read_to_string(audit_path) else {
+        return Ok(());
     };
     let cutoff = now_epoch_ms().saturating_sub(60_000);
     let recent = raw
         .lines()
         .filter_map(|line| serde_json::from_str::<Value>(line).ok())
         .filter(|v| {
-            let ts = v.get("ts_epoch_ms").and_then(Value::as_u64).unwrap_or(0) as u128;
+            let ts = u128::from(v.get("ts_epoch_ms").and_then(Value::as_u64).unwrap_or(0));
             let dev = v.get("device").and_then(Value::as_str).unwrap_or("");
             let act = v.get("action").and_then(Value::as_str).unwrap_or("");
             ts >= cutoff
@@ -238,8 +237,7 @@ pub fn append_audit(path: &Path, entry: &AuditEntry<'_>) -> Result<()> {
 pub fn now_epoch_ms() -> u128 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_millis())
-        .unwrap_or(0)
+        .map_or(0, |d| d.as_millis())
 }
 
 #[cfg(test)]

@@ -85,9 +85,11 @@ def verify_platform(platform: str, upstream_root: Path) -> list[str]:
                 ast.parse(content, filename=rel_path)
             except SyntaxError as exc:
                 errors.append(f"python syntax error in {rel_path}: {exc}")
-        for needle in needles:
-            if needle not in content:
-                errors.append(f"missing expected marker {needle!r} in {rel_path}")
+        errors.extend(
+            f"missing expected marker {needle!r} in {rel_path}"
+            for needle in needles
+            if needle not in content
+        )
     return errors
 
 

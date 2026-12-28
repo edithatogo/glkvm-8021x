@@ -1,0 +1,10 @@
+{
+  "bench_tier_all_mock": {
+    "mem_peak_kib": 1024.0,
+    "hot_cumtime_ms": 1000.0
+  },
+  "agent_plane_pure_helpers": {
+    "mem_peak_kib": 32.0,
+    "hot_cumtime_ms": 8000.0
+  }
+}

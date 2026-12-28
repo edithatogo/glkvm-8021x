@@ -88,13 +88,17 @@ impl KvmBackend for TinyPilotDriver {
                 .first()
                 .map(|h| h.host_str().to_string())
                 .unwrap_or_default(),
-            online: raw.get("online").and_then(|v| v.as_bool()).unwrap_or(true),
-            hdmi_signal: raw.get("hdmi_signal").and_then(|v| v.as_bool()),
+            online: raw
+                .get("online")
+                .and_then(serde_json::Value::as_bool)
+                .unwrap_or(true),
+            hdmi_signal: raw.get("hdmi_signal").and_then(serde_json::Value::as_bool),
             signal_state: super::classify_signal_state(
-                raw.get("hdmi_signal").and_then(|v| v.as_bool()),
+                raw.get("hdmi_signal").and_then(serde_json::Value::as_bool),
                 raw.get("resolution").and_then(|v| v.as_str()),
-                raw.get("cable").and_then(|v| v.as_bool()),
-                raw.get("unsupported_mode").and_then(|v| v.as_bool()),
+                raw.get("cable").and_then(serde_json::Value::as_bool),
+                raw.get("unsupported_mode")
+                    .and_then(serde_json::Value::as_bool),
             ),
             resolution: raw
                 .get("resolution")
@@ -103,7 +107,7 @@ impl KvmBackend for TinyPilotDriver {
             hid_online: Some(true),
             hid_connected: Some(true),
             mouse_absolute: Some(true),
-            caps_lock: raw.get("caps_lock").and_then(|v| v.as_bool()),
+            caps_lock: raw.get("caps_lock").and_then(serde_json::Value::as_bool),
             raw,
         })
     }
