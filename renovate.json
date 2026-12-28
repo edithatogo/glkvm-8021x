@@ -2,5 +2,19 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>edithatogo/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "Keep Python Docker images on 3.12 to match glkvm-agent cp312 wheel hashes and ruff/ty py312 target",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["python"],
+      "allowedVersions": "3.12"
+    },
+    {
+      "description": "Keep MSRV CI check pinned to ipkvm/Cargo.toml rust-version (1.85)",
+      "matchFileNames": [".github/workflows/rust.yml"],
+      "matchPackageNames": ["rust"],
+      "enabled": false
+    }
   ]
 }
