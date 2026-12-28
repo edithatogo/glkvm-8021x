@@ -466,6 +466,129 @@ class TestBeyondFrontier(unittest.TestCase):
                 parsed = json.loads(text)
                 scenes.validate_baseline_metadata(parsed["baseline_metadata"])
 
+    def test_live_mode_never_leaks_mock_fields(self) -> None:
+        from unittest import mock as umock
+
+        from bench import run_bench
+
+        fake_tier_a = {
+            "encoder_woken": True,
+            "hdmi_signal": True,
+            "resolution": "1920x1080",
+            "restored_human": True,
+            "restore_services": {"gl_pion": True, "janus": True, "kvmd_media": True},
+            "modes": {
+                "human": {"cpu_pct": 12.0, "mem_available_mib": 700.0, "load_1m": 5.0},
+                "agent": {"cpu_pct": 9.0, "mem_available_mib": 800.0, "load_1m": 4.0},
+            },
+            "soc_delta_agent_vs_human": {
+                "cpu_pct_saved": 3.0,
+                "mem_mib_reclaimed": 100.0,
+                "load_1m_delta": -1.0,
+                "temp_c_delta": None,
+            },
+            "captures": [
+                {
+                    "method": "agent_kvm_screen_diff_only",
+                    "mode": "agent",
+                    "status": "ok",
+                    "latency": {"p50_ms": 40.0, "p95_ms": 55.0, "mean_ms": 42.0, "count": 2},
+                    "bytes_mean": 180.0,
+                    "tokens_mean": 45.0,
+                }
+            ],
+        }
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = pathlib.Path(td)
+            with umock.patch.object(tier_a, "run_tier_a", return_value=fake_tier_a):
+                rc = run_bench.main(["--tier", "a", "--device", "nas", "--out", str(out_dir)])
+            self.assertEqual(rc, 0)
+            raw_json = (out_dir / "report.json").read_text(encoding="utf-8")
+            raw_md = (out_dir / "report.md").read_text(encoding="utf-8")
+            payload = json.loads(raw_json)
+            self.assertEqual(payload["source"], "hardware")
+            self.assertIsNone(payload["glass_to_glass"])
+            self.assertNotIn("mock-", raw_json)
+            self.assertNotIn("mock-", raw_md)
+            self.assertIn("Pareto Summary (No Composite Weighting)", raw_md)
+
+    def test_tier_a_agent_kvm_wake_and_ok_contract(self) -> None:
+        from unittest import mock as umock
+
+        seen_cmds: list[str] = []
+
+        def fake_ssh(_alias: str, cmd: str, timeout: int = 20) -> str:
+            seen_cmds.append(cmd)
+            if len(seen_cmds) == 1:
+                return json.dumps({"ok": False, "error": "streamer_idle_or_unavailable"})
+            return json.dumps({"ok": True, "diff_pct": 0.0})
+
+        with (
+            umock.patch.object(tier_a, "_ssh_run", side_effect=fake_ssh),
+            umock.patch.object(
+                tier_a.subprocess,
+                "run",
+                return_value=umock.Mock(returncode=1, stdout=""),
+            ),
+        ):
+            fail_entries = tier_a._run_live_captures("nas", "ssh-nas", "agent", 1, 0, True)
+            ok_entries = tier_a._run_live_captures("nas", "ssh-nas", "agent", 1, 0, True)
+
+        self.assertTrue(all("--wake" in c for c in seen_cmds))
+        fail_agent = next(e for e in fail_entries if e["method"] == "agent_kvm_screen_diff_only")
+        ok_agent = next(e for e in ok_entries if e["method"] == "agent_kvm_screen_diff_only")
+        self.assertEqual(fail_agent["status"], "unavailable")
+        self.assertEqual(ok_agent["status"], "ok")
+
+    def test_tier_a_restore_retries_eventual_startup(self) -> None:
+        from unittest import mock as umock
+
+        status_replies = iter(
+            [
+                json.dumps({"gl_pion": False, "janus": False, "kvmd_media": True}),
+                json.dumps({"gl_pion": True, "janus": True, "kvmd_media": True}),
+            ]
+        )
+        mode_replies = iter(
+            [
+                json.dumps({"gl_pion": True, "janus": True, "kvmd_media": True}),
+                json.dumps({"gl_pion": True, "janus": True, "kvmd_media": True}),
+                json.dumps({"gl_pion": False, "janus": False, "kvmd_media": True}),
+                json.dumps({"gl_pion": False, "janus": False, "kvmd_media": True}),
+            ]
+        )
+
+        def fake_ssh(_alias: str, cmd: str, timeout: int = 20) -> str:
+            if cmd.startswith("kvm-mode-ctl status"):
+                return next(status_replies)
+            if cmd.startswith("kvm-mode-ctl "):
+                return next(mode_replies)
+            return (
+                "cpu 1 0 1 8 0 0 0 0\n"
+                "---LOAD---\n1 1 1 1/1 1\n"
+                "---MEM---\nMemTotal: 1000 kB\nMemAvailable: 500 kB\n"
+                "---TEMP---\n45000\n"
+            )
+
+        with (
+            umock.patch.object(tier_a, "_ssh_run", side_effect=fake_ssh),
+            umock.patch.object(tier_a, "_run_live_captures", return_value=[]),
+            umock.patch.object(tier_a.time, "sleep", return_value=None),
+            umock.patch.object(
+                tier_a.subprocess,
+                "run",
+                return_value=umock.Mock(
+                    returncode=0,
+                    stdout=json.dumps({"hdmi_signal": True, "resolution": "1920x1080"}),
+                ),
+            ),
+        ):
+            res = tier_a.run_tier_a(
+                device="nas", ssh_alias="ssh-nas", trials=1, warmup=0, mock=False
+            )
+        self.assertTrue(res["restored_human"])
+        self.assertTrue(all(res["restore_services"].values()))
+
     def test_otel_default_off_and_formatters(self) -> None:
         from bench import otel
 
