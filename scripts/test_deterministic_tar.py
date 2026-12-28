@@ -26,6 +26,16 @@ class TestDeterministicTar(unittest.TestCase):
             h2 = hashlib.sha256(out2.read_bytes()).hexdigest()
             self.assertEqual(h1, h2)
 
+    def test_main_cli_builds_archive(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            src = pathlib.Path(td) / "src"
+            src.mkdir()
+            (src / "ipkvm").write_bytes(b"cli-payload")
+            out = pathlib.Path(td) / "cli.tar.gz"
+            rc = mod.main(["--dir", str(src), "--out", str(out), "--mtime", "1700000000", "ipkvm"])
+            self.assertEqual(rc, 0)
+            self.assertTrue(out.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

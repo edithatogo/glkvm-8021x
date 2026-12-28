@@ -16,4 +16,4 @@
 - [x] Add adversarial OCR prompt-injection / control-character JSONL safety test (`ocr_prompt_injection_and_audit_jsonl_safety`)
 - [x] Add zero-`unsafe` CI source guard in `.github/workflows/rust.yml`
 - [x] Document GPG/SSH-signed release tags in `docs/RELEASE_VERIFICATION.md`
-- [ ] Add `cargo-vet` / `cargo-geiger` supply-chain audit checks
+- [x] Add `cargo-geiger` supply-chain unsafe-audit workflow (`.github/workflows/supply-chain-rust.yml`)

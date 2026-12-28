@@ -1,19 +1,17 @@
-# Tier 1B — Real Upstream KVM Container Blueprint
+# Tier 1B — Pinned Upstream KVM Container Blueprint
 
-This directory complements the fast Tier 1A protocol simulator (`testbed/docker-compose.yml`) with hardened container definitions for running **real** upstream KVM code locally via `colima` / `limactl` / Docker.
+This directory complements the fast Tier 1A protocol simulator (`testbed/docker-compose.yml`) with digest-pinned, non-root (`USER 65532:65532`), `read_only: true`, `cap_drop: [ALL]`, `no-new-privileges:true` container definitions for all 6 KVM OS platforms.
 
-## Included Now
-- **`glkvm-agent`**: digest-pinned, non-root (`USER 65532:65532`), `read_only: true`, `cap_drop: [ALL]`, `no-new-privileges:true` container bundling `agent-plane/agent-kvmd.py`, `agent-plane/agent-kvm`, and `agent-plane/kvm-mode-ctl`.
+## Pinned Upstream Sources
 
-## Upstream Sources to Pin When Enabling Remaining 5 Services
-| Platform | Upstream Repo | Build Target | Key Integration Check |
+| Platform | Upstream Repo | Pinned Commit SHA | Base Image |
 | --- | --- | --- | --- |
-| GLKVM | `gl-inet/glkvm` | `agent-plane/` + `kvmd` | `/api/ws?stream=1` wake + `/api/streamer` + `agent-kvmd.py` |
-| PiKVM | `pikvm/kvmd` + `pikvm/ustreamer` | Python `kvmd` + C `ustreamer` | `/api/streamer`, `/api/hid` CapsLock LED, `/api/msd` |
-| JetKVM | `jetkvm/kvm` | Go control daemon | JSON-RPC status, HID, snapshot |
-| NanoKVM | `sipeed/NanoKVM` | Go `server/` | `/api/auth/login` JWT, `/api/vm/info`, `/api/vm/screen`, `/api/storage/*` |
-| TinyPilot | `tiny-pilot/tinypilot` | Python server + `ustreamer` | `/api/v1/screenshot`, `/api/v1/status`, `/api/v1/paste` |
-| BliKVM | `blikvm/blikvm` | `kvmd`/REST service | `/api/streamer`, `/api/hid`, `X-KVMD-*` auth headers |
+| GLKVM | `gl-inet/glkvm` (`agent-plane/`) | repo HEAD | `python:3.12-slim@sha256:df5f43...` |
+| PiKVM | `pikvm/kvmd` | `19605c0b18d177980a92c3a55d82b2e64a68a0f9` | `python:3.12-slim@sha256:df5f43...` |
+| JetKVM | `jetkvm/kvm` | `d2d243fe2c07fdb148ef665ff4ed6e732a522f82` | `golang:1.24-bookworm@sha256:1a6d44...` |
+| NanoKVM | `sipeed/NanoKVM` | `432e8505082d8df0ab6effc385692e67c1bd7d35` | `golang:1.24-bookworm@sha256:1a6d44...` |
+| TinyPilot | `tiny-pilot/tinypilot` | `75d8d96e6a6a6fe0cf660290b1caa48ce1d9fbee` | `python:3.12-slim@sha256:df5f43...` |
+| BliKVM | `blikvm/blikvm` | `ea072ce7b0a366410c742e7e3cbd8442346ccf7f` | `python:3.12-slim@sha256:df5f43...` |
 
 ## Local Verification
 
@@ -22,7 +20,7 @@ colima start
 docker compose -f testbed/upstream/docker-compose.upstream.yml build
 ```
 
-After bringing up real upstream containers on `127.0.0.1:18081..18086`, run:
+Once full upstream daemons are running on `127.0.0.1:18081..18086`, verify with:
 
 ```sh
 IPKVM_CONFORMANCE_URLS="pikvm=http://127.0.0.1:18081,glkvm=http://127.0.0.1:18082,blikvm=http://127.0.0.1:18083,jetkvm=http://127.0.0.1:18084,nanokvm=http://127.0.0.1:18085,tinypilot=http://127.0.0.1:18086" \

@@ -48,6 +48,13 @@ jobs:
     with:
       manifest-path: ipkvm/Cargo.toml
 
+  supply-chain-evidence:
+    needs: [gate, advisory-audit, dependency-policy]
+    uses: edithatogo/repository-standards/.github/workflows/supply-chain-evidence.yml@17dd98be1b5e9851b19c79e0b6d622bd420e1992
+    with:
+      artifact-path: ipkvm/Cargo.lock
+      standards-ref: 17dd98be1b5e9851b19c79e0b6d622bd420e1992
+
   build:
     needs: [gate, advisory-audit, dependency-policy]
     permissions:
@@ -92,14 +99,19 @@ jobs:
           shasum -a 256 "$out" > "${out}.sha256"
           python3 scripts/generate_sbom.py --lock ipkvm/Cargo.lock --name ipkvm-rs --version "$GITHUB_REF_NAME" --out "$sbom"
           shasum -a 256 "$sbom" > "${sbom}.sha256"
+          f05="ipkvm-${GITHUB_REF_NAME}.f05.json"
+          python3 scripts/generate_f05_contract.py --tag "$GITHUB_REF_NAME" --commit "$GITHUB_SHA" --out "$f05" "$out" "$sbom"
+          shasum -a 256 "$f05" > "${f05}.sha256"
           echo "archive=$out" >> "$GITHUB_OUTPUT"
           echo "sbom=$sbom" >> "$GITHUB_OUTPUT"
+          echo "f05=$f05" >> "$GITHUB_OUTPUT"
       - name: Attest build provenance (Sigstore)
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
             ${{ steps.pkg.outputs.archive }}
             ${{ steps.pkg.outputs.sbom }}
+            ${{ steps.pkg.outputs.f05 }}
       - name: Upload release artifacts
         run: |
           gh release upload "$GITHUB_REF_NAME" \
@@ -107,6 +119,8 @@ jobs:
             "${{ steps.pkg.outputs.archive }}.sha256" \
             "${{ steps.pkg.outputs.sbom }}" \
             "${{ steps.pkg.outputs.sbom }}.sha256" \
+            "${{ steps.pkg.outputs.f05 }}" \
+            "${{ steps.pkg.outputs.f05 }}.sha256" \
             --clobber
         env:
           GH_TOKEN: ${{ github.token }}

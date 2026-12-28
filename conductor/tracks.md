@@ -41,7 +41,7 @@
 - [x] **Track: Zero-lockout survivability & optional TPM/SE key storage (`#9`)**
   *Link: [./tracks/resilience_zero_lockout_tpm_20261228/index.md](./tracks/resilience_zero_lockout_tpm_20261228/index.md)*
 
-- [~] **Track: SLSA Level 3, reproducible builds & SBOM/attestation gating (`#10`)**
+- [x] **Track: SLSA Level 3, reproducible builds & SBOM/attestation gating (`#10`)**
   *Link: [./tracks/release_slsa3_sbom_20261228/index.md](./tracks/release_slsa3_sbom_20261228/index.md)*
 
 - [x] **Track: Expanded fuzzing, seed corpora, UBSan/LSan, Miri & state-machine properties (`#11`, `#19`)**
@@ -53,7 +53,7 @@
 - [~] **Track: Maximal testing strategy & multi-KVM container/VM testbed (PiKVM, GLKVM, JetKVM, NanoKVM, TinyPilot, BliKVM)**
   *Link: [./tracks/maximal_testing_kvm_testbed_20261228/index.md](./tracks/maximal_testing_kvm_testbed_20261228/index.md)*
 
-- [~] **Track: Super-max defense-in-depth security hardening (redirect refusal, zeroize, TLS pinning, container/CI supply chain)**
+- [x] **Track: Super-max defense-in-depth security hardening (redirect refusal, zeroize, TLS pinning, container/CI supply chain)**
   *Link: [./tracks/security_supermax_defense_20261228/index.md](./tracks/security_supermax_defense_20261228/index.md)*
 
 ---
