@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -23,7 +27,6 @@ jobs:
       - name: Check ShellCheck version
         run: shellcheck --version
       - name: Install verified shfmt and ruff
-        shell: bash
         run: |
           tools="$(mktemp -d "$RUNNER_TEMP/lint-tools.XXXXXXXX")"
           curl --fail --silent --show-error --location --retry 2 --max-time 120 \
