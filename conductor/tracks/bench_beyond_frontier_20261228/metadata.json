@@ -1,0 +1,9 @@
+{
+  "track_id": "bench_beyond_frontier_20261228",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-12-28T17:05:00+10:00",
+  "updated_at": "2026-12-28T17:05:00+10:00",
+  "issues": [12, 13, 14, 15, 16, 17],
+  "description": "Umbrella track extending bench/ with glass-to-glass hardware latency (#13), adverse netem/802.1X fault matrices (#14), p50-p99.9 thermal soak tests (#15), cross-device scene corpus (#16), zero-lockout chaos/MTTR (#17), and default-off syslog/OTLP hooks (#12)."
+}
