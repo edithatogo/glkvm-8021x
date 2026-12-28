@@ -1,118 +1,156 @@
 # glkvm-8021x
 
-Idempotent, fully reversible **WPA2/WPA3-Enterprise (802.1X / eduroam)** setup for **GL.iNet Comet IP KVMs** (Buildroot firmware, e.g. `RM1` / `RM10`), plus optional Wi-Fi hardening, a multi-KVM Rust CLI/MCP server (`ipkvm/`), an on-device dual-mode `agent-plane/`, an efficiency/fault benchmark suite (`bench/`), and multi-layer container/VM testbeds (`testbed/`).
+**Multi-KVM agentic control plane and reversible 802.1X / eduroam toolkit for hardware IP-KVMs.**
 
-## Why This Exists
+Originally created to make **GL.iNet Comet IP-KVMs** (Buildroot firmware, e.g. `RM1` / `RM10`) reliable on enterprise WPA2/WPA3-Enterprise (`eduroam`) Wi-Fi, this repository now houses five integrated components:
 
-Stock GL.iNet Comet firmware manages Wi-Fi with `connmand` + GL.iNet's `repeater` and `gl_kvm_monitor` daemons. On enterprise 802.1X networks such as `eduroam`, three stock behaviors cause repeated failures:
+| Component | Path | What It Does |
+| --- | --- | --- |
+| **Rust CLI & MCP Server** | [`ipkvm/`](ipkvm/) | Out-of-band agentic control across **6 IP-KVM backends** (`glkvm`, `pikvm`, `blikvm`, `jetkvm`, `nanokvm`, `tinypilot`), vision/OCR/diff tools, capability policy, and stdio MCP server |
+| **Dual-Mode Agent Plane** | [`agent-plane/`](agent-plane/) | Opt-in on-device control plane (`human` / `hybrid` / `agent` modes) for GL.iNet Comet with fast `/health` reads, `screen --wake`, and watchdog auto-revert |
+| **802.1X / eduroam Toolkit** | root (`*.sh`, `S99glkvm-8021x`) | Idempotent, reversible standalone `wpa_supplicant` + persistent `udhcpc -b` + roam hook + watchdog + optional Wi-Fi hardening |
+| **Efficiency & Fault Benchmarks** | [`bench/`](bench/) | Tier A/B + beyond-frontier glass-to-glass latency, `tc`/netem & 802.1X fault matrices, `p50`–`p99.9` soak tests, 6-scene corpus, chaos/MTTR, and sanitized cross-device baselines |
+| **Multi-Layer Testbeds** | [`testbed/`](testbed/) | Layer 1A 6-KVM simulator + 802.1X EAP-TLS netns lab, Layer 1B SHA256-verified pinned upstream contract containers, and Layer 2 Lima/QEMU virtual hardware VM |
 
-1. `repeater` forcibly disconnects 802.1X associations to jump to stronger PSK networks, and `gl_kvm_monitor` respawns both `connmand` and `repeater` if stopped.
-2. ConnMan 1.44 ignores `Password=` in `/var/lib/connman/*.config` and requires `Passphrase=`.
-3. One-shot `udhcpc -n -q` exits after obtaining a lease, so short enterprise leases (e.g. 30 minutes) silently expire without renewal.
+---
 
-`glkvm-8021x` isolates a standalone `wpa_supplicant` + persistent `udhcpc -b` + `wpa_cli -a` roam-renewal hook + cron watchdog in a persistent overlay directory (`/userdata/glkvm-8021x` if present, otherwise `/etc/kvmd/user/glkvm-8021x`), leaving stock files backed up with `cp -a`.
+## 1. Rust CLI & MCP Server (`ipkvm/`)
 
-## Guardrails
+Single Rust binary (**edition 2024**, `unsafe_code = "forbid"`, dual-licensed **`MIT OR Apache-2.0`**) supporting **GLKVM**, **PiKVM**, **BliKVM**, **JetKVM**, **NanoKVM**, and **TinyPilot**.
 
-- **Secrets hygiene:** `setup.sh` prompts for passwords with `stty -echo`, never writes credentials to shell history or stdout, and enforces `chmod 600` on `wpa_supplicant-8021x.conf`.
-- **Reversible:** `apply.sh` takes a one-time baseline backup (`backups/.baseline_complete`) before changing anything; `rollback.sh` restores stock daemons and removes confirmation state.
-- **Dead-man's switch:** When no wired `eth0` IPv4 address is detected, `apply.sh` arms a 120-second auto-rollback timer unless `/tmp/glkvm-8021x-confirm` is created.
-- **Remote-safe hardening:** `harden.sh` is opt-in, uses a dedicated `KVM-WLAN-IN` chain on the Wi-Fi interface only (never changing default `INPUT` policy), avoids kernel `multiport` (often absent on Buildroot kernels), and refuses to disable SSH password auth unless `/root/.ssh/authorized_keys` is non-empty.
+### Install (Prebuilt `v1.1.0` or Source)
 
-## Quick Start
+Prebuilt tarballs for **macOS (`aarch64-apple-darwin`)** and **Linux (`x86_64-unknown-linux-gnu`)** are published on [Releases](https://github.com/edithatogo/glkvm-8021x/releases/tag/v1.1.0) alongside `.sha256` checksums, CycloneDX 1.5 SBOM (`ipkvm-v1.1.0.cdx.json`), F05 contract (`ipkvm-v1.1.0.f05.json`), and Sigstore attestations — see [docs/RELEASE_VERIFICATION.md](docs/RELEASE_VERIFICATION.md).
 
-Buildroot KVMs do not include `git`. Download the release archive or copy via `scp`:
+```sh
+cd ipkvm && cargo build --release
+rm -f ~/.local/bin/ipkvm && cp target/release/ipkvm ~/.local/bin/ipkvm
+mkdir -p ~/.config/ipkvm && cp examples/devices.toml ~/.config/ipkvm/devices.toml
+chmod 600 ~/.config/ipkvm/devices.toml
+```
+
+### Usage
+
+```sh
+ipkvm list
+ipkvm doctor
+ipkvm --kvm lab-glkvm status --wake
+ipkvm --kvm lab-glkvm snapshot --grid /tmp/screen.jpg
+ipkvm --kvm lab-glkvm find-text "Sign In"
+ipkvm --kvm lab-glkvm wait-for-change --timeout 30
+ipkvm mcp   # stdio JSON-RPC 2.0 MCP server
+```
+
+### Security Invariants
+- Credentials resolved via `$KVM_PASSWORD` → macOS Keychain → `0600` `password_file` (refuses symlinks via `O_NOFOLLOW`/`fstat`), wiped in memory with `Zeroizing<String>`.
+- HTTP redirect refusal (`Policy::none()`), pure-Rust FIPS 180-4 SHA-256 certificate pinning (`tls_pin_sha256`), capability tiers (`read` / `input` / `power`), explicit `confirm=true` on destructive ops, redacted `0600` JSONL audit log, `4 MiB` MCP frame cap, and paste/rate limits.
+- Full reference: [ipkvm/README.md](ipkvm/README.md) and [ipkvm/SECURITY.md](ipkvm/SECURITY.md).
+
+---
+
+## 2. Dual-Mode On-Device Agent Plane (`agent-plane/`)
+
+Opt-in control plane running alongside the stock GL.iNet Comet web UI without replacing human-facing WebRTC/MJPEG, HID, or ATX controls:
+
+- **Modes (`kvm-mode-ctl`):** `human` (stock default), `hybrid` (throttled human watch + agent primary HID), `agent` (headless, low-overhead capture with watchdog TTL auto-revert to `human`).
+- **Daemon & CLI:** `agent-kvmd.py` (`0600` Unix socket, constant-time bearer auth on TCP, canonical `/tmp/` containment, `O_NOFOLLOW` writes, fast `/health` reads, `screen --wake` via `/ws?stream=1`) and `agent-kvm` (`--json` output, `--force` gate on destructive ATX actions).
+- **Tests:** `agent-plane/test_agent_plane.py` (including full `aiohttp` + `Pillow` Unix-socket E2E inside `testbed/upstream/glkvm-agent/` with hash-pinned `requirements.txt`) and `agent-plane/test_fuzz_parsers.py`.
+- Full reference: [agent-plane/AGENT_KVM.md](agent-plane/AGENT_KVM.md).
+
+---
+
+## 3. Reversible 802.1X / eduroam Toolkit (GL.iNet Comet)
+
+Stock GL.iNet Comet firmware (`connmand` + `repeater` + `gl_kvm_monitor`) fails on enterprise 802.1X networks because `repeater` drops 802.1X associations for stronger PSK networks, ConnMan 1.44 ignores `Password=` (requires `Passphrase=`), and one-shot `udhcpc -n -q` exits without renewing short leases.
+
+This toolkit isolates a standalone `wpa_supplicant` + persistent `udhcpc -b` + `wpa_cli -a` roam hook + cron watchdog in a persistent overlay directory (`/userdata/glkvm-8021x` or `/etc/kvmd/user/glkvm-8021x`), keeping stock files backed up with `cp -a`.
+
+### Guardrails
+- **Secrets hygiene:** `setup.sh` uses `stty -echo`, never echoes secrets or writes them to shell history, and enforces `chmod 600` on `wpa_supplicant-8021x.conf`.
+- **Reversible:** `apply.sh` creates a one-time baseline backup (`backups/.baseline_complete`); `rollback.sh` restores stock daemons.
+- **Dead-man's switch:** Auto-reverts after 120s when no wired `eth0` IPv4 address is present unless `/tmp/glkvm-8021x-confirm` is created.
+- **Remote-safe hardening:** `harden.sh` is opt-in, uses a dedicated `KVM-WLAN-IN` chain on Wi-Fi only (no `multiport`), and refuses to disable SSH password auth without a non-empty `/root/.ssh/authorized_keys`.
+
+### Quick Start (on the KVM as `root`)
 
 ```sh
 curl -fsSL https://github.com/edithatogo/glkvm-8021x/archive/refs/tags/v1.1.0.tar.gz | tar -xz
 cd glkvm-8021x-1.1.0
+./setup.sh                          # 1. Generate chmod 600 config (read-only on radio)
+./apply.sh                          # 2. Apply with 120s auto-rollback if not on Ethernet
+touch /tmp/glkvm-8021x-confirm      # 3. Cancel dead-man's switch once SSH/Tailscale works
 ```
 
-Then run as `root`:
+Boot persistence & optional hardening:
 
 ```sh
-# 1. Generate chmod 600 config (does NOT touch the live Wi-Fi radio)
-./setup.sh
-
-# 2. Apply with automatic 120s rollback if you are not on Ethernet
-./apply.sh
-
-# 3. Once you confirm SSH/Tailscale access works, cancel the dead-man's switch
-touch /tmp/glkvm-8021x-confirm
+cp S99glkvm-8021x /etc/kvmd/user/scripts/S99glkvm-8021x && chmod 700 /etc/kvmd/user/scripts/S99glkvm-8021x
+./harden.sh   # optional — review first
+# Add to /etc/crontabs/root (chmod 600):
+# */2 * * * * /userdata/glkvm-8021x/watchdog.sh
 ```
 
-To install boot persistence and the 2-minute watchdog cron:
-
-```sh
-cp S99glkvm-8021x /etc/kvmd/user/scripts/S99glkvm-8021x
-chmod 700 /etc/kvmd/user/scripts/S99glkvm-8021x
-
-# Optional hardening (review harden.sh first)
-./harden.sh
-```
-
-Add the watchdog to `/etc/crontabs/root` (`chmod 600`):
-
-```cron
-*/2 * * * * /userdata/glkvm-8021x/watchdog.sh
-```
-
-## Rollback
+Rollback:
 
 ```sh
 /userdata/glkvm-8021x/rollback.sh
 /userdata/glkvm-8021x/harden-rollback.sh
-# Disable boot hook and cron watchdog if you want to revert permanently:
 rm -f /etc/kvmd/user/scripts/S99glkvm-8021x
-# Remove the watchdog.sh line from /etc/crontabs/root
 ```
 
-## Troubleshooting
+| Script | Purpose |
+| --- | --- |
+| `setup.sh` / `config.env.example` | Interactive `chmod 600` config generator |
+| `apply.sh` / `rollback.sh` | Backup, stop stock Wi-Fi managers, start `wpa_supplicant` + `udhcpc -b` + `wpa_cli -a`, 120s dead-man's switch / restore |
+| `wpa-action.sh` | Sends `SIGUSR1` to `udhcpc` on `CONNECTED` to renew immediately after roaming |
+| `watchdog.sh` | Cron health check: rotates logs, restarts dead daemons, rolls back after 2 failed no-IP checks |
+| `S99glkvm-8021x` | Boot hook with scan-race retries, 3-strike boot-loop guard, and atomic stale loopback DNS cleanup (`strip_loopback_dns`) |
+| `harden.sh` / `harden-rollback.sh` | Opt-in `KVM-WLAN-IN` firewall, key-only dropbear, disable `gl-cloud` & `ttyd` |
 
 | Symptom | Likely Cause | Fix |
-|---|---|---|
-| `EAP-MSCHAPV2: error 691` | Wrong username/realm or password | Re-run `./setup.sh`; verify full identity format against a working device |
-| TLS / certificate verification failure | Wrong `domain_suffix_match` | Match the RADIUS server cert SAN suffix (not always your email domain) |
-| `ERROR: Configured ca_cert not found` | Missing CA bundle path | Check `/etc/ssl/certs/ca-certificates.crt` on the KVM before running `apply.sh` |
+| --- | --- | --- |
+| `EAP-MSCHAPV2: error 691` | Wrong username/realm or password | Re-run `./setup.sh`; verify full identity format |
+| TLS / cert verification failure | Wrong `domain_suffix_match` | Match the RADIUS server cert SAN suffix |
+| `ERROR: Configured ca_cert not found` | Missing CA bundle path | Check `/etc/ssl/certs/ca-certificates.crt` on the KVM |
 | Drops or fails silently | Association or DHCP issue | Inspect `/tmp/glkvm-8021x-apply.log` and `/tmp/glkvm-8021x-wpa.log` |
 
-## Files
+---
 
-| File | Purpose |
-|---|---|
-| `setup.sh` | Interactive config generator (`stty -echo`, `chmod 600`, auto-detects interface & persistent dir) |
-| `apply.sh` | Baseline backup, stop stock Wi-Fi managers, start `wpa_supplicant` + `udhcpc -b` + `wpa_cli -a`, 120s dead-man's switch |
-| `rollback.sh` | Stop custom daemons, restore baseline backups, restart stock services |
-| `wpa-action.sh` | Sends `SIGUSR1` to `udhcpc` on `CONNECTED` to renew immediately after roaming |
-| `watchdog.sh` | Cron health check: rotates log, restarts dead daemons, rolls back after 2 consecutive no-IP checks |
-| `S99glkvm-8021x` | Boot hook for `/etc/kvmd/user/scripts/` with scan-race retries, 3-strike boot-loop guard, and atomic stale loopback DNS cleanup (`strip_loopback_dns`) |
-| `harden.sh` / `harden-rollback.sh` | Optional `KVM-WLAN-IN` firewall, key-only dropbear (if `authorized_keys` exists), disable `gl-cloud` and `ttyd` |
-| `agent-plane/` | Opt-in dual-mode on-device control plane (`human` / `hybrid` / `agent`) using Python 3.12, Pillow, `aiohttp`, Unix socket (`0600`), `O_NOFOLLOW` writes, constant-time bearer auth, and watchdog TTL auto-revert |
-| `ipkvm/` | Rust (edition 2024, `unsafe_code = "forbid"`, `MIT OR Apache-2.0`) CLI & stdio MCP server supporting 6 backends (`glkvm`, `pikvm`, `blikvm`, `jetkvm`, `nanokvm`, `tinypilot`), pure-Rust SHA-256 TLS pinning, `Policy::none()` redirect refusal, and `Zeroizing<String>` credentials |
-| `bench/` | Tier A/B + beyond-frontier efficiency benchmark: glass-to-glass stage breakdown, `tc`/netem & 802.1X fault matrix, `p50`–`p99.9` thermal/RSS/FD soak, 6-scene corpus, sanitized cross-device baselines (`rm1v2`, `pikvm-sim`, `nanokvm-sim`), opt-in chaos/MTTR, and default-off `syslog`/OTLP hooks |
-| `testbed/` | Layer 1A 6-KVM simulator containers + 802.1X EAP-TLS netns lab, Layer 1B SHA256-verified pinned upstream contract containers + `glkvm-agent` E2E, and Layer 2 Lima/QEMU virtual hardware lab (`v4l2loopback`, `dummy_hcd`/`configfs`, `mac80211_hwsim`, `tc netem`) |
-| `scripts/` | Deterministic tarball builder (`deterministic_tar.py`), CycloneDX 1.5 SBOM generator (`generate_sbom.py`), F05 release contract generator (`generate_f05_contract.py`), and Python AST mutation runner (`py_mutants.py`) |
-| `docs/` | [THREAT_MODEL.md](docs/THREAT_MODEL.md), [RELEASE_VERIFICATION.md](docs/RELEASE_VERIFICATION.md), [TPM_PKCS11.md](docs/TPM_PKCS11.md), and [docs/upstream/](docs/upstream/README.md) (narrow upstream contracts & live `gl-inet/glkvm` issue/PR links) |
-| `conductor/` | Spec/plan/track registry (`18` tracks) cross-referencing GitHub issues and upstream submissions |
+## 4. Benchmarks (`bench/`) & Multi-KVM Testbeds (`testbed/`)
 
-## Testing, Security & CI
+- **Benchmarks ([bench/README.md](bench/README.md)):**
+  - `tier_a.py` / `tier_b.py` (mode sweeps & controlled 5-step UI task), `metrics.py` (`p50`–`p99.9` & glass-to-glass breakdown with missing-timestamp support), `fault_chaos.py` (`tc`/netem & 802.1X fault matrix with thresholds, CPU/thermal/RSS/FD soak drift, opt-in `--allow-chaos` MTTR with `SIGINT`/`SIGTERM` teardown), `scenes.py` (6-scene corpus including `bios_uefi_transition` & `high_motion_video`), `otel.py` (default-off `syslog` / OTLP hooks), and fail-closed privacy sanitizer (`report.py`).
+  - Published sanitized baselines in `bench/baselines/`: `rm1v2-tier-a`, `pikvm-sim-tier-a`, and `nanokvm-sim-tier-a`.
+- **Testbeds ([testbed/README.md](testbed/README.md), [testbed/upstream/README.md](testbed/upstream/README.md)):**
+  - **Layer 1A:** 6-mode protocol simulator (`testbed/kvm-sim/`, `testbed/docker-compose.yml`) + wired `hostapd`/`wpa_supplicant` EAP-TLS netns lab (`testbed/8021x/`).
+  - **Layer 1B:** Digest-pinned, SHA256-verified upstream source containers for `pikvm`, `jetkvm`, `nanokvm`, `tinypilot`, and `blikvm` (`verify_upstream_contracts.py`), plus hash-pinned `glkvm-agent` E2E container.
+  - **Layer 2:** Lima/QEMU virtual hardware lab (`testbed/lima/kvm-lab.yaml`, `testbed/vm/run_gha_qemu_vm.sh`, `setup_virtual_hw.sh`, `hid_verifier.py`, `run_8021x_hwsim.sh`, `run_netem_chaos.sh`).
 
-Every shell script is POSIX `#!/bin/sh`, validated by `./test.sh` (syntax check, `shellcheck -s sh`, smoke, and fault-injection tests). Across `.github/workflows/`, CI runs:
+---
 
-- **Lint, types & privacy:** `lint.yml` (`shfmt`, `shellcheck`, `ruff`, Astral `ty`), `privacy-secrets.yml`, `zizmor.yml`.
-- **Rust quality & assurance:** `rust.yml` (`fmt`, `clippy`, `test`, `cargo-audit`, `cargo-deny`, MSRV `1.85`, Miri), `coverage.yml` (`cargo-llvm-cov` + `coverage==7.18.1` + Codecov), `mutants.yml` (`cargo-mutants` + `py_mutants.py`), `cflite.yml` (ClusterFuzzLite ASan+LSan fuzzing with seed corpora).
-- **SAST & supply chain:** `codeql.yml`, `opengrep.yml`, `container-scan.yml` (Trivy), `supply-chain-rust.yml` (`cargo-geiger`), `scorecard.yml` (OpenSSF Scorecard), `release.yml` (reproducible tarballs, CycloneDX 1.5 SBOM, F05 contract, Sigstore provenance attestation).
-- **Multi-KVM testbeds:** `testbed-containers.yml` (Layer 1A 6-KVM simulator + `glkvm-agent` E2E + 802.1X netns lab), `testbed-upstream.yml` (Tier 1B pinned upstream contract containers for all 6 KVMs), `testbed-vm.yml` (Layer 2 HID/netem/802.1X smoke + nested-KVM QEMU VM).
+## 5. Testing, Security, Fuzzing & CI
 
-## Documentation
+- **Local suites:** `./test.sh`, `cargo test` in `ipkvm/` (`integration.rs`, `cli_e2e.rs`, `conformance.rs`, `fuzz_smoke.rs`, `proptest_invariants.rs`), `python3 -m unittest discover` across `agent-plane/`, `bench/`, `scripts/`, `testbed/kvm-sim/`, `testbed/upstream/`, and `testbed/vm/`.
+- **Supply-chain & release tooling (`scripts/`):** `deterministic_tar.py`, `generate_sbom.py` (CycloneDX 1.5), `generate_f05_contract.py`, and `py_mutants.py`.
+- **Fuzzing (`.clusterfuzzlite/`, `ipkvm/fuzz/`):** Standalone `cargo-fuzz` targets with seed corpora running under ASan + LSan with debug/overflow assertions.
+- **GitHub Actions (`.github/workflows/`, 17 workflows):**
+  - *Required & fast:* `lint.yml` (`shfmt`, `shellcheck`, `ruff`, Astral `ty`, `dependency-review`), `rust.yml` (`fmt`, `clippy`, `test`, `cargo-audit`, `cargo-deny`, path-gated `MSRV 1.85` & `Miri`), `privacy-secrets.yml`, `codeql.yml`, `zizmor.yml`.
+  - *Coverage, mutation & SAST:* `coverage.yml` (path-scoped `cargo-llvm-cov` + `coverage==7.18.1` + Codecov), `mutants.yml` (`cargo-mutants` + `py_mutants.py`), `cflite.yml`, `opengrep.yml`, `container-scan.yml` (Trivy), `supply-chain-rust.yml` (`cargo-geiger`), `scorecard.yml`.
+  - *Testbeds, release & repo hygiene:* `testbed-containers.yml`, `testbed-upstream.yml`, `testbed-vm.yml`, `release.yml`, `merge-conflict-reconcile.yml`.
+- **Repo config & governance:** `AGENTS.md`, `CONTRIBUTING.md`, `SECURITY.md`, `security-insights.yml`, `renovate.json`, `ruff.toml`, `codecov.yml`, `.pre-commit-config.yaml`, `.editorconfig`, `.github/CODEOWNERS`, and `conductor/` (18 tracks cross-referencing issues and upstream work).
 
-- [CHANGELOG.md](CHANGELOG.md) — release history (`v0.1.0` through `v1.1.0`).
-- [SECURITY.md](SECURITY.md) — vulnerability reporting & security policy.
-- [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) — trust boundaries & mitigations.
-- [docs/RELEASE_VERIFICATION.md](docs/RELEASE_VERIFICATION.md) — verifying release checksums, SBOM, F05 contract, and Sigstore attestations.
-- [docs/TPM_PKCS11.md](docs/TPM_PKCS11.md) — optional TPM/PKCS#11 key storage notes.
-- [docs/upstream/README.md](docs/upstream/README.md) — upstream issue/PR contracts across all 6 KVM platforms.
+---
+
+## 6. Upstream Contributions & Docs
+
+- **Open upstream submissions on `gl-inet/glkvm`:**
+  - 802.1X setup + watchdog: [Issue #183](https://github.com/gl-inet/glkvm/issues/183) / [PR #184](https://github.com/gl-inet/glkvm/pull/184)
+  - Atomic stale loopback DNS cleanup: [Issue #185](https://github.com/gl-inet/glkvm/issues/185) / [PR #186](https://github.com/gl-inet/glkvm/pull/186)
+  - Opt-in dual-mode `agent-plane`: [Issue #187](https://github.com/gl-inet/glkvm/issues/187) / [PR #188](https://github.com/gl-inet/glkvm/pull/188)
+- **Other KVM platform drafts:** [docs/upstream/README.md](docs/upstream/README.md) (`pikvm`, `jetkvm`, `nanokvm`, `tinypilot`, `blikvm`).
+- **Additional docs:** [CHANGELOG.md](CHANGELOG.md) · [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) · [docs/RELEASE_VERIFICATION.md](docs/RELEASE_VERIFICATION.md) · [docs/TPM_PKCS11.md](docs/TPM_PKCS11.md)
 
 ## License
 
-MIT
+- Root repository scripts and docs: **MIT** ([LICENSE](LICENSE))
+- `ipkvm/` Rust crate: dual-licensed **`MIT OR Apache-2.0`** ([ipkvm/LICENSE-MIT](ipkvm/LICENSE-MIT), [ipkvm/LICENSE-APACHE](ipkvm/LICENSE-APACHE))
