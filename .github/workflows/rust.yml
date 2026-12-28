@@ -52,6 +52,8 @@ jobs:
     name: Miri (pure-Rust modules)
     runs-on: ubuntu-26.04
     timeout-minutes: 20
+    env:
+      MIRIFLAGS: "-Zmiri-disable-isolation"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -60,7 +62,7 @@ jobs:
         with:
           toolchain: nightly
           components: miri
-      - run: cargo +nightly miri test --test integration coords_conversion_and_bounds policy_paste_limit_rate_limit_and_exit_codes
+      - run: cargo +nightly miri test --test integration -- coords_conversion_and_bounds policy_paste_limit_rate_limit_and_exit_codes config_alias_and_tls_defaults
 
   advisory-audit:
     uses: edithatogo/repository-standards/.github/workflows/rust-audit.yml@17dd98be1b5e9851b19c79e0b6d622bd420e1992

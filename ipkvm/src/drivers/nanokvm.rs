@@ -34,13 +34,7 @@ impl NanoKvmDriver {
     }
 
     fn client(&self, host: &str) -> Result<Client> {
-        Client::builder()
-            .danger_accept_invalid_certs(!self.device.verify_tls_for_host(host))
-            .redirect(reqwest::redirect::Policy::none())
-            .connect_timeout(Duration::from_secs(5))
-            .timeout(self.timeout)
-            .build()
-            .context("failed to build HTTP client")
+        crate::tls::build_http_client(&self.device, host, Duration::from_secs(5), self.timeout)
     }
 
     fn ensure_token(&self, host: &str) -> Result<Zeroizing<String>> {

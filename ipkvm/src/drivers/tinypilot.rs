@@ -1,6 +1,6 @@
 use crate::config::DeviceConfig;
 use crate::drivers::{KvmBackend, KvmStatus, MouseButton};
-use anyhow::{Context, Result, anyhow};
+use anyhow::{Result, anyhow};
 use reqwest::Method;
 use reqwest::blocking::{Client, Response};
 use serde_json::{Value, json};
@@ -31,13 +31,7 @@ impl TinyPilotDriver {
     }
 
     fn client(&self, host: &str) -> Result<Client> {
-        Client::builder()
-            .danger_accept_invalid_certs(!self.device.verify_tls_for_host(host))
-            .redirect(reqwest::redirect::Policy::none())
-            .connect_timeout(Duration::from_secs(5))
-            .timeout(self.timeout)
-            .build()
-            .context("failed to build HTTP client")
+        crate::tls::build_http_client(&self.device, host, Duration::from_secs(5), self.timeout)
     }
 
     fn send(&self, method: Method, path: &str, body: Option<Value>) -> Result<(u16, Vec<u8>)> {

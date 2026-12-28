@@ -31,5 +31,5 @@ KVM Host (GLKVM / PiKVM / BliKVM / JetKVM / NanoKVM / TinyPilot)
 | **Remote device lockout** | Dead-man's switch in `apply.sh`, watchdog TTL revert in `kvm-mode-ctl`, 3-strike boot-loop rollback, `KVM-WLAN-IN` Wi-Fi firewall | `test_kvm_mode_ctl_watchdog_auto_reverts`, `./test.sh` |
 
 ## Residual Gaps (Tracked in `security_supermax_defense_20261228`)
-- Runtime rustls SPKI/DER pin verifier for `tls_pin_sha256` on self-signed LAN hosts (config validation is live; TLS handshake pinning is next).
-- Container vulnerability scanning (Trivy/Grype), OpenGrep SARIF, and OCR prompt-injection adversarial tests.
+- `cargo-vet` / `cargo-geiger` supply-chain & unsafe-audit checks.
+- Signed release tags (GPG/SSH) and `repository-standards` F05 `supply-chain-evidence.yml` contract.

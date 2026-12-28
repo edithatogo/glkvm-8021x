@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a deterministic CycloneDX 1.5 JSON SBOM from a Cargo.lock file (stdlib only)."""
+"""Generate a deterministic CycloneDX 1.5 JSON SBOM with dependency edges from Cargo.lock."""
 
 from __future__ import annotations
 
@@ -17,25 +17,48 @@ def build_cyclonedx_sbom(
     """Parse Cargo.lock and emit a sorted, reproducible CycloneDX 1.5 JSON document."""
     data = tomllib.loads(lock_path.read_text(encoding="utf-8"))
     packages = data.get("package", [])
+    by_name: dict[str, list[str]] = {}
+    for pkg in packages:
+        name = str(pkg.get("name", ""))
+        ver = str(pkg.get("version", ""))
+        if name and ver:
+            by_name.setdefault(name, []).append(f"{name}@{ver}")
+
     components: list[dict[str, Any]] = []
+    dependencies: list[dict[str, Any]] = []
     for pkg in packages:
         name = str(pkg.get("name", ""))
         ver = str(pkg.get("version", ""))
         if not name or not ver:
             continue
+        bom_ref = f"{name}@{ver}"
         comp: dict[str, Any] = {
             "type": "library",
             "name": name,
             "version": ver,
             "purl": f"pkg:cargo/{name}@{ver}",
-            "bom-ref": f"{name}@{ver}",
+            "bom-ref": bom_ref,
         }
         checksum = pkg.get("checksum")
         if isinstance(checksum, str) and checksum:
             comp["hashes"] = [{"alg": "SHA-256", "content": checksum}]
         components.append(comp)
 
+        depends_on: list[str] = []
+        for dep in pkg.get("dependencies", []):
+            dep_str = str(dep).strip()
+            parts = dep_str.split()
+            if not parts:
+                continue
+            dep_name = parts[0]
+            if len(parts) >= 2 and parts[1][0:1].isdigit():
+                depends_on.append(f"{dep_name}@{parts[1]}")
+            elif dep_name in by_name:
+                depends_on.append(sorted(by_name[dep_name])[0])
+        dependencies.append({"ref": bom_ref, "dependsOn": sorted(set(depends_on))})
+
     components.sort(key=lambda c: (c["name"], c["version"]))
+    dependencies.sort(key=lambda d: d["ref"])
     return {
         "bomFormat": "CycloneDX",
         "specVersion": "1.5",
@@ -48,6 +71,7 @@ def build_cyclonedx_sbom(
             }
         },
         "components": components,
+        "dependencies": dependencies,
     }
 
 

@@ -39,6 +39,8 @@ version = "1.0.0"
             self.assertEqual(first["components"][0]["purl"], "pkg:cargo/alpha@1.0.0")
             self.assertNotIn("hashes", first["components"][0])
             self.assertEqual(first["components"][1]["hashes"][0]["alg"], "SHA-256")
+            self.assertEqual(len(first["dependencies"]), 2)
+            self.assertEqual(first["dependencies"][0]["ref"], "alpha@1.0.0")
 
     def test_main_writes_real_repo_lock(self) -> None:
         repo_lock = pathlib.Path(__file__).resolve().parents[1] / "ipkvm" / "Cargo.lock"

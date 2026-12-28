@@ -35,7 +35,7 @@
 - [x] **Track: Rust edition 2024, credential `zeroize`, TOCTOU & safety lints (`#7`, `#18`, PR `#25`)**
   *Link: [./tracks/rust_edition2024_hardening_20261228/index.md](./tracks/rust_edition2024_hardening_20261228/index.md)*
 
-- [~] **Track: Virtualized 802.1X + KVM CI integration harness (`#8`)**
+- [x] **Track: Virtualized 802.1X + KVM CI integration harness (`#8`)**
   *Link: [./tracks/ci_8021x_integration_harness_20261228/index.md](./tracks/ci_8021x_integration_harness_20261228/index.md)*
 
 - [x] **Track: Zero-lockout survivability & optional TPM/SE key storage (`#9`)**

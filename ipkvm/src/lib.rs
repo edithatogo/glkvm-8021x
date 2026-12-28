@@ -4,6 +4,7 @@ pub mod creds;
 pub mod drivers;
 pub mod mcp;
 pub mod policy;
+pub mod tls;
 pub mod vision;
 
 pub fn init_tls_provider() {

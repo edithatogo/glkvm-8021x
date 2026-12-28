@@ -41,6 +41,8 @@ jobs:
         env:
           IPKVM_CONFORMANCE_URLS: "pikvm=http://127.0.0.1:18081,glkvm=http://127.0.0.1:18082,blikvm=http://127.0.0.1:18083,jetkvm=http://127.0.0.1:18084,nanokvm=http://127.0.0.1:18085,tinypilot=http://127.0.0.1:18086"
         run: cargo test --test conformance
+      - name: Run wired 802.1X EAP-TLS + rogue-CN/CA netns lab (#8)
+        run: docker compose -f testbed/docker-compose.yml --profile 8021x run --build --rm lab-8021x
       - name: Tear down simulator fleet
         if: always()
         run: docker compose -f testbed/docker-compose.yml down -v

@@ -10,9 +10,9 @@
 - [x] Hash-pin `coverage==7.18.1` (`--require-hashes --no-deps`), add `--fail-under-lines 50`, align `upload-artifact@v7.0.2`, add `harden-runner` egress auditing (`coverage.yml`, `mutants.yml`, `testbed-containers.yml`, `release.yml`), and add `src/creds.rs` + `src/mcp.rs` to `mutants.yml`
 
 ## Remaining Frontier
-- [ ] Implement runtime rustls SPKI/DER `ServerCertVerifier` enforcing `tls_pin_sha256` for `reqwest` and `tungstenite`
-- [ ] Add Trivy/Grype container scanning CI job on `testbed/` Dockerfiles
-- [ ] Add OpenGrep SAST SARIF workflow (`reusable-opengrep-sast.yml`)
+- [x] Implement runtime rustls SHA-256 leaf `ServerCertVerifier` enforcing `tls_pin_sha256` for `reqwest` and `tungstenite` (`ipkvm/src/tls.rs`)
+- [x] Add Trivy container/IaC scanning CI job on `testbed/` Dockerfiles (`.github/workflows/container-scan.yml`)
+- [x] Add OpenGrep SAST workflow (`.github/workflows/opengrep.yml`)
+- [x] Add adversarial OCR prompt-injection / control-character JSONL safety test (`ocr_prompt_injection_and_audit_jsonl_safety`)
 - [ ] Add `cargo-vet` / `cargo-geiger` supply-chain & unsafe-audit checks
-- [ ] Add adversarial OCR prompt-injection / control-character sanitization tests
 - [ ] Enforce GPG/SSH-signed release tags
