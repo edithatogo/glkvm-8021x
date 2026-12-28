@@ -1,3 +1,4 @@
+import importlib
 import importlib.util
 import json
 import os
@@ -125,7 +126,7 @@ class TestAgentKvmdUnixSocketE2E(unittest.TestCase):
         import socketserver
         import threading
 
-        from aiohttp import web
+        web = importlib.import_module("aiohttp.web")
         from PIL import Image
 
         buf = io.BytesIO()

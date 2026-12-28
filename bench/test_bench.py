@@ -51,8 +51,11 @@ class TestMetrics(unittest.TestCase):
             bytes_total=102400,
             tokens_total=2500,
         )
+        assert eff["eam"] is not None
         self.assertAlmostEqual(eff["eam"], 10.0)
+        assert eff["kb_per_action"] is not None
         self.assertAlmostEqual(eff["kb_per_action"], 20.0)
+        assert eff["tokens_per_action"] is not None
         self.assertAlmostEqual(eff["tokens_per_action"], 500.0)
 
         zero_eff = metrics.compute_efficiency(0, 10.0, 1024, 100)
@@ -74,9 +77,13 @@ class TestMetrics(unittest.TestCase):
                 "temp_c": 43.0,
             },
         )
+        assert delta["cpu_pct_saved"] is not None
         self.assertAlmostEqual(delta["cpu_pct_saved"], 30.0)
+        assert delta["mem_mib_reclaimed"] is not None
         self.assertAlmostEqual(delta["mem_mib_reclaimed"], 120.0)
+        assert delta["load_1m_delta"] is not None
         self.assertAlmostEqual(delta["load_1m_delta"], -5.3)
+        assert delta["temp_c_delta"] is not None
         self.assertAlmostEqual(delta["temp_c_delta"], -3.0)
 
 
@@ -102,7 +109,9 @@ class TestTelemetry(unittest.TestCase):
         self.assertAlmostEqual(mem["mem_available_mib"], 730524 / 1024.0, places=2)
         self.assertAlmostEqual(mem["mem_used_mib"], (1009784 - 730524) / 1024.0, places=2)
 
-        self.assertAlmostEqual(telemetry.parse_thermal_mc("44740\n"), 44.74)
+        temp_c = telemetry.parse_thermal_mc("44740\n")
+        assert temp_c is not None
+        self.assertAlmostEqual(temp_c, 44.74)
         self.assertIsNone(telemetry.parse_thermal_mc(""))
 
 
