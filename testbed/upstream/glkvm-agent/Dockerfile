@@ -1,4 +1,4 @@
-FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 WORKDIR /opt/agent-plane
 RUN pip install --no-cache-dir aiohttp==3.14.5 pillow==13.0.0
 COPY agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/kvm-mode-ctl agent-plane/test_agent_plane.py agent-plane/test_fuzz_parsers.py /opt/agent-plane/
