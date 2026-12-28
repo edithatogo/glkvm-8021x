@@ -1,8 +1,22 @@
 FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
-ARG UPSTREAM_REPO=https://github.com/pikvm/kvmd.git
+ARG UPSTREAM_REPO_SLUG=pikvm/kvmd
 ARG UPSTREAM_SHA=19605c0b18d177980a92c3a55d82b2e64a68a0f9
-LABEL org.opencontainers.image.source="${UPSTREAM_REPO}" \
+ARG UPSTREAM_TAR_SHA256=4a0b87f3dde237d08c0e9379615b1485876a50bbc0f66297debfd34581d07a79
+LABEL org.opencontainers.image.source="https://github.com/${UPSTREAM_REPO_SLUG}" \
       org.opencontainers.image.revision="${UPSTREAM_SHA}"
-USER 65532:65532
+RUN python3 -c 'import hashlib, os, pathlib, shutil, tarfile, urllib.request; \
+slug, sha, expected = os.environ["UPSTREAM_REPO_SLUG"], os.environ["UPSTREAM_SHA"], os.environ["UPSTREAM_TAR_SHA256"]; \
+url = f"https://codeload.github.com/{slug}/tar.gz/{sha}"; \
+tgz = pathlib.Path("/tmp/upstream.tar.gz"); \
+urllib.request.urlretrieve(url, tgz); \
+actual = hashlib.sha256(tgz.read_bytes()).hexdigest(); \
+assert actual == expected, f"sha256 mismatch: {actual} != {expected}"; \
+stage = pathlib.Path("/tmp/upstream-stage"); stage.mkdir(parents=True, exist_ok=True); \
+tarfile.open(tgz, "r:gz").extractall(stage, filter="data"); \
+top = next(p for p in stage.iterdir() if p.is_dir()); \
+shutil.move(str(top), "/upstream"); \
+shutil.rmtree(stage); tgz.unlink()' && chmod -R a+rX /upstream
 WORKDIR /app
-CMD ["python3", "-c", "import sys; print('Tier 1B pikvm/kvmd blueprint pinned at ${UPSTREAM_SHA}'); sys.exit(0)"]
+COPY verify_upstream_contracts.py /app/verify_upstream_contracts.py
+USER 65532:65532
+ENTRYPOINT ["python3", "/app/verify_upstream_contracts.py", "pikvm", "/upstream"]
