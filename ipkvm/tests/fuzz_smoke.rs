@@ -2,8 +2,8 @@ use ipkvm_rs::config::FleetConfig;
 use ipkvm_rs::coords::normalized_to_hid;
 use ipkvm_rs::mcp::serve_io;
 use ipkvm_rs::vision::{
-    crop_to_png, encode_inline_jpeg, frame_diff_pct, parse_tesseract_tsv, render_grid_overlay,
-    NormCrop,
+    NormCrop, crop_to_png, encode_inline_jpeg, frame_diff_pct, parse_tesseract_tsv,
+    render_grid_overlay,
 };
 use std::io::{self, BufReader};
 

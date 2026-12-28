@@ -1,4 +1,4 @@
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 
 /// Convert normalized coordinates (`0.0..=1.0`) to kvmd absolute HID range (`-32768..=32767`).
 pub fn normalized_to_hid(rx: f64, ry: f64) -> Result<(i32, i32)> {

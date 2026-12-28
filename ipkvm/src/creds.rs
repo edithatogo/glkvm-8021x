@@ -1,6 +1,6 @@
-use crate::config::{expand_tilde, DeviceConfig};
-use anyhow::{anyhow, Context, Result};
-use std::fs::{self, OpenOptions};
+use crate::config::{DeviceConfig, expand_tilde};
+use anyhow::{Context, Result, anyhow};
+use std::fs::OpenOptions;
 use std::io::Read;
 use std::path::Path;
 use std::process::Command;
@@ -101,6 +101,7 @@ fn read_macos_keychain(account: &str, service: &str) -> Result<Zeroizing<String>
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::fs;
 
     #[cfg(unix)]
     #[test]
@@ -110,8 +111,7 @@ mod tests {
         fs::create_dir_all(&dir).unwrap();
         let target = dir.join("secret.txt");
         let link = dir.join("secret.link");
-        fs::write(&target, "hunter2
-").unwrap();
+        fs::write(&target, "hunter2\n").unwrap();
         fs::set_permissions(&target, fs::Permissions::from_mode(0o600)).unwrap();
         std::os::unix::fs::symlink(&target, &link).unwrap();
         assert!(read_secret_file(&link).is_err());

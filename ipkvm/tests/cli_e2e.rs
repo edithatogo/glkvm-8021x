@@ -3,8 +3,8 @@ use std::io::{Read, Write};
 use std::net::TcpListener;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread;
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -323,16 +323,18 @@ fn cli_paste_stdin_and_record_redacts_secret() {
         .unwrap()
         .map(|e| e.unwrap().path())
         .collect();
-    assert!(entries.iter().any(|p| p
-        .file_name()
-        .unwrap()
-        .to_string_lossy()
-        .ends_with("-before.jpg")));
-    assert!(entries.iter().any(|p| p
-        .file_name()
-        .unwrap()
-        .to_string_lossy()
-        .ends_with("-after.jpg")));
+    assert!(entries.iter().any(|p| {
+        p.file_name()
+            .unwrap()
+            .to_string_lossy()
+            .ends_with("-before.jpg")
+    }));
+    assert!(entries.iter().any(|p| {
+        p.file_name()
+            .unwrap()
+            .to_string_lossy()
+            .ends_with("-after.jpg")
+    }));
     let json_path = entries
         .iter()
         .find(|p| p.extension().and_then(|s| s.to_str()) == Some("json"))

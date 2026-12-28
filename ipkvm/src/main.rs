@@ -1,16 +1,16 @@
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::{Parser, Subcommand};
 use ipkvm_rs::config::{Capability, DeviceConfig, FleetConfig};
 use ipkvm_rs::coords::normalized_to_hid;
 use ipkvm_rs::creds::resolve_password;
-use ipkvm_rs::drivers::{build_backend, KvmBackend, MouseButton};
+use ipkvm_rs::drivers::{KvmBackend, MouseButton, build_backend};
 use ipkvm_rs::policy::{
-    append_audit, check_input_rate_limit, check_paste_limit, exit_code_for_error, now_epoch_ms,
-    require_capability, require_confirm, AuditEntry, PolicyError, TimeoutError,
+    AuditEntry, PolicyError, TimeoutError, append_audit, check_input_rate_limit, check_paste_limit,
+    exit_code_for_error, now_epoch_ms, require_capability, require_confirm,
 };
 use ipkvm_rs::vision::{
-    find_text_tsv, frame_diff_pct, local_tesseract_ocr, render_grid_overlay, save_screenshot,
-    wait_for_change, wait_until, NormCrop,
+    NormCrop, find_text_tsv, frame_diff_pct, local_tesseract_ocr, render_grid_overlay,
+    save_screenshot, wait_for_change, wait_until,
 };
 use serde_json::json;
 use std::io::{self, Read};
