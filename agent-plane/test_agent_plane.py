@@ -127,7 +127,7 @@ class TestAgentKvmdUnixSocketE2E(unittest.TestCase):
         import threading
 
         web = importlib.import_module("aiohttp.web")
-        from PIL import Image
+        Image = importlib.import_module("PIL.Image")
 
         buf = io.BytesIO()
         Image.new("RGB", (32, 24), (20, 80, 160)).save(buf, format="JPEG")

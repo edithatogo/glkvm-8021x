@@ -182,7 +182,7 @@ def unix_http_request(
 
 def _create_app(args: argparse.Namespace) -> Any:
     web: Any = importlib.import_module("aiohttp.web")
-    from PIL import Image
+    Image: Any = importlib.import_module("PIL.Image")
 
     state: dict[str, Any] = {
         "last_frame": None,
