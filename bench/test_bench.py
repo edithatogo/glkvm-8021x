@@ -589,6 +589,17 @@ class TestBeyondFrontier(unittest.TestCase):
         self.assertTrue(res["restored_human"])
         self.assertTrue(all(res["restore_services"].values()))
 
+    def test_ocr_cer_and_wer_accuracy(self) -> None:
+        exact = metrics.compute_ocr_accuracy("Sign In Ready", "Sign In Ready")
+        self.assertEqual(exact, {"cer": 0.0, "wer": 0.0})
+        empty = metrics.compute_ocr_accuracy("", "")
+        self.assertEqual(empty, {"cer": 0.0, "wer": 0.0})
+        extra = metrics.compute_ocr_accuracy("", "noise")
+        self.assertEqual(extra, {"cer": 1.0, "wer": 1.0})
+        noisy = metrics.compute_ocr_accuracy("hello world", "helo world")
+        self.assertGreater(noisy["cer"], 0.0)
+        self.assertAlmostEqual(noisy["wer"], 0.5)
+
     def test_otel_default_off_and_formatters(self) -> None:
         from bench import otel
 
