@@ -84,12 +84,11 @@ jobs:
         run: |
           out="ipkvm-${GITHUB_REF_NAME}-${{ matrix.target }}.tar.gz"
           sbom="ipkvm-${GITHUB_REF_NAME}.cdx.json"
-          if [[ "${RUNNER_OS}" == "Linux" ]]; then
-            tar --sort=name --mtime="@${SOURCE_DATE_EPOCH}" --owner=0 --group=0 --numeric-owner \
-              -C "ipkvm/target/${{ matrix.target }}/release" -czf "$out" ipkvm
-          else
-            COPYFILE_DISABLE=1 tar -C "ipkvm/target/${{ matrix.target }}/release" -czf "$out" ipkvm
-          fi
+          python3 scripts/deterministic_tar.py \
+            --dir "ipkvm/target/${{ matrix.target }}/release" \
+            --mtime "$SOURCE_DATE_EPOCH" \
+            --out "$out" \
+            ipkvm
           shasum -a 256 "$out" > "${out}.sha256"
           python3 scripts/generate_sbom.py --lock ipkvm/Cargo.lock --name ipkvm-rs --version "$GITHUB_REF_NAME" --out "$sbom"
           shasum -a 256 "$sbom" > "${sbom}.sha256"

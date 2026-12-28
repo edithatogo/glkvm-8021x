@@ -34,6 +34,13 @@ jobs:
         run: cargo clippy --all-targets -- -D warnings
       - name: Test
         run: cargo test
+      - name: Verify unsafe_code forbid invariant
+        run: |
+          grep -q 'unsafe_code = "forbid"' Cargo.toml
+          if grep -rnE '\bunsafe\b' src/; then
+            echo "ERROR: unsafe keyword found in ipkvm/src/" >&2
+            exit 1
+          fi
 
   msrv:
     name: MSRV check (1.85)

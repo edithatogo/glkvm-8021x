@@ -32,3 +32,15 @@ python3 scripts/generate_sbom.py \
   --out /tmp/ipkvm-local.cdx.json
 diff -u ipkvm-v1.0.0.cdx.json /tmp/ipkvm-local.cdx.json
 ```
+
+## 4. Signed Release Tags & Reproducible Tarballs
+
+- Linux and macOS release archives are both built by `scripts/deterministic_tar.py` (sorted entries, `uid=0`/`gid=0`, empty `uname`/`gname`, `mtime=$SOURCE_DATE_EPOCH`, gzip `mtime=0`).
+- Sign release tags with GPG or SSH before pushing:
+
+```sh
+git tag -s v1.0.1 -m "release: v1.0.1"
+git tag -v v1.0.1
+```
+
+- Repository-standards F05 (`supply-chain-evidence.yml`) contract verification can be enabled once an external SLSA generic builder contract JSON is published alongside a release.

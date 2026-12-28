@@ -14,5 +14,6 @@
 - [x] Add Trivy container/IaC scanning CI job on `testbed/` Dockerfiles (`.github/workflows/container-scan.yml`)
 - [x] Add OpenGrep SAST workflow (`.github/workflows/opengrep.yml`)
 - [x] Add adversarial OCR prompt-injection / control-character JSONL safety test (`ocr_prompt_injection_and_audit_jsonl_safety`)
-- [ ] Add `cargo-vet` / `cargo-geiger` supply-chain & unsafe-audit checks
-- [ ] Enforce GPG/SSH-signed release tags
+- [x] Add zero-`unsafe` CI source guard in `.github/workflows/rust.yml`
+- [x] Document GPG/SSH-signed release tags in `docs/RELEASE_VERIFICATION.md`
+- [ ] Add `cargo-vet` / `cargo-geiger` supply-chain audit checks

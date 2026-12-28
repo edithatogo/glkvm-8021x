@@ -4,7 +4,7 @@
 - [x] Add `.github/workflows/coverage.yml` (`cargo-llvm-cov --fail-under-lines 50 --lcov`, hash-pinned `coverage==7.18.1` XML, `harden-runner`, `upload-artifact@v7.0.2`).
 - [x] Add `.github/workflows/mutants.yml` covering `coords.rs`, `policy.rs`, `vision.rs`, `config.rs`, `creds.rs`, and `mcp.rs`.
 - [x] Add PR `--in-diff` `cargo-mutants` gate in `.github/workflows/mutants.yml`.
-- [ ] Add weekly Python `mutmut` job for `agent-plane/` + `bench/` pure modules.
+- [x] Add weekly Python AST mutation runner (`scripts/py_mutants.py`) job in `.github/workflows/mutants.yml`.
 
 ## Phase 2 — Layer 1A Protocol Simulator & Layer 1B Real Upstream KVM Containers
 - [x] **Tier 1A (done):** Digest-pinned, non-root, read-only, `cap_drop: [ALL]` 6-mode protocol simulator (`testbed/kvm-sim/`, `testbed/docker-compose.yml`) for PiKVM, GLKVM, BliKVM, JetKVM, NanoKVM, and TinyPilot.
@@ -14,7 +14,8 @@
 ## Phase 3 — Layer 2 Full-Kernel Virtual Hardware VM (`testbed/lima/kvm-lab.yaml`)
 - [x] Add `testbed/lima/kvm-lab.yaml` provisioning template, `setup_virtual_hw.sh`, `hid_verifier.py` + unit tests, `run_8021x_hwsim.sh`, and `run_netem_chaos.sh`.
 - [x] Add `configfs` USB gadget descriptor creation in `testbed/vm/setup_virtual_hw.sh`.
-- [ ] Add `ffmpeg`→`/dev/video0` feed, host-side HID loopback verifier, and nightly QEMU/KVM CI workflow `.github/workflows/testbed-vm.yml`.
+- [x] Add weekly Layer 2 VM/netem/HID smoke CI workflow `.github/workflows/testbed-vm.yml`.
+- [ ] Add live `ffmpeg`→`/dev/video0` feed and full host-side HID loopback test inside Lima/QEMU VM.
 
 ## Phase 4 — Cross-KVM `KvmBackend` Drivers & Unified Conformance Matrix
 - [x] Extend `BackendKind` (`Glkvm`, `Pikvm`, `Blikvm`, `Jetkvm`, `Nanokvm`, `Tinypilot`) and implement drivers with `Policy::none()` redirect refusal and `Zeroizing<String>` credentials.

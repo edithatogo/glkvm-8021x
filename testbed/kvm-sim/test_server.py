@@ -63,14 +63,55 @@ class TestKvmSim(unittest.TestCase):
                         code, snap = self._req(port, "GET", "/api/streamer/snapshot", headers=hdr)
                         self.assertEqual(code, 200)
                         self.assertTrue(snap.startswith(b"\xff\xd8"))
+                        code, _ = self._req(port, "GET", "/api/hid", headers=hdr)
+                        self.assertEqual(code, 200)
+                        code, _ = self._req(port, "GET", "/api/msd", headers=hdr)
+                        self.assertEqual(code, 200)
+                        code, _ = self._req(port, "POST", "/api/hid/print", body=b"hi", headers=hdr)
+                        self.assertEqual(code, 200)
+                        code, _ = self._req(
+                            port, "POST", "/api/hid/events/send_key?key=Enter", headers=hdr
+                        )
+                        self.assertEqual(code, 200)
+                        code, _ = self._req(
+                            port, "POST", "/api/msd/set_params?image=x.iso", headers=hdr
+                        )
+                        self.assertEqual(code, 200)
+                        code, _ = self._req(
+                            port, "POST", "/api/msd/set_connected?connected=true", headers=hdr
+                        )
+                        self.assertEqual(code, 200)
+                        code, ev = self._req(port, "GET", "/_sim/events")
+                        self.assertEqual(code, 200)
+                        self.assertGreaterEqual(len(json.loads(ev)["events"]), 3)
+                        code, _ = self._req(port, "GET", "/api/nope", headers=hdr)
+                        self.assertEqual(code, 404)
                     elif mode == "tinypilot":
                         hdr = {"Authorization": f"Bearer {_sim_secret()}"}
+                        code, _ = self._req(port, "GET", "/api/v1/status")
+                        self.assertEqual(code, 401)
                         code, _ = self._req(port, "GET", "/api/v1/status", headers=hdr)
                         self.assertEqual(code, 200)
                         code, snap = self._req(port, "GET", "/api/v1/screenshot", headers=hdr)
                         self.assertEqual(code, 200)
                         self.assertTrue(snap.startswith(b"\xff\xd8"))
+                        code, _ = self._req(
+                            port,
+                            "POST",
+                            "/api/v1/paste",
+                            body=b'{"text":"ok"}',
+                            headers={**hdr, "Content-Type": "application/json"},
+                        )
+                        self.assertEqual(code, 200)
                     elif mode == "nanokvm":
+                        code, _ = self._req(
+                            port,
+                            "POST",
+                            "/api/auth/login",
+                            body=b'{"username":"admin","password":"wrong"}',
+                            headers={"Content-Type": "application/json"},
+                        )
+                        self.assertEqual(code, 401)
                         code, auth_raw = self._req(
                             port,
                             "POST",
@@ -88,6 +129,16 @@ class TestKvmSim(unittest.TestCase):
                         code, snap = self._req(port, "GET", "/api/vm/screen", headers=hdr)
                         self.assertEqual(code, 200)
                         self.assertTrue(snap.startswith(b"\xff\xd8"))
+                        code, _ = self._req(port, "GET", "/api/storage/image", headers=hdr)
+                        self.assertEqual(code, 200)
+                        code, _ = self._req(
+                            port, "POST", "/api/storage/image/mount", body=b"{}", headers=hdr
+                        )
+                        self.assertEqual(code, 200)
+                        code, _ = self._req(
+                            port, "POST", "/api/storage/image/unmount", body=b"{}", headers=hdr
+                        )
+                        self.assertEqual(code, 200)
                     elif mode == "jetkvm":
                         hdr = {
                             "Authorization": f"Bearer {_sim_secret()}",
@@ -104,6 +155,24 @@ class TestKvmSim(unittest.TestCase):
                         )
                         self.assertEqual(code, 200)
                         self.assertTrue(json.loads(rpc_raw)["result"]["online"])
+                        code, _ = self._req(
+                            port,
+                            "POST",
+                            "/jsonrpc",
+                            body=b'{"jsonrpc":"2.0","id":2,"method":"listStorageImages"}',
+                            headers=hdr,
+                        )
+                        self.assertEqual(code, 200)
+                        code, _ = self._req(
+                            port,
+                            "POST",
+                            "/jsonrpc",
+                            body=b'{"jsonrpc":"2.0","id":3,"method":"sendKey"}',
+                            headers=hdr,
+                        )
+                        self.assertEqual(code, 200)
+                        code, _ = self._req(port, "GET", "/device/status", headers=hdr)
+                        self.assertEqual(code, 200)
                         code, snap = self._req(port, "GET", "/snapshot", headers=hdr)
                         self.assertEqual(code, 200)
                         self.assertTrue(snap.startswith(b"\xff\xd8"))
