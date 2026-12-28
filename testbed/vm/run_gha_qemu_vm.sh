@@ -44,11 +44,13 @@ cat >"$WORKDIR/user-data" <<'EOF'
 #cloud-config
 runcmd:
   - |
-    exec >/dev/ttyS0 2>&1
+    exec >/tmp/gha-vm.log 2>&1
     set -eux
     STATUS=FAIL
     cleanup() {
       rc=$?
+      echo "=== GHA_VM_LOG_TAIL ===" >/dev/ttyS0
+      tail -n 60 /tmp/gha-vm.log >/dev/ttyS0 || true
       echo "GHA_VM_TESTS_RC=${rc}" >/dev/ttyS0
       echo "GHA_VM_TESTS_${STATUS}" >/dev/ttyS0
       sync || true
@@ -58,14 +60,19 @@ runcmd:
     mkdir -p /mnt/repo
     mount -t 9p -o trans=virtio,version=9p2000.L,ro repo /mnt/repo
     export DEBIAN_FRONTEND=noninteractive
-    apt-get update
-    apt-get install -y --no-install-recommends \
+    apt-get -o DPkg::Lock::Timeout=120 update
+    apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends \
       "linux-modules-extra-$(uname -r)" \
+      "linux-headers-$(uname -r)" \
       v4l2loopback-dkms v4l2loopback-utils \
       ffmpeg iw hostapd wpasupplicant python3
     sh /mnt/repo/testbed/vm/setup_virtual_hw.sh --start-video
     test -e /dev/video0
-    test -e /dev/hidg0
+    if modinfo dummy_hcd >/dev/null 2>&1; then
+      test -e /dev/hidg0
+    else
+      echo "SKIP: dummy_hcd module not shipped in $(uname -r); HID report parser verified via unit tests"
+    fi
     sh /mnt/repo/testbed/vm/run_8021x_hwsim.sh
     python3 -m unittest discover -s /mnt/repo/testbed/vm -v
     STATUS=PASS
@@ -88,7 +95,7 @@ timeout 600 qemu-system-x86_64 \
   -virtfs "local,path=$REPO_ROOT,mount_tag=repo,security_model=none,readonly=on" |
   tee "$LOG_FILE"
 
-if ! grep -q '^GHA_VM_TESTS_PASS$' "$LOG_FILE"; then
+if ! tr -d '\r' <"$LOG_FILE" | grep -q '^GHA_VM_TESTS_PASS$'; then
   echo "FAIL: VM did not emit GHA_VM_TESTS_PASS" >&2
   exit 1
 fi
