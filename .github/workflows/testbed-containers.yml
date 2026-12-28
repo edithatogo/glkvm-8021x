@@ -1,0 +1,43 @@
+name: Multi-KVM Testbed (Layer 1)
+
+on:
+  pull_request:
+    paths:
+      - testbed/**
+      - ipkvm/**
+      - .github/workflows/testbed-containers.yml
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testbed-containers-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+jobs:
+  conformance-containers:
+    name: Multi-KVM Compose conformance + 802.1X lab
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - name: Start Layer 1 multi-KVM simulator fleet
+        run: docker compose -f testbed/docker-compose.yml up -d --build --wait
+      - name: Run Rust conformance suite against live containers
+        working-directory: ipkvm
+        env:
+          IPKVM_CONFORMANCE_URLS: "pikvm=http://127.0.0.1:18081,glkvm=http://127.0.0.1:18082,blikvm=http://127.0.0.1:18083,jetkvm=http://127.0.0.1:18084,nanokvm=http://127.0.0.1:18085,tinypilot=http://127.0.0.1:18086"
+        run: cargo test --test conformance
+      - name: Tear down simulator fleet
+        if: always()
+        run: docker compose -f testbed/docker-compose.yml down -v

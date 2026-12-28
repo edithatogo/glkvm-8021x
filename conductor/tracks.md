@@ -35,22 +35,22 @@
 - [~] **Track: Rust edition 2024, credential `zeroize`, TOCTOU & safety lints (`#7`, `#18`, PR `#25`)**
   *Link: [./tracks/rust_edition2024_hardening_20261228/index.md](./tracks/rust_edition2024_hardening_20261228/index.md)*
 
-- [ ] **Track: Virtualized 802.1X + KVM CI integration harness (`#8`)**
+- [~] **Track: Virtualized 802.1X + KVM CI integration harness (`#8`)**
   *Link: [./tracks/ci_8021x_integration_harness_20261228/index.md](./tracks/ci_8021x_integration_harness_20261228/index.md)*
 
-- [ ] **Track: Zero-lockout survivability & optional TPM/SE key storage (`#9`)**
+- [x] **Track: Zero-lockout survivability & optional TPM/SE key storage (`#9`)**
   *Link: [./tracks/resilience_zero_lockout_tpm_20261228/index.md](./tracks/resilience_zero_lockout_tpm_20261228/index.md)*
 
-- [ ] **Track: SLSA Level 3, reproducible builds & SBOM/attestation gating (`#10`)**
+- [x] **Track: SLSA Level 3, reproducible builds & SBOM/attestation gating (`#10`)**
   *Link: [./tracks/release_slsa3_sbom_20261228/index.md](./tracks/release_slsa3_sbom_20261228/index.md)*
 
-- [ ] **Track: Expanded fuzzing, seed corpora, UBSan/LSan, Miri & state-machine properties (`#11`, `#19`)**
+- [x] **Track: Expanded fuzzing, seed corpora, UBSan/LSan, Miri & state-machine properties (`#11`, `#19`)**
   *Link: [./tracks/assurance_fuzz_corpora_miri_20261228/index.md](./tracks/assurance_fuzz_corpora_miri_20261228/index.md)*
 
-- [ ] **Track: Beyond-frontier cross-device benchmarking, fault matrices & telemetry (`#12`–`#17`)**
+- [~] **Track: Beyond-frontier cross-device benchmarking, fault matrices & telemetry (`#12`–`#17`)**
   *Link: [./tracks/bench_beyond_frontier_20261228/index.md](./tracks/bench_beyond_frontier_20261228/index.md)*
 
-- [ ] **Track: Maximal testing strategy & multi-KVM container/VM testbed (PiKVM, GLKVM, JetKVM, NanoKVM, TinyPilot, BliKVM)**
+- [~] **Track: Maximal testing strategy & multi-KVM container/VM testbed (PiKVM, GLKVM, JetKVM, NanoKVM, TinyPilot, BliKVM)**
   *Link: [./tracks/maximal_testing_kvm_testbed_20261228/index.md](./tracks/maximal_testing_kvm_testbed_20261228/index.md)*
 
 ---

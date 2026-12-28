@@ -15,6 +15,17 @@ WPA_LOG=/tmp/glkvm-8021x-wpa.log
 CONFIRM_FILE=/tmp/glkvm-8021x-confirm
 DMS_SECS=120
 
+atomic_write() {
+  _dest="$1"
+  _mode="$2"
+  _content="$3"
+  _dir=$(dirname "$_dest")
+  _tmp=$(mktemp "${_dir}/.tmp.XXXXXX")
+  printf '%s' "$_content" >"$_tmp"
+  chmod "$_mode" "$_tmp"
+  mv -f "$_tmp" "$_dest"
+}
+
 [ -f "$CONF" ] || {
   echo "ERROR: $CONF missing. Run setup.sh first." >&2; exit 1
 }

@@ -1,0 +1,30 @@
+# Layer 2 full-kernel virtual IP-KVM lab for Lima / QEMU (macOS or Linux).
+# Provides v4l2loopback (/dev/video0), dummy_hcd + configfs (/dev/hidg0, /dev/hidg1),
+# mac80211_hwsim virtual Wi-Fi radios, hostapd, FreeRADIUS, ffmpeg, and tc netem.
+
+images:
+  - location: "https://cloud-images.ubuntu.com/releases/24.04/release/ubuntu-24.04-server-cloudimg-arm64.img"
+    arch: "aarch64"
+  - location: "https://cloud-images.ubuntu.com/releases/24.04/release/ubuntu-24.04-server-cloudimg-amd64.img"
+    arch: "x86_64"
+
+cpus: 4
+memory: "4GiB"
+disk: "20GiB"
+
+mounts:
+  - location: "~"
+    writable: false
+
+provision:
+  - mode: system
+    script: |
+      #!/bin/bash
+      set -euxo pipefail
+      export DEBIAN_FRONTEND=noninteractive
+      apt-get update
+      apt-get install -y --no-install-recommends \
+        linux-modules-extra-$(uname -r) \
+        v4l2loopback-dkms v4l2loopback-utils \
+        ffmpeg hostapd freeradius wpasupplicant \
+        iproute2 python3 python3-aiohttp python3-pil tesseract-ocr

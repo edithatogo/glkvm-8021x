@@ -16,6 +16,10 @@ pub enum Capability {
 pub enum BackendKind {
     Glkvm,
     Pikvm,
+    Blikvm,
+    Jetkvm,
+    Nanokvm,
+    Tinypilot,
 }
 
 impl BackendKind {
@@ -23,6 +27,10 @@ impl BackendKind {
         match self {
             BackendKind::Glkvm => "glkvm",
             BackendKind::Pikvm => "pikvm",
+            BackendKind::Blikvm => "blikvm",
+            BackendKind::Jetkvm => "jetkvm",
+            BackendKind::Nanokvm => "nanokvm",
+            BackendKind::Tinypilot => "tinypilot",
         }
     }
 }

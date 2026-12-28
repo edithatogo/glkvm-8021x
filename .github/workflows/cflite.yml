@@ -19,9 +19,13 @@ concurrency:
 
 jobs:
   fuzz:
-    name: Build and run Rust fuzz targets
+    name: Build and run Rust fuzz targets (${{ matrix.sanitizer }})
     runs-on: ubuntu-26.04
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        sanitizer: [address, undefined]
     permissions:
       contents: read
       actions: read
@@ -30,13 +34,13 @@ jobs:
         uses: google/clusterfuzzlite/actions/build_fuzzers@884713a6c30a92e5e8544c39945cd7cb630abcd1 # v1
         with:
           language: rust
-          sanitizer: address
+          sanitizer: ${{ matrix.sanitizer }}
           bad-build-check: true
       - name: Run fuzzers
         uses: google/clusterfuzzlite/actions/run_fuzzers@884713a6c30a92e5e8544c39945cd7cb630abcd1 # v1
         with:
           language: rust
-          sanitizer: address
+          sanitizer: ${{ matrix.sanitizer }}
           fuzz-seconds: 60
           mode: ${{ github.event_name == 'pull_request' && 'code-change' || 'batch' }}
           report-unreproducible-crashes: true

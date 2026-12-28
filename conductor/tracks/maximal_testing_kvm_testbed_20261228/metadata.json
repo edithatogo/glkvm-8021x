@@ -1,9 +1,9 @@
 {
   "track_id": "maximal_testing_kvm_testbed_20261228",
   "type": "test",
-  "status": "pending",
+  "status": "in_progress",
   "created_at": "2026-12-28T17:25:00+10:00",
-  "updated_at": "2026-12-28T17:25:00+10:00",
+  "updated_at": "2026-12-28T17:35:00+10:00",
   "related_issues": [8, 11, 12, 14, 15, 16, 17, 19],
   "description": "Maximal verification program: CI coverage and full-crate/Python mutation gates, Docker Compose multi-KVM container testbed (PiKVM, GLKVM, JetKVM, NanoKVM, TinyPilot, BliKVM), full-kernel Lima/QEMU virtual hardware VM (v4l2loopback, dummy_hcd/hidg, mac80211_hwsim), cross-KVM KvmBackend drivers, and parameterized conformance + soak/chaos suites."
 }

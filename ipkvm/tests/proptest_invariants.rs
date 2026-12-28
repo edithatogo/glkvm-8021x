@@ -116,4 +116,17 @@ proptest! {
         let val: serde_json::Value = serde_json::from_str(body).unwrap();
         prop_assert_eq!(val["error"]["code"].as_i64(), Some(-32600));
     }
+
+    #[test]
+    fn backend_kind_all_six_parse_and_roundtrip(
+        idx in 0usize..6,
+    ) {
+        let names = ["glkvm", "pikvm", "blikvm", "jetkvm", "nanokvm", "tinypilot"];
+        let name = names[idx];
+        let toml_cfg = format!(
+            "schema_version = 1\n[[devices]]\nid = \"d\"\ndriver = \"{name}\"\nhosts = [\"http://127.0.0.1:8080\"]\n"
+        );
+        let parsed: FleetConfig = toml::from_str(&toml_cfg).unwrap();
+        prop_assert_eq!(parsed.devices[0].driver.as_str(), name);
+    }
 }

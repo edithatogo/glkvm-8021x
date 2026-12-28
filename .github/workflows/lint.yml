@@ -60,7 +60,8 @@ jobs:
         run: |
           shfmt -d setup.sh apply.sh rollback.sh wpa-action.sh watchdog.sh S99glkvm-8021x \
             harden.sh harden-rollback.sh test.sh agent-plane/kvm-mode-ctl agent-plane/install.sh \
-            agent-plane/rollback.sh
+            agent-plane/rollback.sh testbed/8021x/run_8021x_e2e.sh testbed/vm/setup_virtual_hw.sh \
+            testbed/vm/run_8021x_hwsim.sh testbed/vm/run_netem_chaos.sh
       - name: Run root 802.1X test suite
         run: ./test.sh
       - name: Lint and test agent-plane
@@ -69,12 +70,15 @@ jobs:
             sh -n "$f"
             shellcheck -s sh "$f"
           done
-          ruff check agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py bench/
-          ruff format --check agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py bench/
-          ty check --python-version 3.12 agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py bench/
-          python3 -m py_compile agent-plane/agent-kvmd.py agent-plane/agent-kvm bench/*.py
+          ruff check agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py agent-plane/test_fuzz_parsers.py bench/ scripts/ testbed/
+          ruff format --check agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py agent-plane/test_fuzz_parsers.py bench/ scripts/ testbed/
+          ty check --python-version 3.12 agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py agent-plane/test_fuzz_parsers.py bench/ scripts/ testbed/
+          python3 -m py_compile agent-plane/agent-kvmd.py agent-plane/agent-kvm bench/*.py scripts/*.py testbed/kvm-sim/*.py testbed/vm/*.py
           python3 -m unittest discover -s agent-plane -v
           python3 -m unittest discover -s bench -v
+          python3 -m unittest discover -s scripts -v
+          python3 -m unittest discover -s testbed/kvm-sim -v
+          python3 -m unittest discover -s testbed/vm -v
 
   dependency-review:
     if: github.event_name == 'pull_request'

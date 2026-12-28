@@ -1,0 +1,43 @@
+name: Mutation Testing (Weekly & PR Diff)
+
+on:
+  schedule:
+    - cron: '41 5 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mutants-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+jobs:
+  rust-mutants:
+    name: cargo-mutants sweep (ipkvm)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - uses: taiki-e/install-action@b36b4e6350e00acc48a8ae693c5e5a637a0b4786 # v2.91.11
+        with:
+          tool: cargo-mutants
+      - name: Run cargo-mutants on core modules
+        working-directory: ipkvm
+        run: |
+          cargo mutants --timeout 60 --in-place=false \
+            --file src/coords.rs --file src/policy.rs \
+            --file src/vision.rs --file src/config.rs \
+            --output mutants.out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: cargo-mutants-report
+          path: ipkvm/mutants.out

@@ -1,4 +1,7 @@
+pub mod jetkvm;
 pub mod kvmd;
+pub mod nanokvm;
+pub mod tinypilot;
 
 use crate::config::{BackendKind, DeviceConfig};
 use anyhow::Result;
@@ -62,10 +65,14 @@ pub trait KvmBackend {
 
 pub fn build_backend(dev: &DeviceConfig, password: String) -> Result<Box<dyn KvmBackend>> {
     match dev.driver {
-        BackendKind::Glkvm | BackendKind::Pikvm => Ok(Box::new(kvmd::KvmdDriver::new(
+        BackendKind::Glkvm | BackendKind::Pikvm | BackendKind::Blikvm => Ok(Box::new(
+            kvmd::KvmdDriver::new(dev.clone(), password, dev.driver == BackendKind::Glkvm),
+        )),
+        BackendKind::Jetkvm => Ok(Box::new(jetkvm::JetKvmDriver::new(dev.clone(), password))),
+        BackendKind::Nanokvm => Ok(Box::new(nanokvm::NanoKvmDriver::new(dev.clone(), password))),
+        BackendKind::Tinypilot => Ok(Box::new(tinypilot::TinyPilotDriver::new(
             dev.clone(),
             password,
-            dev.driver == BackendKind::Glkvm,
         ))),
     }
 }

@@ -105,4 +105,39 @@ if [ ! -f /tmp/glkvm-8021x-confirm ]; then
   }
 fi
 
-echo "PASS: all syntax, shellcheck, and smoke tests passed."
+# 5. Fault-injection: apply.sh fails fast when configured ca_cert is missing.
+BAD_CA_DIR="$TMPDIR_TEST/badca"
+mkdir -p "$BAD_CA_DIR"
+cp "$SCRIPT_DIR/apply.sh" "$SCRIPT_DIR/rollback.sh" "$BAD_CA_DIR/"
+cat >"$BAD_CA_DIR/wpa_supplicant-8021x.conf" <<'EOF'
+network={
+    ssid="eduroam"
+    ca_cert="/nonexistent/ca.pem"
+}
+EOF
+chmod 600 "$BAD_CA_DIR/wpa_supplicant-8021x.conf"
+if "$BAD_CA_DIR/apply.sh" >/dev/null 2>&1; then
+  echo "FAIL: apply.sh did not fail fast on missing ca_cert" >&2
+  exit 1
+fi
+
+# 6. Fault-injection: S99glkvm-8021x boot-loop guard & stale loopback DNS cleanup.
+BOOT_DIR="$TMPDIR_TEST/boot"
+mkdir -p "$BOOT_DIR"
+printf '2\n' >"$BOOT_DIR/.boot_fail_count"
+GLKVM_DATA_DIR="$BOOT_DIR" "$SCRIPT_DIR/S99glkvm-8021x" check-boot-guard | grep -q 'BOOT_GUARD_OK:2'
+printf '3\n' >"$BOOT_DIR/.boot_fail_count"
+if GLKVM_DATA_DIR="$BOOT_DIR" "$SCRIPT_DIR/S99glkvm-8021x" check-boot-guard >/dev/null 2>&1; then
+  echo "FAIL: boot-loop guard did not trip at threshold 3" >&2
+  exit 1
+fi
+RESOLV_TEST="$TMPDIR_TEST/resolv.conf"
+printf 'nameserver 127.0.0.1\nnameserver ::1\nnameserver 198.51.100.1\n' >"$RESOLV_TEST"
+GLKVM_DATA_DIR="$BOOT_DIR" GLKVM_RESOLV_CONF="$RESOLV_TEST" "$SCRIPT_DIR/S99glkvm-8021x" strip-dns
+if grep -qE '^nameserver (127\.0\.0\.1|::1)$' "$RESOLV_TEST"; then
+  echo "FAIL: stale loopback DNS entry remained" >&2
+  exit 1
+fi
+assert_contains "$RESOLV_TEST" 'nameserver 198.51.100.1'
+
+echo "PASS: all syntax, shellcheck, smoke, and fault-injection tests passed."
