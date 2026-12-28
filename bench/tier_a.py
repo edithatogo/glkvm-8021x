@@ -181,8 +181,11 @@ def _run_live_captures(
             return len(text.encode("utf-8")), metrics.estimate_text_tokens(text)
 
         def run_agent_screen() -> tuple[int, int]:
-            out = _ssh_run(ssh_alias, "agent-kvm screen --diff-only --json", timeout=20)
+            out = _ssh_run(ssh_alias, "agent-kvm screen --wake --diff-only --json", timeout=20)
             payload = out.strip()
+            parsed = json.loads(payload)
+            if not parsed.get("ok", True):
+                raise RuntimeError(str(parsed.get("error") or "agent-kvm screen returned ok=false"))
             return len(payload.encode("utf-8")), metrics.estimate_text_tokens(payload)
 
         for method, fn in (
@@ -254,6 +257,7 @@ def run_tier_a(
     warmup: int = 3,
     mock: bool = False,
     skip_browser: bool = True,
+    wake_input: bool = False,
     mode_hook: Callable[[str], dict[str, bool]] | None = None,
 ) -> dict[str, Any]:
     """Run Tier A mode sweep & capture micro-benchmark with guaranteed restore to human mode."""
@@ -285,6 +289,14 @@ def run_tier_a(
             hdmi_signal = st.get("hdmi_signal")
             resolution = st.get("resolution")
             encoder_woken = True
+        if wake_input:
+            # Explicit opt-in harmless modifier tap to wake a host screensaver before capture.
+            subprocess.run(  # noqa: S603
+                [_ipkvm_bin(), "-d", device, "key", "ShiftLeft"],
+                capture_output=True,
+                timeout=15,
+                check=False,
+            )
 
     modes: dict[str, dict[str, float | None]] = {}
     captures: list[dict[str, Any]] = []
@@ -317,6 +329,22 @@ def run_tier_a(
         signal.signal(signal.SIGTERM, prev_sigterm)
         restore_state = switch_mode("human")
         restored_human = all(restore_state.values())
+        if not mock and mode_hook is None and not restored_human:
+            for _ in range(5):
+                time.sleep(2.0)
+                try:
+                    raw = _ssh_run(ssh_alias, "kvm-mode-ctl status --json", timeout=15)
+                    st = json.loads(raw.strip().splitlines()[-1])
+                    restore_state = {
+                        "gl_pion": bool(st.get("gl_pion")),
+                        "janus": bool(st.get("janus")),
+                        "kvmd_media": bool(st.get("kvmd_media")),
+                    }
+                    restored_human = all(restore_state.values())
+                    if restored_human:
+                        break
+                except Exception:  # noqa: S110
+                    pass
 
     soc_delta = metrics.compute_soc_delta(modes["human"], modes["agent"])
     return {

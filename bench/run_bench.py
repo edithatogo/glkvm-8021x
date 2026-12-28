@@ -26,9 +26,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--device", required=True, help="Target ipkvm device id (e.g. nas)")
     parser.add_argument("--ssh-alias", default="", help="SSH alias for KVM telemetry/agent-kvm")
     parser.add_argument("--device-profile", default="GL-RM1V2 / RV1126BP")
-    parser.add_argument("--firmware-version", default="mock-1.0.0")
+    parser.add_argument("--firmware-version", default="")
     parser.add_argument("--codec", default="mjpeg")
-    parser.add_argument("--resolution", default="1280x720")
+    parser.add_argument("--resolution", default="")
     parser.add_argument("--network-mode", default="ethernet")
     parser.add_argument("--trials", type=int, default=20)
     parser.add_argument("--warmup", type=int, default=3)
@@ -42,6 +42,11 @@ def main(argv: list[str] | None = None) -> int:
         "--allow-chaos",
         action="store_true",
         help="Explicit opt-in for destructive chaos/MTTR fault injection",
+    )
+    parser.add_argument(
+        "--wake-input",
+        action="store_true",
+        help="Explicit opt-in harmless ShiftLeft tap to wake a host screensaver before Tier A",
     )
     parser.add_argument(
         "--telemetry",
@@ -65,12 +70,14 @@ def main(argv: list[str] | None = None) -> int:
     out_dir = Path(args.out) if args.out else repo_root / "bench" / "results" / ts
     ssh_alias = args.ssh_alias or args.device
 
+    fw_version = args.firmware_version or ("mock-1.0.0" if args.mock else "unknown")
+    resolution = args.resolution or ("1280x720" if args.mock else "unknown")
     baseline_metadata = scenes.validate_baseline_metadata(
         {
             "device": args.device_profile,
-            "firmware_version": args.firmware_version,
+            "firmware_version": fw_version,
             "codec": args.codec,
-            "resolution": args.resolution,
+            "resolution": resolution,
             "network_mode": args.network_mode,
         }
     )
@@ -78,6 +85,7 @@ def main(argv: list[str] | None = None) -> int:
     data: dict[str, Any] = {
         "schema_version": 1,
         "timestamp_utc": ts,
+        "source": "mock" if args.mock else "hardware",
         "device_profile": args.device_profile,
         "baseline_metadata": baseline_metadata,
         "mock": bool(args.mock),
@@ -91,7 +99,7 @@ def main(argv: list[str] | None = None) -> int:
             decode_ms=6.0,
             hid_return_ms=4.0,
         )
-        if args.tier in ("a", "all")
+        if args.mock and args.tier in ("a", "all")
         else None,
         "tier_a": None,
         "tier_b": None,
@@ -108,6 +116,7 @@ def main(argv: list[str] | None = None) -> int:
             warmup=args.warmup,
             mock=args.mock,
             skip_browser=args.skip_browser,
+            wake_input=args.wake_input,
         )
     if args.tier in ("b", "all"):
         data["tier_b"] = tier_b.run_tier_b(

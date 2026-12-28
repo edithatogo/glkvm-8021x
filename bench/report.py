@@ -77,6 +77,31 @@ def render_markdown(data: dict[str, Any]) -> str:
     tier_a = data.get("tier_a")
     if tier_a:
         lines.extend(["## Tier A — Mode & Capture Micro-Benchmark", ""])
+        delta = tier_a.get("soc_delta_agent_vs_human") or {}
+        agent_caps = [c for c in tier_a.get("captures", []) if c.get("mode") == "agent"]
+        ok_caps = [c for c in agent_caps if c.get("status") == "ok"]
+        if ok_caps:
+            fastest = min(ok_caps, key=lambda c: float(c.get("latency", {}).get("p50_ms", 0.0)))
+            flat = fastest.get("latency", {})
+            src = data.get("source", "mock" if data.get("mock") else "hardware")
+            p50 = _fmt_num(flat.get("p50_ms"))
+            p95 = _fmt_num(flat.get("p95_ms"))
+            bmean = _fmt_num(fastest.get("bytes_mean"))
+            tmean = _fmt_num(fastest.get("tokens_mean"))
+            lines.extend(
+                [
+                    "### Pareto Summary (No Composite Weighting)",
+                    "",
+                    f"- **Source:** `{src}`",
+                    f"- **Fastest `agent` method:** `{fastest.get('method')}` — "
+                    f"p50 `{p50} ms`, p95 `{p95} ms`, `{bmean} B`, `{tmean} tok`",
+                    f"- **Headroom reclaimed (`agent` vs `human`):** "
+                    f"CPU `{_fmt_num(delta.get('cpu_pct_saved'))}%`, "
+                    f"RAM `{_fmt_num(delta.get('mem_mib_reclaimed'))} MiB`",
+                    f"- **Zero-lockout restore:** `restored_human={tier_a.get('restored_human')}`",
+                    "",
+                ]
+            )
         modes = tier_a.get("modes", {})
         if modes:
             lines.extend(

@@ -438,10 +438,12 @@ class TestBeyondFrontier(unittest.TestCase):
                 )
                 self.assertEqual(rc, 0)
                 payload = json.loads((out_dir / "report.json").read_text(encoding="utf-8"))
+                self.assertEqual(payload["source"], "mock")
                 self.assertIsNotNone(payload[key])
                 md = (out_dir / "report.md").read_text(encoding="utf-8")
                 self.assertIn("Baseline Metadata", md)
                 if tier == "all":
+                    self.assertIn("Pareto Summary (No Composite Weighting)", md)
                     g2g = payload["glass_to_glass"]
                     for stage in (
                         "capture_ms",
