@@ -5,4 +5,4 @@
 - [x] Task: Gate release uploads on tag-commit `fmt`/`clippy`/`test`, `cargo-deny` + `cargo-audit` and document verification steps (`docs/RELEASE_VERIFICATION.md`)
 - [ ] Task: Wire `repository-standards` F05 `supply-chain-evidence.yml` contract verification into `release.yml`
 - [x] Task: Emit CycloneDX dependency-graph edges in `scripts/generate_sbom.py`
-- [ ] Task: Make macOS release tarballs bit-for-bit reproducible (deterministic mtime/uid/gid via `gtar` or Python `tarfile`)
+- [x] Task: Make cross-platform release tarballs bit-for-bit reproducible (`scripts/deterministic_tar.py` used on Linux & macOS)

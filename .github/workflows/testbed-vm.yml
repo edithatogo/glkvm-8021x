@@ -1,0 +1,36 @@
+name: Layer 2 Virtual Hardware & Netem (Weekly)
+
+on:
+  schedule:
+    - cron: '23 6 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testbed-vm-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+jobs:
+  layer2-smoke:
+    name: HID verifier, 802.1X netns, and tc netem smoke
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run USB HID report verifier unit tests
+        run: python3 -m unittest discover -s testbed/vm -v
+      - name: Run wired 802.1X EAP-TLS + rogue-CN/CA netns lab
+        run: docker compose -f testbed/docker-compose.yml --profile 8021x run --build --rm lab-8021x
+      - name: Verify tc netem loopback fault injection & teardown
+        run: sudo sh testbed/vm/run_netem_chaos.sh lo 10ms 2ms 1%

@@ -32,5 +32,6 @@ jobs:
         with:
           scan-type: config
           scan-ref: testbed
+          trivyignores: testbed/.trivyignore.yaml
           severity: CRITICAL,HIGH
           exit-code: "1"

@@ -1,0 +1,9 @@
+misconfigurations:
+  - id: AVD-DS-0002
+    paths:
+      - "8021x/Dockerfile"
+    statement: "Ephemeral CI 802.1X netns lab requires root for ip netns, hostapd, and wpa_supplicant."
+  - id: DS-0002
+    paths:
+      - "8021x/Dockerfile"
+    statement: "Ephemeral CI 802.1X netns lab requires root for ip netns, hostapd, and wpa_supplicant."
