@@ -44,11 +44,13 @@ cat >"$WORKDIR/user-data" <<'EOF'
 #cloud-config
 runcmd:
   - |
-    exec >/dev/ttyS0 2>&1
+    exec >/tmp/gha-vm.log 2>&1
     set -eux
     STATUS=FAIL
     cleanup() {
       rc=$?
+      echo "=== GHA_VM_LOG_TAIL ===" >/dev/ttyS0
+      tail -n 60 /tmp/gha-vm.log >/dev/ttyS0 || true
       echo "GHA_VM_TESTS_RC=${rc}" >/dev/ttyS0
       echo "GHA_VM_TESTS_${STATUS}" >/dev/ttyS0
       sync || true
@@ -58,9 +60,10 @@ runcmd:
     mkdir -p /mnt/repo
     mount -t 9p -o trans=virtio,version=9p2000.L,ro repo /mnt/repo
     export DEBIAN_FRONTEND=noninteractive
-    apt-get update
-    apt-get install -y --no-install-recommends \
+    apt-get -o DPkg::Lock::Timeout=120 update
+    apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends \
       "linux-modules-extra-$(uname -r)" \
+      "linux-headers-$(uname -r)" \
       v4l2loopback-dkms v4l2loopback-utils \
       ffmpeg iw hostapd wpasupplicant python3
     sh /mnt/repo/testbed/vm/setup_virtual_hw.sh --start-video
