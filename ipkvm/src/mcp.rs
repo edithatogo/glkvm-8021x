@@ -1,17 +1,17 @@
 use crate::config::{Capability, DeviceConfig, FleetConfig};
 use crate::coords::normalized_to_hid;
 use crate::creds::resolve_password;
-use crate::drivers::{build_backend, KvmBackend, MouseButton};
+use crate::drivers::{KvmBackend, MouseButton, build_backend};
 use crate::policy::{
-    append_audit, check_input_rate_limit, check_paste_limit, now_epoch_ms, require_capability,
-    require_confirm, AuditEntry, PolicyError,
+    AuditEntry, PolicyError, append_audit, check_input_rate_limit, check_paste_limit, now_epoch_ms,
+    require_capability, require_confirm,
 };
 use crate::vision::{
-    encode_inline_jpeg, find_text_tsv, local_tesseract_ocr, render_grid_overlay, save_screenshot,
-    wait_for_change, wait_until, NormCrop,
+    NormCrop, encode_inline_jpeg, find_text_tsv, local_tesseract_ocr, render_grid_overlay,
+    save_screenshot, wait_for_change, wait_until,
 };
-use anyhow::{anyhow, Result};
-use serde_json::{json, Value};
+use anyhow::{Result, anyhow};
+use serde_json::{Value, json};
 use std::io::{self, BufRead, BufReader, Write};
 use std::process::Command;
 use std::time::{Duration, Instant};
@@ -724,7 +724,7 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Vec<Valu
 
 fn open_backend(dev: &DeviceConfig) -> Result<Box<dyn KvmBackend>> {
     let pw = resolve_password(dev)?;
-    build_backend(dev, pw)
+    build_backend(dev, pw.to_string())
 }
 
 fn save_post_shot(

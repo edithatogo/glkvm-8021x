@@ -1,8 +1,8 @@
 use ipkvm_rs::config::FleetConfig;
 use ipkvm_rs::coords::{normalized_to_hid, pixel_to_hid};
-use ipkvm_rs::mcp::{serve_io, MAX_MCP_FRAME_BYTES};
+use ipkvm_rs::mcp::{MAX_MCP_FRAME_BYTES, serve_io};
 use ipkvm_rs::policy::{check_paste_limit, exit_code_for_error};
-use ipkvm_rs::vision::{parse_tesseract_tsv, NormCrop};
+use ipkvm_rs::vision::{NormCrop, parse_tesseract_tsv};
 use proptest::prelude::*;
 use std::io::BufReader;
 

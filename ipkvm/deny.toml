@@ -17,6 +17,11 @@ confidence-threshold = 0.8
 
 [bans]
 multiple-versions = "warn"
+
+# Transitive duplicate crate families audited under #18 (beyond base64 in #4):
+# - getrandom (0.2 / 0.4), miniz_oxide (0.8 / 0.9), syn (2 / 3),
+#   windows-link (0.2 / 0.100 / 0.101), windows-sys (0.52 / 0.61 / 0.101).
+# Keep multiple-versions = "warn" until upstream crates converge.
 wildcards = "deny"
 
 [sources]
