@@ -267,6 +267,50 @@ class TestTierB(unittest.TestCase):
         self.assertTrue(res["safety_gates"]["capslock_guard_verified"])
         self.assertTrue(res["safety_gates"]["web_hid_423_verified"])
 
+    def test_privacy_sanitizer_regression_all_classes(self) -> None:
+        dirty = {
+            "ipv4": "192.0.2.42",
+            "ipv6": "2001:db8::1",
+            "ts_net": "kvm-lab.tail1234.ts.net",
+            "user_host": "admin@kvm-lab",
+            "home_linux": "/home/alice/.config/ipkvm/devices.toml",
+            "home_macos": "/Users/bob/Library/Application Support/ipkvm",
+            "mac": "AA:BB:CC:DD:EE:FF",
+            "ssid_eq": 'ssid="eduroam-campus"',
+            "ssid_colon": "SSID: CorpWiFi",
+            "cert_cn": "subject=CN=kvm-01.corp.example,O=Example",
+        }
+        clean = report.sanitize_obj(dirty)
+        dumped = json.dumps(clean)
+        for needle in (
+            "192.0.2.42",
+            "2001:db8::1",
+            ".ts.net",
+            "admin@kvm-lab",
+            "/home/alice",
+            "/Users/bob",
+            "AA:BB:CC:DD:EE:FF",
+            "eduroam-campus",
+            "CorpWiFi",
+            "kvm-01.corp.example",
+        ):
+            self.assertNotIn(needle, dumped)
+        report.assert_no_privacy_leaks(dumped)
+
+        for label, sample in (
+            ("ipv4", "leaked 198.51.100.7"),
+            ("ipv6", "leaked 2001:db8:abcd::2"),
+            ("ts_net", "leaked node.tail9999.ts.net"),
+            ("user_host", "leaked root@glkvm-1"),
+            ("home_path", "leaked /home/eve/secret.key"),
+            ("mac", "leaked 00:11:22:33:44:55"),
+            ("ssid", "leaked ssid=PrivateNet"),
+            ("cert_cn", "leaked CN=device-secret.internal"),
+        ):
+            with self.subTest(label=label):
+                with self.assertRaises(ValueError):
+                    report.assert_no_privacy_leaks(sample)
+
 
 if __name__ == "__main__":
     unittest.main()
