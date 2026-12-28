@@ -50,6 +50,9 @@
 - [ ] **Track: Beyond-frontier cross-device benchmarking, fault matrices & telemetry (`#12`–`#17`)**
   *Link: [./tracks/bench_beyond_frontier_20261228/index.md](./tracks/bench_beyond_frontier_20261228/index.md)*
 
+- [ ] **Track: Maximal testing strategy & multi-KVM container/VM testbed (PiKVM, GLKVM, JetKVM, NanoKVM, TinyPilot, BliKVM)**
+  *Link: [./tracks/maximal_testing_kvm_testbed_20261228/index.md](./tracks/maximal_testing_kvm_testbed_20261228/index.md)*
+
 ---
 
 ## Issue & Upstream Cross-Reference
@@ -70,6 +73,7 @@
 | `edithatogo/glkvm-8021x` | `#19` | Issue | OPEN | [assurance_fuzz_corpora_miri_20261228](./tracks/assurance_fuzz_corpora_miri_20261228/index.md) |
 | `edithatogo/glkvm-8021x` | `#20` | Issue | CLOSED (PR `#24`) | [ci_ty_runners_20261228](./tracks/ci_ty_runners_20261228/index.md) |
 | `edithatogo/glkvm-8021x` | `#21` | Issue | CLOSED (PR `#23`) | Completed — `bench/baselines/` privacy regression fixture (`951d456`) |
+| `edithatogo/glkvm-8021x` | `#8`, `#11`, `#12`–`#17`, `#19` | Coordination | OPEN | [maximal_testing_kvm_testbed_20261228](./tracks/maximal_testing_kvm_testbed_20261228/index.md) — coverage, mutation & multi-KVM container/VM conformance |
 | `gl-inet/glkvm` | `#183` | Issue | OPEN | [eduroam_hardening_20261224](./tracks/eduroam_hardening_20261224/index.md) |
 | `gl-inet/glkvm` | `#184` | PR | OPEN (`MERGEABLE`) | [eduroam_hardening_20261224](./tracks/eduroam_hardening_20261224/index.md) |
 | `GLiNet-Community-Scripts/Issues` | `#2` | Issue | OPEN | [eduroam_hardening_20261224](./tracks/eduroam_hardening_20261224/index.md) |
