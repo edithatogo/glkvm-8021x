@@ -1,0 +1,113 @@
+name: Native application platform evidence
+
+on:
+  pull_request:
+    paths:
+      - 'ipkvm/**'
+      - 'conductor/platform-targets.json'
+      - 'scripts/native_platform_evidence.py'
+      - 'scripts/test_native_platform_evidence.py'
+      - '.github/workflows/native-platforms.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'ipkvm/**'
+      - 'conductor/platform-targets.json'
+      - 'scripts/native_platform_evidence.py'
+      - 'scripts/test_native_platform_evidence.py'
+      - '.github/workflows/native-platforms.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-platforms-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+jobs:
+  native:
+    name: Native application (${{ matrix.target }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: linux-x64-gnu
+            runner: ubuntu-26.04
+          - target: linux-arm64-gnu
+            runner: ubuntu-26.04-arm
+          - target: linux-x64-musl
+            runner: ubuntu-26.04
+          - target: linux-arm64-musl
+            runner: ubuntu-26.04-arm
+          - target: macos-x64
+            runner: macos-15-intel
+          - target: macos-arm64
+            runner: macos-15
+          - target: windows-x64-msvc
+            runner: windows-2025
+          - target: windows-arm64-msvc
+            runner: windows-11-arm
+    env:
+      TARGET_ID: ${{ matrix.target }}
+      EXPECTED_RUNNER: ${{ matrix.runner }}
+      Q06_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      EVIDENCE_DIR: q06-native-evidence
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - name: Check offline evidence handling
+        id: helper_tests
+        run: python -m unittest discover -s scripts -p test_native_platform_evidence.py -v
+      - name: Bind the canonical target and source inputs
+        id: prepare
+        run: |
+          python scripts/native_platform_evidence.py prepare --target "$TARGET_ID" \
+            --runner "$EXPECTED_RUNNER" --out "$EVIDENCE_DIR"
+      - name: Install the repository toolchain and declared target
+        id: toolchain
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: ${{ steps.prepare.outputs.toolchain }}
+          targets: ${{ steps.prepare.outputs.triple }}
+      - name: Install native musl build prerequisites
+        id: musl_tools
+        if: endsWith(matrix.target, '-musl')
+        run: |
+          sudo apt-get update -o DPkg::Lock::Timeout=120
+          sudo apt-get install -y -o DPkg::Lock::Timeout=120 musl-tools
+      - name: Prepare Windows native build tools
+        id: windows_tools
+        if: startsWith(matrix.target, 'windows-')
+        shell: pwsh
+        run: |
+          if ($env:TARGET_ID -eq 'windows-x64-msvc') {
+            choco install nasm --version=3.1.0 --yes --no-progress --limit-output
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            Add-Content -LiteralPath $env:GITHUB_PATH -Value "$env:ProgramFiles\NASM"
+          }
+          Add-Content -LiteralPath $env:GITHUB_PATH -Value "$env:ProgramFiles\LLVM\bin"
+      - name: Build locked release bytes and run no-device checks
+        id: native
+        run: python scripts/native_platform_evidence.py run --out "$EVIDENCE_DIR"
+      - name: Retain setup and execution outcomes
+        if: always() && steps.prepare.outcome == 'success'
+        env:
+          Q06_STEP_OUTCOMES: ${{ toJSON(steps) }}
+        run: python scripts/native_platform_evidence.py finalize --out "$EVIDENCE_DIR"
+      - name: Retain candidate bytes and original logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: q06-native-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.target }}
+          path: q06-native-evidence/
+          if-no-files-found: warn
