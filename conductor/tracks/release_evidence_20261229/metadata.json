@@ -8,7 +8,7 @@
   "recommendation_ids": [
     "Q08"
   ],
-  "recorded_stage": "planning_prepared",
+  "recorded_stage": "consumer_offline_candidate",
   "audit_source_sha": "367599d04a475047661376ee071dc552837526e6",
   "standards_source_sha": "2507ec6f847e2bcc9f5dc44159b15a47c08c90c5",
   "readiness": "../../readiness.json",
@@ -21,11 +21,13 @@
       "repository": "edithatogo/repository-standards",
       "owner": "existing F05 / SEC-21",
       "capability": "received native-binary archive schema/profile and qualified artifact transport",
-      "status": "pending",
-      "external_issue_or_pr_opened": false
+      "status": "request_open_producer_acceptance_pending",
+      "external_issue_or_pr_opened": true,
+      "issue": "https://github.com/edithatogo/repository-standards/issues/761",
+      "coordination_pr": "https://github.com/edithatogo/repository-standards/pull/758"
     }
   ],
-  "planning_received": false,
+  "planning_received": true,
   "runtime_implementation_complete": false,
   "target_execution_complete": false,
   "independent_rebuild_complete": false,
