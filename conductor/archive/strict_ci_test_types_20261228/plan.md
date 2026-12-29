@@ -24,3 +24,6 @@
 - `cargo-deny` `multiple-versions` stays `warn`: duplicates are transitive and audited (#18).
 - `pip-audit` ignores `CVE-2026-137940` (Pillow ImageMath, no patched release, API unused); remove when patched.
 - Clippy allow-list (casts, `needless_pass_by_value`, doc lints) and ruff per-file ignores are documented in `ipkvm/Cargo.toml` and `ruff.toml`.
+
+## Phase: Review Fixes
+- [x] Task: Apply review suggestions (ratchet Python mutation floor 50->60% vs 62.5% measured in CI, tighten bench-regression ceilings to ~2-6x measured, scope typos allowance to the OCR fixture only).
