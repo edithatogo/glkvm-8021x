@@ -1,0 +1,70 @@
+name: Conductor coherence (read-only)
+
+on:
+  pull_request:
+    paths:
+      - '.gitmodules'
+      - '.repo-tools/conductor'
+      - 'tooling/conductor-lock.json'
+      - 'conductor/**'
+      - '.github/workflows/conductor-coherence.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.gitmodules'
+      - '.repo-tools/conductor'
+      - 'tooling/conductor-lock.json'
+      - 'conductor/**'
+      - '.github/workflows/conductor-coherence.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conductor-coherence-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/repository-standards
+          ref: 2507ec6f847e2bcc9f5dc44159b15a47c08c90c5
+          path: .standards-conductor-audit
+          persist-credentials: false
+      - name: Verify received checker and inspect context without invoking agents
+        shell: bash
+        run: |
+          test "$(git -C .standards-conductor-audit rev-parse HEAD)" = \
+            2507ec6f847e2bcc9f5dc44159b15a47c08c90c5
+          test "$(git -C .standards-conductor-audit hash-object scripts/conductor_runtime.py)" = \
+            39cb523e1cd14288620fa763e70d6b70266a72c9
+          PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.standards-conductor-audit/scripts python3 -B - <<'PY'
+          from pathlib import Path
+
+          from conductor_runtime import audit
+
+          tracks = (
+              "public_maintenance_20261228",
+              "maturity_alignment_20261229",
+              "maximal_testing_kvm_testbed_20261228",
+              "cli_mcp_contract_20261229",
+              "release_evidence_20261229",
+              "platform_support_20261229",
+          )
+          failed = False
+          for track in tracks:
+              errors = audit(Path.cwd(), track)
+              print(f"{track}: {'fail' if errors else 'pass'}")
+              for error in errors:
+                  print(error)
+              failed |= bool(errors)
+          raise SystemExit(1 if failed else 0)
+          PY
