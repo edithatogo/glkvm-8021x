@@ -421,14 +421,23 @@ def compute_diff_and_rect_from_luma(
     changed = 0
     min_x, min_y = width, height
     max_x, max_y = -1, -1
-    for i in range(total):
-        if abs(a[i] - b[i]) > threshold:
-            changed += 1
-            y, x = divmod(i, width)
-            min_x = min(min_x, x)
-            max_x = max(max_x, x)
+    # Row-wise scan: skip identical rows with one C-level compare, avoid per-pixel divmod/abs.
+    for y, start in enumerate(range(0, total, width)):
+        ra = a[start : start + width]
+        rb = b[start : start + width]
+        if ra == rb:
+            continue
+        xs = [
+            x
+            for x, (p, q) in enumerate(zip(ra, rb, strict=True))
+            if p - q > threshold or q - p > threshold
+        ]
+        if xs:
+            changed += len(xs)
+            min_x = min(min_x, xs[0])
+            max_x = max(max_x, xs[-1])
             min_y = min(min_y, y)
-            max_y = max(max_y, y)
+            max_y = y
     pct = (changed / float(total)) * 100.0 if total else 0.0
     if changed == 0 or max_x < min_x or max_y < min_y:
         return pct, None
