@@ -9,7 +9,7 @@ use ipkvm_rs::policy::{
     exit_code_for_error, now_epoch_ms, require_capability, require_confirm,
 };
 use ipkvm_rs::vision::{
-    NormCrop, find_text_tsv, frame_diff_pct, local_tesseract_ocr, render_grid_overlay,
+    NormCrop, find_text_tsv_timed, frame_diff_pct, local_tesseract_ocr, render_grid_overlay,
     save_screenshot, wait_for_change, wait_until,
 };
 use serde_json::json;
@@ -393,8 +393,24 @@ fn run_device_cmd(
                 None => None,
             };
             let backend = open_backend(dev)?;
+            let t_fetch = std::time::Instant::now();
             let bytes = backend.snapshot()?;
-            let matches = find_text_tsv(&bytes, &text, crop_box)?;
+            let fetch_ms = t_fetch.elapsed().as_secs_f64() * 1000.0;
+            let (matches, ocr_t) = find_text_tsv_timed(&bytes, &text, crop_box)?;
+            if std::env::var_os("IPKVM_TIMINGS").is_some() {
+                let total_ms =
+                    fetch_ms + ocr_t.decode_crop_ms + ocr_t.tesseract_ms + ocr_t.parse_ms;
+                eprintln!(
+                    "{}",
+                    serde_json::json!({
+                        "fetch_ms": (fetch_ms * 100.0).round() / 100.0,
+                        "decode_crop_ms": (ocr_t.decode_crop_ms * 100.0).round() / 100.0,
+                        "tesseract_ms": (ocr_t.tesseract_ms * 100.0).round() / 100.0,
+                        "parse_ms": (ocr_t.parse_ms * 100.0).round() / 100.0,
+                        "total_ms": (total_ms * 100.0).round() / 100.0,
+                    })
+                );
+            }
             if let (Some(ref btn), Some(first)) = (click, matches.first()) {
                 let (rx, ry) = first.center();
                 let (x, y) = normalized_to_hid(rx, ry)?;

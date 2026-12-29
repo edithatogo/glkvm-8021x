@@ -153,11 +153,16 @@ pub fn frame_diff_pct(a: &[u8], b: &[u8]) -> Result<f64> {
     Ok((changed as f64 / total as f64) * 100.0)
 }
 
+/// Per-stage OCR timing breakdown (in milliseconds) for `find-text` latency analysis.
+#[derive(Debug, Clone, Copy, serde::Serialize)]
+pub struct OcrTimings {
+    pub decode_crop_ms: f64,
+    pub tesseract_ms: f64,
+    pub parse_ms: f64,
+}
+
 /// Run local `tesseract` on image bytes (optionally cropped). Returns `None` if `tesseract` is missing.
 pub fn local_tesseract_ocr(bytes: &[u8], crop: Option<NormCrop>) -> Result<Option<String>> {
-    if Command::new("tesseract").arg("--version").output().is_err() {
-        return Ok(None);
-    }
     let data = if let Some(c) = crop {
         crop_to_png(bytes, c)?
     } else {
@@ -175,7 +180,11 @@ pub fn local_tesseract_ocr(bytes: &[u8], crop: Option<NormCrop>) -> Result<Optio
         .arg("6")
         .output();
     let _ = fs::remove_file(&tmp);
-    let out = out.context("failed to invoke tesseract")?;
+    let out = match out {
+        Ok(o) => o,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(e) => return Err(anyhow::Error::from(e).context("failed to invoke tesseract")),
+    };
     if !out.status.success() {
         return Err(anyhow!(
             "tesseract failed: {}",
@@ -324,23 +333,45 @@ fn build_match(
 
 /// Locate text on screen with normalized bounding boxes using local Tesseract TSV output.
 pub fn find_text_tsv(bytes: &[u8], needle: &str, crop: Option<NormCrop>) -> Result<Vec<TextMatch>> {
-    if Command::new("tesseract").arg("--version").output().is_err() {
-        return Err(anyhow!(
-            "tesseract binary not found on PATH; required for find-text"
-        ));
-    }
-    let data = if let Some(c) = crop {
-        crop_to_png(bytes, c)?
+    let (matches, _) = find_text_tsv_timed(bytes, needle, crop)?;
+    Ok(matches)
+}
+
+/// Same as `find_text_tsv`, but avoids double-decoding on crop and returns stage timings.
+pub fn find_text_tsv_timed(
+    bytes: &[u8],
+    needle: &str,
+    crop: Option<NormCrop>,
+) -> Result<(Vec<TextMatch>, OcrTimings)> {
+    let t_decode = std::time::Instant::now();
+    let (data, w, h) = if let Some(c) = crop {
+        let img = image::load_from_memory(bytes).context("failed to decode image for crop")?;
+        let (iw, ih) = img.dimensions();
+        let x0 = (c.rx * f64::from(iw)).round().clamp(0.0, f64::from(iw)) as u32;
+        let y0 = (c.ry * f64::from(ih)).round().clamp(0.0, f64::from(ih)) as u32;
+        let cw = (c.rw * f64::from(iw))
+            .round()
+            .clamp(1.0, f64::from(iw.saturating_sub(x0)).max(1.0)) as u32;
+        let ch = (c.rh * f64::from(ih))
+            .round()
+            .clamp(1.0, f64::from(ih.saturating_sub(y0)).max(1.0)) as u32;
+        let cropped = img.crop_imm(x0, y0, cw, ch);
+        let mut buf = Vec::new();
+        cropped.write_to(&mut std::io::Cursor::new(&mut buf), ImageFormat::Png)?;
+        (buf, cw, ch)
     } else {
-        bytes.to_vec()
+        let img = image::load_from_memory(bytes).context("failed to decode image for OCR")?;
+        let (iw, ih) = img.dimensions();
+        (bytes.to_vec(), iw, ih)
     };
-    let img = image::load_from_memory(&data).context("failed to decode image for OCR")?;
-    let (w, h) = img.dimensions();
+    let decode_crop_ms = t_decode.elapsed().as_secs_f64() * 1000.0;
+
     let ts = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_or(0, |d| d.as_nanos());
     let tmp = std::env::temp_dir().join(format!("ipkvm-tsv-{ts}.img"));
     fs::write(&tmp, &data)?;
+    let t_tess = std::time::Instant::now();
     let out = Command::new("tesseract")
         .arg(&tmp)
         .arg("stdout")
@@ -348,16 +379,35 @@ pub fn find_text_tsv(bytes: &[u8], needle: &str, crop: Option<NormCrop>) -> Resu
         .arg("6")
         .arg("tsv")
         .output();
+    let tesseract_ms = t_tess.elapsed().as_secs_f64() * 1000.0;
     let _ = fs::remove_file(&tmp);
-    let out = out.context("failed to invoke tesseract tsv")?;
+    let out = match out {
+        Ok(o) => o,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+            return Err(anyhow!(
+                "tesseract binary not found on PATH; required for find-text"
+            ));
+        }
+        Err(e) => return Err(anyhow::Error::from(e).context("failed to invoke tesseract tsv")),
+    };
     if !out.status.success() {
         return Err(anyhow!(
             "tesseract tsv failed: {}",
             String::from_utf8_lossy(&out.stderr)
         ));
     }
+    let t_parse = std::time::Instant::now();
     let tsv = String::from_utf8_lossy(&out.stdout);
-    Ok(parse_tesseract_tsv(&tsv, needle, w, h, crop))
+    let matches = parse_tesseract_tsv(&tsv, needle, w, h, crop);
+    let parse_ms = t_parse.elapsed().as_secs_f64() * 1000.0;
+    Ok((
+        matches,
+        OcrTimings {
+            decode_crop_ms,
+            tesseract_ms,
+            parse_ms,
+        },
+    ))
 }
 
 /// Overlay a subtle 0.1..0.9 normalized coordinate grid onto JPEG/PNG bytes and return JPEG bytes.
