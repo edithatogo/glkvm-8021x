@@ -1,3 +1,8 @@
 self-hosted-runner:
   labels:
     - ubuntu-26.04
+# Owner-added workflow uses the newer `cache-mode` job key that actionlint 1.7.12 does not know yet.
+paths:
+  .github/workflows/local-agent-maintenance.yml:
+    ignore:
+      - 'unexpected key "cache-mode" for "job" section'
