@@ -11,15 +11,18 @@
   ],
   "baseline_sha": "367599d04a475047661376ee071dc552837526e6",
   "reviewed_on": "2026-12-29",
-  "recorded_stage": "inert_package_fixture_candidate",
+  "recorded_stage": "eight_native_build_and_bounded_contract_receipts_received",
   "target_registry": "../../platform-targets.json",
   "design": "../../../docs/PLATFORM_SUPPORT.md",
   "primary_targets_desired": 8,
   "published_targets_observed": 2,
-  "new_runtime_receipts": 0,
+  "new_runtime_receipts": 8,
   "new_device_receipts": 0,
   "planning_received": true,
   "native_qualification_complete": false,
   "device_qualification_complete": false,
-  "fixture_receipt": "q06-fixture-receipt-20261229.json"
+  "fixture_receipt": "q06-fixture-receipt-20261229.json",
+  "historical_recorded_stage": "inert_package_fixture_candidate",
+  "native_receipt_scope": "Build/startup and no-device legacy/list contracts only; full native qualification remains false.",
+  "native_received_commit": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b"
 }

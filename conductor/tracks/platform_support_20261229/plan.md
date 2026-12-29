@@ -154,3 +154,7 @@ Compiler versions are recorded from the existing stable channel; this is not
 an immutable compiler or reproducible-build claim. Registry support dispositions
 are unchanged. This section records an already received event and creates no
 self-receiving task for the ledger snapshot.
+
+## Offline follow-through — 29 December 2026
+
+Registry evidence is reconciled with #71. All eight primary targets retain full-runtime, minimum-runtime, lifecycle and production-support holds. Offline GNU linkage and retained-byte revalidation are recorded alongside the original native receipts.

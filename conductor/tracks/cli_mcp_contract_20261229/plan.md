@@ -107,3 +107,7 @@ The advertised protocol remains `2024-11-05`; modern `2026-07-28`, the other
 operations, cancellation, two official SDK-client receipts, full native
 lifecycle and release qualification remain unfinished work. No broad phase
 or overall Q07 completion is asserted by this snapshot.
+
+## Offline follow-through — 29 December 2026
+
+One official Python SDK client passed local legacy metadata checks against the exact Linux x64 musl artifact and explicit empty configuration. See [probe evidence](official-client-metadata.md). Two-client, modern protocol, other-operation and remaining native lifecycle requirements above remain open.

@@ -11,6 +11,7 @@ remain open.
 - [SDK and MSRV decision](./sdk-decision.md)
 - [Legacy stdio baseline](./stdio-baseline.md)
 - [Shared device-list increment](./device-list-contract.md)
+- [Local official-client metadata observation](./official-client-metadata.md)
 - [Matched CLI/MCP contract](../../../docs/CLI_MCP_CONTRACT.md)
 - [Master requirements](../../requirements.md)
 - [Master design](../../design.md)

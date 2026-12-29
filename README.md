@@ -7,7 +7,7 @@ Originally created to make **GL.iNet Comet IP-KVMs** (Buildroot firmware, e.g. `
 | Component | Path | What It Does |
 | --- | --- | --- |
 | **Rust CLI & MCP Server** | [`ipkvm/`](ipkvm/) | Out-of-band agentic control across **6 IP-KVM backends** (`glkvm`, `pikvm`, `blikvm`, `jetkvm`, `nanokvm`, `tinypilot`), vision/OCR/diff tools, capability policy, and stdio MCP server |
-| **Dual-Mode Agent Plane** | [`agent-plane/`](agent-plane/) | Opt-in on-device control plane (`human` / `hybrid` / `agent` modes) for GL.iNet Comet with fast `/health` reads, `screen --wake`, and watchdog auto-revert |
+| **Dual-Mode Agent Plane** | [`agent-plane/`](agent-plane/) | Opt-in on-device control plane (`human` / `hybrid` / `agent` modes) for GL.iNet Comet with `/health` reads, `screen --wake`, and watchdog transition requests; actual recovery requires observation |
 | **802.1X / eduroam Toolkit** | root (`*.sh`, `S99glkvm-8021x`) | Idempotent, reversible standalone `wpa_supplicant` + persistent `udhcpc -b` + roam hook + watchdog + optional Wi-Fi hardening |
 | **Efficiency & Fault Benchmarks** | [`bench/`](bench/) | Tier A/B + beyond-frontier glass-to-glass latency, `tc`/netem & 802.1X fault matrices, `p50`–`p99.9` soak tests, 6-scene corpus, chaos/MTTR, and sanitized cross-device baselines |
 | **Multi-Layer Testbeds** | [`testbed/`](testbed/) | Layer 1A 6-KVM simulator + 802.1X EAP-TLS netns lab, Layer 1B SHA256-verified pinned upstream contract containers, and Layer 2 Lima/QEMU virtual hardware VM |
@@ -20,8 +20,8 @@ and physical-device acceptance.
 
 | Area | Current state and next qualification |
 | --- | --- |
-| Host distribution | v1.1.0 publishes Linux x86-64 GNU and macOS ARM64 archives. Eight primary targets are planned, including Linux musl and native Windows/ARM64 coverage; the additional targets are not yet released. |
-| CLI/MCP contract | The current runtime advertises legacy MCP `2024-11-05`. The target is stable MCP `2026-07-28` with a matched, versioned CLI/application contract; migration and interoperability qualification remain pending. |
+| Host distribution | v1.1.0 published Linux x86-64 GNU and macOS ARM64 archives. Eight primary targets now have received native build and bounded metadata-contract evidence. Minimum runtime, package lifecycle and production support remain unqualified; the additional targets are not released. |
+| CLI/MCP contract | The runtime advertises legacy MCP `2024-11-05`; the shared device-list contract is received and one official-client metadata probe passed locally. Modern MCP `2026-07-28`, remaining operations and full interoperability qualification remain pending. |
 | Release evidence | The existing `.f05.json` is a legacy local release manifest. Full Repository Standards F05 qualification, complete target/artifact binding and independently verified builder/provenance evidence remain open. |
 | Reproducibility | Deterministic archive packaging is implemented. Independent binary reproducibility and an assurance-level claim require their own evidence. |
 | Appliance support | The optional on-device plane currently targets Comet/Buildroot. Other Linux adapters, firmware-bound recovery and host-platform acceptance have separate requirements. |

@@ -1,7 +1,8 @@
 # Platform support, agent adapters and deployment lifecycle
 
-Status: **in progress — planning candidate**. No new target build, native run,
-emulated run, appliance installation or physical qualification is recorded.
+Status: **in progress — eight-target native build and bounded contracts received**.
+Minimum-runtime, package lifecycle, full runtime and production support remain
+unqualified. No emulator or physical qualification is added by this reconciliation.
 
 This track owns **Q06 host distribution** and **Q09 Linux agent adapters and
 enterprise lifecycle** from the 29 December assessment. It expands support
@@ -11,16 +12,21 @@ without conflating a host CLI, an appliance daemon and a controlled computer.
 - [Implementation and acceptance plan](plan.md)
 - [Metadata](metadata.json)
 - [Canonical platform target registry](../../platform-targets.json)
+- [Original native receipts](native-platform-final-receipt-20261229.json)
+- [Retained-byte revalidation](native-revalidation-20261229.json)
+- [Offline GNU linkage method](native-linkage-method-20261229.json)
 - [Platform design and official source references](../../../docs/PLATFORM_SUPPORT.md)
 - [Product requirements](../../requirements.md)
 
 ## Baseline and boundary
 
-Reviewed source: `367599d04a475047661376ee071dc552837526e6`.
-The v1.1.0 release exposes Linux x86-64 GNU and macOS ARM64 archives. The target
-registry records their provider-reported asset metadata without claiming local
-rehashing, native runtime qualification or completed distribution acceptance.
-Six additional mainstream target combinations remain planned.
+Initial reviewed source: `367599d04a475047661376ee071dc552837526e6`;
+reconciliation base: `398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a`.
+The v1.1.0 release exposes Linux x86-64 GNU and macOS ARM64 archives. Their
+provider-reported asset metadata remains separate from #71's eight-target
+native build/contract artifacts, whose hashes and source bindings were
+independently rechecked. The registry now records both evidence classes while
+retaining full-runtime and distribution holds for every primary target.
 
 The agent plane currently implements Comet Buildroot/SysV integration. A
 portable core and additional Linux adapters are planned. Desktop OS support

@@ -4,14 +4,15 @@
   "baseline_sha": "367599d04a475047661376ee071dc552837526e6",
   "reviewed_on": "2026-12-29",
   "owner_track": "platform_support_20261229",
-  "status": "planning_candidate",
+  "status": "bounded_native_evidence_received_support_qualification_pending",
   "specification": "../docs/PLATFORM_SUPPORT.md",
   "semantics": {
-    "execution_class": "Proposed qualification route, not observed execution. Only evidence records establish completed actions.",
+    "execution_class": "Qualification route; observed executions are individually bound in evidence records.",
     "artifact_published_unqualified": "Release asset presence observed; application minimum-runtime/native/distribution qualification remains open.",
     "minimum_runtime": "Null values mean not yet qualified, not unrestricted support.",
     "conditional": "A named consumer and maintenance owner must select and qualify this target before activation.",
-    "evidence": "Provider-reported asset metadata is not a local rehash or a native runtime receipt."
+    "evidence": "Provider-reported asset metadata is not a local rehash or a native runtime receipt.",
+    "bounded_native_contracts_received": "Native build/startup and legacy plus device-list metadata tests only; full runtime, minimum runtime, lifecycle and support remain unqualified."
   },
   "sources": [
     {
@@ -68,12 +69,12 @@
       "tier": "primary",
       "runner": {
         "label": "ubuntu-26.04",
-        "status": "proposed_not_executed",
+        "status": "native_build_and_bounded_contracts_observed",
         "controller": "github_hosted",
         "note": "Use the declared minimum-runtime environment in addition to the runner image."
       },
       "execution_class": "native_host",
-      "state": "artifact_published_unqualified",
+      "state": "bounded_native_contracts_received",
       "minimum_runtime": {
         "status": "unqualified",
         "os_version": null,
@@ -100,10 +101,31 @@
           "locally_rehashed": false,
           "runtime_receipt": null,
           "qualification_effect": "Publication observed; native runtime and distribution qualification remain open."
+        },
+        {
+          "kind": "received_native_build_and_bounded_contracts",
+          "source_commit": "2ccfa972dee6ea892ef55024a4d1d1a7e6e5794c",
+          "received_commit": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b",
+          "run_id": 52516287502,
+          "run_attempt": 1,
+          "job_id": 162474503948,
+          "artifact_id": 18141054518,
+          "artifact_sha256": "859bb29d51a42cd069f536bc575e800a32e349bddec4da3a1666e907d020888e",
+          "binary_sha256": "22ac78bc1d36d5e0bbcefc3a4c171c7f3ecea02b8a24c855792d21d8f48b684b",
+          "legacy_stdio_tests_passed": 1,
+          "device_list_tests_passed": 5,
+          "receipt": "tracks/platform_support_20261229/native-platform-final-receipt-20261229.json",
+          "locally_rehashed": true,
+          "qualification_effect": "Bounded native evidence only; no full-runtime, lifecycle, device or support promotion."
         }
       ],
       "native_runtime_qualified": false,
-      "device_qualified": false
+      "device_qualified": false,
+      "historical_planning_state": {
+        "state": "artifact_published_unqualified",
+        "runner_status": "proposed_not_executed"
+      },
+      "production_support_approved": false
     },
     {
       "target_id": "linux-arm64-gnu",
@@ -116,12 +138,12 @@
       "tier": "primary",
       "runner": {
         "label": "ubuntu-26.04-arm",
-        "status": "proposed_not_executed",
+        "status": "native_build_and_bounded_contracts_observed",
         "controller": "github_hosted",
         "note": "Use the declared minimum-runtime environment in addition to the runner image."
       },
       "execution_class": "native_host",
-      "state": "planned",
+      "state": "bounded_native_contracts_received",
       "minimum_runtime": {
         "status": "unqualified",
         "os_version": null,
@@ -136,9 +158,31 @@
         "rust-targets",
         "release-workflow"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "received_native_build_and_bounded_contracts",
+          "source_commit": "2ccfa972dee6ea892ef55024a4d1d1a7e6e5794c",
+          "received_commit": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b",
+          "run_id": 52516287502,
+          "run_attempt": 1,
+          "job_id": 162474504479,
+          "artifact_id": 18143065901,
+          "artifact_sha256": "5d6c3fb9a3fdb24ab10ee9059020a9f5430594ddd69dc8495b1e8b8d560415f8",
+          "binary_sha256": "88102f285525ea615bea54e2b1f199311bccae22621ba0fcd3d09c12b410ef97",
+          "legacy_stdio_tests_passed": 1,
+          "device_list_tests_passed": 5,
+          "receipt": "tracks/platform_support_20261229/native-platform-final-receipt-20261229.json",
+          "locally_rehashed": true,
+          "qualification_effect": "Bounded native evidence only; no full-runtime, lifecycle, device or support promotion."
+        }
+      ],
       "native_runtime_qualified": false,
-      "device_qualified": false
+      "device_qualified": false,
+      "historical_planning_state": {
+        "state": "planned",
+        "runner_status": "proposed_not_executed"
+      },
+      "production_support_approved": false
     },
     {
       "target_id": "linux-x64-musl",
@@ -151,12 +195,12 @@
       "tier": "primary",
       "runner": {
         "label": "ubuntu-26.04",
-        "status": "proposed_not_executed",
+        "status": "native_build_and_bounded_contracts_observed",
         "controller": "github_hosted",
         "note": "Pinned musl toolchain and architecture-matched container; execute the packaged artifact and verify linkage and trust-store behaviour."
       },
       "execution_class": "native_architecture_container",
-      "state": "planned",
+      "state": "bounded_native_contracts_received",
       "minimum_runtime": {
         "status": "unqualified",
         "os_version": null,
@@ -171,9 +215,31 @@
         "rust-targets",
         "release-workflow"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "received_native_build_and_bounded_contracts",
+          "source_commit": "2ccfa972dee6ea892ef55024a4d1d1a7e6e5794c",
+          "received_commit": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b",
+          "run_id": 52516287502,
+          "run_attempt": 1,
+          "job_id": 162474504247,
+          "artifact_id": 18142772739,
+          "artifact_sha256": "adce2481036981cd8adbc653307334a45b3cce929389f6b36bf4287e32c3ae15",
+          "binary_sha256": "2908d869d6339aa8e3d2492c0febc870b714257a6e34847917e527ba43398a9e",
+          "legacy_stdio_tests_passed": 1,
+          "device_list_tests_passed": 5,
+          "receipt": "tracks/platform_support_20261229/native-platform-final-receipt-20261229.json",
+          "locally_rehashed": true,
+          "qualification_effect": "Bounded native evidence only; no full-runtime, lifecycle, device or support promotion."
+        }
+      ],
       "native_runtime_qualified": false,
-      "device_qualified": false
+      "device_qualified": false,
+      "historical_planning_state": {
+        "state": "planned",
+        "runner_status": "proposed_not_executed"
+      },
+      "production_support_approved": false
     },
     {
       "target_id": "linux-arm64-musl",
@@ -186,12 +252,12 @@
       "tier": "primary",
       "runner": {
         "label": "ubuntu-26.04-arm",
-        "status": "proposed_not_executed",
+        "status": "native_build_and_bounded_contracts_observed",
         "controller": "github_hosted",
         "note": "Pinned musl toolchain and architecture-matched container; execute the packaged artifact and verify linkage and trust-store behaviour."
       },
       "execution_class": "native_architecture_container",
-      "state": "planned",
+      "state": "bounded_native_contracts_received",
       "minimum_runtime": {
         "status": "unqualified",
         "os_version": null,
@@ -206,9 +272,31 @@
         "rust-targets",
         "release-workflow"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "received_native_build_and_bounded_contracts",
+          "source_commit": "2ccfa972dee6ea892ef55024a4d1d1a7e6e5794c",
+          "received_commit": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b",
+          "run_id": 52516287502,
+          "run_attempt": 1,
+          "job_id": 162474504603,
+          "artifact_id": 18141874676,
+          "artifact_sha256": "7cbd1a488a8b6b03ef45f0622f0a3c2967be1437df92d77c51f88146fcb77b02",
+          "binary_sha256": "0c768fa9fb23d2d533b65e896935c331b3aed51a0bb8bddc83589f5758d2dca6",
+          "legacy_stdio_tests_passed": 1,
+          "device_list_tests_passed": 5,
+          "receipt": "tracks/platform_support_20261229/native-platform-final-receipt-20261229.json",
+          "locally_rehashed": true,
+          "qualification_effect": "Bounded native evidence only; no full-runtime, lifecycle, device or support promotion."
+        }
+      ],
       "native_runtime_qualified": false,
-      "device_qualified": false
+      "device_qualified": false,
+      "historical_planning_state": {
+        "state": "planned",
+        "runner_status": "proposed_not_executed"
+      },
+      "production_support_approved": false
     },
     {
       "target_id": "macos-x64",
@@ -221,12 +309,12 @@
       "tier": "primary",
       "runner": {
         "label": "macos-15-intel",
-        "status": "proposed_not_executed",
+        "status": "native_build_and_bounded_contracts_observed",
         "controller": "github_hosted",
         "note": "Use the declared minimum-runtime environment in addition to the runner image."
       },
       "execution_class": "native_host",
-      "state": "planned",
+      "state": "bounded_native_contracts_received",
       "minimum_runtime": {
         "status": "unqualified",
         "os_version": null,
@@ -241,9 +329,31 @@
         "rust-targets",
         "release-workflow"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "received_native_build_and_bounded_contracts",
+          "source_commit": "2ccfa972dee6ea892ef55024a4d1d1a7e6e5794c",
+          "received_commit": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b",
+          "run_id": 52516287502,
+          "run_attempt": 1,
+          "job_id": 162474504320,
+          "artifact_id": 18143187457,
+          "artifact_sha256": "292f77c485ab2bf604f28351cfde47c99ded9a4dc982abc3daaa1cb3fd9760e5",
+          "binary_sha256": "e6ae4e1759a59aabf96d0ecd699479a8ec065c46c3fcf63d2b6024f8b3d65dfc",
+          "legacy_stdio_tests_passed": 1,
+          "device_list_tests_passed": 5,
+          "receipt": "tracks/platform_support_20261229/native-platform-final-receipt-20261229.json",
+          "locally_rehashed": true,
+          "qualification_effect": "Bounded native evidence only; no full-runtime, lifecycle, device or support promotion."
+        }
+      ],
       "native_runtime_qualified": false,
-      "device_qualified": false
+      "device_qualified": false,
+      "historical_planning_state": {
+        "state": "planned",
+        "runner_status": "proposed_not_executed"
+      },
+      "production_support_approved": false
     },
     {
       "target_id": "macos-arm64",
@@ -256,12 +366,12 @@
       "tier": "primary",
       "runner": {
         "label": "macos-15",
-        "status": "proposed_not_executed",
+        "status": "native_build_and_bounded_contracts_observed",
         "controller": "github_hosted",
         "note": "Use the declared minimum-runtime environment in addition to the runner image."
       },
       "execution_class": "native_host",
-      "state": "artifact_published_unqualified",
+      "state": "bounded_native_contracts_received",
       "minimum_runtime": {
         "status": "unqualified",
         "os_version": null,
@@ -288,10 +398,31 @@
           "locally_rehashed": false,
           "runtime_receipt": null,
           "qualification_effect": "Publication observed; native runtime and distribution qualification remain open."
+        },
+        {
+          "kind": "received_native_build_and_bounded_contracts",
+          "source_commit": "2ccfa972dee6ea892ef55024a4d1d1a7e6e5794c",
+          "received_commit": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b",
+          "run_id": 52516287502,
+          "run_attempt": 1,
+          "job_id": 162474504207,
+          "artifact_id": 18142387621,
+          "artifact_sha256": "4903b2da92c20e157353ab8433e34781debf38c6df594015469ecf231062b274",
+          "binary_sha256": "ba9292b425223a8d3aa6f798609cb41aa1effdb7bfa602fdeae7aa80d269b14e",
+          "legacy_stdio_tests_passed": 1,
+          "device_list_tests_passed": 5,
+          "receipt": "tracks/platform_support_20261229/native-platform-final-receipt-20261229.json",
+          "locally_rehashed": true,
+          "qualification_effect": "Bounded native evidence only; no full-runtime, lifecycle, device or support promotion."
         }
       ],
       "native_runtime_qualified": false,
-      "device_qualified": false
+      "device_qualified": false,
+      "historical_planning_state": {
+        "state": "artifact_published_unqualified",
+        "runner_status": "proposed_not_executed"
+      },
+      "production_support_approved": false
     },
     {
       "target_id": "windows-x64-msvc",
@@ -304,12 +435,12 @@
       "tier": "primary",
       "runner": {
         "label": "windows-2025",
-        "status": "proposed_not_executed",
+        "status": "native_build_and_bounded_contracts_observed",
         "controller": "github_hosted",
         "note": "Use the declared minimum-runtime environment in addition to the runner image."
       },
       "execution_class": "native_host",
-      "state": "planned",
+      "state": "bounded_native_contracts_received",
       "minimum_runtime": {
         "status": "unqualified",
         "os_version": null,
@@ -324,9 +455,31 @@
         "rust-targets",
         "release-workflow"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "received_native_build_and_bounded_contracts",
+          "source_commit": "2ccfa972dee6ea892ef55024a4d1d1a7e6e5794c",
+          "received_commit": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b",
+          "run_id": 52516287502,
+          "run_attempt": 1,
+          "job_id": 162474504292,
+          "artifact_id": 18142227950,
+          "artifact_sha256": "c5cc5981bfa93c0135499149b84fed6cbf5d5df09cb6987c63cd57a1310f07b3",
+          "binary_sha256": "a9cc6791dda3605a212c3e19ae667fe42ee740233d4da56e938ded0434693ba5",
+          "legacy_stdio_tests_passed": 1,
+          "device_list_tests_passed": 5,
+          "receipt": "tracks/platform_support_20261229/native-platform-final-receipt-20261229.json",
+          "locally_rehashed": true,
+          "qualification_effect": "Bounded native evidence only; no full-runtime, lifecycle, device or support promotion."
+        }
+      ],
       "native_runtime_qualified": false,
-      "device_qualified": false
+      "device_qualified": false,
+      "historical_planning_state": {
+        "state": "planned",
+        "runner_status": "proposed_not_executed"
+      },
+      "production_support_approved": false
     },
     {
       "target_id": "windows-arm64-msvc",
@@ -339,12 +492,12 @@
       "tier": "primary",
       "runner": {
         "label": "windows-11-arm",
-        "status": "proposed_not_executed",
+        "status": "native_build_and_bounded_contracts_observed",
         "controller": "github_hosted",
         "note": "Use the declared minimum-runtime environment in addition to the runner image."
       },
       "execution_class": "native_host",
-      "state": "planned",
+      "state": "bounded_native_contracts_received",
       "minimum_runtime": {
         "status": "unqualified",
         "os_version": null,
@@ -359,9 +512,31 @@
         "rust-targets",
         "release-workflow"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "received_native_build_and_bounded_contracts",
+          "source_commit": "2ccfa972dee6ea892ef55024a4d1d1a7e6e5794c",
+          "received_commit": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b",
+          "run_id": 52516287502,
+          "run_attempt": 1,
+          "job_id": 162474504239,
+          "artifact_id": 18141434495,
+          "artifact_sha256": "6aa4e45cf98284d6c4d9635804690ad17426f80c39287533258b033f434b0f25",
+          "binary_sha256": "0439b38d29c43c53546ee0fbeb3f6f829f6f997245e2006a4349629fefe2dcd3",
+          "legacy_stdio_tests_passed": 1,
+          "device_list_tests_passed": 5,
+          "receipt": "tracks/platform_support_20261229/native-platform-final-receipt-20261229.json",
+          "locally_rehashed": true,
+          "qualification_effect": "Bounded native evidence only; no full-runtime, lifecycle, device or support promotion."
+        }
+      ],
       "native_runtime_qualified": false,
-      "device_qualified": false
+      "device_qualified": false,
+      "historical_planning_state": {
+        "state": "planned",
+        "runner_status": "proposed_not_executed"
+      },
+      "production_support_approved": false
     },
     {
       "target_id": "linux-riscv64-gnu",
@@ -1434,5 +1609,6 @@
       "native_runtime_qualified": false,
       "device_qualified": false
     }
-  ]
+  ],
+  "reconciliation_base": "398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a"
 }

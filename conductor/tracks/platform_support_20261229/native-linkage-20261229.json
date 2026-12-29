@@ -1,0 +1,66 @@
+[
+  {
+    "target_id": "linux-arm64-gnu",
+    "binary_sha256": "88102f285525ea615bea54e2b1f199311bccae22621ba0fcd3d09c12b410ef97",
+    "needed_libraries": [
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libc.so.6",
+      "ld-linux-aarch64.so.1"
+    ],
+    "glibc_version_needs": [
+      "GLIBC_2.17",
+      "GLIBC_2.18",
+      "GLIBC_2.25",
+      "GLIBC_2.27",
+      "GLIBC_2.28",
+      "GLIBC_2.29",
+      "GLIBC_2.30",
+      "GLIBC_2.32",
+      "GLIBC_2.33",
+      "GLIBC_2.34",
+      "GLIBC_2.38",
+      "GLIBC_2.39"
+    ],
+    "highest_declared_glibc_symbol_version": "GLIBC_2.39",
+    "minimum_runtime_qualified": false,
+    "evidence_class": "offline_binary_metadata_only"
+  },
+  {
+    "target_id": "linux-x64-gnu",
+    "binary_sha256": "22ac78bc1d36d5e0bbcefc3a4c171c7f3ecea02b8a24c855792d21d8f48b684b",
+    "needed_libraries": [
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libc.so.6",
+      "ld-linux-x86-64.so.2"
+    ],
+    "glibc_version_needs": [
+      "GLIBC_2.2.5",
+      "GLIBC_2.3",
+      "GLIBC_2.3.2",
+      "GLIBC_2.3.4",
+      "GLIBC_2.4",
+      "GLIBC_2.7",
+      "GLIBC_2.9",
+      "GLIBC_2.14",
+      "GLIBC_2.15",
+      "GLIBC_2.16",
+      "GLIBC_2.17",
+      "GLIBC_2.18",
+      "GLIBC_2.25",
+      "GLIBC_2.27",
+      "GLIBC_2.28",
+      "GLIBC_2.29",
+      "GLIBC_2.30",
+      "GLIBC_2.32",
+      "GLIBC_2.33",
+      "GLIBC_2.34",
+      "GLIBC_2.38",
+      "GLIBC_2.39"
+    ],
+    "highest_declared_glibc_symbol_version": "GLIBC_2.39",
+    "minimum_runtime_qualified": false,
+    "evidence_class": "offline_binary_metadata_only"
+  }
+]

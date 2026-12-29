@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "execution_class": "local_linux_x64",
+  "binary_sha256": "2908d869d6339aa8e3d2492c0febc870b714257a6e34847917e527ba43398a9e",
+  "fixture": "explicit_empty_configuration",
+  "sdk": {
+    "distribution": "mcp",
+    "version": "1.29.0",
+    "license": "MIT",
+    "source_files_sha256": {
+      "mcp/client/session.py": "92f812af17983f5a36b4703b065216cc49252fc59dbd04b753286fa78580b07a",
+      "mcp/client/stdio/__init__.py": "a23227cfe1e3456f16ab41311486a399cf547fcc6b645399bf9bf3a6dc6cf654",
+      "mcp/types.py": "6824109cd1eabaf43c5dab829a83015b1b88ec9ae149765e6814afaf23f9bde5"
+    }
+  },
+  "python": "3.12.16",
+  "system": "Linux",
+  "machine": "x86_64",
+  "dependencies": {
+    "pydantic": "2.13.4",
+    "anyio": "4.14.2",
+    "jsonschema": "4.26.0"
+  },
+  "observations": {
+    "preferred_protocol": "2025-11-25",
+    "negotiated_protocol": "2024-11-05",
+    "server_info": {
+      "name": "ipkvm-rs",
+      "version": "1.1.0"
+    },
+    "ping": {},
+    "tool_count": 14,
+    "stable_tool_list": true,
+    "all_advertised_schemas_valid": true,
+    "tool_names": [
+      "kvm_list_devices",
+      "kvm_status",
+      "kvm_screenshot",
+      "kvm_ocr",
+      "kvm_find_text",
+      "kvm_wait_for_text",
+      "kvm_wait_for_change",
+      "kvm_paste",
+      "kvm_keystroke",
+      "kvm_key_hold",
+      "kvm_key_release",
+      "kvm_mouse",
+      "kvm_wol",
+      "kvm_msd"
+    ],
+    "output_schema_matches": true,
+    "output_schema_valid": true,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"devices\": []\n}"
+        }
+      ],
+      "structuredContent": {
+        "devices": []
+      },
+      "isError": false
+    }
+  },
+  "cli_mcp_data_equal": true,
+  "scope": "Legacy negotiation, ping, deterministic discovery and empty device-list metadata only",
+  "device_operations": false,
+  "modern_mcp_qualified": false,
+  "operational_interoperability_qualified": false,
+  "hosted_execution": false,
+  "dependency_resolution_reproduced": false
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "execution_class": "local_development",
+  "python": "3.12.16",
+  "source_baseline": "398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a",
+  "code_blobs": {
+    "bench/measurement_evidence.py": "b65fc77f5442c061d4e2cebf05aaed2841ff310c",
+    "bench/recovery_evidence.py": "7f478640d474947cb12ba351c720e34057dc4136",
+    "bench/report.py": "c94e335613f9dc13b9db90e201976cca03080eb7",
+    "bench/test_observation_analysis.py": "0a41c1c4d3172700c1df59561cd5c1405eb344ae",
+    "bench/test_physical_recovery_evidence.py": "2acc4e4a2d468f858c8f59857b443211ba95cd2a"
+  },
+  "tests": {
+    "bench": {
+      "passed": 87,
+      "failed": 0,
+      "skipped": 0
+    },
+    "scripts": {
+      "passed": 67,
+      "failed": 0,
+      "skipped": 0
+    },
+    "conductor_tracks_passed": 6
+  },
+  "tools": {
+    "ruff": "0.17.8",
+    "ty": "1.5.0"
+  },
+  "ruff_check": "pass",
+  "ruff_format": "pass",
+  "ty_check": "pass",
+  "changed_json_parse": "pass",
+  "changed_markdown_local_links": "pass",
+  "git_diff_check": "pass",
+  "log_sha256": {
+    "consumer-bench.log": "d9fc1d4f8e8cae7a171f528348b3cdb24982071bfd4ef1cdd8415526b8fed15c",
+    "consumer-scripts.log": "3066e3394fab6ac7f65a2db8b573243a618bb5d96f3de90a01738cec1ce31e87",
+    "review-fixes-red.log": "707a357ddc94014102e4c237a76076ae9b6bb70eee1310f53394802696c7d15f",
+    "review-fixes-green.log": "24d012a921508cbea7028a281e6e4b02e76837b0fb9b0830bca345d33e06e2e1"
+  },
+  "hosted_execution": false,
+  "physical_operations": false,
+  "review": {
+    "recovery_and_probe": "Independent architecture/evidence/security review; duplicate JSON, nonfinite constants, missing-reason contradiction and optimized-probe findings corrected and re-reviewed.",
+    "scientific": "Independent actual-code/statistical review accepted conditional unit-median intervals and withholding;33focused tests passed.",
+    "release_and_privacy_docs": "Separate contributor and integration reviewer checked actual source and original provider evidence."
+  },
+  "historical_format_failure": {
+    "scope": "New readelf transcripts included trailing whitespace; their original stdout bytes are now losslessly retained in JSON strings.",
+    "log_sha256": "ed469fa644fbc636327c90caaf28ae03e1c2904f9dc2f7c896ccac5ab2130117",
+    "resolution": "Staged git diff --check passed; decoded stdout digests unchanged."
+  }
+}
