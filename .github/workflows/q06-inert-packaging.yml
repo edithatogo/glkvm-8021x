@@ -53,7 +53,10 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
           EXPECTED_RUNNER: ${{ matrix.os }}
-        run: python scripts/q06_fixture_evidence.py --registry conductor/platform-targets.json --target "${{ env.TARGET }}" --runner "${{ env.EXPECTED_RUNNER }}" --out q06-inert
+        shell: bash
+        run: |
+          python scripts/q06_fixture_evidence.py --registry conductor/platform-targets.json \
+            --target "$TARGET" --runner "$EXPECTED_RUNNER" --out q06-inert
       - name: Retain fixture evidence, including mismatched host observations
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

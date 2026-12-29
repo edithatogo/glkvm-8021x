@@ -1,6 +1,8 @@
 self-hosted-runner:
   labels:
     - ubuntu-26.04
+    # Hosted ARM64 label observed in Q06 runs; actionlint 1.7.12 predates it.
+    - ubuntu-26.04-arm
 # Owner-added workflow uses the newer `cache-mode` job key that actionlint 1.7.12 does not know yet.
 paths:
   .github/workflows/local-agent-maintenance.yml:

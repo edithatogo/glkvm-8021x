@@ -234,6 +234,119 @@
     "diagnostics": "SIM112 for actual case-sensitive GitHub runner variables ImageOS and ImageVersion",
     "corrected_source_blob": "f0d2663f98e20775528816479ec0709a931a30f2",
     "focused_local_retest_passed": 6,
+    "hosted_correction_status": "pass"
+  },
+  "corrected_host_fixture_execution": {
+    "source_commit": "93f2913f3336cd99599f43d24d1ad2579ba72d29",
+    "run_id": 52496246379,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 162406566389,
+        "name": "Inert archive (linux-arm64-musl)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162406566660,
+        "name": "Inert archive (macos-arm64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162406566738,
+        "name": "Inert archive (macos-x64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162406566746,
+        "name": "Inert archive (windows-arm64-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162406566758,
+        "name": "Inert archive (windows-x64-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162406566763,
+        "name": "Inert archive (linux-x64-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162406566857,
+        "name": "Inert archive (linux-arm64-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162406566899,
+        "name": "Inert archive (linux-x64-musl)",
+        "conclusion": "success"
+      }
+    ],
+    "provider_reported_artifacts": [
+      {
+        "id": 18134950004,
+        "name": "q06-inert-52496246379-1-macos-x64",
+        "digest": "sha256:4199fce88e997c99f1e496c51b1be0e7a7d6219eb481f6e1e6250d46a2378f2b",
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18134670557,
+        "name": "q06-inert-52496246379-1-linux-x64-gnu",
+        "digest": "sha256:c3a667d9502d94e0c68c0b0c89fcd7b967575351d237ec5110e61969d58be944",
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18134097775,
+        "name": "q06-inert-52496246379-1-windows-x64-msvc",
+        "digest": "sha256:0276c2c1c1d70274ed6a772bd4cac3263a3217e079d4a9a383fd0bb768727450",
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18133672819,
+        "name": "q06-inert-52496246379-1-windows-arm64-msvc",
+        "digest": "sha256:4571ca4c60d4d494c4de77e794c4b2f67b83d1c718872892555fe2d3ca993b35",
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18133472636,
+        "name": "q06-inert-52496246379-1-linux-x64-musl",
+        "digest": "sha256:a36b7e775fbf00308e0ac1f7c3cc30a40115cb12b6ff1d995bdd29c43e8a8502",
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18133428138,
+        "name": "q06-inert-52496246379-1-linux-arm64-gnu",
+        "digest": "sha256:2eae26eb21e9f43a195abd16a224e4aea5ef57f42aaf5c4ee30758a5dac4d99f",
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18132959175,
+        "name": "q06-inert-52496246379-1-macos-arm64",
+        "digest": "sha256:bdb859a8505e40c2d47be02313c175c10e40394a8dae5d1c6c19c05900012142",
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18132634861,
+        "name": "q06-inert-52496246379-1-linux-arm64-musl",
+        "digest": "sha256:157d6513348d8dd7fecd62ed57ab1e3a084fb6f65ae99556a42e99fc917ffe81",
+        "expired": false,
+        "independently_rehashed": false
+      }
+    ],
+    "scope": "inert archive and host identity only"
+  },
+  "quality_gate_correction": {
+    "observed_failed_run": 52496246453,
+    "job": 162406565064,
+    "diagnostic": "actionlint 1.7.12 rejects ubuntu-26.04-arm despite observed hosted success",
+    "action": "explicit observed label plus shell environment indirection for two review findings",
     "hosted_correction_status": "pending"
   }
 }
