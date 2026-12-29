@@ -2,6 +2,7 @@ use crate::config::{Capability, DeviceConfig, FleetConfig};
 use crate::coords::normalized_to_hid;
 use crate::creds::resolve_password;
 use crate::drivers::{KvmBackend, MouseButton, build_backend};
+use crate::operations::{device_list_schema, list_devices};
 use crate::policy::{
     AuditEntry, PolicyError, append_audit, check_input_rate_limit, check_paste_limit, now_epoch_ms,
     require_capability, require_confirm,
@@ -11,6 +12,7 @@ use crate::vision::{
     save_screenshot, wait_for_change, wait_until,
 };
 use anyhow::{Result, anyhow};
+use serde::Serialize;
 use serde_json::{Value, json};
 use std::io::{self, BufRead, Write};
 use std::process::Command;
@@ -128,10 +130,10 @@ pub fn serve_io<R: BufRead, W: Write>(
                     .cloned()
                     .unwrap_or_else(|| json!({}));
                 match dispatch_tool(cfg, tool, &args) {
-                    Ok(content) => json!({
+                    Ok(result) => json!({
                         "jsonrpc": "2.0",
                         "id": req_id,
-                        "result": { "content": content, "isError": false }
+                        "result": result
                     }),
                     Err(err) => json!({
                         "jsonrpc": "2.0",
@@ -175,8 +177,15 @@ pub fn tool_definitions() -> Value {
     json!([
         {
             "name": "kvm_list_devices",
-            "description": "List configured IP-KVM devices, drivers, and capability tiers.",
-            "inputSchema": { "type": "object", "properties": {} }
+            "description": "List configured IP-KVM devices, drivers, and capability tiers without contacting devices.",
+            "inputSchema": { "type": "object", "properties": {} },
+            "outputSchema": device_list_schema(),
+            "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+            }
         },
         {
             "name": "kvm_status",
@@ -330,22 +339,23 @@ fn text_block(val: &Value) -> Result<Value> {
     Ok(json!({ "type": "text", "text": serde_json::to_string_pretty(val)? }))
 }
 
-fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Vec<Value>> {
+#[derive(Serialize)]
+struct ToolResult {
+    content: Vec<Value>,
+    #[serde(rename = "isError")]
+    is_error: bool,
+    #[serde(rename = "structuredContent", skip_serializing_if = "Option::is_none")]
+    structured_content: Option<Value>,
+}
+
+fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<ToolResult> {
     if tool == "kvm_list_devices" {
-        let items: Vec<Value> = cfg
-            .devices
-            .iter()
-            .map(|d| {
-                json!({
-                    "id": d.id,
-                    "driver": d.driver.as_str(),
-                    "aliases": d.aliases,
-                    "hosts": d.hosts,
-                    "capabilities": d.effective_capabilities(&cfg.defaults)
-                })
-            })
-            .collect();
-        return Ok(vec![text_block(&json!({ "devices": items }))?]);
+        let data = serde_json::to_value(list_devices(cfg))?;
+        return Ok(ToolResult {
+            content: vec![text_block(&data)?],
+            is_error: false,
+            structured_content: Some(data),
+        });
     }
 
     let dev_name = args.get("device").and_then(Value::as_str);
@@ -726,7 +736,11 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<Vec<Valu
             entry_hash: None,
         },
     );
-    res.map(|(blocks, _)| blocks)
+    res.map(|(content, _)| ToolResult {
+        content,
+        is_error: false,
+        structured_content: None,
+    })
 }
 
 fn open_backend(dev: &DeviceConfig) -> Result<Box<dyn KvmBackend>> {

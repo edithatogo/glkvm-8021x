@@ -96,7 +96,7 @@ jobs:
             Add-Content -LiteralPath $env:GITHUB_PATH -Value "$env:ProgramFiles\NASM"
           }
           Add-Content -LiteralPath $env:GITHUB_PATH -Value "$env:ProgramFiles\LLVM\bin"
-      - name: Build locked release bytes and run no-device checks
+      - name: Build locked release bytes and run no-device contract suites
         id: native
         run: python scripts/native_platform_evidence.py run --out "$EVIDENCE_DIR"
       - name: Retain setup and execution outcomes

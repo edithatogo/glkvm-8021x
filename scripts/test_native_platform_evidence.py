@@ -11,6 +11,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from contextlib import redirect_stdout
 from unittest.mock import patch
@@ -208,6 +209,7 @@ class CommandReceiptTests(unittest.TestCase):
             self.assertEqual(
                 stored["commands"]["fixture_failure"]["log_sha256"], hashlib.sha256(log).hexdigest()
             )
+            self.assertEqual(stored["commands"]["fixture_failure"]["log_identity"], "final")
             self.assertIn(b"fixture", log)
             self.assertFalse(stored["publication_authorized"])
             self.assertEqual(stored["disposition"], "held")
@@ -228,7 +230,13 @@ class CommandReceiptTests(unittest.TestCase):
                 )
             )
             self.assertEqual(receipt["commands"]["fixture_success"]["returncode"], 0)
-            self.assertIn("observed", (out / "fixture_success.log").read_text(encoding="utf-8"))
+            log = (out / "fixture_success.log").read_bytes()
+            self.assertIn(b"observed", log)
+            self.assertEqual(receipt["commands"]["fixture_success"]["log_identity"], "final")
+            self.assertEqual(
+                receipt["commands"]["fixture_success"]["log_sha256"],
+                hashlib.sha256(log).hexdigest(),
+            )
 
     def test_missing_executable_is_recorded_as_failure(self) -> None:
         with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):
@@ -259,6 +267,66 @@ class CommandReceiptTests(unittest.TestCase):
                 self.assertFalse(record_command(receipt, "timeout", ["fixture"], out, out, {}, 1))
             self.assertEqual(receipt["commands"]["timeout"]["error"], "TimeoutExpired")
             self.assertEqual(receipt["commands"]["timeout"]["status"], "failed")
+            self.assertEqual(receipt["commands"]["timeout"]["log_identity"], "provisional")
+            self.assertIsNone(receipt["commands"]["timeout"]["log_sha256"])
+
+    def test_timeout_log_identity_remains_provisional_after_child_output(self) -> None:
+        with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):
+            out = pathlib.Path(temp)
+            ready, release, done = (out / name for name in ("ready", "release", "done"))
+            child = (
+                "import os,pathlib,sys,time\n"
+                "ready,release,done = map(pathlib.Path,sys.argv[1:])\n"
+                "ready.write_text('ready',encoding='utf-8')\n"
+                "deadline = time.monotonic() + 6\n"
+                "while not release.exists() and time.monotonic() < deadline:\n"
+                "    time.sleep(0.01)\n"
+                "if release.exists():\n"
+                "    print('late harmless child output',flush=True)\n"
+                "for descriptor in (1,2):\n"
+                "    try: os.close(descriptor)\n"
+                "    except OSError: pass\n"
+                "done.write_text('closed',encoding='utf-8')\n"
+                "os._exit(0)\n"
+            )
+            parent = (
+                "import subprocess,sys,time\n"
+                f"subprocess.Popen([sys.executable,'-c',{child!r},*sys.argv[1:]])\n"
+                "time.sleep(10)\n"
+            )
+            receipt = {"commands": {}, "publication_authorized": False, "disposition": "held"}
+            try:
+                passed = record_command(
+                    receipt,
+                    "timeout_child",
+                    [sys.executable, "-c", parent, str(ready), str(release), str(done)],
+                    out,
+                    out,
+                    {},
+                    2,
+                )
+                self.assertFalse(passed)
+                self.assertTrue(ready.exists(), "the inert child must start before timeout")
+                initial_log = (out / "timeout_child.log").read_bytes()
+            finally:
+                release.touch()
+                deadline = time.monotonic() + 5
+                while not done.exists() and time.monotonic() < deadline:
+                    time.sleep(0.01)
+            # The child closes inherited log handles before signaling completion,
+            # so Windows cleanup does not depend on a process-shutdown race.
+            self.assertTrue(done.exists(), "the inert child must close its log handles")
+            final_log = (out / "timeout_child.log").read_bytes()
+            self.assertNotEqual(initial_log, final_log)
+            self.assertIn(b"late harmless child output", final_log)
+            stored = json.loads((out / "receipt.json").read_text(encoding="utf-8"))
+            command = stored["commands"]["timeout_child"]
+            self.assertEqual(command["error"], "TimeoutExpired")
+            self.assertEqual(command["status"], "failed")
+            self.assertIsNone(command["log_sha256"])
+            self.assertEqual(command["log_identity"], "provisional")
+            self.assertFalse(stored["publication_authorized"])
+            self.assertEqual(stored["disposition"], "held")
 
 
 class NativeOrchestrationTests(unittest.TestCase):
@@ -308,6 +376,21 @@ class NativeOrchestrationTests(unittest.TestCase):
             self.assertIn("--locked", argv)
             self.assertEqual(argv[-3:], ["--", "--exact", "legacy_stdio_ping_notification_and_eof"])
             text = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\n"
+        elif name == "device_list_contract":
+            self.assertEqual(
+                argv,
+                [
+                    "cargo",
+                    "test",
+                    "--locked",
+                    "--release",
+                    "--target",
+                    triple,
+                    "--test",
+                    "device_list_contract",
+                ],
+            )
+            text = "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\n"
         elif name == "cli_version":
             text = "ipkvm 1.1.0\n"
         elif name == "cli_help":
@@ -330,6 +413,9 @@ class NativeOrchestrationTests(unittest.TestCase):
                 self.assertEqual(receipt["target"]["triple"], row[1])
                 self.assertEqual(receipt["binary"]["identity"]["arch"], row[3])
                 self.assertEqual(receipt["static_musl_execution_observed"], row[4] == "musl")
+                self.assertTrue(receipt["matched_device_list_contract_passed"])
+                self.assertIn("stdio_contract", receipt["commands"])
+                self.assertIn("device_list_contract", receipt["commands"])
                 self.assertFalse(receipt["publication_authorized"])
                 self.assertFalse(receipt["minimum_runtime_qualified"])
                 self.assertFalse(receipt["application_lifecycle_qualified"])
@@ -447,6 +533,7 @@ class NativeOrchestrationTests(unittest.TestCase):
             receipt = json.loads((out / "receipt.json").read_text(encoding="utf-8"))
             self.assertEqual(receipt["receipt_state"], "failed")
             self.assertNotIn("stdio_contract", receipt["commands"])
+            self.assertNotIn("device_list_contract", receipt["commands"])
             self.assertNotIn("cli_version", receipt["commands"])
 
     def test_zero_selected_stdio_tests_cannot_pass(self) -> None:
@@ -471,15 +558,59 @@ class NativeOrchestrationTests(unittest.TestCase):
                 ]
             )
 
+    def test_incomplete_device_list_suite_cannot_pass(self) -> None:
+        for counts in (
+            "0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+            "4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out",
+            "4 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out",
+            "5 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out",
+            "6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+        ):
+            with (
+                self.subTest(counts=counts),
+                tempfile.TemporaryDirectory() as temp,
+                redirect_stdout(io.StringIO()),
+            ):
+                root = pathlib.Path(temp)
+                fixture_tree(root)
+                out = prepared_fixture(root, TARGETS[0])
+
+                def incomplete_suite(receipt, name, argv, cwd, evidence_out, *args, counts=counts):
+                    result = self.fake_command(receipt, name, argv, cwd, evidence_out, *args)
+                    if name == "device_list_contract":
+                        (evidence_out / "device_list_contract.log").write_text(
+                            f"test result: ok. {counts}\n", encoding="utf-8"
+                        )
+                    return result
+
+                with patch("native_platform_evidence.record_command", side_effect=incomplete_suite):
+                    self.assertFalse(run_native(root, out))
+                receipt = json.loads((out / "receipt.json").read_text(encoding="utf-8"))
+                self.assertEqual(receipt["receipt_state"], "failed")
+                self.assertFalse(receipt["matched_device_list_contract_passed"])
+                self.assertFalse(receipt["build_and_no_device_smoke_passed"])
+                self.assertFalse(receipt["publication_authorized"])
+                self.assertEqual(receipt["disposition"], "held")
+                self.assertNotIn("cli_version", receipt["commands"])
+
     def test_changed_source_inputs_stop_before_tool_execution(self) -> None:
-        with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):
-            root = pathlib.Path(temp)
-            fixture_tree(root)
-            out = prepared_fixture(root, TARGETS[0])
-            (root / "ipkvm/Cargo.lock").write_text("changed\n", encoding="utf-8")
-            with patch("native_platform_evidence.record_command") as command:
-                self.assertFalse(run_native(root, out))
-                command.assert_not_called()
+        for name in (
+            "ipkvm/Cargo.lock",
+            "ipkvm/tests/device_list_contract.rs",
+            "ipkvm/schemas/device-list-result-v1.json",
+        ):
+            with (
+                self.subTest(path=name),
+                tempfile.TemporaryDirectory() as temp,
+                redirect_stdout(io.StringIO()),
+            ):
+                root = pathlib.Path(temp)
+                fixture_tree(root)
+                out = prepared_fixture(root, TARGETS[0])
+                (root / name).write_text("changed\n", encoding="utf-8")
+                with patch("native_platform_evidence.record_command") as command:
+                    self.assertFalse(run_native(root, out))
+                    command.assert_not_called()
 
     def test_partial_setup_receipt_remains_failed(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
@@ -493,7 +624,7 @@ class NativeOrchestrationTests(unittest.TestCase):
             self.assertEqual(receipt["receipt_state"], "failed")
             self.assertEqual(receipt["workflow_steps"]["toolchain"], "failure")
             self.assertFalse(receipt["build_and_no_device_smoke_passed"])
-            self.assertFalse(receipt["build_and_no_device_smoke_passed"])
+            self.assertFalse(receipt["matched_device_list_contract_passed"])
 
     def test_static_linkage_is_required_before_musl_execution_claim(self) -> None:
         with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):

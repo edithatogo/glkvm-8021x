@@ -4,6 +4,7 @@ use ipkvm_rs::config::{Capability, DeviceConfig, FleetConfig};
 use ipkvm_rs::coords::normalized_to_hid;
 use ipkvm_rs::creds::resolve_password;
 use ipkvm_rs::drivers::{KvmBackend, MouseButton, build_backend};
+use ipkvm_rs::operations::{CliDeviceList, list_devices};
 use ipkvm_rs::policy::{
     AuditEntry, PolicyError, TimeoutError, append_audit, check_input_rate_limit, check_paste_limit,
     exit_code_for_error, now_epoch_ms, require_capability, require_confirm,
@@ -47,7 +48,11 @@ struct Cli {
 #[derive(Subcommand)]
 enum Cmd {
     /// List configured IP-KVM devices
-    List,
+    List {
+        /// Emit the versioned device.list JSON envelope, including configuration errors
+        #[arg(long)]
+        json: bool,
+    },
     /// Run read-only diagnostics on config, OCR, creds, HTTPS, HID, and SSH
     Doctor,
     /// Show HDMI/streamer/HID status
@@ -195,22 +200,14 @@ fn run() -> Result<()> {
         .config
         .clone()
         .unwrap_or_else(FleetConfig::default_config_path);
+    if matches!(cli.cmd, Cmd::List { json: true }) {
+        return run_list_json(&cfg_path);
+    }
     let cfg = FleetConfig::load_from_path(&cfg_path)?;
 
-    if matches!(cli.cmd, Cmd::List) {
-        let items: Vec<_> = cfg
-            .devices
-            .iter()
-            .map(|d| {
-                json!({
-                    "id": d.id,
-                    "driver": d.driver.as_str(),
-                    "aliases": d.aliases,
-                    "hosts": d.hosts,
-                    "capabilities": d.effective_capabilities(&cfg.defaults)
-                })
-            })
-            .collect();
+    if matches!(cli.cmd, Cmd::List { .. }) {
+        // Preserve the existing JSON array and its formatting for default callers.
+        let items = serde_json::to_value(list_devices(&cfg).devices)?;
         println!("{}", serde_json::to_string_pretty(&items)?);
         return Ok(());
     }
@@ -225,6 +222,18 @@ fn run() -> Result<()> {
 
     let dev = cfg.resolve_device(cli.device.as_deref(), argv0.as_deref())?;
     run_device_cmd(&cfg, dev, cli.cmd, cli.record.as_deref())
+}
+
+fn run_list_json(cfg_path: &std::path::Path) -> Result<()> {
+    let (envelope, result) = match FleetConfig::load_from_path(cfg_path) {
+        Ok(cfg) => (CliDeviceList::success(list_devices(&cfg)), Ok(())),
+        Err(_) => (
+            CliDeviceList::configuration_error(),
+            Err(anyhow!("configuration_error")),
+        ),
+    };
+    println!("{}", serde_json::to_string(&envelope)?);
+    result
 }
 
 fn run_doctor(cfg: &FleetConfig, cfg_path: &std::path::Path) -> Result<()> {
@@ -327,7 +336,7 @@ fn run_device_cmd(
         Cmd::Msd { .. } => "msd",
         Cmd::Ssh { .. } => "ssh",
         Cmd::Api { .. } => "api",
-        Cmd::List | Cmd::Doctor | Cmd::Mcp => unreachable!(),
+        Cmd::List { .. } | Cmd::Doctor | Cmd::Mcp => unreachable!(),
     };
 
     let is_input_action = matches!(
@@ -681,7 +690,7 @@ fn run_device_cmd(
             println!("{}", serde_json::to_string_pretty(&res)?);
             Ok(None)
         }
-        Cmd::List | Cmd::Doctor | Cmd::Mcp => unreachable!(),
+        Cmd::List { .. } | Cmd::Doctor | Cmd::Mcp => unreachable!(),
     };
 
     let (ok, shot) = match &result {

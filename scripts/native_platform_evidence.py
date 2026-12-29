@@ -35,6 +35,8 @@ INPUT_PATHS = (
     "ipkvm/Cargo.lock",
     "ipkvm/rust-toolchain.toml",
     "ipkvm/tests/stdio_contract.rs",
+    "ipkvm/tests/device_list_contract.rs",
+    "ipkvm/schemas/device-list-result-v1.json",
     ".github/workflows/native-platforms.yml",
     "scripts/native_platform_evidence.py",
 )
@@ -159,6 +161,7 @@ def prepare(root: pathlib.Path, target_id: str, runner: str, out: pathlib.Path) 
         "host_identity_matches": (os_name, arch) == (row["os"], row["arch"]),
         "commands": {},
         "build_and_no_device_smoke_passed": False,
+        "matched_device_list_contract_passed": False,
         "static_musl_execution_observed": False,
         "full_native_runtime_qualified": False,
         "minimum_runtime_qualified": False,
@@ -214,6 +217,9 @@ def record_command(
             stream.write(f"\n{error}: command did not complete\n".encode())
     data = log.read_bytes()
     passed = returncode == 0 and error is None
+    # A timeout reaps the direct child, but its descendants may retain the
+    # output handle. Keep that log without asserting a final byte identity.
+    log_is_final = error != "TimeoutExpired"
     receipt["commands"][name] = {
         "argv": argv,
         "status": "passed" if passed else "failed",
@@ -221,7 +227,8 @@ def record_command(
         "error": error,
         "elapsed_seconds": round(time.monotonic() - started, 3),
         "log": log.name,
-        "log_sha256": digest(data),
+        "log_identity": "final" if log_is_final else "provisional",
+        "log_sha256": digest(data) if log_is_final else None,
     }
     save_receipt(out, receipt)
     print(f"{name}: {receipt['commands'][name]['status']}")
@@ -308,6 +315,30 @@ def run_native(root: pathlib.Path, out: pathlib.Path) -> bool:
         stdio_log = (out / "stdio_contract.log").read_text(encoding="utf-8", errors="replace")
         if not re.search(r"test result: ok\. 1 passed; 0 failed; 0 ignored;", stdio_log):
             raise ValueError("the required stdio test did not report exactly one successful test")
+        receipt["commands"]["stdio_contract"]["validated_test_count"] = 1
+        run(
+            "device_list_contract",
+            [
+                "cargo",
+                "test",
+                "--locked",
+                "--release",
+                "--target",
+                triple,
+                "--test",
+                "device_list_contract",
+            ],
+            300,
+        )
+        list_log = (out / "device_list_contract.log").read_text(encoding="utf-8", errors="replace")
+        if not re.search(
+            r"^test result: ok\. 5 passed; 0 failed; 0 ignored; "
+            r"0 measured; 0 filtered out(?:;|$)",
+            list_log,
+            re.MULTILINE,
+        ):
+            raise ValueError("the complete device-list suite did not report five successful tests")
+        receipt["commands"]["device_list_contract"]["validated_test_count"] = 5
         executable = "ipkvm.exe" if target["os"] == "windows" else "ipkvm"
         built = cwd / "target" / triple / "release" / executable
         data = built.read_bytes()
@@ -339,6 +370,7 @@ def run_native(root: pathlib.Path, out: pathlib.Path) -> bool:
         ):
             raise ValueError("the dependency lock changed during the build")
         receipt["build_and_no_device_smoke_passed"] = True
+        receipt["matched_device_list_contract_passed"] = True
         receipt["static_musl_execution_observed"] = target["libc"] == "musl"
         receipt["receipt_state"] = "observed"
     except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
@@ -356,6 +388,7 @@ def finalize(out: pathlib.Path) -> None:
     if receipt["workflow_steps"].get("native") != "success":
         receipt["receipt_state"] = "failed"
         receipt["build_and_no_device_smoke_passed"] = False
+        receipt["matched_device_list_contract_passed"] = False
         receipt["static_musl_execution_observed"] = False
     save_receipt(out, receipt)
 
