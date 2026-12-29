@@ -626,6 +626,28 @@
     "physical_qualification": false,
     "production_support_approved": false,
     "new_device_operations": false,
-    "upstream_received_commit": "535380b9da2579ac0a49961c3d9e6cb6bccc5e0d"
+    "upstream_received_commit": "535380b9da2579ac0a49961c3d9e6cb6bccc5e0d",
+    "pull_request": 74,
+    "hosted_attempts": [
+      {
+        "head": "5b6a0c5ff6f3491067ec2c958daac9e61da66292",
+        "tested_checkout": "686b27ac21921e3547adc3ad392d1559f29697c1",
+        "failed_run_id": 52527742428,
+        "failed_job_id": 162513009753,
+        "check": "actionlint, hadolint, typos, lychee (offline links)",
+        "stage": "typos",
+        "exit_code": 2,
+        "finding": "ELF RELA identifier classified as a spelling error in preserved readelf stdout",
+        "correction": "Exact identifier vocabulary entry; original transcript bytes retained",
+        "local_tool": "typos-cli 1.53.0",
+        "local_tool_archive_sha256": "e9f7ad767336661a22b4977e929bdb8fef3d3d1ddb630e0cace651058e762681",
+        "local_red_exit": 2,
+        "local_green_exit": 0,
+        "local_red_log_sha256": "e6ddce2f3bc833f1f675ccfd9cb8774f7ae405b8f9fd1b306e2552018c5360ad",
+        "local_green_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "vocabulary_blob": "c5c44f2de864cc622bc23cdbabdda7f18dd536ef",
+        "corrected_candidate_hosted_acceptance": "pending"
+      }
+    ]
   }
 }

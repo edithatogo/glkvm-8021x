@@ -65,6 +65,19 @@ The scientific review accepted the stated estimand, exact conditional
 order-statistic interval and explicit withholding rules. Review does not supply
 missing physical observations or authenticate a submitter's declarations.
 
+### First hosted candidate: technical vocabulary correction
+
+Candidate `5b6a0c5ff6f3491067ec2c958daac9e61da66292`, tested checkout
+`686b27ac21921e3547adc3ad392d1559f29697c1`, failed the spelling step in
+[Quality Gates run 52527742428, job 162513009753](https://github.com/edithatogo/glkvm-8021x/actions/runs/52527742428/job/162513009753).
+Typos 1.53.0 incorrectly classified the literal ELF relocation identifier
+`RELA` in the two preserved GNU linkage transcripts. The original failure
+(exit 2) is retained. A narrowly scoped identifier entry in `_typos.toml`
+admits that technical token; neither evidence file nor a directory exclusion
+changes. The same checksum-verified tool reproduced the failure locally and
+then passed repository-wide after the correction. Hosted acceptance still
+requires the corrected candidate's own check results.
+
 ## Upstream release boundary
 
 Repository Standards #758 was received at `92aa80d788a9540748f2e43c31e58a4ec2008436`;
