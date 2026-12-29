@@ -76,3 +76,7 @@ package, [workflow](./workflow.md) for validation and receiving, and the
 [maturity rubric](../docs/MATURITY.md) for the exact evidence required before
 promoting a capability. Consumer adoption of a central standards producer is
 separate from that producer's own completed checks.
+
+## Q07 SDK decision (29 December 2026)
+
+The initial transport baseline retains the declared Rust 1.85 floor and existing dependencies; no SDK or toolchain change is authorised by this increment. The candidate SDK is `rmcp` 3.17.1 (declared Rust 1.88), evaluated only against an isolated stdio metadata fixture before any production integration. See [Q07 SDK decision](tracks/cli_mcp_contract_20261229/sdk-decision.md). The legacy advertised version is unchanged.

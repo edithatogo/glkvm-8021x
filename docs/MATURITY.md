@@ -69,3 +69,7 @@ bytes. Record exceptions with an owner, rationale and review date.
 Current programme state is [readiness.json](../conductor/readiness.json).
 The [plan](../conductor/tracks/maturity_alignment_20261229/plan.md) orders work
 without treating documentation completion as product qualification.
+
+## Historical qualification reconciliation — 29 December 2026
+
+[Source-bound adjudication](../conductor/tracks/maturity_alignment_20261229/qualification-adjudication-20261229.md) and [evidence register](../conductor/tracks/maturity_alignment_20261229/qualification-evidence-20261229.json) reconcile the failed historical recovery, simulator pass, source-only vendor pins and synthetic benchmark limitations. They confer no new maturity rating or supported package status.

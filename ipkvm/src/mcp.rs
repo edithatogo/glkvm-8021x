@@ -101,6 +101,11 @@ pub fn serve_io<R: BufRead, W: Write>(
         let req_id = id.unwrap_or(Value::Null);
 
         let response = match method {
+            "ping" => json!({
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "result": {}
+            }),
             "initialize" => json!({
                 "jsonrpc": "2.0",
                 "id": req_id,

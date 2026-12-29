@@ -25,3 +25,7 @@ for svc in pikvm jetkvm nanokvm tinypilot blikvm; do
   docker compose -f testbed/upstream/docker-compose.upstream.yml run --build --rm "$svc"
 done
 ```
+
+## Observed scope and receipts — 29 December 2026
+
+See [the original hosted evidence reconciliation](../../conductor/tracks/maturity_alignment_20261229/q03-upstream-receipts-20261229.md). The historical five source-contract inspections passed; the local component container is not vendor firmware. The reviewed checker differs from the historical executed blob. Vendor-runtime and physical qualification are separate and remain open.
