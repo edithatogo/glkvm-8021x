@@ -31,7 +31,8 @@
 ## Q02–Q05 follow-through
 
 - [x] Q02: verify the bounded owner-only preview at its recorded source and
-  the received Conductor gitlink/context audit on the reconciliation base;
+  the received Conductor gitlink/context audit, including the latest tested
+  source received with an identical tree through #72;
   see the [Q02 receiving receipt](../public_maintenance_20261228/receiving-receipt-20261229.md).
   Branch/PR publication was not executed or qualified.
 - [ ] Q03: register six vendors with exact model/firmware/API/ABI, capabilities,
@@ -52,15 +53,17 @@
 
 ## Q08 non-release alignment
 
-This workstream owns the hosted validation and protected receiving of #72,
-including its programme reconciliation documents. Q02's completed bounded
-preview/coherence scope remains with its original owner. The current candidate
-gates appear under "Receiving and coverage reconciliation" below; the
-[coverage receipt](coverage-boundary-20261229.md) retains the first audit failure.
+This workstream received #72's coverage boundary and programme reconciliation
+at `d7e3fe3de2293889570282b065ae8c5cf271abc9`. Q02's completed bounded
+preview/coherence scope remains with its original owner. The remaining
+non-release controls below stay open; the
+[coverage receipt](coverage-boundary-20261229.md) retains the first audit failure,
+corrected source-bound uploads and actual receiving.
 
 - [ ] Map inventories and gate owners. Resolve testbed scope and profile-policy
   differences through reviewed consumer changes; preserve existing required gates.
-- [ ] Qualify coverage test/publication separation and exact artifact transport.
+- [x] Qualify coverage test/publication separation and exact report artifact
+  transport through received #72; see the [coverage receipt](coverage-boundary-20261229.md).
 - [ ] Add thin verification receipts, measured coverage ratchets, pinned-toolchain
   policy and CI budgets. Propose central registry/coherence updates to their owners.
 
@@ -117,7 +120,7 @@ This increment leaves the shared readiness record to the active Q07 writer until
 ## Receiving and coverage reconciliation — 29 December 2026
 
 This dated update supersedes earlier pending receiving statements at their
-original scope. Base `ab31508bffe2914f4b84950fbeff9e2a9739c151` includes:
+original scope. Base `6f7f4a05c502717c0b7c523d900e4347d7b9ec8b` includes:
 
 - [x] #68: read-only Conductor coherence at
   `0c64726701e7c44a4fd85f479a4d7debc0e1d1ca`; Q02's separate bounded preview
@@ -138,8 +141,11 @@ original scope. Base `ab31508bffe2914f4b84950fbeff9e2a9739c151` includes:
   Preserve the earlier 83.41%/90% failure; native/release qualification stays open.
 - [x] Review the local non-release coverage boundary, four passing tests and
   corrected Ruff/format/type checks; see the [coverage note](coverage-boundary-20261229.md).
-- [ ] Observe hosted producer/publisher behavior and protected receiving for
-  that coverage boundary and the nine-test Q06 coverage correction.
+- [x] Observe hosted producer/publisher behavior and protected receiving for
+  that coverage boundary and the nine-test Q06 coverage correction: #72 at
+  `d7e3fe3de2293889570282b065ae8c5cf271abc9`, tested head `832ab97e7ff67e8c41b226da31ea1359ce8c60be`.
+  Coverage run `52515323852` verifies both uploads; Codecov `162472250196`
+  passes 97.50% against 90%.
 - [x] #70: receive the first shared device-list contract at
   `ab31508bffe2914f4b84950fbeff9e2a9739c151`, tested head
   `144fc27a754499b63504f018a3764edc1d1b8ad8`: 25 successful checks, all nine
@@ -147,14 +153,26 @@ original scope. Base `ab31508bffe2914f4b84950fbeff9e2a9739c151` includes:
   including all five device-list contract tests. Preserve the historical red
   and intermediate Clippy failure in the [operation receipt](../cli_mcp_contract_20261229/device-list-contract.md).
 - [ ] Complete full modern MCP and remaining-operation Q07 qualification.
-- [ ] Qualify and receive #71 native-build work under Q06. The [coverage note](coverage-boundary-20261229.md)
-  retains preliminary successful jobs, artifact verification and the timeout-log
-  receipt correction still pending at the recorded observation.
-- [ ] Validate and receive #72's reconciliation through its own normal checks,
-  including the programme documents that record completed Q02 evidence.
-  Preserve the first failed audit at run `52514458399`, job `162468042129`,
-  and require a successful audit of the corrected source. This is a new
-  programme-document receiving gate, not an unmet Q02 implementation task.
+- [x] Receive #71's bounded native-build/startup and no-device contract scope
+  at `6f7f4a05c502717c0b7c523d900e4347d7b9ec8b`, reviewed head `96a0e60479ff27fa174cccc3a9d2130fb96d9bc8`,
+  tested checkout `2ccfa972dee6ea892ef55024a4d1d1a7e6e5794c`, matching tree `2a2ad5c5f4c364bdbd77ad20927bd5d9bf91db4c`.
+  Native run `52516287502` passed all eight targets with one legacy stdio test
+  and five matched-list metadata tests per target. Independent verification
+  checked all eight ZIP/binary hashes, 72 source bindings and 75 final log hashes;
+  see the [final native receipt](../platform_support_20261229/native-platform-final-receipt-20261229.json).
+  Final checks were 35 successful and two skipped; Codecov passed 97.31%/90%.
+  The [coverage note](coverage-boundary-20261229.md) preserves the initial
+  legacy-only run, Windows cleanup failure and corrected seven-pass/one-cancelled
+  intermediate run. Full Q06-A package/runtime acceptance and Q06-B supported
+  release promotion remain with the platform owner; full Q07/Q08/Q09 remain open.
+- [x] Validate and receive #72's reconciliation through normal checks at
+  `d7e3fe3de2293889570282b065ae8c5cf271abc9`, with tested/received tree
+  `185bec4cf3526300517d87688a6dccdf65348a27`. The final tested head has 35 successful
+  checks, two skipped checks, and no failed, neutral or pending checks.
+  Corrected audit `52515323727` / `162470966881` passes all six tracks;
+  first failed audit `52514458399` / `162468042129` remains preserved.
+  This records the completed programme-document event without adding a
+  receiving task for this ledger snapshot.
 
 Repository Standards #774 was received at
 `861502242835c78fec6c8c0c702658ad7504b71a` for held metadata assessment only.

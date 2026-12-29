@@ -1,12 +1,15 @@
 # Q08 non-release coverage boundary — 29 December 2026
 
-Owner: `maturity_alignment_20261229`. Base:
-`ab31508bffe2914f4b84950fbeff9e2a9739c151`. The release component remains owned by
-`release_evidence_20261229`; both components must be accepted to close Q08.
+Owner: `maturity_alignment_20261229`. Coverage-boundary receiving:
+`d7e3fe3de2293889570282b065ae8c5cf271abc9`, tested head
+`832ab97e7ff67e8c41b226da31ea1359ce8c60be`, matching tree
+`185bec4cf3526300517d87688a6dccdf65348a27`. The release component remains owned by
+`release_evidence_20261229`; remaining non-release controls and release
+qualification must be accepted before Q08 closes.
 
-## Local implementation and review
+## Implementation and initial local review
 
-The local candidate separates coverage generation from report publication.
+The received coverage boundary separates coverage generation from report publication.
 The Rust and Python producer jobs run repository tests with `contents: read`
 and no `id-token` grant. Each retains its report and exposes the upload's
 artifact ID. A publisher matrix consumes those exact IDs and uploads the
@@ -44,11 +47,11 @@ existing Codecov service-error behavior; it does not lower the patch target.
 
 | Requirement | MoSCoW | Current evidence |
 | --- | --- | --- |
-| Keep repository test execution outside the OIDC publisher | Must | Local workflow and four boundary tests reviewed |
-| Use producer artifact IDs and fail artifact digest mismatches | Must | Local workflow and actual pinned action behavior reviewed |
-| Preserve existing PR coverage, test suites and thresholds | Must | Local workflow and policy inspection |
-| Observe both hosted publishers and normal receiving on the final source | Must | Pending |
-| Retain source-bound report/artifact receipts and measured coverage ratchets | Should | Further non-release Q08 work remains open |
+| Keep repository test execution outside the OIDC publisher | Must | Reviewed workflow/four boundary tests and actual separate producer/publisher jobs in received #72 |
+| Use producer artifact IDs and fail artifact digest mismatches | Must | Both hosted downloads select exact IDs, enforce mismatch errors and match producer/provider digests |
+| Preserve existing PR coverage, test suites and thresholds | Must | Six Python suites and Rust 50% floor pass; Codecov 97.50% exceeds unchanged 90% patch target |
+| Observe both hosted publishers and normal receiving on the final source | Must | Verified actual uploads and received #72; source-bound details below |
+| Retain source-bound report/artifact receipts and measured coverage ratchets | Should | Report/artifact receipts retained below; further measured ratchets and other non-release controls remain open |
 | Record per-flag CI cost and duration | Could | No measurement claimed |
 | Promote releases or infer native/physical qualification from coverage | Won't in this increment | Separate Q06/Q07/release/Q04 gates remain open |
 
@@ -84,20 +87,77 @@ completed Q02 metadata paired with unfinished task boxes. Two boxes described
 audit/preview work already verified from the [Q02 receiving receipt](../public_maintenance_20261228/receiving-receipt-20261229.md);
 the third described receiving of the new programme reconciliation itself.
 
-The local correction dates the two observed Q02 completions and retains their
-earlier pending history in prose and source receipts. The active
-[maturity/Q08 plan](plan.md) owns #72's still-pending hosted validation and
-protected receiving. Q02 metadata retains
-`reconciliation_document_receiving: pending`, `publication_executed: false`
-and `publication_qualified: false`. No Q02 implementation requirement is moved,
-no checker is weakened, and no self-receiving or publication is claimed.
+The correction at `832ab97e7ff67e8c41b226da31ea1359ce8c60be` dated the two observed
+Q02 completions and retained their earlier pending history in prose and source
+receipts. At that stage the active [maturity/Q08 plan](plan.md) owned #72's
+pending validation/receiving and Q02 metadata recorded
+`reconciliation_document_receiving: pending`. The later receiving below
+supersedes that pending status. `publication_executed: false` and
+`publication_qualified: false` remain unchanged. No Q02 implementation
+requirement was moved and the checker was unchanged.
 
 Successful producer jobs alone, or `fail_ci_if_error: false`, do not establish
-successful Codecov publication. Acceptance still requires both publisher logs
-to confirm their exact producer artifact IDs and successful uploads, a fresh
+successful Codecov publication. Acceptance required both publisher logs to
+confirm their exact producer artifact IDs and successful uploads, a fresh
 Codecov result against the unchanged 90% patch target, a passing Conductor
-audit on the corrected source and normal protected receiving. The first failed
-audit remains evidence even after a later correction passes.
+audit on the corrected source and normal protected receiving. The verified
+receiving below satisfies those bounded requirements; the first failed audit
+remains evidence.
+
+## Verified #72 uploads and receiving
+
+[PR #72](https://github.com/edithatogo/glkvm-8021x/pull/72) received normally at
+`d7e3fe3de2293889570282b065ae8c5cf271abc9` from tested head
+`832ab97e7ff67e8c41b226da31ea1359ce8c60be`. The tested head, actual PR test merge
+`6975a5d7825df636d4f311ced1042fad02bb407c` and received commit share tree
+`185bec4cf3526300517d87688a6dccdf65348a27`. Final checks were **35 successful and two
+skipped out of 37**, with **zero failed, neutral or pending**. The skipped
+checks were MSRV and Miri; Rust CodeQL analysis and its aggregate both succeeded.
+
+The [corrected Conductor audit](https://github.com/edithatogo/glkvm-8021x/actions/runs/52515323727/job/162470966881)
+passed all **six tracks** with the same pinned central checker. This is the
+candidate audit of the exact subsequently received tree; it does not claim a
+separate receiving-main execution.
+
+[Coverage run 52515323852](https://github.com/edithatogo/glkvm-8021x/actions/runs/52515323852)
+passed the Rust producer's **55 tests**, with zero failed or ignored, and the
+six Python groups of **26 / 52 / 44 / 1 / 2 / 4 tests**. The producers retained
+read-only repository permissions and the existing coverage floors.
+
+| Flag | Producer job | Exact artifact ID | Publisher job | Explicit report / bytes sent |
+| --- | --- | --- | --- | --- |
+| Python | `162470967842` | `18142476960` | [162471833888](https://github.com/edithatogo/glkvm-8021x/actions/runs/52515323852/job/162471833888) | `coverage-input/coverage.xml` / 27,307 |
+| Rust | `162470968165` | `18141008501` | [162471833807](https://github.com/edithatogo/glkvm-8021x/actions/runs/52515323852/job/162471833807) | `coverage-input/lcov.info` / 39,548 |
+
+| Artifact | Producer/provider/download SHA-256 |
+| --- | --- |
+| `18142476960` | `afbb4eecfa29686ae9817b120ec1e3648f3fabb63b87e989f6b88f7d936ca104` |
+| `18141008501` | `d318d104c4ffd1ebdad633d002a5d9121da33bfdf1a17b87b25802060fdbdf6c` |
+
+Independent review matched the producer logs, GitHub artifact metadata and
+actual download-action digests. Both publisher logs selected those exact IDs,
+retained `digest-mismatch: error`, completed OIDC, found one explicit report
+and recorded `Upload queued for processing complete` for the exact tested
+head. Disabled report search and `plugins: noop` were present in both
+commands. No local download of the report archives is claimed.
+
+Fresh [Codecov check 162472250196](https://github.com/edithatogo/glkvm-8021x/commit/832ab97e7ff67e8c41b226da31ea1359ce8c60be/checks)
+passed at **97.50% against 90.00%**. These are actual upload and processed
+patch-assessment receipts, not an inference from a successful non-failing
+service-error wrapper. The existing Rust 50% floor and Codecov 90% target
+were unchanged.
+
+The initial head `158328856807755d42c2252df0a61c2bacdc5220` separately
+completed both publishers in [run 52514458480](https://github.com/edithatogo/glkvm-8021x/actions/runs/52514458480):
+Python job `162469623740` used artifact `18141263261`; Rust job
+`162469623762` used artifact `18141783140`. Both actual uploads were verified,
+and Codecov `162470264725` passed at 97.50%/90%. That earlier coverage success
+does not change the first Conductor audit's recorded failure.
+
+Receiving accepts the coverage boundary, exact report transport, fixture-test
+correction and source-bound document reconciliation. Other non-release
+controls, full release qualification and applicable Q06/Q07 gates remain open.
+This ledger records that completed event without adding a self-receiving task.
 
 ## Received increments and retained qualification limits
 
@@ -109,6 +169,8 @@ audit remains evidence even after a later correction passes.
 | [#69](https://github.com/edithatogo/glkvm-8021x/pull/69) | `f00c3e0d1ab9dbd1b5e183dba610adbb7c3ee65f` | Inert host/archive evidence; no application, musl-runtime or lifecycle qualification |
 | [#66](https://github.com/edithatogo/glkvm-8021x/pull/66) | `4666aa83258e18f0a5b8bd39e7b575c453ef44a4` | Held release staging; full release acceptance remains open |
 | [#70](https://github.com/edithatogo/glkvm-8021x/pull/70) | `ab31508bffe2914f4b84950fbeff9e2a9739c151` | First shared device-list contract only; full Q07 remains open |
+| [#72](https://github.com/edithatogo/glkvm-8021x/pull/72) | `d7e3fe3de2293889570282b065ae8c5cf271abc9` | Coverage boundary, report transport, fixture-test correction and ledger reconciliation; remaining Q08 controls/release scope open |
+| [#71](https://github.com/edithatogo/glkvm-8021x/pull/71) | `6f7f4a05c502717c0b7c523d900e4347d7b9ec8b` | Eight-target native build/startup and legacy/list metadata contracts; remaining platform, protocol, lifecycle and release gates open |
 
 ### Received #66 retains its publication hold
 
@@ -125,8 +187,9 @@ Acceptance covers archive/member/source-lock records and held aggregate staging.
 Receiving intentionally preserves the tag-publication hold. Native tag
 execution, central native F05, exact immutable transport, built inventory/audit,
 independent provenance/rebuild and applicable Q06/Q07 acceptance remain open.
-This received increment does not close Q08, whose non-release component is
-also still a local candidate.
+That received increment did not close Q08. #72 subsequently received the
+coverage-boundary portion of non-release controls; other non-release work and
+the release qualification requirements remain open.
 
 ### Historical candidate snapshots before #70 receiving
 
@@ -168,23 +231,70 @@ logged **55/55 passing tests, zero skipped**, including all **five
 retains the earlier behavioral red and intermediate Clippy failure.
 Receiving accepts only the first shared typed device-list CLI/MCP contract.
 Full modern MCP, other operations, device behavior and release qualification
-remain open. #71 retains its own pending review correction, artifact verification,
-qualification and receiving boundary.
+remain open. #71's historical observation above preserves its then-pending
+review correction and artifact verification. Its later bounded receiving is
+recorded below with a separate source-bound native receipt.
 
-### Q06 coverage correction remains a separate candidate
+## Subsequent bounded #71 native receiving
+
+[PR #71](https://github.com/edithatogo/glkvm-8021x/pull/71) received at
+`6f7f4a05c502717c0b7c523d900e4347d7b9ec8b`, reviewed head `96a0e60479ff27fa174cccc3a9d2130fb96d9bc8`,
+tested checkout `2ccfa972dee6ea892ef55024a4d1d1a7e6e5794c`. All three share tree
+`2a2ad5c5f4c364bdbd77ad20927bd5d9bf91db4c`. Its complete final check set was **35 successful
+and two skipped out of 37**, with zero failed, neutral or pending. Codecov
+check `162475632661` passed **97.31% against 90%**.
+
+[Native run 52516287502](https://github.com/edithatogo/glkvm-8021x/actions/runs/52516287502),
+attempt 1, passed all **eight primary targets**: Linux GNU and musl, macOS and
+Windows MSVC, each on x64 and ARM64. Each row performed an actual locked native
+build, staged `--version`/`--help`, **one legacy stdio test and five matched-list
+metadata tests**. This bounded transcript does not connect to device backends.
+
+The independent platform reviewer rehashed all **eight ZIP archives and eight
+executables**, verified **72 source-input bindings** and **75 final command-log
+digests**, and independently checked static ELF linkage for both musl binaries.
+The musl binaries executed on the reported Ubuntu/glibc hosts; no separate
+musl-distribution, DNS/trust-store or minimum-runtime qualification is inferred.
+Downloaded executables were not run locally by the reviewer.
+
+The [new final native receipt](../platform_support_20261229/native-platform-final-receipt-20261229.json)
+is a byte-for-byte copy of that review report, SHA-256
+`e32a209f4a67d7ff101d35acaa2a7af61a11e5c4784a5b2e1f5295e786573d93`. The original
+[native receipt](../platform_support_20261229/native-platform-receipt-20261229.json)
+remains unchanged and records the earlier legacy-only scope.
+
+| Historical source | Run / job | Preserved outcome and limit |
+| --- | --- | --- |
+| `ef9aaa23d1a80344641d0319856d67cc46cb9601` | [52512290063](https://github.com/edithatogo/glkvm-8021x/actions/runs/52512290063) | Eight original native passes; matched-list suite was not executed |
+| `fab4fd8d7c320c990172e90ab4269a9f73abe228` | [52514984027 / 162470008055](https://github.com/edithatogo/glkvm-8021x/actions/runs/52514984027/job/162470008055) | Windows x64 fixture cleanup failed before application build |
+| `f292a5e109ae85038215a59cdc9d22fcb26ded3f` | [52515505899](https://github.com/edithatogo/glkvm-8021x/actions/runs/52515505899) | Seven native passes; macOS x64 job `162471790246` cancelled; matrix incomplete |
+| `96a0e60479ff27fa174cccc3a9d2130fb96d9bc8` | [52516287502](https://github.com/edithatogo/glkvm-8021x/actions/runs/52516287502) | Final eight-target bounded build/startup and both contract suites passed, with independently verified artifacts |
+
+These receipts keep `qualified_release_or_full_runtime_support: false` and
+all target publication flags false. Full runtime and other operations, minimum
+runtime, installation/lifecycle, modern MCP, binary reproducibility and release
+publication remain unqualified. The platform registry dispositions, remaining
+Q06-A/Q06-B work and Q07/Q08/Q09 gates are unchanged. #72's coverage receipt
+above retains its own source; #71 does not relabel those earlier uploads.
+
+### Q06 coverage correction received through #72
 
 At #69 head `6eea9c08dbc8e38d62b8c79142d08222e0997123`, Codecov check
 `162455725108` reported **88.14%** against the **90%** target.
 [Receiving #69](https://github.com/edithatogo/glkvm-8021x/pull/69) does not turn
 that historical failure into a pass.
 
-A focused test-only correction now has nine passing local tests, 95.00%
+The focused test-only correction received in #72 has nine passing local tests, 95.00%
 coverage of `q06_fixture_evidence.py`, and passing Ruff/format/`ty` checks.
 Test blob: `4c34505828f54c8554d5399d7718c35bf2dd651c`.
 The production helper stays at
 `f0d2663f98e20775528816479ec0709a931a30f2`.
-Local coverage used Coverage.py 7.15.2's Python tracer on Python 3.13.5;
-a hosted Codecov result on the corrected receiving head is pending.
+Local coverage used Coverage.py 7.15.2's Python tracer on Python 3.13.5.
+The hosted script suite passed all 44 tests in run `52515323852`, and the
+corrected PR #72 diff passed Codecov at 97.50%/90% on tested head
+`832ab97e7ff67e8c41b226da31ea1359ce8c60be`, subsequently received at `d7e3fe3de2293889570282b065ae8c5cf271abc9`.
+The 95.00% helper result remains a local measurement, distinct from hosted
+patch coverage.
 
 These tests exercise the fixture CLI, recorded host normalization, archive and
 receipt bytes, preserved mismatch receipts, and held qualification fields.

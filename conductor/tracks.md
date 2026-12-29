@@ -28,7 +28,7 @@ implementation or accepted evidence.
 
 ### Received increments — 29 December 2026
 
-Reconciliation base: `ab31508bffe2914f4b84950fbeff9e2a9739c151`.
+Reconciliation base: `6f7f4a05c502717c0b7c523d900e4347d7b9ec8b`.
 [Q02 receiving evidence](tracks/public_maintenance_20261228/receiving-receipt-20261229.md)
 and the [Q08 coverage boundary](tracks/maturity_alignment_20261229/coverage-boundary-20261229.md)
 record the exact observed and pending scopes.
@@ -41,10 +41,16 @@ record the exact observed and pending scopes.
 | [#69](https://github.com/edithatogo/glkvm-8021x/pull/69) | `f00c3e0d1ab9dbd1b5e183dba610adbb7c3ee65f` | Inert host/archive evidence; native, musl and lifecycle acceptance open |
 | [#66](https://github.com/edithatogo/glkvm-8021x/pull/66) | `4666aa83258e18f0a5b8bd39e7b575c453ef44a4` | Held release staging; final Codecov 96.75%, release qualification open |
 | [#70](https://github.com/edithatogo/glkvm-8021x/pull/70) | `ab31508bffe2914f4b84950fbeff9e2a9739c151` | First shared device-list contract; full modern MCP and remaining operations open |
+| [#72](https://github.com/edithatogo/glkvm-8021x/pull/72) | `d7e3fe3de2293889570282b065ae8c5cf271abc9` | Coverage publication boundary, exact report transport, fixture-test correction and source-bound ledger reconciliation; broader Q08 remains open |
+| [#71](https://github.com/edithatogo/glkvm-8021x/pull/71) | `6f7f4a05c502717c0b7c523d900e4347d7b9ec8b` | Eight-target locked native build/startup and one legacy plus five matched-list tests; remaining Q06/Q07/Q08/Q09 qualification open |
 
 #69's received head retains the observed Codecov result **88.14% against 90%**.
-A nine-test local correction and the four-test coverage publication boundary
-await hosted checks and receiving. Repository Standards
+The nine-test correction and four-test coverage publication boundary received
+in #72 from tested head `832ab97e7ff67e8c41b226da31ea1359ce8c60be`, with matching
+received tree `185bec4cf3526300517d87688a6dccdf65348a27`, actual uploads from both
+publishers, six passing Conductor audits and **97.50% against 90%** patch
+coverage. The first #72 audit failure remains in the receipt history.
+Repository Standards
 [#774](https://github.com/edithatogo/repository-standards/pull/774), received at
 `861502242835c78fec6c8c0c702658ad7504b71a`, supplies held metadata assessment
 only; native-profile [#761](https://github.com/edithatogo/repository-standards/issues/761)
@@ -56,9 +62,19 @@ This correction does not close Q08. #70 received tested head
 `144fc27a754499b63504f018a3764edc1d1b8ad8` with 25 successful checks, Codecov
 98.51%, and 55 passing Rust tests including all five device-list contract tests.
 Its earlier pending observation is retained in the [operation receipt](tracks/cli_mcp_contract_20261229/device-list-contract.md).
-Full modern MCP and other-operation qualification remain open. #71, observed
-head `ef9aaa23d1a80344641d0319856d67cc46cb9601`, remains a native-build candidate
-pending the recorded review correction, final qualification and receiving.
+Full modern MCP and other-operation qualification remain open. #71 received
+reviewed head `96a0e60479ff27fa174cccc3a9d2130fb96d9bc8` through checkout `2ccfa972dee6ea892ef55024a4d1d1a7e6e5794c`
+with matching received tree `2a2ad5c5f4c364bdbd77ad20927bd5d9bf91db4c`. Native run
+`52516287502` passed all eight targets; independent review verified every ZIP
+and executable digest, 72 source bindings and 75 final log digests. Both musl
+executables are static ELF. The [final native receipt](tracks/platform_support_20261229/native-platform-final-receipt-20261229.json)
+retains the bounded scope; complete runtime, minimum-runtime, lifecycle,
+reproducibility and release acceptance remain open. Earlier legacy-only run
+`52512290063` at `ef9aaa23d1a80344641d0319856d67cc46cb9601`, Windows failure
+`52514984027` / `162470008055`, and fixed-head
+run `52515505899` with seven passes and one cancellation remain historical
+observations. Final Codecov was 97.31%/90%, with 35 successful checks and two
+skips; no failed, neutral or pending checks remained.
 
 ### Historical qualification clarification
 

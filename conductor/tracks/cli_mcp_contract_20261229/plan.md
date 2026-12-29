@@ -1,6 +1,7 @@
 # Plan: Matched CLI and MCP contracts (`cli_mcp_contract_20261229`)
 
-Owner: Q07. Status: bounded legacy transport fix hosted-qualified on the prior head; follow-up checks pending. Modern application and protocol qualification remain open.
+Owner: Q07. Status: legacy transport and the shared `device.list` contract
+received. Modern MCP, remaining operations and full qualification remain open.
 Follow [master requirements](../../requirements.md),
 [master design](../../design.md), [readiness register](../../readiness.json)
 and the [detailed contract](../../../docs/CLI_MCP_CONTRACT.md).
@@ -22,13 +23,13 @@ These completed planning tasks do not establish runtime protocol support.
 - [ ] Pin the selected SDK/toolchain and review the resolved dependency lock and target compatibility.
 - [ ] Specify versioned request/result schemas for every operation and all intentional CLI-only exclusions.
 - [ ] Specify input defaults/bounds, capability and confirmation policy, timeout/cancellation, artifact access and retry semantics.
-- [ ] Specify opt-in CLI JSON format, parser/application error distinctions, stable outcome categories and compatibility policy.
+- [~] Specify opt-in CLI JSON format, parser/application error distinctions, stable outcome categories and compatibility policy. The received v1 envelope covers `device.list` only.
 
 ## Phase 2: Shared operations and ordinary functional fixtures
 
-- [ ] Write deterministic fixture tests that expose the current CLI/MCP semantic differences before changing production dispatch.
-- [ ] Add the shared typed operation layer and route both adapters through it.
-- [ ] Add versioned CLI JSON output and MCP structured results/output schemas while preserving documented human-output compatibility.
+- [~] Write deterministic fixture tests that expose the current CLI/MCP semantic differences before changing production dispatch. Five `device.list` tests are received; other operations remain open.
+- [~] Add the shared typed operation layer and route both adapters through it. `device.list` is received; the complete operation layer remains open.
+- [~] Add versioned CLI JSON output and MCP structured results/output schemas while preserving documented human-output compatibility. The received slice covers `device.list` only.
 - [ ] Reconcile wait-for-text and wait-for-change timeout semantics and other documented result differences.
 - [ ] Validate the complete catalogue, schemas and aliases against CLI help and MCP tool definitions.
 - [ ] Verify all paired operations using inert simulated backends, including ordinary invalid arguments, missing capabilities and unsupported backend features.
@@ -65,7 +66,10 @@ These completed planning tasks do not establish runtime protocol support.
 
 ## Evidence boundaries
 
-The initial planning package changed documentation only. The transport-baseline follow-up adds one no-device subprocess test and a protocol ping response. No modern protocol, device-operation, dependency or release qualification is established.
+The initial planning package changed documentation only. The received
+increments cover a legacy transport baseline and configuration-only device-list
+metadata. Modern protocol, backend-operation, dependency and release
+qualification remain open.
 
 ## Q07 first implementation increment
 
@@ -73,7 +77,7 @@ The initial planning package changed documentation only. The transport-baseline 
 - [x] Observe the expected failing assertion at `86c3ceb30d876b08d21abd4a4602f4f18f57cfe2`: 49 passed, 1 failed, 0 skipped in Rust CI. The same assertion stopped Rust coverage; declared MSRV check, Miri and dependency gates passed. See [transport receipt](stdio-baseline.md).
 - [x] Implement a minimal legacy protocol ping response without changing tool dispatch, device permissions, dependencies or the advertised protocol version.
 - [x] Verify the original test and all nine hosted PR workflows on `dd3f8a048875d654879091dc8c8b7ffb27c9b5b6` (50/50 Rust tests); see [receipt](stdio-baseline.md).
-- [ ] Verify the added unsupported-method and UTF-8 request-ID regression on the new candidate, obtain independent review, and record protected receiving.
+- [x] Receive the added unsupported-method and UTF-8 request-ID regression in [PR #65](https://github.com/edithatogo/glkvm-8021x/pull/65), tested head `a08b14f090d5119b9648632c17dff4ba50058d16`, received at `4919b5be2bff843e0bad85f0060b20b41079e18e`. This closes the bounded legacy increment, not the full Q07 track.
 
 No physical devices, remote endpoints, device operations, new protocol claims or additional tool capabilities are exercised by this increment.
 
@@ -81,3 +85,25 @@ No physical devices, remote endpoints, device operations, new protocol claims or
 
 - [x] Re-observe the official SDK's declared MSRV at the pinned source. Keep the existing 1.85 floor for legacy maintenance; do not select 3.17.1 as a drop-in dependency.
 - [ ] A measured, locked comparison and separately qualified modern application contract remain open. The fixture adds no runtime dispatch or tool capability.
+
+## Received shared-list increment — as observed 29 December 2026
+
+At received main `ab31508bffe2914f4b84950fbeff9e2a9739c151`:
+
+- [x] Receive [PR #70](https://github.com/edithatogo/glkvm-8021x/pull/70), tested
+  head `144fc27a754499b63504f018a3764edc1d1b8ad8`, received at
+  `ab31508bffe2914f4b84950fbeff9e2a9739c151`, with identical tested/received
+  tree `817adf53c42ffa16bc5ee02b53f0a99296818d71`.
+- [x] Verify the five configuration-only list contract tests in the
+  [55-test Rust result](https://github.com/edithatogo/glkvm-8021x/actions/runs/52512561688/job/162461712277),
+  with zero failed or skipped tests. Retain the earlier behavioral red and
+  intermediate formatting/Clippy failures as historical evidence.
+
+The [operation contract](device-list-contract.md) describes preserved default
+CLI output, opt-in `ipkvm-cli/v1`, shared MCP structured data and its output
+schema. This dated receiving record supersedes pending-receiving statements
+in the earlier legacy/list receipts for these exact increments only.
+The advertised protocol remains `2024-11-05`; modern `2026-07-28`, the other
+operations, cancellation, two official SDK-client receipts, full native
+lifecycle and release qualification remain unfinished work. No broad phase
+or overall Q07 completion is asserted by this snapshot.
