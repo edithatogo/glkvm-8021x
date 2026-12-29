@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Correct the development Rust compiler floor from the unsupported 1.85 claim
+  to 1.99 while retaining the committed dependency lock. This follows the
+  existing N-2 support policy against observed stable 1.101.0, explicitly
+  withdrawing development compiler support below 1.99. Exact 1.85.0 rejected
+  dependencies requiring 1.86/1.88; older green jobs installed 1.85.1 but did not
+  record the effective Cargo compiler. The correction requires exact 1.99.0
+  locked checking and tests before acceptance. Preserve the failure and
+  qualification scope in [the compiler record](conductor/tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md).
+  Announce this compiler compatibility change in the next minor release after
+  release gates pass; do not reissue historical version 1.1.0.
+
 ### Added
 
 - Planning and qualification documents dated 2026-12-29: MoSCoW requirements,
@@ -28,8 +41,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Repository Standards F05 acceptance, independent binary reproducibility or
   SLSA Level 3. Those qualification gaps remain open in the new tracks.
 
-This Unreleased entry records planning and documentation reconciliation only.
-It makes no new build, runtime, interoperability or physical-device claim.
+The planning entries above remain documentation reconciliation. The compiler
+correction has its own execution and receiving gates; this entry does not
+establish runtime, interoperability or physical-device qualification.
 
 ## [1.1.0] - 2026-12-28
 

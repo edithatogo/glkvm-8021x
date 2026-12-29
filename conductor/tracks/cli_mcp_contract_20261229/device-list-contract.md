@@ -1,5 +1,10 @@
 # Q07 increment: shared device-list contract
 
+Compiler-evidence adjudication: historical references below to a passing MSRV
+job do not prove 1.85 compatibility. The action installed 1.85.1; unqualified
+Cargo did not record its effective compiler. See the [later exact failure and
+correction](exact-msrv-qualification.md). Original receipts remain unchanged.
+
 Date: 29 December 2026. Source baseline:
 `4919b5be2bff843e0bad85f0060b20b41079e18e`.
 Status: **bounded `device.list` contract verified and received; full Q07 remains open**.

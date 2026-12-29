@@ -169,8 +169,12 @@ It retains original check/run/job identities, observation history and hashes
 of twenty complete decoded logs. Its functional results are:
 
 - Rust format, Clippy and all 57 nextest tests passed, with zero skipped tests
-  and zero doc tests. The actual MSRV toolchain was **1.85.1**; its check omitted
-  `--locked`, so exact 1.85.0 and locked-resolution compatibility are not claimed.
+  and zero doc tests. The MSRV action installed **1.85.1**; the following
+  unqualified Cargo command did not record its effective compiler and omitted
+  `--locked`. The earlier interpretation as actual 1.85.1 compilation is
+  withdrawn in the [compiler adjudication](../cli_mcp_contract_20261229/exact-msrv-qualification.md).
+  The original receipt and logs remain unchanged; neither 1.85 compatibility
+  nor lock immutability is established by this job.
 - Miri passed three tests with fourteen filtered out. Those filtered tests are
   not Miri-qualified.
 - Lint completed its 19-test suite with two absent-dependency capability skips,

@@ -9,6 +9,7 @@ remain open.
 - [Plan](./plan.md)
 - [Metadata](./metadata.json)
 - [SDK and MSRV decision](./sdk-decision.md)
+- [Exact compiler qualification and historical adjudication](./exact-msrv-qualification.md)
 - [Legacy stdio baseline](./stdio-baseline.md)
 - [Shared device-list increment](./device-list-contract.md)
 - [Local official-client metadata observation](./official-client-metadata.md)

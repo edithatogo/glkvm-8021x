@@ -49,7 +49,8 @@ creating a second set of competing requirement IDs.
    only when their exact behaviour has been tested and reviewed.
 2. Prefer an official `rmcp` adapter if the measured resource/platform tradeoff
    is acceptable. The reviewed stable SDK is 3.17.1 and declares MSRV 1.88,
-   while this project declares 1.85. Record the MSRV decision in the tech stack
+   while this project's existing graph declares a 1.88 lower bound and the
+   maintenance policy selects a proposed 1.99 support floor. Record the MSRV decision in the tech stack
    before changing it; retaining bespoke protocol code needs explicit ownership.
 3. Share operation validation, policy and typed outcomes across the adapters.
    Preserve intentional presentation options and CLI-only administration.

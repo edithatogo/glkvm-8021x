@@ -4,11 +4,11 @@
   "status": "in_progress",
   "created_at": "2026-12-29",
   "updated_at": "2026-12-29",
-  "description": "Received legacy transport, shared device-list and request-shape contracts with current-source local client evidence; exact-floor locked qualification in progress; modern and operational qualification remain open.",
+  "description": "Received bounded legacy contracts; exact 1.85 failed and policy-aligned compiler floor 1.99 awaits qualification; modern and operational acceptance remain open.",
   "recommendations": [
     "Q07"
   ],
-  "recorded_stage": "legacy_request_shape_received_exact_floor_qualification_in_progress",
+  "recorded_stage": "exact_1_85_failed_policy_floor_1_99_awaiting_qualification",
   "audit_source_sha": "367599d04a475047661376ee071dc552837526e6",
   "target_mcp_revision": "2026-07-28",
   "mcp_release_source_sha": "5f5440bb26a62e2cf3440b92da5a667efa03b267",

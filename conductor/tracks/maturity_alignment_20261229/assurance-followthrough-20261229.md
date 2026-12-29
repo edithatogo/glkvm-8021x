@@ -8,9 +8,11 @@ are also recorded in programme readiness. No physical qualification or release
 is claimed. This documentation snapshot records that prior receiving event.
 
 A subsequent [Q07 request-shape correction](../cli_mcp_contract_20261229/tools-call-shape-20261229.md)
-has its own source, red-evidence and pending hosted/receiving record. It does
-not inherit the earlier binary's qualification merely because that binary's
-metadata probe passed.
+was received in PR #75 at `07e3b630781e3b1614da69cd917bd5c110457888`,
+with its own source, red evidence and hosted/receiving record. The later
+[compiler adjudication](../cli_mcp_contract_20261229/exact-msrv-qualification.md)
+withdraws the unsupported 1.85 compatibility inference from older named MSRV
+jobs; it preserves the request-shape and native receipts in their actual scope.
 
 ## Baseline and concurrency
 

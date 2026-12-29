@@ -47,6 +47,15 @@ portability claim; it does not block maintaining the Comet product.
 
 ## Evidence gaps that remain material
 
+Exact Rust 1.85.0 failed against the current committed dependency lock in
+[PR #78](https://github.com/edithatogo/glkvm-8021x/pull/78). Earlier green jobs
+installed 1.85.1 but did not bind their Cargo command to it; they do not qualify
+the advertised floor. The [compiler correction](../conductor/tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md)
+proposes the policy-aligned 1.99 floor, with exact locked checking and tests
+required before acceptance.
+This specific gap remains material within the CI band below and earns no
+maturity increase. Stable native receipts retain their original scope.
+
 The historical [RM1V2 baseline](../bench/baselines/rm1v2-tier-a.json) records
 `restored_human: false`, two expected services false, five samples per measured
 capture method, skipped browser capture and unavailable agent diff capture.

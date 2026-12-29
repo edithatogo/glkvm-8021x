@@ -20,7 +20,7 @@ These completed planning tasks do not establish runtime protocol support.
 
 - [x] Reconfirm stable MCP `2026-07-28` and released `rmcp` 3.17.1 at `07b4ea9142046aa33d202ec3bc5a86ab64b606ce` (29 December 2026).
 - [ ] Compare a minimal official `rmcp` stdio adapter with the maintained bespoke route against agreed startup, memory, binary-size and platform budgets.
-- [~] Retain the declared 1.85 floor for the transport-baseline increment; SDK adoption remains conditional on a measured locked build comparison. See [decision](sdk-decision.md).
+- [~] The initial baseline retained the declared 1.85 floor; the later exact check rejected it. Qualify the explicit policy-aligned 1.99 correction below. SDK adoption remains conditional on a measured locked build comparison. See [decision](sdk-decision.md).
 - [ ] Pin the selected SDK/toolchain and review the resolved dependency lock and target compatibility.
 - [ ] Specify versioned request/result schemas for every operation and all intentional CLI-only exclusions.
 - [ ] Specify input defaults/bounds, capability and confirmation policy, timeout/cancellation, artifact access and retry semantics.
@@ -84,7 +84,7 @@ No physical devices, remote endpoints, device operations, new protocol claims or
 
 ## Q07 bounded decision and evidence reconciliation
 
-- [x] Re-observe the official SDK's declared MSRV at the pinned source. Keep the existing 1.85 floor for legacy maintenance; do not select 3.17.1 as a drop-in dependency.
+- [x] Re-observe the official SDK's declared MSRV at the pinned source. The historical legacy increment retained 1.85; the later compiler adjudication supersedes that compatibility inference. Do not select 3.17.1 as a drop-in dependency.
 - [ ] A measured, locked comparison and separately qualified modern application contract remain open. The fixture adds no runtime dispatch or tool capability.
 
 ## Received shared-list increment — as observed 29 December 2026
@@ -162,12 +162,22 @@ and operational interoperability remain separate open requirements.
 
 Owning criteria: CM-S01/R-S04 compiler and SDK compatibility, with Q02 existing
 workflow reliability. See [the source-bound scope](exact-msrv-qualification.md).
-This uses existing fixture tests and preserves the declared 1.85 floor.
+This uses existing fixture tests and an explicit, evidence-bound correction of
+an unsupported compiler-floor claim; it does not adopt an SDK.
 
-- [x] Reconcile the prior actual 1.85.1/unlocked command and preserve its receipt.
-- [x] Correct the existing job to use exact 1.85.0 and the committed lock; verify
-  the workflow-only change triggers the job, without application/dependency edits.
-- [ ] Obtain independent actual-diff review, exact-candidate hosted compiler,
-  lock and test receipts, and all applicable repository checks.
+- [x] Preserve original 1.85.0 hosted failure, skipped subsequent commands and
+  successful unrelated checks; withdraw the old installed-1.85.1 inference.
+- [x] Record the policy-aligned 1.99 proposal in design and tech stack before implementation;
+  retain the lock and disclose the compiler compatibility change in Unreleased.
+- [x] Bind explicit compiler/Cargo selection, locked checking and tests, before/
+  after lock identity and clean-diff assertion in the existing job; preserve
+  the red-to-green workflow-only trigger regression.
+- [ ] Obtain independent actual-diff review and exact 1.99.0 hosted compiler,
+  lock and test receipts, plus all applicable repository/native checks.
 - [ ] Receive through ordinary protections and record the bounded outcome,
   retaining other-platform, modern-protocol and support qualification holds.
+- [x] Reconcile the applicable Repository Standards Rust N-2 policy against
+  observed stable 1.101.0 and select its oldest floor, 1.99. Preserve the locally
+  reviewed, never-hosted 1.88 proposal as superseded.
+- [ ] Reassess the runtime window at stable releases through the existing
+  maintenance owner; this dated candidate does not establish drift automation.
