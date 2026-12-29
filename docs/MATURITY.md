@@ -7,7 +7,10 @@ Reconciled from the 29 December 2026 baseline
 received in [#74](https://github.com/edithatogo/glkvm-8021x/pull/74) at
 `c82db17943b689f7c6de5bdfbc7da6a758c69d10`, and the bounded legacy request-shape
 correction received in [#75](https://github.com/edithatogo/glkvm-8021x/pull/75)
-at `07e3b630781e3b1614da69cd917bd5c110457888`. Earlier scores were qualitative
+at `07e3b630781e3b1614da69cd917bd5c110457888`, followed by the bounded offline
+native-profile adapter and build-profile correction received in
+[#76](https://github.com/edithatogo/glkvm-8021x/pull/76) at
+`2b52f17b0f0db37dbca79806488268fb87b97b29`. Earlier scores were qualitative
 review estimates. This documentation change does not award a new rating.
 
 ## Meaning of 10/10
@@ -103,10 +106,15 @@ requirements. No dimension is 10/10, and no overall average is awarded. Stronger
 CI evidence cannot compensate for failed or absent physical/release gates.
 
 
-The current release follow-through adds a locally tested, independently reviewed
+The current release follow-through adds a locally and hosted-tested, independently reviewed and received
 [consumer adapter](../conductor/tracks/release_evidence_20261229/native-profile-adoption.md)
-and investigates [Windows executable repeatability](../conductor/tracks/release_evidence_20261229/windows-reproducibility-20261229.md).
-Its hosted/receiving state is tracked separately in readiness. Six repeated
+and records [Windows executable repeatability](../conductor/tracks/release_evidence_20261229/windows-reproducibility-20261229.md).
+Its exact hosted/receiving state is recorded in the [receiving receipt](../conductor/tracks/release_evidence_20261229/native-profile-receiving-20261229.md).
+Before the Windows correction, six repeated
 native executables matched, while both Windows executables differed only in
-linker metadata; this is an explicit reproducibility gap, not an 8/8 claim.
+linker metadata. That failed repeatability observation remains historical.
+After the correction, separate candidate and receiving-tree runs produced
+eight byte-identical executable pairs at the same source tree. This bounded
+two-run result leaves independent-builder, full-environment, authenticated
+provenance and complete release reproducibility requirements open.
 These bounded changes confer no higher maturity band or release/support approval.

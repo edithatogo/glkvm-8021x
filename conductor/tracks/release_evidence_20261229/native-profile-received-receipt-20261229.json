@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-29",
+  "scope": "Read-only downloaded artifact, receipt, binary-header and original-log verification; no local execution of downloaded binaries",
+  "run_id": 52558119822,
+  "run_attempt": 1,
+  "head_sha": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+  "tested_checkout_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+  "all_eight_native_jobs_passed": true,
+  "all_eight_zip_digests_rehashed": true,
+  "all_eight_binary_digests_rehashed": true,
+  "all_receipt_source_and_log_digests_verified": true,
+  "all_log_identities_final": true,
+  "source_input_bindings_verified": 72,
+  "command_log_digests_verified": 75,
+  "all_eight_legacy_stdio_suites_passed": true,
+  "matched_device_list_contract_executed": true,
+  "all_eight_matched_device_list_suites_passed": true,
+  "source_binding_note": "Windows input hashes match the exact Git source after LF to CRLF checkout conversion; other targets match Git blob bytes directly.",
+  "qualified_release_or_full_runtime_support": false,
+  "targets": [
+    {
+      "target_id": "linux-arm64-gnu",
+      "triple": "aarch64-unknown-linux-gnu",
+      "job_id": 162617898208,
+      "job_conclusion": "success",
+      "artifact_id": 18161550012,
+      "artifact_sha256": "57bcb9faddafddea1414b814d58b70ad229d42c732031884d1d089a948233724",
+      "artifact_size_bytes": 3973291,
+      "binary_sha256": "8d544600f8861054d086538adbb805131421e37759d6028a8b6a6973fcf5bc25",
+      "binary_size_bytes": 9883184,
+      "host": {
+        "arch": "aarch64",
+        "libc_reported": "glibc",
+        "libc_version_reported": "2.43",
+        "os": "linux",
+        "python": "3.13.18",
+        "runner_image": "ubuntu26-arm64",
+        "runner_image_version": "20261213.214.1"
+      },
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+      "input_digests_verified": 9,
+      "source_input_representation": [
+        "git_blob_bytes"
+      ],
+      "log_digests_verified": 9,
+      "all_log_identities_final": true,
+      "executable_machine_verified": 183,
+      "elf_static_linkage_verified": false,
+      "static_musl_execution_observed": false,
+      "legacy_stdio_tests_passed": 3,
+      "matched_device_list_tests_passed": 5,
+      "test_summaries_complete_with_zero_failed_ignored_measured_filtered": true,
+      "tool_outputs": {
+        "c_compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+      },
+      "qualification_disposition": "held",
+      "publication_authorized": false
+    },
+    {
+      "target_id": "linux-arm64-musl",
+      "triple": "aarch64-unknown-linux-musl",
+      "job_id": 162617898820,
+      "job_conclusion": "success",
+      "artifact_id": 18159559605,
+      "artifact_sha256": "b32b927ced24bf4f7714aaa46bb259c11df842625e107e59feb4b80beeda9ca3",
+      "artifact_size_bytes": 4042661,
+      "binary_sha256": "f37362259b789e8217a7b24f191928f48a8562b4f9da0c4a196540ac41a42b71",
+      "binary_size_bytes": 9792120,
+      "host": {
+        "arch": "aarch64",
+        "libc_reported": "glibc",
+        "libc_version_reported": "2.43",
+        "os": "linux",
+        "python": "3.13.18",
+        "runner_image": "ubuntu26-arm64",
+        "runner_image_version": "20261213.214.1"
+      },
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+      "input_digests_verified": 9,
+      "source_input_representation": [
+        "git_blob_bytes"
+      ],
+      "log_digests_verified": 10,
+      "all_log_identities_final": true,
+      "executable_machine_verified": 183,
+      "elf_static_linkage_verified": true,
+      "static_musl_execution_observed": true,
+      "legacy_stdio_tests_passed": 3,
+      "matched_device_list_tests_passed": 5,
+      "test_summaries_complete_with_zero_failed_ignored_measured_filtered": true,
+      "tool_outputs": {
+        "musl_packages": "musl:arm64\t1.2.5-3build1\nmusl-dev:arm64\t1.2.5-3build1\nmusl-tools\t1.2.5-3build1"
+      },
+      "qualification_disposition": "held",
+      "publication_authorized": false
+    },
+    {
+      "target_id": "linux-x64-gnu",
+      "triple": "x86_64-unknown-linux-gnu",
+      "job_id": 162617899757,
+      "job_conclusion": "success",
+      "artifact_id": 18158579713,
+      "artifact_sha256": "d419ba37e5cb083aeebd138ec8cc65343a49dfd955aef1293a4ed791ede99290",
+      "artifact_size_bytes": 4027608,
+      "binary_sha256": "3ebdc85ddf5d5b6a56c68d1e71c56e1ec2f6454a83a40cab47aaa3a48674231e",
+      "binary_size_bytes": 11107504,
+      "host": {
+        "arch": "x86_64",
+        "libc_reported": "glibc",
+        "libc_version_reported": "2.43",
+        "os": "linux",
+        "python": "3.13.18",
+        "runner_image": "ubuntu26",
+        "runner_image_version": "20261214.36.1"
+      },
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+      "input_digests_verified": 9,
+      "source_input_representation": [
+        "git_blob_bytes"
+      ],
+      "log_digests_verified": 9,
+      "all_log_identities_final": true,
+      "executable_machine_verified": 62,
+      "elf_static_linkage_verified": false,
+      "static_musl_execution_observed": false,
+      "legacy_stdio_tests_passed": 3,
+      "matched_device_list_tests_passed": 5,
+      "test_summaries_complete_with_zero_failed_ignored_measured_filtered": true,
+      "tool_outputs": {
+        "c_compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+      },
+      "qualification_disposition": "held",
+      "publication_authorized": false
+    },
+    {
+      "target_id": "linux-x64-musl",
+      "triple": "x86_64-unknown-linux-musl",
+      "job_id": 162617898793,
+      "job_conclusion": "success",
+      "artifact_id": 18160607589,
+      "artifact_sha256": "3d2aad8cf7d3fe7adbb9069a27ba3a0b0cab2156b9369ef9fd546355cb4f3561",
+      "artifact_size_bytes": 4186999,
+      "binary_sha256": "81815b342a828a0d6e88de5b7d86b80d1c6d74d71f2dd24e3cc91132ea7aeb10",
+      "binary_size_bytes": 10917368,
+      "host": {
+        "arch": "x86_64",
+        "libc_reported": "glibc",
+        "libc_version_reported": "2.43",
+        "os": "linux",
+        "python": "3.13.18",
+        "runner_image": "ubuntu26",
+        "runner_image_version": "20261214.36.1"
+      },
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+      "input_digests_verified": 9,
+      "source_input_representation": [
+        "git_blob_bytes"
+      ],
+      "log_digests_verified": 10,
+      "all_log_identities_final": true,
+      "executable_machine_verified": 62,
+      "elf_static_linkage_verified": true,
+      "static_musl_execution_observed": true,
+      "legacy_stdio_tests_passed": 3,
+      "matched_device_list_tests_passed": 5,
+      "test_summaries_complete_with_zero_failed_ignored_measured_filtered": true,
+      "tool_outputs": {
+        "musl_packages": "musl:amd64\t1.2.5-3build1\nmusl-dev:amd64\t1.2.5-3build1\nmusl-tools\t1.2.5-3build1"
+      },
+      "qualification_disposition": "held",
+      "publication_authorized": false
+    },
+    {
+      "target_id": "macos-arm64",
+      "triple": "aarch64-apple-darwin",
+      "job_id": 162617898606,
+      "job_conclusion": "success",
+      "artifact_id": 18160366795,
+      "artifact_sha256": "f2c6bad16ea12fe410c64e61d38d5e38685ce8f814cad1997ac7ccce365f9c8c",
+      "artifact_size_bytes": 3729779,
+      "binary_sha256": "623428eef26fe918d6cccf5e05e2679f9f667ee5d915700f2a780e2a7dff6719",
+      "binary_size_bytes": 9056240,
+      "host": {
+        "arch": "aarch64",
+        "libc_reported": null,
+        "libc_version_reported": null,
+        "os": "macos",
+        "python": "3.13.17",
+        "runner_image": "macos15",
+        "runner_image_version": "20261215.0602.1"
+      },
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+      "input_digests_verified": 9,
+      "source_input_representation": [
+        "git_blob_bytes"
+      ],
+      "log_digests_verified": 9,
+      "all_log_identities_final": true,
+      "executable_machine_verified": 16777228,
+      "elf_static_linkage_verified": null,
+      "static_musl_execution_observed": false,
+      "legacy_stdio_tests_passed": 3,
+      "matched_device_list_tests_passed": 5,
+      "test_summaries_complete_with_zero_failed_ignored_measured_filtered": true,
+      "tool_outputs": {
+        "c_compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: arm64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin"
+      },
+      "qualification_disposition": "held",
+      "publication_authorized": false
+    },
+    {
+      "target_id": "macos-x64",
+      "triple": "x86_64-apple-darwin",
+      "job_id": 162617898815,
+      "job_conclusion": "success",
+      "artifact_id": 18160083419,
+      "artifact_sha256": "23397c1f3f23ff2768af09aeea11126f5b5458f47360a8f73e68a0d0911d65a7",
+      "artifact_size_bytes": 3852100,
+      "binary_sha256": "9cb2eb89358f129afefef06934bcd00e9ed3f01a9f90e6eefc94181dba9bef8b",
+      "binary_size_bytes": 10105464,
+      "host": {
+        "arch": "x86_64",
+        "libc_reported": null,
+        "libc_version_reported": null,
+        "os": "macos",
+        "python": "3.13.17",
+        "runner_image": "macos15",
+        "runner_image_version": "20261215.0925.1"
+      },
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+      "input_digests_verified": 9,
+      "source_input_representation": [
+        "git_blob_bytes"
+      ],
+      "log_digests_verified": 9,
+      "all_log_identities_final": true,
+      "executable_machine_verified": 16777223,
+      "elf_static_linkage_verified": null,
+      "static_musl_execution_observed": false,
+      "legacy_stdio_tests_passed": 3,
+      "matched_device_list_tests_passed": 5,
+      "test_summaries_complete_with_zero_failed_ignored_measured_filtered": true,
+      "tool_outputs": {
+        "c_compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: x86_64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin"
+      },
+      "qualification_disposition": "held",
+      "publication_authorized": false
+    },
+    {
+      "target_id": "windows-arm64-msvc",
+      "triple": "aarch64-pc-windows-msvc",
+      "job_id": 162617899058,
+      "job_conclusion": "success",
+      "artifact_id": 18159338274,
+      "artifact_sha256": "34f8d7a263b49c976ae7d93ae86462e4c088b2465760c962b29fc0d5d331fc97",
+      "artifact_size_bytes": 3273751,
+      "binary_sha256": "6ff6374b48b1541992589d2eb1cc640fb0bf922cbdd4203a0b62b255a59b61e0",
+      "binary_size_bytes": 6702080,
+      "host": {
+        "arch": "aarch64",
+        "libc_reported": null,
+        "libc_version_reported": null,
+        "os": "windows",
+        "python": "3.13.17",
+        "runner_image": "win11-vs2026-arm64",
+        "runner_image_version": "20261213.244.1"
+      },
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+      "input_digests_verified": 9,
+      "source_input_representation": [
+        "windows_crlf_checkout"
+      ],
+      "log_digests_verified": 9,
+      "all_log_identities_final": true,
+      "executable_machine_verified": 43620,
+      "elf_static_linkage_verified": null,
+      "static_musl_execution_observed": false,
+      "legacy_stdio_tests_passed": 3,
+      "matched_device_list_tests_passed": 5,
+      "test_summaries_complete_with_zero_failed_ignored_measured_filtered": true,
+      "tool_outputs": {
+        "c_compiler": "clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)\nTarget: aarch64-pc-windows-msvc\nThread model: posix\nInstalledDir: C:\\Program Files\\LLVM\\bin"
+      },
+      "qualification_disposition": "held",
+      "publication_authorized": false
+    },
+    {
+      "target_id": "windows-x64-msvc",
+      "triple": "x86_64-pc-windows-msvc",
+      "job_id": 162617898858,
+      "job_conclusion": "success",
+      "artifact_id": 18160911067,
+      "artifact_sha256": "64c76a2ca0cafc39eb1e7db2ddcc0856fab3a7912b1a2b06ee3d74eb6c88b388",
+      "artifact_size_bytes": 3330592,
+      "binary_sha256": "5d07b7da703bbb2b45f05a585f644e4056a5181bd6947df68a642a51e7ed3be5",
+      "binary_size_bytes": 7670784,
+      "host": {
+        "arch": "x86_64",
+        "libc_reported": null,
+        "libc_version_reported": null,
+        "os": "windows",
+        "python": "3.13.17",
+        "runner_image": "win25-vs2026",
+        "runner_image_version": "20261213.340.1"
+      },
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+      "input_digests_verified": 9,
+      "source_input_representation": [
+        "windows_crlf_checkout"
+      ],
+      "log_digests_verified": 10,
+      "all_log_identities_final": true,
+      "executable_machine_verified": 34404,
+      "elf_static_linkage_verified": null,
+      "static_musl_execution_observed": false,
+      "legacy_stdio_tests_passed": 3,
+      "matched_device_list_tests_passed": 5,
+      "test_summaries_complete_with_zero_failed_ignored_measured_filtered": true,
+      "tool_outputs": {
+        "c_compiler": "clang version 20.1.8\nTarget: x86_64-pc-windows-msvc\nThread model: posix\nInstalledDir: C:\\Program Files\\LLVM\\bin",
+        "assembler": "NASM version 3.01 compiled on Oct 10 2025"
+      },
+      "qualification_disposition": "held",
+      "publication_authorized": false
+    }
+  ]
+}

@@ -174,7 +174,7 @@ See the [received candidate evidence receipt](../conductor/tracks/release_eviden
 The workflow removed parallel release uploads and replaced them with one explicitly held publication boundary. It intentionally does not publish until qualified consumer adoption of the central native F05 profile, immutable transport, per-target resolved inventory/audit, complete target qualification, independent rebuilds and release authorization are received. Historical v1.1.0 verification above remains applicable to the original artifacts; no historical release is overwritten.
 
 
-## Consumer profile qualification candidate
+## Received offline consumer profile
 
 The [thin native-profile adapter](../conductor/tracks/release_evidence_20261229/native-profile-adoption.md)
 reuses the received upstream production verifier at
@@ -183,10 +183,18 @@ primary-target registry control the expected source/run/target set. Inert
 fixtures verify byte/contract consistency while the result remains held.
 Publication, verified provenance, inventory-completeness, reproducibility and
 support approval flags remain false.
-Hosted consumer qualification and receiving remain separately recorded gates.
+The bounded offline adapter and its hosted fixture integration were received
+in [PR #76](https://github.com/edithatogo/glkvm-8021x/pull/76) at
+`2b52f17b0f0db37dbca79806488268fb87b97b29`; exact results are in the
+[receiving record](../conductor/tracks/release_evidence_20261229/native-profile-receiving-20261229.md).
+This does not establish full native release qualification.
 
 The existing tag staging cannot be relabelled as a native F05 bundle: it lacks
 required evidence. Its publication hold and two-target report remain intact.
 The [Windows repeatability investigation](../conductor/tracks/release_evidence_20261229/windows-reproducibility-20261229.md)
-also preserves the observed timestamp/PDB-identifier differences. A linker
-flag proposal is not proof of matching outputs or full release reproducibility.
+also preserves the historical timestamp/PDB-identifier differences. Following
+the received correction, the candidate and separate receiving-tree runs have
+eight byte-identical untouched executable pairs. This establishes the recorded
+two-run observation; independent-builder conditions, complete environment and
+tool identities, authenticated provenance and full release reproducibility
+remain open.

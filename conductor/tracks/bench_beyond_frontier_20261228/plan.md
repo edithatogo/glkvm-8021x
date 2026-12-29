@@ -23,7 +23,8 @@ on Python 3.13.5. Tested exact blobs:
 - `bench/measurement_evidence.py`: `2a5f720220902a23a5e263e60e89a7ce424c0d15`
 - `bench/test_measurement_evidence.py`: `44f91f55b0937ed65d7bdd2738416209e7b127dc`
 
-Hosted renderer regression and full repository checks remain pending. This is
+At that historical checkpoint, hosted renderer regression and full repository
+checks remained pending; the subsequent receipt is recorded below. This is
 reporting correction only: no new capture, raw observation, hardware run,
 performance qualification, or support promotion. The prior Q04 reporting head
 `384a057e179393d09ddab61e6aa6102df077d7e3` passed all seven hosted workflows before this follow-up.
@@ -33,4 +34,15 @@ performance qualification, or support promotion. The prior Q04 reporting head
 - [x] Retrieve hosted reporting receipt: 50 benchmark tests passed at the prior exact head.
 - [x] Inspect the tracked baselines and all five pages of repository artifact metadata; no benchmark-labelled raw archive located.
 - [x] Prepare [methodology and v1 intake receipt](../maturity_alignment_20261229/q05-benchmark-methodology.md), with explicit missingness and claim boundaries.
-- [ ] Receive actual raw observations, verify identities and reproduce uncertainty analysis; obtain independent scientific review and protected receiving.
+
+The outstanding requirement to receive actual raw observations, verify their
+identities, reproduce uncertainty analysis and obtain independent scientific
+review and protected receiving belongs to the active
+[Q05 qualification checklist](../maturity_alignment_20261229/plan.md#q02q05-follow-through).
+It remains open there. This track's completed status covers historical
+implementation only, not the later physical/scientific qualification.
+
+The 29 December receiving reconciliation found the later unfinished checklist
+item attached to this completed implementation track. The local audit failed
+for that inconsistency; transferring the explicit obligation to its existing
+Q05 owner corrects the record without marking the qualification complete.

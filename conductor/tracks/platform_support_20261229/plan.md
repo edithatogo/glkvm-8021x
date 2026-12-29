@@ -188,5 +188,9 @@ remains distinct from the successful candidate matrix.
 Comparison with the initial PR #75 build found six byte-identical executables
 and two Windows metadata mismatches. The Q08-owned [repeatability increment](../release_evidence_20261229/windows-reproducibility-20261229.md)
 records the mismatch and a bounded Windows linking correction. Its hosted
-and repeated-output acceptance remain pending. This does not change the
-platform registry, minimum-runtime requirements or production-support holds.
+and repeated-output acceptance are recorded in the [subsequent PR #76 receiving record](../release_evidence_20261229/native-profile-receiving-20261229.md).
+The native build/contract correction is received. The separate receiving-tree
+run `52558119822` passed all eight targets and independently inspected untouched
+executables match all eight candidate outputs. This bounded observation does
+not qualify independent release reproducibility or change the platform
+registry, minimum-runtime requirements or production-support holds.

@@ -1,9 +1,11 @@
 # Windows executable repeatability — 29 December 2026 UTC
 
-Status: a concrete metadata mismatch is established from retained bytes.
-A bounded native-build-profile correction is implemented, locally tested and
-independently reviewed. Hosted compatibility, repeated-output comparison and
-receiving remain pending.
+Status: the historical metadata mismatch remains established from retained
+bytes. A bounded native-build-profile correction is implemented, locally and
+hosted-tested, independently reviewed and received in PR #76 at
+`2b52f17b0f0db37dbca79806488268fb87b97b29`. The separate receiving-tree
+comparison now finds eight matching untouched executable pairs, including both
+Windows builds; see the [receiving record](native-profile-receiving-20261229.md).
 Release reproducibility and publication/support acceptance remain held.
 
 ## Observed source and byte evidence
@@ -70,8 +72,9 @@ linker invocation. [Cargo's documented precedence](https://doc.rust-lang.org/car
 gives inherited `CARGO_ENCODED_RUSTFLAGS` or `RUSTFLAGS`
 precedence over target-specific flags. The inspected workflow defines neither;
 local dictionary propagation alone therefore does not establish that the
-linker used this option. Its actual effect remains subject to hosted PE and
-untouched-output comparison.
+linker used this option. The later hosted PE and untouched-output comparison
+records observed REPRO entries and matching outputs; the full effective linker
+invocation remains unavailable.
 
 A separate reviewer inspected the actual helper/test changes and behavioral
 red, then independently passed all 23 tests on Python 3.12.16. The reviewer
