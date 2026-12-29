@@ -10,7 +10,8 @@
 - [x] Map Q01–Q10 to the owners below; preserve historical implementation scopes.
 - [x] Complete independent planning review and structural validation; see
   [review receipt](review.md). Acceptance covers documents, not runtime.
-- [x] Observe planning receiving: PR #64, `2f240f0a5632e7ff84ad66d0aae8486571e841dd`; receiving-main Rust CI passed 49 tests.
+- [x] Observe normal protected receiving: PR #64, `2f240f0a5632e7ff84ad66d0aae8486571e841dd`, tree `266484b188fd4a167c4c64bc4ca3a99192d1e3f4`; five PR workflows passed.
+  Receiving-main Rust CI subsequently passed 49 tests.
 
 ## Recommendation ownership
 
