@@ -6,27 +6,123 @@
   "standards_baseline": "2507ec6f847e2bcc9f5dc44159b15a47c08c90c5",
   "authority_scope": "Current Q01-Q10 programme readiness; historical track completion retains its original scope",
   "planning_package": {
-    "state": "validated_candidate",
+    "state": "received",
     "branch": "docs/maturity-portability-20261229",
     "review": "accepted_for_documentation_scope",
     "review_receipt": "tracks/maturity_alignment_20261229/review.md",
-    "receiving": "pending",
+    "receiving": "verified",
     "runtime_changes": false,
     "device_operations": false,
-    "upstream_submissions": false
+    "upstream_submissions": false,
+    "received_commit": "2f240f0a5632e7ff84ad66d0aae8486571e841dd",
+    "pull_request": 64
   },
   "maturity_awarded": false,
   "milestones": [
-    {"id": "Q01", "owner": "maturity_alignment_20261229", "state": "planning_reviewed_receiving_pending", "requires": [], "evidence": ["tracks/maturity_alignment_20261229/review.md"]},
-    {"id": "Q02", "owner": "public_maintenance_20261228", "state": "in_progress_existing_scope", "requires": ["Q01"], "evidence": []},
-    {"id": "Q03", "owner": "maximal_testing_kvm_testbed_20261228", "state": "qualification_pending", "requires": ["Q01"], "evidence": []},
-    {"id": "Q04", "owner": "maturity_alignment_20261229", "state": "historical_recovery_adjudication_required", "requires": ["Q01", "Q03"], "evidence": []},
-    {"id": "Q05", "owner": "maturity_alignment_20261229", "state": "qualification_pending", "requires": ["Q04"], "evidence": []},
-    {"id": "Q06", "owner": "platform_support_20261229", "state": "qualification_pending", "requires": ["Q07", "Q08"], "substages": {"Q06-A_build_and_native_evidence": "may_proceed_after_Q01", "Q06-B_supported_release_promotion": "requires_Q07_Q08"}, "evidence": []},
-    {"id": "Q07", "owner": "cli_mcp_contract_20261229", "state": "implementation_pending", "requires": ["Q01"], "evidence": []},
-    {"id": "Q08", "owner": "release_evidence_20261229", "state": "implementation_pending", "requires": ["Q01"], "component_owners": {"release": "release_evidence_20261229", "non_release_controls": "maturity_alignment_20261229"}, "closure": "Both components require acceptance; release-track completion alone cannot close Q08", "evidence": []},
-    {"id": "Q09", "owner": "platform_support_20261229", "state": "implementation_pending", "requires": ["Q03", "Q04", "Q07"], "evidence": []},
-    {"id": "Q10", "owner": "maturity_alignment_20261229", "state": "drafting_only", "requires": ["Q01"], "evidence": []}
+    {
+      "id": "Q01",
+      "owner": "maturity_alignment_20261229",
+      "state": "received",
+      "requires": [],
+      "evidence": [
+        "tracks/maturity_alignment_20261229/review.md",
+        "https://github.com/edithatogo/glkvm-8021x/pull/64"
+      ]
+    },
+    {
+      "id": "Q02",
+      "owner": "public_maintenance_20261228",
+      "state": "in_progress_existing_scope",
+      "requires": [
+        "Q01"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "Q03",
+      "owner": "maximal_testing_kvm_testbed_20261228",
+      "state": "qualification_pending",
+      "requires": [
+        "Q01"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "Q04",
+      "owner": "maturity_alignment_20261229",
+      "state": "historical_recovery_adjudication_required",
+      "requires": [
+        "Q01",
+        "Q03"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "Q05",
+      "owner": "maturity_alignment_20261229",
+      "state": "qualification_pending",
+      "requires": [
+        "Q04"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "Q06",
+      "owner": "platform_support_20261229",
+      "state": "qualification_pending",
+      "requires": [
+        "Q07",
+        "Q08"
+      ],
+      "substages": {
+        "Q06-A_build_and_native_evidence": "may_proceed_after_Q01",
+        "Q06-B_supported_release_promotion": "requires_Q07_Q08"
+      },
+      "evidence": []
+    },
+    {
+      "id": "Q07",
+      "owner": "cli_mcp_contract_20261229",
+      "state": "in_progress_transport_baseline_candidate",
+      "requires": [
+        "Q01"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "Q08",
+      "owner": "release_evidence_20261229",
+      "state": "implementation_pending",
+      "requires": [
+        "Q01"
+      ],
+      "component_owners": {
+        "release": "release_evidence_20261229",
+        "non_release_controls": "maturity_alignment_20261229"
+      },
+      "closure": "Both components require acceptance; release-track completion alone cannot close Q08",
+      "evidence": []
+    },
+    {
+      "id": "Q09",
+      "owner": "platform_support_20261229",
+      "state": "implementation_pending",
+      "requires": [
+        "Q03",
+        "Q04",
+        "Q07"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "Q10",
+      "owner": "maturity_alignment_20261229",
+      "state": "drafting_only",
+      "requires": [
+        "Q01"
+      ],
+      "evidence": []
+    }
   ],
   "dependency_semantics": "Dependencies gate milestone acceptance; independent preparation may run in parallel. Per-proposal upstream dependencies remain in the strategy.",
   "claim_boundary": "Planning and source review do not establish runtime, native platform, physical recovery, benchmark or release qualification."
