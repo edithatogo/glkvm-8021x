@@ -36,7 +36,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          if grep -q '^ipkvm/' <<<"$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"; then
+          if grep -Eq '^(ipkvm/|\.github/workflows/rust\.yml$)' <<<"$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"; then
             echo "ipkvm=true" >> "$GITHUB_OUTPUT"
           else
             echo "ipkvm=false" >> "$GITHUB_OUTPUT"
@@ -72,7 +72,7 @@ jobs:
           fi
 
   msrv:
-    name: MSRV check (1.85)
+    name: MSRV check (1.85.0)
     needs: changes
     if: always() && (github.event_name != 'pull_request' || needs.changes.outputs.ipkvm == 'true')
     runs-on: ubuntu-26.04
@@ -83,8 +83,16 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
-          toolchain: "1.85"
-      - run: cargo check --all-targets
+          toolchain: "1.85.0"
+      - name: Record toolchain and verify locked dependencies
+        run: |
+          rustc +1.85.0 --version --verbose
+          cargo +1.85.0 --version --verbose
+          sha256sum Cargo.lock
+          cargo +1.85.0 check --locked --all-targets
+          cargo +1.85.0 test --locked --all-targets
+          sha256sum Cargo.lock
+          git diff --exit-code -- Cargo.lock
 
   miri:
     name: Miri (pure-Rust modules)

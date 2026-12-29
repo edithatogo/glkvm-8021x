@@ -157,3 +157,17 @@ protocol revision or device-control capability is added.
 Only empty configuration listing and ping fixtures may run. Unknown-tool
 mapping, per-tool semantic schemas, modern protocol, two maintained clients
 and operational interoperability remain separate open requirements.
+
+## Exact MSRV and dependency-lock qualification
+
+Owning criteria: CM-S01/R-S04 compiler and SDK compatibility, with Q02 existing
+workflow reliability. See [the source-bound scope](exact-msrv-qualification.md).
+This uses existing fixture tests and preserves the declared 1.85 floor.
+
+- [x] Reconcile the prior actual 1.85.1/unlocked command and preserve its receipt.
+- [x] Correct the existing job to use exact 1.85.0 and the committed lock; verify
+  the workflow-only change triggers the job, without application/dependency edits.
+- [ ] Obtain independent actual-diff review, exact-candidate hosted compiler,
+  lock and test receipts, and all applicable repository checks.
+- [ ] Receive through ordinary protections and record the bounded outcome,
+  retaining other-platform, modern-protocol and support qualification holds.

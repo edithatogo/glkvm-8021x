@@ -751,6 +751,31 @@
         "operational_interoperability_qualified": false,
         "physical_qualification": false,
         "production_support_approved": false
+      },
+      "exact_msrv_qualification": {
+        "state": "implemented_local_workflow_checks_awaiting_review_and_hosted",
+        "source_baseline": "e6d5419eee0f78ad9a5a6302630fdfee7c970ebb",
+        "declared_rust_version": "1.85",
+        "candidate_exact_toolchain": "1.85.0",
+        "scope": "Existing Linux x64 compiler and fixture tests using committed lock; package all-targets is not eight platform targets",
+        "receipt": "tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md",
+        "cargo_manifest_blob": "04405d0781620e3a1f2e2251f6a1f7d4dcae6881",
+        "cargo_lock_blob": "2fcf5677a710400a70c1126c33352bb670d79b5d",
+        "hosted_candidate_verified": false,
+        "protected_receiving_verified": false,
+        "new_dependency_or_sdk": false,
+        "declared_floor_changed": false,
+        "all_platform_msrv_qualified": false,
+        "minimum_os_runtime_qualified": false,
+        "modern_mcp_qualified": false,
+        "production_support_approved": false,
+        "workflow_blob": "e4b510782312b7b49412096c7e77dc4d37bed964",
+        "local_workflow_trigger_cases": 6,
+        "local_workflow_trigger_failures": 0,
+        "initial_local_trigger_failures": 1,
+        "local_cargo_execution": false,
+        "local_receipt": "tracks/cli_mcp_contract_20261229/exact-msrv-local-validation-20261229.json",
+        "local_receipt_sha256": "665010bf90d32f1c11c273a57a95627f465ad987543edb2688f34fcdc9427094"
       }
     },
     {
