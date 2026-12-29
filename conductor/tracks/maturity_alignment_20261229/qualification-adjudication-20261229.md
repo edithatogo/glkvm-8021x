@@ -110,3 +110,11 @@ Rust suite result is historical receiving-main CI evidence, not a new
 execution. This documentation/JSON candidate requires ordinary review and
 protected receiving. Shared programme readiness remains with its active
 Q07 writer until integration reconciliation. No maturity scores are raised.
+
+## Q04 reporting follow-through
+
+The [physical recovery acceptance record](q04-physical-recovery.md) separates
+historical failure, present condition and new independent observations. The
+legacy report classifier and unconditional recovery display prevent missing
+capture data or positive service flags alone from implying physical acceptance.
+The original baseline bytes and its failed adjudication are preserved.

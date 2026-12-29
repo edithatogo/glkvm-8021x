@@ -120,6 +120,30 @@ class TestTelemetry(unittest.TestCase):
 
 
 class TestReportAndSanitizer(unittest.TestCase):
+    def test_recovery_failure_visible_without_successful_capture(self) -> None:
+        md = report.render_markdown(
+            {
+                "mock": False,
+                "tier_a": {"restored_human": False, "captures": []},
+            }
+        )
+        self.assertIn("**Recovery observation:** `reported_failure`", md)
+        self.assertIn("Physical recovery qualification:** not established", md)
+
+    def test_simulator_restoration_not_physical_qualification(self) -> None:
+        md = report.render_markdown(
+            {
+                "mock": True,
+                "tier_a": {
+                    "restored_human": True,
+                    "restore_services": {"gl_pion": True, "janus": True, "kvmd_media": True},
+                    "captures": [],
+                },
+            }
+        )
+        self.assertIn("`reported_restoration_unverified`", md)
+        self.assertIn("Physical recovery qualification:** not established", md)
+
     def test_sanitize_strips_pii_and_rejects_leaks(self) -> None:
         dirty = {
             "host": "node.example.ts.net",

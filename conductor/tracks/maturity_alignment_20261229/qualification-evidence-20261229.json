@@ -156,7 +156,10 @@
     "independent_human_access": "not_established",
     "current_device_state": "unknown",
     "disposition": "failed_historical_gate",
-    "repeat": "not_executed"
+    "repeat": "not_executed",
+    "repeat_receipt_template": "q04-physical-recovery-template.json",
+    "acceptance_instructions": "q04-physical-recovery.md",
+    "reporting_fix": "candidate_focused_tests_passed_hosted_integration_pending"
   },
   "benchmark": {
     "records": [

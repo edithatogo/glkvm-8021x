@@ -7,6 +7,8 @@ import json
 import re
 from typing import TYPE_CHECKING, Any
 
+from bench.recovery_evidence import classify_recovery
+
 if TYPE_CHECKING:
     from pathlib import Path
 
@@ -78,6 +80,14 @@ def render_markdown(data: dict[str, Any]) -> str:
     tier_a = data.get("tier_a")
     if tier_a:
         lines.extend(["## Tier A — Mode & Capture Micro-Benchmark", ""])
+        recovery = classify_recovery(tier_a)
+        lines.extend(
+            [
+                f"**Recovery observation:** `{recovery}`.",
+                "**Physical recovery qualification:** not established by this report.",
+                "",
+            ]
+        )
         delta = tier_a.get("soc_delta_agent_vs_human") or {}
         agent_caps = [c for c in tier_a.get("captures", []) if c.get("mode") == "agent"]
         ok_caps = [c for c in agent_caps if c.get("status") == "ok"]
@@ -99,7 +109,6 @@ def render_markdown(data: dict[str, Any]) -> str:
                     f"- **Headroom reclaimed (`agent` vs `human`):** "
                     f"CPU `{_fmt_num(delta.get('cpu_pct_saved'))}%`, "
                     f"RAM `{_fmt_num(delta.get('mem_mib_reclaimed'))} MiB`",
-                    f"- **Zero-lockout restore:** `restored_human={tier_a.get('restored_human')}`",
                     "",
                 ]
             )

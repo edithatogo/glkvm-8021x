@@ -34,9 +34,10 @@
 - [ ] Q03: register six vendors with exact model/firmware/API/ABI, capabilities,
   evidence classes and unsupported/unknown fields. Finish ordinary upstream
   runtime conformance under the existing maximal-testing owner.
-- [ ] Q04: adjudicate the historical failed-restoration receipt without changing
-  it or inferring current device failure. Define an owned-lab procedure with an
-  independent recovery route and exact supported firmware profile.
+- [x] Q04: adjudicate the historical failed-restoration receipt without changing
+  it or inferring current device failure.
+- [ ] Q04: establish the actual owned-lab model/firmware identity and approved
+  independent human-access/recovery arrangements before a physical repeat.
 - [ ] Q04: obtain independent observations of human access and service recovery
   across lease expiry, restart, installation/upgrade/removal and approved recovery.
   Retain unsuccessful attempts.
@@ -90,3 +91,16 @@ workstream have accepted evidence.
 - [ ] Q06-B/Q09/Q10 remain held; no package promotion, second adapter, external vendor submission or distribution expansion established.
 
 This increment leaves the shared readiness record to the active Q07 writer until normal integration reconciliation.
+
+## Q04 follow-through — 29 December 2026
+
+- [x] Add a fail-closed legacy report disposition that remains visible without
+  successful capture rows; an all-true report remains unverified.
+- [x] Run eight isolated standard-library classifier tests (test-first import
+  failure, then eight passes). Renderer integration tests are added for hosted
+  CI; the full suite and exact candidate receiving remain pending.
+- [x] Prepare an unexecuted [physical recovery receipt](q04-physical-recovery-template.json)
+  and [acceptance instructions](q04-physical-recovery.md).
+- [ ] Obtain current human-interface and service observations, exact firmware
+  and source identities, independently witnessed physical lifecycle evidence,
+  and owner review. No physical action is taken by this reporting increment.
