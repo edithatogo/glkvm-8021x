@@ -137,4 +137,4 @@ jobs:
           persist-credentials: false
       - name: Install runtime test deps
         run: sudo apt-get update -o DPkg::Lock::Timeout=120 && sudo apt-get install -y -o DPkg::Lock::Timeout=120 python3-aiohttp python3-pil
-      - run: python3 scripts/py_mutants.py --target agent-plane/agent-kvmd.py --test-dir agent-plane --max-mutants 40 --min-kill-pct 50
+      - run: python3 scripts/py_mutants.py --target agent-plane/agent-kvmd.py --test-dir agent-plane --max-mutants 40 --min-kill-pct 60

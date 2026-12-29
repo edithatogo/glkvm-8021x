@@ -59,8 +59,6 @@
 - [x] **Track: Super-max defense-in-depth security hardening (redirect refusal, zeroize, TLS pinning, container/CI supply chain)**
   *Link: [./tracks/security_supermax_defense_20261228/index.md](./tracks/security_supermax_defense_20261228/index.md)*
 
-- [x] **Track: Strict CI/lint (ruff, clippy pedantic) & additional test types (contract, negative-path, snapshot, property, mutation, bench-regression, extra linters)**
-  *Link: [./tracks/strict_ci_test_types_20261228/index.md](./tracks/strict_ci_test_types_20261228/index.md)*
 
 ---
 

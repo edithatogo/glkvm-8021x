@@ -1,6 +1,6 @@
-[default.extend-words]
+[default]
 # Deliberate OCR typo fixture in bench/test_bench.py.
-helo = "helo"
+extend-ignore-re = ["helo world"]
 
 [files]
 extend-exclude = ["bench/baselines/*", "conductor/archive/*"]
