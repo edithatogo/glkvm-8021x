@@ -1,0 +1,781 @@
+{
+  "analysis_script_sha256": "054ca77a97a1c2a012248fdf4f1b57f305c03a13352ac3350969a72e60ff7986",
+  "comparison_sha256": "8052002792c92664985c1288899b57f13fc6db9c230fa60ed334cab930131f72",
+  "diagnostic_only": true,
+  "observed_at_utc": "2026-12-29T15:26:51.146376+00:00",
+  "production_support_approved": false,
+  "publication_authorized": false,
+  "release_reproducibility_qualified": false,
+  "schema_version": 1,
+  "scope": "Offline comparison of retained PE bytes; no executable or PDB execution or modification.",
+  "targets": [
+    {
+      "changed_bound_input_paths": [
+        "ipkvm/tests/stdio_contract.rs"
+      ],
+      "difference_ranges": [
+        {
+          "corrected_hex": "1ecf",
+          "end_exclusive": 266,
+          "fields": [
+            "coff_timestamp"
+          ],
+          "initial_hex": "c2cc",
+          "start": 264
+        },
+        {
+          "corrected_hex": "1ecf",
+          "end_exclusive": 6713014,
+          "fields": [
+            "debug_type_2_timestamp"
+          ],
+          "initial_hex": "c2cc",
+          "start": 6713012
+        },
+        {
+          "corrected_hex": "1ecf",
+          "end_exclusive": 6713042,
+          "fields": [
+            "debug_type_12_timestamp"
+          ],
+          "initial_hex": "c2cc",
+          "start": 6713040
+        },
+        {
+          "corrected_hex": "1ecf",
+          "end_exclusive": 6713070,
+          "fields": [
+            "debug_type_13_timestamp"
+          ],
+          "initial_hex": "c2cc",
+          "start": 6713068
+        },
+        {
+          "corrected_hex": "500dad3d1adcac4dbe4c28054ff17d49",
+          "end_exclusive": 6713416,
+          "fields": [
+            "codeview_rsds_guid"
+          ],
+          "initial_hex": "eb17775c16d87042978b18fb9423b9a3",
+          "start": 6713400
+        }
+      ],
+      "differences_outside_metadata_fields": 0,
+      "different_byte_count": 24,
+      "limits": [
+        "PDB files and full linker invocation were not retained.",
+        "Matching selected source/tool outputs is not a fully controlled independent rebuild.",
+        "No modified or metadata-normalized executable is emitted."
+      ],
+      "records": [
+        {
+          "archive": "pr75-native/q06-native-52544990745-1-windows-x64-msvc.zip",
+          "archive_sha256": "356833989d7c6ce2ccc9a0f21d451b8af0a334b8fe494721adaa449cbab4fd7c",
+          "bound_logs": {
+            "c_compiler": {
+              "sha256": "661974250fc5ed291000a9000c99466582a67ef96304a893526f7e46b7db492e",
+              "version_line": "clang version 20.1.8"
+            },
+            "cargo": {
+              "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+              "version_line": "cargo 1.101.0 (6b5fa4792 2026-12-16)"
+            },
+            "release_build": {
+              "sha256": "87fcafc4e99439f9b7338385a31dc92b02ea3d4938122f3ebf1fa3e83ac8d578"
+            },
+            "rustc": {
+              "sha256": "9a1a8488b81b29316084dfcf525f2d8fb3a6209932be6fb183a0c57a5d818f7b",
+              "version_line": "rustc 1.101.0 (4fe83d837 2026-12-22)"
+            }
+          },
+          "pe": {
+            "checksum": 0,
+            "coff_timestamp": 1798556866,
+            "coff_timestamp_utc": "2026-12-29T15:07:46+00:00",
+            "debug": [
+              {
+                "age": 1,
+                "entry_offset": 6713008,
+                "guid": "5c7717eb-d816-4270-978b-18fb9423b9a3",
+                "guid_version": 4,
+                "payload_offset": 6713396,
+                "payload_sha256": "a568f07072e6c00e67a93bb84b14eba6ed4fea5cabaaaedc7eba87a9ce715917",
+                "pdb_path_sha256": "577cdd37dc96aa17cc048eb33a9c98b47cd73aaa28c8d5fb3010e47a77d3e489",
+                "size": 34,
+                "timestamp": 1798556866,
+                "type": 2
+              },
+              {
+                "entry_offset": 6713036,
+                "payload_offset": 6713432,
+                "payload_sha256": "6e6a7d9d6585cfa031ccd9b63ec210d980949b19071712ac08667d83bf4d077c",
+                "size": 20,
+                "timestamp": 1798556866,
+                "type": 12
+              },
+              {
+                "entry_offset": 6713064,
+                "payload_offset": 6713452,
+                "payload_sha256": "332df176ec52503ebb69d39c2e4f0622ca1b6d013be308aeebbee525d0788df7",
+                "size": 852,
+                "timestamp": 1798556866,
+                "type": 13
+              }
+            ],
+            "linker_version": [
+              14,
+              52
+            ],
+            "machine": 34404,
+            "metadata_fields": [
+              {
+                "name": "coff_timestamp",
+                "offset": 264,
+                "size": 4
+              },
+              {
+                "name": "debug_type_2_timestamp",
+                "offset": 6713012,
+                "size": 4
+              },
+              {
+                "name": "codeview_rsds_guid",
+                "offset": 6713400,
+                "size": 16
+              },
+              {
+                "name": "debug_type_12_timestamp",
+                "offset": 6713040,
+                "size": 4
+              },
+              {
+                "name": "debug_type_13_timestamp",
+                "offset": 6713068,
+                "size": 4
+              }
+            ],
+            "pe_offset": 256,
+            "repro_debug_entry_present": false,
+            "sections": [
+              {
+                "name": ".text",
+                "pointer": 1024,
+                "rva": 4096,
+                "sha256": "1d1b50dae00f55c7d1c8ab006da29d58dacd61ea72d630599464c3b8238b6f2c",
+                "size": 5564416,
+                "virtual_size": 5564376
+              },
+              {
+                "name": ".rdata",
+                "pointer": 5565440,
+                "rva": 5570560,
+                "sha256": "60631d7a09ed1888b624f03801cb3d3b239ede76aa9a0737b45130b620c58340",
+                "size": 1864192,
+                "virtual_size": 1864070
+              },
+              {
+                "name": ".data",
+                "pointer": 7429632,
+                "rva": 7438336,
+                "sha256": "04293d751a9f6dbb07b633d3315375b53bb434db0ab6e0c2f791b3f3c738d800",
+                "size": 3072,
+                "virtual_size": 18744
+              },
+              {
+                "name": ".pdata",
+                "pointer": 7432704,
+                "rva": 7458816,
+                "sha256": "a82c383ac5aeb20cd4e015daf60f8d639fd11ee0ed061e3fc14dc34177843580",
+                "size": 212480,
+                "virtual_size": 212160
+              },
+              {
+                "name": ".reloc",
+                "pointer": 7645184,
+                "rva": 7671808,
+                "sha256": "d3cffc8a731890e2ee78168c951e4ef5d8fb792d549038feee84ac84deefe595",
+                "size": 25600,
+                "virtual_size": 25188
+              }
+            ],
+            "sha256": "689b3492ba320bedad118c09218fe3b65423233b36d51712ea6f09bb22df304c",
+            "size": 7670784
+          },
+          "pull_request_head": "f7d5092150896cbe60a5120623190174007bb72c",
+          "receipt_sha256": "108444aca4fbb1bc90e435b99beda424c329ffe07e59dab98f59f117e452e11e",
+          "run_id": 52544990745,
+          "runner": "windows-2025",
+          "source_commit": "6ba1dd43ae74ff280050290df4b734bd574666cf",
+          "toolchain_channel": "stable"
+        },
+        {
+          "archive": "pr75-native-corrected/q06-native-52549740529-1-windows-x64-msvc.zip",
+          "archive_sha256": "da785e8b8713cc711be67092e1e5beafbd8a728a0cee24cc72ff5cb153d8bb54",
+          "bound_logs": {
+            "c_compiler": {
+              "sha256": "661974250fc5ed291000a9000c99466582a67ef96304a893526f7e46b7db492e",
+              "version_line": "clang version 20.1.8"
+            },
+            "cargo": {
+              "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+              "version_line": "cargo 1.101.0 (6b5fa4792 2026-12-16)"
+            },
+            "release_build": {
+              "sha256": "68b216fc0c413fe8a6c5b3697876667278d943ca881e1025003eb8ddeb2b2565"
+            },
+            "rustc": {
+              "sha256": "9a1a8488b81b29316084dfcf525f2d8fb3a6209932be6fb183a0c57a5d818f7b",
+              "version_line": "rustc 1.101.0 (4fe83d837 2026-12-22)"
+            }
+          },
+          "pe": {
+            "checksum": 0,
+            "coff_timestamp": 1798557470,
+            "coff_timestamp_utc": "2026-12-29T15:17:50+00:00",
+            "debug": [
+              {
+                "age": 1,
+                "entry_offset": 6713008,
+                "guid": "3dad0d50-dc1a-4dac-be4c-28054ff17d49",
+                "guid_version": 4,
+                "payload_offset": 6713396,
+                "payload_sha256": "2d7ab3c64148ac302724bf3bddd062216e90531b34dbf3881928cc0020500c79",
+                "pdb_path_sha256": "577cdd37dc96aa17cc048eb33a9c98b47cd73aaa28c8d5fb3010e47a77d3e489",
+                "size": 34,
+                "timestamp": 1798557470,
+                "type": 2
+              },
+              {
+                "entry_offset": 6713036,
+                "payload_offset": 6713432,
+                "payload_sha256": "6e6a7d9d6585cfa031ccd9b63ec210d980949b19071712ac08667d83bf4d077c",
+                "size": 20,
+                "timestamp": 1798557470,
+                "type": 12
+              },
+              {
+                "entry_offset": 6713064,
+                "payload_offset": 6713452,
+                "payload_sha256": "332df176ec52503ebb69d39c2e4f0622ca1b6d013be308aeebbee525d0788df7",
+                "size": 852,
+                "timestamp": 1798557470,
+                "type": 13
+              }
+            ],
+            "linker_version": [
+              14,
+              52
+            ],
+            "machine": 34404,
+            "metadata_fields": [
+              {
+                "name": "coff_timestamp",
+                "offset": 264,
+                "size": 4
+              },
+              {
+                "name": "debug_type_2_timestamp",
+                "offset": 6713012,
+                "size": 4
+              },
+              {
+                "name": "codeview_rsds_guid",
+                "offset": 6713400,
+                "size": 16
+              },
+              {
+                "name": "debug_type_12_timestamp",
+                "offset": 6713040,
+                "size": 4
+              },
+              {
+                "name": "debug_type_13_timestamp",
+                "offset": 6713068,
+                "size": 4
+              }
+            ],
+            "pe_offset": 256,
+            "repro_debug_entry_present": false,
+            "sections": [
+              {
+                "name": ".text",
+                "pointer": 1024,
+                "rva": 4096,
+                "sha256": "1d1b50dae00f55c7d1c8ab006da29d58dacd61ea72d630599464c3b8238b6f2c",
+                "size": 5564416,
+                "virtual_size": 5564376
+              },
+              {
+                "name": ".rdata",
+                "pointer": 5565440,
+                "rva": 5570560,
+                "sha256": "3b1a3f68ced99aa2c2b2fba80eaf36cc030698df7dd716258bff0ad0e1061121",
+                "size": 1864192,
+                "virtual_size": 1864070
+              },
+              {
+                "name": ".data",
+                "pointer": 7429632,
+                "rva": 7438336,
+                "sha256": "04293d751a9f6dbb07b633d3315375b53bb434db0ab6e0c2f791b3f3c738d800",
+                "size": 3072,
+                "virtual_size": 18744
+              },
+              {
+                "name": ".pdata",
+                "pointer": 7432704,
+                "rva": 7458816,
+                "sha256": "a82c383ac5aeb20cd4e015daf60f8d639fd11ee0ed061e3fc14dc34177843580",
+                "size": 212480,
+                "virtual_size": 212160
+              },
+              {
+                "name": ".reloc",
+                "pointer": 7645184,
+                "rva": 7671808,
+                "sha256": "d3cffc8a731890e2ee78168c951e4ef5d8fb792d549038feee84ac84deefe595",
+                "size": 25600,
+                "virtual_size": 25188
+              }
+            ],
+            "sha256": "acc243c0d834e0a04053435c7d7b3bc2627a197656fd5859474f191eadf9fc23",
+            "size": 7670784
+          },
+          "pull_request_head": "0e1b012374a76e6d352e1dfab041f2a0cf810332",
+          "receipt_sha256": "26630b3d36f8e26f54f57880eb17e09df8cac7f251594ac7df05ea9e6d5e7a3a",
+          "run_id": 52549740529,
+          "runner": "windows-2025",
+          "source_commit": "9a9e59553a1270975ded044327a5577949812a9b",
+          "toolchain_channel": "stable"
+        }
+      ],
+      "section_comparison": [
+        {
+          "bytes_match": true,
+          "name": ".text"
+        },
+        {
+          "bytes_match": false,
+          "name": ".rdata"
+        },
+        {
+          "bytes_match": true,
+          "name": ".data"
+        },
+        {
+          "bytes_match": true,
+          "name": ".pdata"
+        },
+        {
+          "bytes_match": true,
+          "name": ".reloc"
+        }
+      ],
+      "target_id": "windows-x64-msvc"
+    },
+    {
+      "changed_bound_input_paths": [
+        "ipkvm/tests/stdio_contract.rs"
+      ],
+      "difference_ranges": [
+        {
+          "corrected_hex": "e9ce",
+          "end_exclusive": 258,
+          "fields": [
+            "coff_timestamp"
+          ],
+          "initial_hex": "20ca",
+          "start": 256
+        },
+        {
+          "corrected_hex": "e9ce",
+          "end_exclusive": 5882294,
+          "fields": [
+            "debug_type_2_timestamp"
+          ],
+          "initial_hex": "20ca",
+          "start": 5882292
+        },
+        {
+          "corrected_hex": "e9ce",
+          "end_exclusive": 5882322,
+          "fields": [
+            "debug_type_12_timestamp"
+          ],
+          "initial_hex": "20ca",
+          "start": 5882320
+        },
+        {
+          "corrected_hex": "e9ce",
+          "end_exclusive": 5882350,
+          "fields": [
+            "debug_type_13_timestamp"
+          ],
+          "initial_hex": "20ca",
+          "start": 5882348
+        },
+        {
+          "corrected_hex": "4fa59a338c403f49936e53d37f21dec1",
+          "end_exclusive": 5882672,
+          "fields": [
+            "codeview_rsds_guid"
+          ],
+          "initial_hex": "fa4e06bd37521447835f398ef91855a9",
+          "start": 5882656
+        }
+      ],
+      "differences_outside_metadata_fields": 0,
+      "different_byte_count": 24,
+      "limits": [
+        "PDB files and full linker invocation were not retained.",
+        "Matching selected source/tool outputs is not a fully controlled independent rebuild.",
+        "No modified or metadata-normalized executable is emitted."
+      ],
+      "records": [
+        {
+          "archive": "pr75-native/q06-native-52544990745-1-windows-arm64-msvc.zip",
+          "archive_sha256": "19e1f2123c292f6cc214797b0f3db6435f6ff94c8411ab48fb246fc946ab1729",
+          "bound_logs": {
+            "c_compiler": {
+              "sha256": "6c03afdeddf3f72ce10b7cd5e76bbb5d3d55d6b4d1471f81e4141639d530cb6f",
+              "version_line": "clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)"
+            },
+            "cargo": {
+              "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+              "version_line": "cargo 1.101.0 (6b5fa4792 2026-12-16)"
+            },
+            "release_build": {
+              "sha256": "99c7e7a68bd0a80979b3622dda42c5060380857cd3066a53458f6aca00024701"
+            },
+            "rustc": {
+              "sha256": "a3f9bef6d403fb93854c500edbcdc8b8eee72dc277d8da4aed6ff75fa9f60614",
+              "version_line": "rustc 1.101.0 (4fe83d837 2026-12-22)"
+            }
+          },
+          "pe": {
+            "checksum": 0,
+            "coff_timestamp": 1798556192,
+            "coff_timestamp_utc": "2026-12-29T14:56:32+00:00",
+            "debug": [
+              {
+                "age": 1,
+                "entry_offset": 5882288,
+                "guid": "bd064efa-5237-4714-835f-398ef91855a9",
+                "guid_version": 4,
+                "payload_offset": 5882652,
+                "payload_sha256": "19d8d1b8962c4314b8a3e425cc52acb011052405d7add4e8c8114eaab08007e6",
+                "pdb_path_sha256": "577cdd37dc96aa17cc048eb33a9c98b47cd73aaa28c8d5fb3010e47a77d3e489",
+                "size": 34,
+                "timestamp": 1798556192,
+                "type": 2
+              },
+              {
+                "entry_offset": 5882316,
+                "payload_offset": 5882688,
+                "payload_sha256": "6ba5716416d89b963f725a758aa084b0707902a7dc0f00007afd04b39cbde908",
+                "size": 20,
+                "timestamp": 1798556192,
+                "type": 12
+              },
+              {
+                "entry_offset": 5882344,
+                "payload_offset": 5882708,
+                "payload_sha256": "7fde0f12cdcb365505997f5f2339dface2019ef0d8954de5d707acfa703e6e8b",
+                "size": 844,
+                "timestamp": 1798556192,
+                "type": 13
+              }
+            ],
+            "linker_version": [
+              14,
+              52
+            ],
+            "machine": 43620,
+            "metadata_fields": [
+              {
+                "name": "coff_timestamp",
+                "offset": 256,
+                "size": 4
+              },
+              {
+                "name": "debug_type_2_timestamp",
+                "offset": 5882292,
+                "size": 4
+              },
+              {
+                "name": "codeview_rsds_guid",
+                "offset": 5882656,
+                "size": 16
+              },
+              {
+                "name": "debug_type_12_timestamp",
+                "offset": 5882320,
+                "size": 4
+              },
+              {
+                "name": "debug_type_13_timestamp",
+                "offset": 5882348,
+                "size": 4
+              }
+            ],
+            "pe_offset": 248,
+            "repro_debug_entry_present": false,
+            "sections": [
+              {
+                "name": ".text",
+                "pointer": 1024,
+                "rva": 4096,
+                "sha256": "9a4704c9d7f3e0edd5f80a0679f0caa2feb7185e5695ec5f217b7154f92f7b47",
+                "size": 4788224,
+                "virtual_size": 4787732
+              },
+              {
+                "name": ".rdata",
+                "pointer": 4789248,
+                "rva": 4792320,
+                "sha256": "038fa28c8fb708c55458a5ac0ecf3e6d278ffb30db34104963a3b56abb07aae5",
+                "size": 1741312,
+                "virtual_size": 1740860
+              },
+              {
+                "name": ".data",
+                "pointer": 6530560,
+                "rva": 6537216,
+                "sha256": "5b892d1edb4626c6b7c9e8ae001674edcfcf388cb79bf1f061c48b7e9c99ac60",
+                "size": 3072,
+                "virtual_size": 18888
+              },
+              {
+                "name": ".pdata",
+                "pointer": 6533632,
+                "rva": 6557696,
+                "sha256": "b5cabd65646e219be4de4d9b6db71f8c6128eabbd31e38d95f849961d3337c2d",
+                "size": 138240,
+                "virtual_size": 137800
+              },
+              {
+                "name": ".rodata",
+                "pointer": 6671872,
+                "rva": 6696960,
+                "sha256": "a58d21ee2cb47944f5d9240b59193d982bbb174544482f3feaa06a72c6f8e3c0",
+                "size": 3584,
+                "virtual_size": 3264
+              },
+              {
+                "name": ".eh_fram",
+                "pointer": 6675456,
+                "rva": 6701056,
+                "sha256": "935d669856c9f77b6257f2e7c53bf38ebd5b209cd7948c61c57845a1439d8364",
+                "size": 1536,
+                "virtual_size": 1272
+              },
+              {
+                "name": ".reloc",
+                "pointer": 6676992,
+                "rva": 6705152,
+                "sha256": "71be4601ba45a7df0dc160ec7fa61a447f88ddbee64b4524b8931372de1ab064",
+                "size": 25088,
+                "virtual_size": 25076
+              }
+            ],
+            "sha256": "779c1b20e6e6b4eba5738ab90eeda60b9e0d850d3f76034cfe521e0c119381e9",
+            "size": 6702080
+          },
+          "pull_request_head": "f7d5092150896cbe60a5120623190174007bb72c",
+          "receipt_sha256": "4e34373baa69a512d5863de63575e8cf6808aa29d315f100827928ca4c1c096c",
+          "run_id": 52544990745,
+          "runner": "windows-11-arm",
+          "source_commit": "6ba1dd43ae74ff280050290df4b734bd574666cf",
+          "toolchain_channel": "stable"
+        },
+        {
+          "archive": "pr75-native-corrected/q06-native-52549740529-1-windows-arm64-msvc.zip",
+          "archive_sha256": "71fbb7c86225d12e601f14908e0c3e4ba537c3cfaa954da5a763cea308c6440d",
+          "bound_logs": {
+            "c_compiler": {
+              "sha256": "6c03afdeddf3f72ce10b7cd5e76bbb5d3d55d6b4d1471f81e4141639d530cb6f",
+              "version_line": "clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)"
+            },
+            "cargo": {
+              "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+              "version_line": "cargo 1.101.0 (6b5fa4792 2026-12-16)"
+            },
+            "release_build": {
+              "sha256": "c07c5c5a304e12dc746ee6275815ed2280bc3eaa0c233d78bde98c82bf540ddd"
+            },
+            "rustc": {
+              "sha256": "a3f9bef6d403fb93854c500edbcdc8b8eee72dc277d8da4aed6ff75fa9f60614",
+              "version_line": "rustc 1.101.0 (4fe83d837 2026-12-22)"
+            }
+          },
+          "pe": {
+            "checksum": 0,
+            "coff_timestamp": 1798557417,
+            "coff_timestamp_utc": "2026-12-29T15:16:57+00:00",
+            "debug": [
+              {
+                "age": 1,
+                "entry_offset": 5882288,
+                "guid": "339aa54f-408c-493f-936e-53d37f21dec1",
+                "guid_version": 4,
+                "payload_offset": 5882652,
+                "payload_sha256": "d25d0fe4488cf7d4be554af0da8f7917d924835da6e16ddceff80c496323831a",
+                "pdb_path_sha256": "577cdd37dc96aa17cc048eb33a9c98b47cd73aaa28c8d5fb3010e47a77d3e489",
+                "size": 34,
+                "timestamp": 1798557417,
+                "type": 2
+              },
+              {
+                "entry_offset": 5882316,
+                "payload_offset": 5882688,
+                "payload_sha256": "6ba5716416d89b963f725a758aa084b0707902a7dc0f00007afd04b39cbde908",
+                "size": 20,
+                "timestamp": 1798557417,
+                "type": 12
+              },
+              {
+                "entry_offset": 5882344,
+                "payload_offset": 5882708,
+                "payload_sha256": "7fde0f12cdcb365505997f5f2339dface2019ef0d8954de5d707acfa703e6e8b",
+                "size": 844,
+                "timestamp": 1798557417,
+                "type": 13
+              }
+            ],
+            "linker_version": [
+              14,
+              52
+            ],
+            "machine": 43620,
+            "metadata_fields": [
+              {
+                "name": "coff_timestamp",
+                "offset": 256,
+                "size": 4
+              },
+              {
+                "name": "debug_type_2_timestamp",
+                "offset": 5882292,
+                "size": 4
+              },
+              {
+                "name": "codeview_rsds_guid",
+                "offset": 5882656,
+                "size": 16
+              },
+              {
+                "name": "debug_type_12_timestamp",
+                "offset": 5882320,
+                "size": 4
+              },
+              {
+                "name": "debug_type_13_timestamp",
+                "offset": 5882348,
+                "size": 4
+              }
+            ],
+            "pe_offset": 248,
+            "repro_debug_entry_present": false,
+            "sections": [
+              {
+                "name": ".text",
+                "pointer": 1024,
+                "rva": 4096,
+                "sha256": "9a4704c9d7f3e0edd5f80a0679f0caa2feb7185e5695ec5f217b7154f92f7b47",
+                "size": 4788224,
+                "virtual_size": 4787732
+              },
+              {
+                "name": ".rdata",
+                "pointer": 4789248,
+                "rva": 4792320,
+                "sha256": "7b13af9dddc358293cb9ac12ad82747a6a346be1c414a3ce04ed56a9d93a7b06",
+                "size": 1741312,
+                "virtual_size": 1740860
+              },
+              {
+                "name": ".data",
+                "pointer": 6530560,
+                "rva": 6537216,
+                "sha256": "5b892d1edb4626c6b7c9e8ae001674edcfcf388cb79bf1f061c48b7e9c99ac60",
+                "size": 3072,
+                "virtual_size": 18888
+              },
+              {
+                "name": ".pdata",
+                "pointer": 6533632,
+                "rva": 6557696,
+                "sha256": "b5cabd65646e219be4de4d9b6db71f8c6128eabbd31e38d95f849961d3337c2d",
+                "size": 138240,
+                "virtual_size": 137800
+              },
+              {
+                "name": ".rodata",
+                "pointer": 6671872,
+                "rva": 6696960,
+                "sha256": "a58d21ee2cb47944f5d9240b59193d982bbb174544482f3feaa06a72c6f8e3c0",
+                "size": 3584,
+                "virtual_size": 3264
+              },
+              {
+                "name": ".eh_fram",
+                "pointer": 6675456,
+                "rva": 6701056,
+                "sha256": "935d669856c9f77b6257f2e7c53bf38ebd5b209cd7948c61c57845a1439d8364",
+                "size": 1536,
+                "virtual_size": 1272
+              },
+              {
+                "name": ".reloc",
+                "pointer": 6676992,
+                "rva": 6705152,
+                "sha256": "71be4601ba45a7df0dc160ec7fa61a447f88ddbee64b4524b8931372de1ab064",
+                "size": 25088,
+                "virtual_size": 25076
+              }
+            ],
+            "sha256": "85d1a0b422a1444f24d40e6081106ea0c51dcc9bed6ab88952f9235a8eb1d055",
+            "size": 6702080
+          },
+          "pull_request_head": "0e1b012374a76e6d352e1dfab041f2a0cf810332",
+          "receipt_sha256": "04a612f55c99e5b010bf88454e42c5549690977b8d5fb6762b3a11a7952040bd",
+          "run_id": 52549740529,
+          "runner": "windows-11-arm",
+          "source_commit": "9a9e59553a1270975ded044327a5577949812a9b",
+          "toolchain_channel": "stable"
+        }
+      ],
+      "section_comparison": [
+        {
+          "bytes_match": true,
+          "name": ".text"
+        },
+        {
+          "bytes_match": false,
+          "name": ".rdata"
+        },
+        {
+          "bytes_match": true,
+          "name": ".data"
+        },
+        {
+          "bytes_match": true,
+          "name": ".pdata"
+        },
+        {
+          "bytes_match": true,
+          "name": ".rodata"
+        },
+        {
+          "bytes_match": true,
+          "name": ".eh_fram"
+        },
+        {
+          "bytes_match": true,
+          "name": ".reloc"
+        }
+      ],
+      "target_id": "windows-arm64-msvc"
+    }
+  ]
+}

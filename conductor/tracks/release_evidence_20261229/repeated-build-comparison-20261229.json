@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "scope": "Observed binary digest comparison across two hosted native runs with identical application source/toolchain manifests and a formatting-only stdio test change. No controlled independent release reproducibility qualification.",
+  "initial_head": "f7d5092150896cbe60a5120623190174007bb72c",
+  "corrected_head": "0e1b012374a76e6d352e1dfab041f2a0cf810332",
+  "initial_run_id": 52544990745,
+  "corrected_run_id": 52549740529,
+  "production_source_bindings": {
+    "ipkvm/src": {
+      "initial": "436453f9414dcdfe31d460e24db69415f9c62caf",
+      "corrected": "436453f9414dcdfe31d460e24db69415f9c62caf"
+    },
+    "ipkvm/Cargo.toml": {
+      "initial": "04405d0781620e3a1f2e2251f6a1f7d4dcae6881",
+      "corrected": "04405d0781620e3a1f2e2251f6a1f7d4dcae6881"
+    },
+    "ipkvm/Cargo.lock": {
+      "initial": "2fcf5677a710400a70c1126c33352bb670d79b5d",
+      "corrected": "2fcf5677a710400a70c1126c33352bb670d79b5d"
+    },
+    "ipkvm/rust-toolchain.toml": {
+      "initial": "33893d44f1f0a199f3db7918178b5f751f3f8bbb",
+      "corrected": "33893d44f1f0a199f3db7918178b5f751f3f8bbb"
+    },
+    ".github/workflows/native-platforms.yml": {
+      "initial": "ba62403c968e6c5f4570333f3735083e7c408eb5",
+      "corrected": "ba62403c968e6c5f4570333f3735083e7c408eb5"
+    },
+    "scripts/native_platform_evidence.py": {
+      "initial": "8b717d14315a56c6b190e75bcfc1ed445cf93750",
+      "corrected": "8b717d14315a56c6b190e75bcfc1ed445cf93750"
+    }
+  },
+  "matching_binary_targets": 6,
+  "total_targets": 8,
+  "release_reproducibility_qualified": false,
+  "targets": [
+    {
+      "target_id": "linux-arm64-gnu",
+      "initial_binary_sha256": "8d544600f8861054d086538adbb805131421e37759d6028a8b6a6973fcf5bc25",
+      "corrected_binary_sha256": "8d544600f8861054d086538adbb805131421e37759d6028a8b6a6973fcf5bc25",
+      "binary_bytes_match": true,
+      "rustc_version_matches": true,
+      "tool_outputs_match": true,
+      "release_reproducibility_qualified": false
+    },
+    {
+      "target_id": "linux-arm64-musl",
+      "initial_binary_sha256": "f37362259b789e8217a7b24f191928f48a8562b4f9da0c4a196540ac41a42b71",
+      "corrected_binary_sha256": "f37362259b789e8217a7b24f191928f48a8562b4f9da0c4a196540ac41a42b71",
+      "binary_bytes_match": true,
+      "rustc_version_matches": true,
+      "tool_outputs_match": true,
+      "release_reproducibility_qualified": false
+    },
+    {
+      "target_id": "linux-x64-gnu",
+      "initial_binary_sha256": "3ebdc85ddf5d5b6a56c68d1e71c56e1ec2f6454a83a40cab47aaa3a48674231e",
+      "corrected_binary_sha256": "3ebdc85ddf5d5b6a56c68d1e71c56e1ec2f6454a83a40cab47aaa3a48674231e",
+      "binary_bytes_match": true,
+      "rustc_version_matches": true,
+      "tool_outputs_match": true,
+      "release_reproducibility_qualified": false
+    },
+    {
+      "target_id": "linux-x64-musl",
+      "initial_binary_sha256": "81815b342a828a0d6e88de5b7d86b80d1c6d74d71f2dd24e3cc91132ea7aeb10",
+      "corrected_binary_sha256": "81815b342a828a0d6e88de5b7d86b80d1c6d74d71f2dd24e3cc91132ea7aeb10",
+      "binary_bytes_match": true,
+      "rustc_version_matches": true,
+      "tool_outputs_match": true,
+      "release_reproducibility_qualified": false
+    },
+    {
+      "target_id": "macos-arm64",
+      "initial_binary_sha256": "623428eef26fe918d6cccf5e05e2679f9f667ee5d915700f2a780e2a7dff6719",
+      "corrected_binary_sha256": "623428eef26fe918d6cccf5e05e2679f9f667ee5d915700f2a780e2a7dff6719",
+      "binary_bytes_match": true,
+      "rustc_version_matches": true,
+      "tool_outputs_match": true,
+      "release_reproducibility_qualified": false
+    },
+    {
+      "target_id": "macos-x64",
+      "initial_binary_sha256": "9cb2eb89358f129afefef06934bcd00e9ed3f01a9f90e6eefc94181dba9bef8b",
+      "corrected_binary_sha256": "9cb2eb89358f129afefef06934bcd00e9ed3f01a9f90e6eefc94181dba9bef8b",
+      "binary_bytes_match": true,
+      "rustc_version_matches": true,
+      "tool_outputs_match": true,
+      "release_reproducibility_qualified": false
+    },
+    {
+      "target_id": "windows-arm64-msvc",
+      "initial_binary_sha256": "779c1b20e6e6b4eba5738ab90eeda60b9e0d850d3f76034cfe521e0c119381e9",
+      "corrected_binary_sha256": "85d1a0b422a1444f24d40e6081106ea0c51dcc9bed6ab88952f9235a8eb1d055",
+      "binary_bytes_match": false,
+      "rustc_version_matches": true,
+      "tool_outputs_match": true,
+      "release_reproducibility_qualified": false
+    },
+    {
+      "target_id": "windows-x64-msvc",
+      "initial_binary_sha256": "689b3492ba320bedad118c09218fe3b65423233b36d51712ea6f09bb22df304c",
+      "corrected_binary_sha256": "acc243c0d834e0a04053435c7d7b3bc2627a197656fd5859474f191eadf9fc23",
+      "binary_bytes_match": false,
+      "rustc_version_matches": true,
+      "tool_outputs_match": true,
+      "release_reproducibility_qualified": false
+    }
+  ]
+}

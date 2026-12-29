@@ -1,0 +1,212 @@
+{
+  "candidate_effect": "The unpublished adapter and Windows-only /Brepro assignment were absent. This run provides no execution result for either change.",
+  "execution_boundary": "23 offline tests passed; prepare succeeded; toolchain setup failed; native build and contract suites skipped; finalize succeeded; artifact upload failed. Seven other jobs report success.",
+  "failed_job": {
+    "conclusion": "failure",
+    "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52551391479/job/162594384090",
+    "id": 162594384090,
+    "name": "Native application (macos-x64)",
+    "status": "completed",
+    "steps": [
+      {
+        "completed_at": "2026-12-29T15:22:09Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "number": 1,
+        "started_at": "2026-12-29T15:22:07Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-29T15:22:13Z",
+        "conclusion": "success",
+        "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "number": 2,
+        "started_at": "2026-12-29T15:22:09Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-29T15:22:14Z",
+        "conclusion": "success",
+        "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "number": 3,
+        "started_at": "2026-12-29T15:22:13Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-29T15:22:18Z",
+        "conclusion": "success",
+        "name": "Check offline evidence handling",
+        "number": 4,
+        "started_at": "2026-12-29T15:22:14Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-29T15:22:18Z",
+        "conclusion": "success",
+        "name": "Bind the canonical target and source inputs",
+        "number": 5,
+        "started_at": "2026-12-29T15:22:18Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-29T15:22:50Z",
+        "conclusion": "failure",
+        "name": "Install the repository toolchain and declared target",
+        "number": 6,
+        "started_at": "2026-12-29T15:22:18Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-29T15:22:50Z",
+        "conclusion": "skipped",
+        "name": "Install native musl build prerequisites",
+        "number": 7,
+        "started_at": "2026-12-29T15:22:50Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-29T15:22:50Z",
+        "conclusion": "skipped",
+        "name": "Prepare Windows native build tools",
+        "number": 8,
+        "started_at": "2026-12-29T15:22:50Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-29T15:22:50Z",
+        "conclusion": "skipped",
+        "name": "Build locked release bytes and run no-device contract suites",
+        "number": 9,
+        "started_at": "2026-12-29T15:22:50Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-29T15:22:51Z",
+        "conclusion": "success",
+        "name": "Retain setup and execution outcomes",
+        "number": 10,
+        "started_at": "2026-12-29T15:22:50Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-29T15:23:21Z",
+        "conclusion": "failure",
+        "name": "Retain candidate bytes and original logs",
+        "number": 11,
+        "started_at": "2026-12-29T15:22:51Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-29T15:23:21Z",
+        "conclusion": "skipped",
+        "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "number": 21,
+        "started_at": "2026-12-29T15:23:21Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-29T15:23:22Z",
+        "conclusion": "success",
+        "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "number": 22,
+        "started_at": "2026-12-29T15:23:21Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-29T15:23:24Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "number": 23,
+        "started_at": "2026-12-29T15:23:22Z",
+        "status": "completed"
+      }
+    ]
+  },
+  "helper_blob": "8b717d14315a56c6b190e75bcfc1ed445cf93750",
+  "jobs": [
+    {
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52551391479/job/162594383670",
+      "id": 162594383670,
+      "name": "Native application (linux-x64-gnu)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52551391479/job/162594384090",
+      "id": 162594384090,
+      "name": "Native application (macos-x64)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52551391479/job/162594384124",
+      "id": 162594384124,
+      "name": "Native application (macos-arm64)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52551391479/job/162594384146",
+      "id": 162594384146,
+      "name": "Native application (windows-x64-msvc)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52551391479/job/162594384162",
+      "id": 162594384162,
+      "name": "Native application (linux-x64-musl)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52551391479/job/162594384248",
+      "id": 162594384248,
+      "name": "Native application (linux-arm64-musl)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52551391479/job/162594384289",
+      "id": 162594384289,
+      "name": "Native application (windows-arm64-msvc)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52551391479/job/162594384367",
+      "id": 162594384367,
+      "name": "Native application (linux-arm64-gnu)",
+      "status": "completed"
+    }
+  ],
+  "limits": [
+    "Underlying DNS cause and transience are not established.",
+    "Successful job metadata is not independently verified artifact evidence.",
+    "No rerun, cancellation, artifact download, binary execution or settings change was performed."
+  ],
+  "log_representation": "Exact decoded connector text encoded as UTF-8; not raw provider transport bytes.",
+  "observed_failures": [
+    "Rustup DNS lookup for static.rust-lang.org failed while fetching channel-rust-stable.toml.sha256.",
+    "Artifact upload failed to CreateArtifact with ENOTFOUND."
+  ],
+  "original_log_file": "postmerge-native-macos-x64-job-162594384090.log",
+  "original_log_utf8_sha256": "269d87d81aec4389e588501ebbe2d52df13a10132f7c4af42c315acf2df10db3",
+  "pre_brepro_source": true,
+  "provider_capture_file": "concurrency-provider-capture.json",
+  "provider_capture_sha256": "e40fdaa3f4faa11f2d14a32f5a266365f6cdc7dcffc9c1b5f9fcd43e920ff80a",
+  "run": {
+    "conclusion": "failure",
+    "created_at": "2026-12-29T15:22:03Z",
+    "event": "push",
+    "head_sha": "07e3b630781e3b1614da69cd917bd5c110457888",
+    "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52551391479",
+    "id": 52551391479,
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-12-29T15:25:29Z"
+  },
+  "schema_version": 1,
+  "source_commit": "07e3b630781e3b1614da69cd917bd5c110457888"
+}

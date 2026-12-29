@@ -1,7 +1,8 @@
 # Plan: Matched CLI and MCP contracts (`cli_mcp_contract_20261229`)
 
-Owner: Q07. Status: legacy transport and the shared `device.list` contract
-received. Modern MCP, remaining operations and full qualification remain open.
+Owner: Q07. Status: legacy transport, the shared `device.list` contract and
+bounded legacy request-shape validation received. Modern MCP, remaining
+operations and full qualification remain open.
 Follow [master requirements](../../requirements.md),
 [master design](../../design.md), [readiness register](../../readiness.json)
 and the [detailed contract](../../../docs/CLI_MCP_CONTRACT.md).
@@ -137,9 +138,21 @@ protocol revision or device-control capability is added.
   accepted the helper and its failure/held-state regression fixtures.
 - [x] Independently review the exact minimal Rust code and fixture changes; see
   the [source-bound receipt](tools-call-shape-20261229.md).
-- [ ] Verify actual hosted compilation/tests, unchanged coverage gates and
-  applicable native regressions on the exact candidate.
-- [ ] Receive normally and bind the resulting commit and execution evidence.
+- [x] Verify actual hosted compilation/tests, unchanged coverage gates and
+  applicable native regressions on corrected head
+  `0e1b012374a76e6d352e1dfab041f2a0cf810332`, tested as
+  `9a9e59553a1270975ded044327a5577949812a9b`: format, Clippy and 57 Rust
+  tests passed; all eight native targets passed the complete three-test stdio
+  and five-test device-list suites. Forty checks finished with 38 successes
+  and two skips; all 12 workflows succeeded. Preserve the initial formatter
+  failure and its separate source identity in the [receipt](tools-call-shape-20261229.md).
+- [x] Receive [PR #75](https://github.com/edithatogo/glkvm-8021x/pull/75)
+  normally at `07e3b630781e3b1614da69cd917bd5c110457888` on
+  `2026-12-29T15:22:00Z`; reviewed, tested and received trees all equal
+  `a50ef5a3d45c5763a14b0d2a78d041c55e9b78d4`. The completed branch was
+  pruned. Bind the [native verification receipt](../platform_support_20261229/native-request-shape-receipt-20261229.json)
+  for eight independently rehashed archives/executables, 72 source bindings
+  and 75 original command-log digests. This closes only this bounded increment.
 
 Only empty configuration listing and ping fixtures may run. Unknown-tool
 mapping, per-tool semantic schemas, modern protocol, two maintained clients

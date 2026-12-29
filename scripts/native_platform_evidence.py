@@ -249,6 +249,7 @@ def build_environment(target: dict[str, str], cwd: pathlib.Path) -> dict[str, st
     if target["os"] == "windows":
         env[f"CC_{triple.replace('-', '_')}"] = "clang-cl"
         env[f"CXX_{triple.replace('-', '_')}"] = "clang-cl"
+        env[f"CARGO_TARGET_{triple.upper().replace('-', '_')}_RUSTFLAGS"] = "-C link-arg=/Brepro"
     return env
 
 

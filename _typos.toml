@@ -5,6 +5,8 @@ extend-ignore-re = ["helo world"]
 [default.extend-identifiers]
 # ELF relocation tag in preserved readelf evidence; retain the original output.
 RELA = "RELA"
+# Eight-byte PE section name in preserved executable inspection evidence.
+eh_fram = "eh_fram"
 
 [files]
 extend-exclude = ["bench/baselines/*", "conductor/archive/*"]

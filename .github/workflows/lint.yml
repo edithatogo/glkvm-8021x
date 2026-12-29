@@ -20,10 +20,25 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      PYTHONPATH: .standards-native-profile/scripts:.standards-native-profile/tests
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check out received native-profile verifier
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/repository-standards
+          ref: 598ee311a32e246cb1b0c467cfc9e1a3276ba7a4
+          path: .standards-native-profile
+          persist-credentials: false
+      - name: Verify producer identity and install hash-locked schema tooling
+        run: |
+          test "$(git -C .standards-native-profile rev-parse HEAD)" = \
+            598ee311a32e246cb1b0c467cfc9e1a3276ba7a4
+          python3 -m pip install --quiet --require-hashes --no-deps --only-binary=:all: \
+            -r .standards-native-profile/tooling/estate-evidence-requirements.txt
       - name: Check ShellCheck version
         run: shellcheck --version
       - name: Install verified shfmt, ruff, and ty
@@ -72,7 +87,7 @@ jobs:
           done
           ruff check agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py agent-plane/test_fuzz_parsers.py agent-plane/test_property.py bench/ scripts/ testbed/
           ruff format --check agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py agent-plane/test_fuzz_parsers.py agent-plane/test_property.py bench/ scripts/ testbed/
-          ty check --python-version 3.12 agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py agent-plane/test_fuzz_parsers.py agent-plane/test_property.py bench/ scripts/ testbed/
+          ty check --python-version 3.12 --extra-search-path .standards-native-profile/scripts --extra-search-path .standards-native-profile/tests agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py agent-plane/test_fuzz_parsers.py agent-plane/test_property.py bench/ scripts/ testbed/
           python3 -m py_compile agent-plane/agent-kvmd.py agent-plane/agent-kvm bench/*.py scripts/*.py testbed/kvm-sim/*.py testbed/vm/*.py
           python3 -m unittest discover -s agent-plane -v
           python3 -m unittest discover -s bench -v

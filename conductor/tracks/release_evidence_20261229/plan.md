@@ -119,3 +119,25 @@ profile and applicable Q06/Q07 receipts remain prerequisites. Broad
 implementation and qualification phases
 remain open; this snapshot records prior receiving and requires no later
 self-edit to insert its own eventual commit identity.
+
+
+## Consumer adoption and repeatability follow-through
+
+Owning requirements are Q08's native-profile consumer mapping, exact target
+selection, immutable byte identities and reproducibility evidence. Integration
+starts from received PR #75 at `07e3b630781e3b1614da69cd917bd5c110457888`.
+
+- [x] Implement the thin consumer adapter to producer `598ee311a32e246cb1b0c467cfc9e1a3276ba7a4`, reusing the actual primary-target registry and existing context validator.
+- [x] Retain test-first evidence, ten new inert adapter tests, existing staging regressions and independent correctness/architecture/supply-chain review in [the adoption record](native-profile-adoption.md).
+- [x] Supply the exact producer and its hash-locked schema dependency in the existing lint and Python coverage producers; preserve the authenticated publisher boundary.
+- [x] Rehash the two completed request-shape native matrices and record the six matching binaries and two Windows metadata-only differences in [the repeatability record](windows-reproducibility-20261229.md).
+- [x] Implement, locally test and independently review the Windows-only linking option; retain two expected Windows red cases, 23 passing helper tests and the distinction between recorded overrides and effective linker behavior.
+- [ ] Qualify the scoped Windows native-build flag correction and unchanged other-target behavior.
+- [ ] Pass exact-candidate hosted adapter, native, coverage and existing required checks.
+- [ ] Receive through ordinary protections; verify a separate receiving-tree native run and compare untouched outputs.
+- [ ] Record actual hosted/receiving and repeatability outcomes without closing the remaining full release/support gates.
+
+This is an offline adapter and bounded build-profile increment. It does not
+replace the two-target tag staging format with fabricated native F05 fields,
+activate a publisher, establish complete built inventory, authenticate native
+provenance, qualify minimum runtimes/lifecycle, or approve production support.
