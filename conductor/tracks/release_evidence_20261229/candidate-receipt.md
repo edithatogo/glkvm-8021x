@@ -22,3 +22,15 @@ The proposed workflow removes all matrix release uploads, gives build jobs no re
 The existing shared supply-chain source scan is retained but is not represented as a built-artifact audit. The download-by-pattern route is an intermediate stage, not central SEC-21 immutable artifact-ID and digest acceptance. Toolchain pinning, resolved inventory, actual tag execution, hosted cryptographic verification, independent rebuild, release acceptance, and ordinary protected receiving remain open. No tag or release was created, changed or published. No runtime control capability changes.
 
 The candidate does not change the shared programme readiness record while Q07 PR #65 has an open write to that file. Reconcile on protected receiving.
+
+## Hosted type-check correction — 29 December 2026
+
+The first candidate `e402c71256cdeaeeaf2b3cd0763da90c42b86ec7` completed seven of eight workflows successfully.
+[Lint and Smoke](https://github.com/edithatogo/glkvm-8021x/actions/runs/52469344188/job/162316965582)
+failed the `ty` check: `hashlib.file_digest` does not accept the tar member
+stream's declared type. The correction hashes bounded read chunks of that
+stream directly and strengthens the fixture to check the actual expected member
+SHA-256, not just digest length. The type-check failure is preserved here as
+the observed red result. All publication holds, workflow permissions and
+artifact-selection boundaries remain unchanged. Green hosted verification is
+pending for the corrected head; no new release or provenance claim is made.

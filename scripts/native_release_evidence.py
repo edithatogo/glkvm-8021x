@@ -104,8 +104,12 @@ def archive_member(path: pathlib.Path, target: str) -> dict[str, Any]:
         stream = archive.extractfile(member)
         if stream is None:
             raise ValueError("archive member unavailable")
+        # Read the member stream, rather than a file descriptor for the archive.
+        hasher = hashlib.sha256()
         with stream:
-            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+            while chunk := stream.read(65536):
+                hasher.update(chunk)
+        digest = hasher.hexdigest()
         if archive.next() is not None:
             raise ValueError("unexpected extra archive member")
         return {"name": member.name, "size_bytes": member.size, "sha256": digest}

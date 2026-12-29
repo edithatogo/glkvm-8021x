@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import pathlib
@@ -62,7 +63,9 @@ class TestNativeReleaseEvidence(unittest.TestCase):
         receipt = json.loads((first / "target.json").read_text(encoding="utf-8"))
         self.assertEqual(receipt["member"]["name"], "ipkvm")
         self.assertEqual(receipt["member"]["size_bytes"], 19)
-        self.assertEqual(len(receipt["member"]["sha256"]), 64)
+        self.assertEqual(
+            receipt["member"]["sha256"], hashlib.sha256(b"inert fixture bytes").hexdigest()
+        )
         self.assertEqual(receipt["provenance_status"], "unverified")
         result = aggregate(self.incoming, self.registry, self.context)
         self.assertEqual(result, aggregate(self.incoming, self.registry, self.context))
