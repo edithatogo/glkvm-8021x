@@ -5,6 +5,6 @@
   },
   "agent_plane_pure_helpers": {
     "mem_peak_kib": 24.0,
-    "hot_cumtime_ms": 2000.0
+    "hot_cumtime_ms": 400.0
   }
 }
