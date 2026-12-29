@@ -1,4 +1,4 @@
-"""Build and observe native CLI startup without configured devices or publication."""
+"""Build and observe native CLI contracts without device interactions or publication."""
 
 from __future__ import annotations
 
