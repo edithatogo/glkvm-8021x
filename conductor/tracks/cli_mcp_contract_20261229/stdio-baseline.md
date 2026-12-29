@@ -16,4 +16,7 @@ The existing legacy stdio dispatcher now answers the standard protocol ping requ
 
 ## Green and receiving
 
-Pending on the exact corrected candidate. Do not close Q07, award modern MCP qualification, or declare a new released runtime from this receipt. Full required CI, review and protected receiving remain necessary. SDK/MSRV comparison, shared application semantics and modern protocol/native client conformance are not evidenced by this baseline.
+The exact corrected head `dd3f8a048875d654879091dc8c8b7ffb27c9b5b6` passed all nine observed PR workflows. [Rust CI](https://github.com/edithatogo/glkvm-8021x/actions/runs/52467561130/job/162311164240) reported 50 passed, zero failed and zero skipped, including the original stdio regression. Coverage, MSRV 1.85, dependency checks and Miri passed. Protected receiving has not occurred. Do not close Q07, award modern MCP qualification, or declare a new released runtime from this receipt. Full required CI, review and protected receiving remain necessary. SDK/MSRV comparison, shared application semantics and modern protocol/native client conformance are not evidenced by this baseline.
+
+
+The subsequent test-only increment adds an unsupported fictional method and UTF-8 request ID to the empty-configuration transcript, checking the existing protocol error and absence of a result. Production code and protocol advertisement are unchanged. This new assertion has not yet run at the corrected candidate; the 50-test result is historical exact-head evidence.

@@ -9,3 +9,7 @@ The maintained SDK remains the preferred candidate for modern protocol correctne
 The first test runs the actual shipped command with an explicitly empty device configuration. Its transcript has no tool calls or device operations. It checks legacy version, notification silence, protocol ping, UTF-8 JSON responses and exit on EOF. No modern protocol qualification, cancellation of operations, device control migration, or cross-platform execution is claimed.
 
 If a locked SDK prototype and the required native target gates pass, record the selected SDK and an evidence-supported MSRV in the tech stack before production integration. If they do not pass, retain the measured failure and revisit the design.
+
+## Reconciled decision — legacy maintenance scope
+
+Re-read the official pinned workspace manifest at `07b4ea9142046aa33d202ec3bc5a86ab64b606ce` (blob `75d637404405ebe3c75e69dd6110fc093b900d9c`): version 3.17.1, edition 2024, rust-version 1.88. Current Rust CI at `dd3f8a048875d654879091dc8c8b7ffb27c9b5b6` passed the declared 1.85 MSRV check. Accordingly the bounded legacy maintenance route retains 1.85 and the existing dependency lock; rmcp 3.17.1 is not a compatible drop-in selection under that floor. No new SDK dependency or modern protocol support is asserted. The final modern adapter decision remains contingent on measured locked-build and interoperability evidence. The Q06 hosted inert packaging fixture results do not establish native application or SDK compatibility.

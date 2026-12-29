@@ -1,6 +1,6 @@
 # Plan: Matched CLI and MCP contracts (`cli_mcp_contract_20261229`)
 
-Owner: Q07. Status: bounded legacy transport fix implemented; hosted verification pending. Modern application and protocol qualification remain open.
+Owner: Q07. Status: bounded legacy transport fix hosted-qualified on the prior head; follow-up checks pending. Modern application and protocol qualification remain open.
 Follow [master requirements](../../requirements.md),
 [master design](../../design.md), [readiness register](../../readiness.json)
 and the [detailed contract](../../../docs/CLI_MCP_CONTRACT.md).
@@ -72,6 +72,12 @@ The initial planning package changed documentation only. The transport-baseline 
 - [x] Add an actual binary subprocess test with an empty device configuration for legacy initialization, notification silence, ping and bounded EOF.
 - [x] Observe the expected failing assertion at `86c3ceb30d876b08d21abd4a4602f4f18f57cfe2`: 49 passed, 1 failed, 0 skipped in Rust CI. The same assertion stopped Rust coverage; declared MSRV check, Miri and dependency gates passed. See [transport receipt](stdio-baseline.md).
 - [x] Implement a minimal legacy protocol ping response without changing tool dispatch, device permissions, dependencies or the advertised protocol version.
-- [ ] Verify the same test and full required CI after the fix; separately record protected receiving.
+- [x] Verify the original test and all nine hosted PR workflows on `dd3f8a048875d654879091dc8c8b7ffb27c9b5b6` (50/50 Rust tests); see [receipt](stdio-baseline.md).
+- [ ] Verify the added unsupported-method and UTF-8 request-ID regression on the new candidate, obtain independent review, and record protected receiving.
 
 No physical devices, remote endpoints, device operations, new protocol claims or additional tool capabilities are exercised by this increment.
+
+## Q07 bounded decision and evidence reconciliation
+
+- [x] Re-observe the official SDK's declared MSRV at the pinned source. Keep the existing 1.85 floor for legacy maintenance; do not select 3.17.1 as a drop-in dependency.
+- [ ] A measured, locked comparison and separately qualified modern application contract remain open. The fixture adds no runtime dispatch or tool capability.

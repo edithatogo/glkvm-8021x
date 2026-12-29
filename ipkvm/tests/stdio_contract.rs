@@ -54,6 +54,7 @@ fn legacy_stdio_ping_notification_and_eof() -> Result<()> {
             }}),
             json!({"jsonrpc":"2.0","method":"notifications/initialized"}),
             json!({"jsonrpc":"2.0","id":"probe","method":"ping"}),
+            json!({"jsonrpc":"2.0","id":"fixture-é","method":"fixture/unsupported"}),
         ] {
             writeln!(stdin, "{request}")?;
         }
@@ -88,7 +89,7 @@ fn legacy_stdio_ping_notification_and_eof() -> Result<()> {
         .lines()
         .map(serde_json::from_str)
         .collect::<serde_json::Result<_>>()?;
-    assert_eq!(responses.len(), 2);
+    assert_eq!(responses.len(), 3);
     assert_eq!(responses[0]["jsonrpc"], "2.0");
     assert_eq!(responses[0]["id"], 1);
     assert_eq!(responses[0]["result"]["protocolVersion"], "2024-11-05");
@@ -96,5 +97,9 @@ fn legacy_stdio_ping_notification_and_eof() -> Result<()> {
         responses[1],
         json!({"jsonrpc":"2.0","id":"probe","result":{}})
     );
+    assert_eq!(responses[2]["jsonrpc"], "2.0");
+    assert_eq!(responses[2]["id"], "fixture-é");
+    assert_eq!(responses[2]["error"]["code"], -32601);
+    assert!(responses[2].get("result").is_none());
     Ok(())
 }
