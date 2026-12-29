@@ -47,7 +47,7 @@ if HAS_HYPOTHESIS:
             st.integers(0, 40),
         )
         def test_diff_matches_per_pixel_reference(
-            self, w: int, h: int, data: st.DataObject, thr: int
+            self, w: int, h: int, data: st.DataObject, threshold: int
         ) -> None:
             n = w * h
             a = data.draw(st.lists(st.integers(0, 255), min_size=n, max_size=n))
@@ -55,12 +55,12 @@ if HAS_HYPOTHESIS:
             changed = 0
             xs, ys = [], []
             for i in range(n):
-                if abs(a[i] - b[i]) > thr:
+                if abs(a[i] - b[i]) > threshold:
                     changed += 1
                     y, x = divmod(i, w)
                     xs.append(x)
                     ys.append(y)
-            pct, rect = mod.compute_diff_and_rect_from_luma(a, b, w, h, thr)
+            pct, rect = mod.compute_diff_and_rect_from_luma(a, b, w, h, threshold)
             self.assertAlmostEqual(pct, changed / n * 100.0)
             if not changed:
                 self.assertIsNone(rect)
