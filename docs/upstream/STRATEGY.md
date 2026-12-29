@@ -1,6 +1,6 @@
 # Upstream contribution and distribution strategy
 
-Status: **proposal preparation; no new external submissions or publications**.
+Status: **central contract contributions active; vendor proposals and distribution qualification pending**.
 Reviewed on 29 December 2026. This document implements the planning portion of
 Q10 and supplies upstream dependencies for Q06/Q07 and standards alignment.
 See [Conductor](../../conductor/tracks.md),
@@ -12,7 +12,7 @@ See [Conductor](../../conductor/tracks.md),
 Upstream collaboration is useful where it improves a maintained interface,
 adds a reusable fixture or provides a supported installation path. Prioritize
 existing GLKVM submissions, vendor API compatibility evidence, the Repository
-Standards native-binary contract gap and verified distribution packages.
+Standards native-binary contract work and verified distribution packages.
 Submission, acceptance, release and downstream adoption are separate outcomes.
 
 There is no per-vendor submission quota. First check whether upstream already
@@ -161,8 +161,8 @@ acceptance promise is inferred from it.
 
 ### Repository Standards: native binary release evidence
 
-**Candidate issue:** `F05: represent native executable archives and per-target evidence`.
-This is a verified schema gap at standards source
+**Existing issue:** [Repository Standards #761](https://github.com/edithatogo/repository-standards/issues/761).
+The original schema gap was verified at standards source
 `2507ec6f847e2bcc9f5dc44159b15a47c08c90c5`: the
 [F05 schema](https://github.com/edithatogo/repository-standards/blob/2507ec6f847e2bcc9f5dc44159b15a47c08c90c5/schemas/release-supply-chain-v1.schema.json)
 has six artifact categories and no native executable archive category.
@@ -170,15 +170,31 @@ The [standard](https://github.com/edithatogo/repository-standards/blob/2507ec6f8
 describes `rust_crate` as a Rust crate. A compiled executable tarball must not
 be mislabelled as a crate to make validation pass.
 
-The proposed PR should be owned by the existing F05 maintainer and add a
-reviewed native archive profile: target triple, OS/architecture/libc or ABI,
-archive and executable identities, per-target inventory/provenance, artifact
-transport receipt, and optional platform-signature or notarisation evidence.
-Include schema and validator fixtures, backward-compatibility/versioning
-decisions, and one ordinary downstream receiving example. Preserve the current
-distinction between structural validation and independently verified release
-evidence. The local consumer remains pending until the upstream contract and
-its own integration have been received.
+The existing F05 owner has received [#758](https://github.com/edithatogo/repository-standards/pull/758)
+at `92aa80d788a9540748f2e43c31e58a4ec2008436`, held native metadata intake
+[#774](https://github.com/edithatogo/repository-standards/pull/774) at
+`861502242835c78fec6c8c0c702658ad7504b71a`, and expected-context validation
+[#779](https://github.com/edithatogo/repository-standards/pull/779) at
+`535380b9da2579ac0a49961c3d9e6cb6bccc5e0d`. These received contracts do not
+establish complete native release evidence or grant publication authority.
+
+The additive native profile was independently reviewed and received through
+[#783](https://github.com/edithatogo/repository-standards/pull/783) at
+`598ee311a32e246cb1b0c467cfc9e1a3276ba7a4`. Required checks and the 4,829-test
+hosted policy run passed, with 140 skips and no failures or errors. Its
+[versioned contract](https://github.com/edithatogo/repository-standards/blob/598ee311a32e246cb1b0c467cfc9e1a3276ba7a4/docs/native-binary-release-profile.md)
+binds supplied archive/member, inventory, licence and audit bytes and reconciles
+the exact target set. The closed named native profile preserves the default
+F05 v1 schema and its six artifact kinds; no old-kind relabelling or change to
+that enum is required. This is bounded offline acceptance.
+
+Continue #761 and reuse this central work; do not create a duplicate profile
+submission. Consumer integration, native immutable transport, producer-qualified
+built inventory/licences, independently verified provenance and rebuilds remain
+engineering prerequisites. Supplied-byte consistency does not establish a
+complete built-artifact SBOM, and all offline publication/support holds remain.
+The local consumer remains pending until its selected upstream contract and
+its own integration and qualification have been received.
 
 ### Repository Standards: reconcile existing enrollment
 

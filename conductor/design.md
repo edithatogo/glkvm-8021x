@@ -60,12 +60,17 @@ flowchart TD
     PUB --> RECEIPT["Release readback and installation receipt"]
 ```
 
-The existing local F05-named object is a legacy manifest. Central F05's schema
-does not yet name native executable archives: seek a received upstream profile
-or explicitly version the local contract. Do not label a binary tarball a Rust
-crate. Actual builder identity and independently verified subjects matter more
-than the workflow's title. Deterministic tar metadata is not proof of repeatable
-binary builds. See [standards gaps](../docs/REPOSITORY_STANDARDS_GAP.md).
+The existing local F05-named object is a legacy manifest. The original central
+F05 v1 schema retains its six kinds; the existing additive native profile in
+[#783](https://github.com/edithatogo/repository-standards/pull/783) addresses
+native archives without changing that enum. It was received at
+`598ee311a32e246cb1b0c467cfc9e1a3276ba7a4`; consumer adoption remains a
+separate gate. Reuse that central
+contract; do not create a competing profile or label a binary tarball a Rust
+source crate. Actual builder identity and independently verified subjects matter
+more than a workflow's title. Deterministic tar metadata does not establish
+repeatable binary builds. See [release evidence](../docs/RELEASE_VERIFICATION.md)
+and the historical [standards gaps](../docs/REPOSITORY_STANDARDS_GAP.md).
 
 ## D4. Evidence types do not form an automatic promotion chain
 

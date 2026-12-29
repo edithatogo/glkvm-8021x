@@ -124,25 +124,39 @@ pub fn serve_io<R: BufRead, W: Write>(
                 "result": { "tools": tool_definitions() }
             }),
             "tools/call" => {
-                let tool = params.get("name").and_then(Value::as_str).unwrap_or("");
-                let args = params
-                    .get("arguments")
-                    .cloned()
-                    .unwrap_or_else(|| json!({}));
-                match dispatch_tool(cfg, tool, &args) {
-                    Ok(result) => json!({
+                if !params.is_object()
+                    || !matches!(params.get("name"), Some(Value::String(_)))
+                    || !matches!(params.get("arguments"), None | Some(Value::Object(_)))
+                {
+                    json!({
                         "jsonrpc": "2.0",
                         "id": req_id,
-                        "result": result
-                    }),
-                    Err(err) => json!({
-                        "jsonrpc": "2.0",
-                        "id": req_id,
-                        "result": {
-                            "content": [{ "type": "text", "text": format!("ERROR: {err}") }],
-                            "isError": true
+                        "error": {
+                            "code": -32602,
+                            "message": "invalid tools/call parameters"
                         }
-                    }),
+                    })
+                } else {
+                    let tool = params.get("name").and_then(Value::as_str).unwrap_or("");
+                    let args = params
+                        .get("arguments")
+                        .cloned()
+                        .unwrap_or_else(|| json!({}));
+                    match dispatch_tool(cfg, tool, &args) {
+                        Ok(result) => json!({
+                            "jsonrpc": "2.0",
+                            "id": req_id,
+                            "result": result
+                        }),
+                        Err(err) => json!({
+                            "jsonrpc": "2.0",
+                            "id": req_id,
+                            "result": {
+                                "content": [{ "type": "text", "text": format!("ERROR: {err}") }],
+                                "isError": true
+                            }
+                        }),
+                    }
                 }
             }
             _ => json!({

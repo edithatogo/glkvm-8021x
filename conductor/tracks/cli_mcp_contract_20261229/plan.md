@@ -111,3 +111,36 @@ or overall Q07 completion is asserted by this snapshot.
 ## Offline follow-through — 29 December 2026
 
 One official Python SDK client passed local legacy metadata checks against the exact Linux x64 musl artifact and explicit empty configuration. See [probe evidence](official-client-metadata.md). Two-client, modern protocol, other-operation and remaining native lifecycle requirements above remain open.
+
+
+## Legacy request-shape increment — 29 December 2026 UTC
+
+Baseline: received `c82db17943b689f7c6de5bdfbc7da6a758c69d10`. This bounded
+CM-M05/CM-M08 increment owns `ipkvm/src/mcp.rs` and
+`ipkvm/tests/stdio_contract.rs`; the session integrator owns the native evidence
+helper/tests, this plan and programme readiness. No SDK, dependency, toolchain, operation dispatch,
+protocol revision or device-control capability is added.
+
+- [x] Inspect the actual legacy `tools/call` boundary and official dated schema
+  at `b01915d4bbce59b39f65a36a89282f40e72921a4`: `params.name` must be a
+  string and supplied `arguments` must be an object. The current configuration
+  list operation incorrectly accepts nonobject arguments.
+- [x] Add ordinary invalid-shape regressions and retain the observed red before
+  production correction, binding any original-binary observation separately
+  from source-test execution.
+- [x] Return fixed JSON-RPC `-32602` for malformed shapes, preserve request IDs,
+  and keep omitted/object arguments and subsequent ping behavior unchanged.
+- [x] Require the complete three-test stdio suite in the existing native
+  evidence helper, with zero ignored or filtered tests. Its test-first red
+  retained 23 tests with 20 old-selection failures; corrected 23-test helper
+  and 67-test tooling suites passed locally. Independent actual-code review
+  accepted the helper and its failure/held-state regression fixtures.
+- [x] Independently review the exact minimal Rust code and fixture changes; see
+  the [source-bound receipt](tools-call-shape-20261229.md).
+- [ ] Verify actual hosted compilation/tests, unchanged coverage gates and
+  applicable native regressions on the exact candidate.
+- [ ] Receive normally and bind the resulting commit and execution evidence.
+
+Only empty configuration listing and ping fixtures may run. Unknown-tool
+mapping, per-tool semantic schemas, modern protocol, two maintained clients
+and operational interoperability remain separate open requirements.

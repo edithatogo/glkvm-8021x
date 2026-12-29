@@ -1,0 +1,736 @@
+{
+  "execution_class": "local_retained_linux_x64_musl_binary",
+  "python": "3.12.16",
+  "binary_sha256": "2908d869d6339aa8e3d2492c0febc870b714257a6e34847917e527ba43398a9e",
+  "artifact_source": "2ccfa972dee6ea892ef55024a4d1d1a7e6e5794c",
+  "reviewed_source": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
+  "pre_fix_mcp_blob": "6f481ca85a7501e147195f7385c4cf5aef53d709",
+  "new_rust_test_blob": "9d65ed9e82ad31e2884c19564727758bfd799971",
+  "application_sources_unchanged_between_commits": true,
+  "original_provider_source_url": "https://api.github.com/repos/edithatogo/glkvm-8021x/contents/ipkvm?ref=2ccfa972dee6ea892ef55024a4d1d1a7e6e5794c",
+  "original_tree_and_blob_bindings": {
+    "ipkvm/src": "e8f01061b2f8069e276c6f3504c45cdd2aeeb5a5",
+    "ipkvm/Cargo.toml": "04405d0781620e3a1f2e2251f6a1f7d4dcae6881",
+    "ipkvm/Cargo.lock": "2fcf5677a710400a70c1126c33352bb670d79b5d",
+    "ipkvm/rust-toolchain.toml": "33893d44f1f0a199f3db7918178b5f751f3f8bbb",
+    "ipkvm/.config": "c92ffe4fdb38071ef1aad4598db655d07f3cd93c",
+    "ipkvm/schemas": "494492ac0dc627542838783f810aa704b73298fd"
+  },
+  "source_tests_locally_executed": false,
+  "device_operations": false,
+  "modern_protocol_qualified": false,
+  "cases": [
+    {
+      "framing": "newline",
+      "case": "legacy-initialize",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "newline",
+      "case": "missing-params",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "newline",
+      "case": "missing-params-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "newline",
+      "case": "null-params",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "newline",
+      "case": "null-params-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "newline",
+      "case": "array-params",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "newline",
+      "case": "array-params-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "newline",
+      "case": "string-params",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "newline",
+      "case": "string-params-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "newline",
+      "case": "number-params",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "newline",
+      "case": "number-params-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "newline",
+      "case": "boolean-params",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "newline",
+      "case": "boolean-params-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "newline",
+      "case": "missing-name",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "newline",
+      "case": "missing-name-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "newline",
+      "case": "null-name",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "newline",
+      "case": "null-name-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "newline",
+      "case": "array-name",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "newline",
+      "case": "array-name-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "newline",
+      "case": "object-name",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "newline",
+      "case": "object-name-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "newline",
+      "case": "number-name",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "newline",
+      "case": "number-name-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "newline",
+      "case": "boolean-name",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "newline",
+      "case": "boolean-name-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "newline",
+      "case": "null-arguments",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": false
+    },
+    {
+      "framing": "newline",
+      "case": "null-arguments-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "newline",
+      "case": "array-arguments",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": false
+    },
+    {
+      "framing": "newline",
+      "case": "array-arguments-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "newline",
+      "case": "string-arguments",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": false
+    },
+    {
+      "framing": "newline",
+      "case": "string-arguments-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "newline",
+      "case": "number-arguments",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": false
+    },
+    {
+      "framing": "newline",
+      "case": "number-arguments-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "newline",
+      "case": "boolean-arguments",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": false
+    },
+    {
+      "framing": "newline",
+      "case": "boolean-arguments-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "newline",
+      "case": "valid-arguments-0",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": false
+    },
+    {
+      "framing": "newline",
+      "case": "valid-arguments-1",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": false
+    },
+    {
+      "framing": "newline",
+      "case": "valid-arguments-2",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": false
+    },
+    {
+      "framing": "newline",
+      "case": "final-ping",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "legacy-initialize",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "missing-params",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "content_length",
+      "case": "missing-params-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "null-params",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "content_length",
+      "case": "null-params-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "array-params",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "content_length",
+      "case": "array-params-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "string-params",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "content_length",
+      "case": "string-params-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "number-params",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "content_length",
+      "case": "number-params-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "boolean-params",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "content_length",
+      "case": "boolean-params-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "missing-name",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "content_length",
+      "case": "missing-name-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "null-name",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "content_length",
+      "case": "null-name-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "array-name",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "content_length",
+      "case": "array-name-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "object-name",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "content_length",
+      "case": "object-name-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "number-name",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "content_length",
+      "case": "number-name-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "boolean-name",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": true
+    },
+    {
+      "framing": "content_length",
+      "case": "boolean-name-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "null-arguments",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": false
+    },
+    {
+      "framing": "content_length",
+      "case": "null-arguments-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "array-arguments",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": false
+    },
+    {
+      "framing": "content_length",
+      "case": "array-arguments-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "string-arguments",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": false
+    },
+    {
+      "framing": "content_length",
+      "case": "string-arguments-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "number-arguments",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": false
+    },
+    {
+      "framing": "content_length",
+      "case": "number-arguments-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "boolean-arguments",
+      "category": "negative",
+      "passed": false,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": false
+    },
+    {
+      "framing": "content_length",
+      "case": "boolean-arguments-ping-continuation",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    },
+    {
+      "framing": "content_length",
+      "case": "valid-arguments-0",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": false
+    },
+    {
+      "framing": "content_length",
+      "case": "valid-arguments-1",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": false
+    },
+    {
+      "framing": "content_length",
+      "case": "valid-arguments-2",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": false
+    },
+    {
+      "framing": "content_length",
+      "case": "final-ping",
+      "category": "positive",
+      "passed": true,
+      "actual_protocol_error": null,
+      "actual_has_result": true,
+      "actual_tool_is_error": null
+    }
+  ],
+  "outputs": {
+    "newline.stdout": "db5de2135895d50cfb93a03ed071ae42a826ce6a7dabc062202019d25038097c",
+    "newline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "content_length.stdout": "1300386d544d72ac3ba55493934c770327b0d1ad9b90307f93f9dd113d7c0482",
+    "content_length.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "passed": 44,
+  "failed": 34,
+  "negative_cases": 34,
+  "positive_cases": 44
+}

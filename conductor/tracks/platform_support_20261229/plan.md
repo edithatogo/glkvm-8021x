@@ -1,20 +1,30 @@
 # Plan: platform support and deployment lifecycle
 
-Track status: **in progress**. Planning and the inert host/archive fixture
-increment are received. Actual application/runtime, distribution, adapter and
+Track status: **in progress**. Planning, inert host/archive fixtures and bounded
+native application builds/contracts are received. Full runtime, distribution, adapter and
 physical qualification remain separate open requirements. The dated snapshot
 below records the received scope without promoting platform support.
 
 ## Phase 1 — accept scope and evidence rules
 
-- [~] **PS-01:** Review the platform design, MoSCoW specification and canonical
-  target registry against source `367599d04a475047661376ee071dc552837526e6`.
-  Record two existing published archives as unqualified publication metadata;
-  retain six planned primary targets and all experimental/conditional/deferred
-  dispositions. Local preparation does not imply remote receiving.
-- [ ] **PS-02:** Verify registry structure, unique target IDs, source references,
-  scope consistency and document links. Obtain independent review and normal
-  receiving checks for the planning change.
+- [x] **PS-01:** Review and reconcile the platform design, MoSCoW specification
+  and canonical registry. Preserve initial source
+  `367599d04a475047661376ee071dc552837526e6` and two provider-reported published
+  assets as historical unqualified metadata. Record all eight primary targets'
+  received #71 build/bounded-contract evidence and retain all experimental,
+  conditional, appliance and deferred dispositions. Planning acceptance grants
+  no full-runtime, lifecycle or support promotion.
+- [x] **PS-02:** Verify required fields, 39 unique target IDs, eight source IDs,
+  source/evidence references, eight-primary scope and document links. Complete
+  independent planning review and normal protected receiving in
+  [#74](https://github.com/edithatogo/glkvm-8021x/pull/74), received at
+  `c82db17943b689f7c6de5bdfbc7da6a758c69d10`; all nine required contexts and
+  the six-track hosted coherence audit passed. Reviewed/tested/receiving tree
+  `173a8fd2498f75a71d06973379e244ae5dc08b2b` is identical. Local structural
+  validation and independent review bound the registry to SHA-256
+  `69844bd699a5f0fdca2d336976d7eaad09c8312c09643e5541d8f8fdb0de7225`;
+  all 99 target source references and 14 design/specification links resolved.
+  Full qualification items below remain open.
 - [ ] **PS-03:** Agree artifact/receipt handoff with release, protocol, testbed
   and physical-recovery owners; avoid parallel edits to their shared workflows.
 
