@@ -263,7 +263,7 @@ fn list_json_parser_errors_keep_clap_exit_behavior() -> Result<()> {
         &[],
     )?;
     assert_eq!(output.status.code(), Some(2));
-    assert!(output.stdout.is_empty());
-    assert!(!output.stderr.is_empty());
+    assert_eq!(output.stdout, [] as [u8; 0]);
+    assert_ne!(output.stderr, [] as [u8; 0]);
     Ok(())
 }

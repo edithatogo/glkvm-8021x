@@ -1,6 +1,6 @@
 # Plan: Q08 release evidence qualification
 
-Status: planning prepared; execution and receiving remain pending. Current
+Status: first release-evidence candidate prepared; hosted execution, producer acceptance and protected receiving remain pending. Current
 programme state is recorded in [readiness](../../readiness.json).
 
 ## Phase 0 — reconciled planning
@@ -9,15 +9,12 @@ programme state is recorded in [readiness](../../readiness.json).
   [the specification](./spec.md) and [standards assessment](../../../docs/REPOSITORY_STANDARDS_GAP.md).
 - [x] Correct release-verification terminology and append a dated clarification
   to the historical release track without rewriting prior task outcomes.
-- [ ] Receive this planning package through normal independent review and
-  protected receiving; local preparation is not a receiving receipt.
+- [x] Planning received by PR #64 at `2f240f0a5632e7ff84ad66d0aae8486571e841dd`; all five PR workflows passed.
 
 ## Phase 1 — producer contract and scoped prerequisites
 
-- [ ] Re-observe current producer/consumer heads, open candidates and owners.
-- [ ] Prepare the upstream native-binary archive profile request and fixtures
-  for the existing central F05/SEC-21 owner; record posting authorization
-  separately from preparation.
+- [x] Re-observe producer `2507ec6f847e2bcc9f5dc44159b15a47c08c90c5`, consumer `2f240f0a5632e7ff84ad66d0aae8486571e841dd`, central F05/SEC-21 PR #758 and consumer Q07 PR #65.
+- [x] Open the owner-repository [native archive profile request](https://github.com/edithatogo/repository-standards/issues/761) coordinated with #758. The user requested profile resolution; this is an issue, not acceptance. Synthetic consumer fixtures are prepared.
 - [ ] Receive and qualify the schema/profile extension, version compatibility
   and native archive fields. Keep the gate open while the central enum lacks
   an applicable kind.
@@ -80,3 +77,13 @@ No runtime tests, new builds, signatures, published artifacts or receiving
 receipts were produced by this planning package. The old completed release
 wiring remains historical. Implementation, execution, acceptance and receiving
 require different evidence and remain pending here.
+
+## First consumer increment — 29 December 2026
+
+- [x] Add stdlib archive-member inventory and a deterministic aggregate candidate, with distinct source-lock inventory and explicit held status.
+- [x] Run eight synthetic fixture tests locally (test-first import failure, then eight passes; exact source and test Git blob identities recorded in [receipt](candidate-receipt.md)).
+- [x] Propose removal of parallel release writes and shared filenames. Tag workflow stages the existing two targets, checks exact subject attestations with source and signing workflow constraints, retains verifier outputs and reaches a single held publication boundary.
+- [ ] Qualify hosted tag candidate and the central immutable artifact-ID transport. Pattern download and local rehash are not SEC-21 acceptance.
+- [ ] Adopt received central F05 native profile, actual per-target built-package SBOM/audit, complete target set, verified provenance and independent rebuilds before activating publisher.
+
+No existing release or tag is modified. If received as written, the proposed tag workflow deliberately holds publication instead of continuing the historical publisher. The actual publisher remains unimplemented pending the acceptance gates. Shared readiness record is left to its existing Q07 candidate owner until receiving reconciliation.
