@@ -186,6 +186,8 @@ fn local_tesseract_ocr_with_bin(
         .arg("stdout")
         .arg("--psm")
         .arg("6")
+        .arg("-c")
+        .arg("tessedit_do_invert=0")
         .output();
     let _ = fs::remove_file(&tmp);
     let out = match out {
@@ -394,6 +396,8 @@ fn find_text_tsv_timed_with_bin(
         .arg("stdout")
         .arg("--psm")
         .arg("6")
+        .arg("-c")
+        .arg("tessedit_do_invert=0")
         .arg("tsv")
         .output();
     let tesseract_ms = t_tess.elapsed().as_secs_f64() * 1000.0;

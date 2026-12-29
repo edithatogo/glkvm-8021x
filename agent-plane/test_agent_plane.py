@@ -596,6 +596,15 @@ class TestAgentKvmdUnixSocketE2E(unittest.TestCase):
                     self.assertEqual(killed["mode"], "human")
                     self.assertTrue(mod.verify_chained_audit(td_path / "audit.jsonl"))
 
+                    # Exercise kvmd.sock OSError -> ustreamer.sock fallback -> 503 path.
+                    orig_kvmd = args.kvmd_sock
+                    args.kvmd_sock = str(td_path / "missing-kvmd.sock")
+                    try:
+                        code, _ = await asyncio.to_thread(req, "GET", "/screen")
+                        self.assertEqual(code, 503)
+                    finally:
+                        args.kvmd_sock = orig_kvmd
+
                     # TCP auth check
                     tcp_site = web.TCPSite(api_runner, "127.0.0.1", 0)
                     await tcp_site.start()
