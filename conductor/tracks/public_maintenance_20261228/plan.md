@@ -18,3 +18,10 @@ execute it. This track retains Q02 ownership in the
 [maturity programme](../maturity_alignment_20261229/plan.md). The programme's
 Conductor lock/coherence and thin verification-receipt follow-ups must be
 qualified against this consumer without claiming the existing preview passed.
+
+## Q02 coherence increment — 29 December 2026
+
+- [x] Re-observe consumer gitlink and central stable lock; identify the missing extension descriptor and command files at the old pin.
+- [x] Prepare the reviewed-release pin, lock and read-only central checker workflow; see [source receipt](coherence-receipt-20261229.md).
+- [ ] Observe actual hosted read-only context audit and receive the candidate through normal checks.
+- [ ] Obtain the separate owner-only maintenance preview receipt. No autonomous maintenance task was dispatched by this increment.
