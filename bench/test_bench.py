@@ -120,6 +120,60 @@ class TestTelemetry(unittest.TestCase):
 
 
 class TestReportAndSanitizer(unittest.TestCase):
+    def test_missing_capture_is_not_zero_in_rendered_reports(self) -> None:
+        sample = {
+            "mock": True,
+            "tier_a": {
+                "captures": [
+                    {
+                        "method": "fixture",
+                        "mode": "human",
+                        "status": "unavailable",
+                        "latency": {"count": 0, "p50_ms": 0, "p95_ms": 0, "mean_ms": 0},
+                        "bytes_mean": 0,
+                        "tokens_mean": 0,
+                    }
+                ]
+            },
+        }
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = pathlib.Path(td)
+            report.write_reports(sample, out_dir)
+            md = (out_dir / "report.md").read_text(encoding="utf-8")
+            self.assertIn("| unavailable | unavailable | 0 | n/a | n/a | n/a | n/a | n/a |", md)
+            self.assertIn("Raw observations and inferential uncertainty are not established", md)
+            self.assertIn(
+                "tier_a,fixture,human,unavailable,,,,",
+                (out_dir / "summary.csv").read_text(encoding="utf-8"),
+            )
+            self.assertEqual(
+                json.loads((out_dir / "report.json").read_text(encoding="utf-8")), sample
+            )
+
+    def test_recovery_failure_visible_without_successful_capture(self) -> None:
+        md = report.render_markdown(
+            {
+                "mock": False,
+                "tier_a": {"restored_human": False, "captures": []},
+            }
+        )
+        self.assertIn("**Recovery observation:** `reported_failure`", md)
+        self.assertIn("Physical recovery qualification:** not established", md)
+
+    def test_simulator_restoration_not_physical_qualification(self) -> None:
+        md = report.render_markdown(
+            {
+                "mock": True,
+                "tier_a": {
+                    "restored_human": True,
+                    "restore_services": {"gl_pion": True, "janus": True, "kvmd_media": True},
+                    "captures": [],
+                },
+            }
+        )
+        self.assertIn("`reported_restoration_unverified`", md)
+        self.assertIn("Physical recovery qualification:** not established", md)
+
     def test_sanitize_strips_pii_and_rejects_leaks(self) -> None:
         dirty = {
             "host": "node.example.ts.net",

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "record_type": "q04_physical_recovery_observation",
+  "state": "not_executed",
+  "historical_failure_ref": {
+    "source_commit": "2f240f0a5632e7ff84ad66d0aae8486571e841dd",
+    "path": "bench/baselines/rm1v2-tier-a.json",
+    "git_blob": "afb24c3c1bed93ffc5f1f5b7438ffef87f92e7eb"
+  },
+  "scope": {
+    "model": null,
+    "firmware_version": null,
+    "firmware_digest": null,
+    "tested_source_commit": null,
+    "tested_artifact_digest": null,
+    "approved_lab_window": null,
+    "independent_human_access_confirmed": null
+  },
+  "current_condition": {
+    "observed_at_utc": null,
+    "human_interface_available": null,
+    "expected_service_health": null,
+    "evidence_digest": null
+  },
+  "observations": [
+    {
+      "scenario": "ordinary_human_access",
+      "result": "not_executed",
+      "observed_at_utc": null,
+      "independent_human_interface_observation": null,
+      "expected_service_health": null,
+      "stable_safe_state": null,
+      "evidence_digest": null,
+      "reviewed_by_independent_observer": null
+    },
+    {
+      "scenario": "lease_expiry",
+      "result": "not_executed",
+      "observed_at_utc": null,
+      "independent_human_interface_observation": null,
+      "expected_service_health": null,
+      "stable_safe_state": null,
+      "evidence_digest": null,
+      "reviewed_by_independent_observer": null
+    },
+    {
+      "scenario": "restart",
+      "result": "not_executed",
+      "observed_at_utc": null,
+      "independent_human_interface_observation": null,
+      "expected_service_health": null,
+      "stable_safe_state": null,
+      "evidence_digest": null,
+      "reviewed_by_independent_observer": null
+    },
+    {
+      "scenario": "installation",
+      "result": "not_executed",
+      "observed_at_utc": null,
+      "independent_human_interface_observation": null,
+      "expected_service_health": null,
+      "stable_safe_state": null,
+      "evidence_digest": null,
+      "reviewed_by_independent_observer": null
+    },
+    {
+      "scenario": "upgrade",
+      "result": "not_executed",
+      "observed_at_utc": null,
+      "independent_human_interface_observation": null,
+      "expected_service_health": null,
+      "stable_safe_state": null,
+      "evidence_digest": null,
+      "reviewed_by_independent_observer": null
+    },
+    {
+      "scenario": "removal",
+      "result": "not_executed",
+      "observed_at_utc": null,
+      "independent_human_interface_observation": null,
+      "expected_service_health": null,
+      "stable_safe_state": null,
+      "evidence_digest": null,
+      "reviewed_by_independent_observer": null
+    },
+    {
+      "scenario": "approved_recovery",
+      "result": "not_executed",
+      "observed_at_utc": null,
+      "independent_human_interface_observation": null,
+      "expected_service_health": null,
+      "stable_safe_state": null,
+      "evidence_digest": null,
+      "reviewed_by_independent_observer": null
+    }
+  ],
+  "acceptance": {
+    "historical_failure_retained": true,
+    "physical_repeat_passed": false,
+    "independent_review": "not_established",
+    "support_promotion": "held"
+  }
+}

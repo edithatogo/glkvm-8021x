@@ -1,6 +1,6 @@
 # Plan: Matched CLI and MCP contracts (`cli_mcp_contract_20261229`)
 
-Owner: Q07. Status: planning prepared; implementation and qualification pending.
+Owner: Q07. Status: bounded legacy transport fix hosted-qualified on the prior head; follow-up checks pending. Modern application and protocol qualification remain open.
 Follow [master requirements](../../requirements.md),
 [master design](../../design.md), [readiness register](../../readiness.json)
 and the [detailed contract](../../../docs/CLI_MCP_CONTRACT.md).
@@ -10,15 +10,15 @@ and the [detailed contract](../../../docs/CLI_MCP_CONTRACT.md).
 - [x] Review current MCP and CLI source at `367599d04a475047661376ee071dc552837526e6`.
 - [x] Verify latest stable MCP 2026-07-28 and record release/schema snapshots.
 - [x] Prepare MoSCoW requirements, complete operation mapping and Mermaid design.
-- [ ] Independently review and receive this planning package, recording its actual commit.
+- [x] Independently review and receive the planning package: PR #64, `2f240f0a5632e7ff84ad66d0aae8486571e841dd`; all five PR workflows passed and the received tree matched.
 
 These completed planning tasks do not establish runtime protocol support.
 
 ## Phase 1: SDK, MSRV and application-contract decisions
 
-- [ ] Reconfirm the then-current stable specification and SDK, preserving this review's source identities.
+- [x] Reconfirm stable MCP `2026-07-28` and released `rmcp` 3.17.1 at `07b4ea9142046aa33d202ec3bc5a86ab64b606ce` (29 December 2026).
 - [ ] Compare a minimal official `rmcp` stdio adapter with the maintained bespoke route against agreed startup, memory, binary-size and platform budgets.
-- [ ] Decide the MSRV explicitly; the reviewed SDK requires 1.88 versus this repository's 1.85. Update `tech-stack.md` before implementation.
+- [~] Retain the declared 1.85 floor for the transport-baseline increment; SDK adoption remains conditional on a measured locked build comparison. See [decision](sdk-decision.md).
 - [ ] Pin the selected SDK/toolchain and review the resolved dependency lock and target compatibility.
 - [ ] Specify versioned request/result schemas for every operation and all intentional CLI-only exclusions.
 - [ ] Specify input defaults/bounds, capability and confirmation policy, timeout/cancellation, artifact access and retry semantics.
@@ -65,6 +65,19 @@ These completed planning tasks do not establish runtime protocol support.
 
 ## Evidence boundaries
 
-This planning package changes documentation only. It does not upgrade the
-runtime protocol, alter MSRV/dependencies, operate a device, execute a protocol
-test campaign or confer release acceptance. All runtime checkboxes remain open.
+The initial planning package changed documentation only. The transport-baseline follow-up adds one no-device subprocess test and a protocol ping response. No modern protocol, device-operation, dependency or release qualification is established.
+
+## Q07 first implementation increment
+
+- [x] Add an actual binary subprocess test with an empty device configuration for legacy initialization, notification silence, ping and bounded EOF.
+- [x] Observe the expected failing assertion at `86c3ceb30d876b08d21abd4a4602f4f18f57cfe2`: 49 passed, 1 failed, 0 skipped in Rust CI. The same assertion stopped Rust coverage; declared MSRV check, Miri and dependency gates passed. See [transport receipt](stdio-baseline.md).
+- [x] Implement a minimal legacy protocol ping response without changing tool dispatch, device permissions, dependencies or the advertised protocol version.
+- [x] Verify the original test and all nine hosted PR workflows on `dd3f8a048875d654879091dc8c8b7ffb27c9b5b6` (50/50 Rust tests); see [receipt](stdio-baseline.md).
+- [ ] Verify the added unsupported-method and UTF-8 request-ID regression on the new candidate, obtain independent review, and record protected receiving.
+
+No physical devices, remote endpoints, device operations, new protocol claims or additional tool capabilities are exercised by this increment.
+
+## Q07 bounded decision and evidence reconciliation
+
+- [x] Re-observe the official SDK's declared MSRV at the pinned source. Keep the existing 1.85 floor for legacy maintenance; do not select 3.17.1 as a drop-in dependency.
+- [ ] A measured, locked comparison and separately qualified modern application contract remain open. The fixture adds no runtime dispatch or tool capability.

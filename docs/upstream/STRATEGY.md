@@ -269,3 +269,7 @@ create upstream PRs, publish packages or alter maintenance enrollment.
 Existing submissions remain intact; future work should continue their threads
 where applicable. Record submission, maintainer review, acceptance, release and
 consumer adoption as separate states.
+
+## Evidence hold — 29 December 2026
+
+The [compatibility and recovery adjudication](../../conductor/tracks/maturity_alignment_20261229/qualification-adjudication-20261229.md) identifies simulator results and pinned source definitions, not vendor runtime or physical compatibility. This supports local documentation corrections; it does not establish a specific upstream defect, package qualification or new distribution eligibility. Preserve existing submissions; no new external vendor submission or package publication is recorded.

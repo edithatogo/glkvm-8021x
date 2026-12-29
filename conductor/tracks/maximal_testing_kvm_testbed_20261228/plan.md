@@ -41,3 +41,13 @@ evidence class. Physical Q04 receipts and benchmark Q05 qualification are separa
 The new host-target matrix belongs to
 [platform support](../platform_support_20261229/index.md), avoiding a duplicate
 owner for the same CI paths.
+
+### Q03 historical evidence increment — 29 December 2026
+
+See the [six-vendor register](../maturity_alignment_20261229/qualification-evidence-20261229.json) and [adjudication](../maturity_alignment_20261229/qualification-adjudication-20261229.md). The receiving-main six-backend loopback test passed. Pinned source checks are not firmware runtime qualification; the Phase 4 upstream-runtime task remains open.
+
+### Q03 execution-receipt reconciliation — 29 December 2026
+
+- [x] Retrieve and inspect the original [Tier 1B hosted receipt](../maturity_alignment_20261229/q03-upstream-receipts-20261229.md): five vendor-source inspections and local GLKVM component tests passed at the historical source.
+- [x] Record the later isolated simulator/component run and source-identity limits in the existing register.
+- [ ] Establish independently reviewed upstream vendor-runtime observations for the declared scope. A source-contract pass is not a runtime pass; the changed checker is not covered by its historical run. Preserve Q04 physical and Q05 benchmark gates.

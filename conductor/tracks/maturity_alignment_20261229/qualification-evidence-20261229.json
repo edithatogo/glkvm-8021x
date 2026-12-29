@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "source_commit": "2f240f0a5632e7ff84ad66d0aae8486571e841dd",
+  "observed_on": "2026-12-29",
+  "scope": "Historical evidence adjudication; no new device operation or support qualification",
+  "simulator_receipt": {
+    "run_id": 52465016586,
+    "job_id": 162302786236,
+    "source_commit": "2f240f0a5632e7ff84ad66d0aae8486571e841dd",
+    "test": "conformance_all_six_backends",
+    "result": "pass",
+    "suite_passed": 49,
+    "suite_failed": 0,
+    "suite_skipped": 0,
+    "evidence_class": "loopback_simulator",
+    "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52465016586/job/162302786236"
+  },
+  "vendors": [
+    {
+      "id": "glkvm",
+      "model": "GL-RM1V2 / RV1126BP",
+      "firmware_release": null,
+      "api_version": null,
+      "abi": null,
+      "simulator": "pass_at_reviewed_source",
+      "source_contract": {
+        "scope": "local agent container; not full upstream firmware",
+        "execution": "historical_local_component_pass",
+        "historical_receipt": "upstream_testbed_receipt"
+      },
+      "upstream_runtime": "not_established",
+      "physical_evidence": "historical_failed_restoration_report",
+      "capability_acceptance": "not_established",
+      "support_promotion": "held",
+      "local_component_runtime": {
+        "receipt": "simulator_container_receipt",
+        "scope": "local isolated component tests",
+        "result": "pass",
+        "physical_or_vendor_runtime_qualified": false
+      }
+    },
+    {
+      "id": "pikvm",
+      "model": null,
+      "firmware_release": null,
+      "api_version": null,
+      "abi": null,
+      "simulator": "pass_at_reviewed_source",
+      "source_contract": {
+        "scope": "pinned upstream source inspection; not runtime",
+        "execution": "historical_pass_checker_changed",
+        "id": "pikvm",
+        "repository": "pikvm/kvmd",
+        "commit": "19605c0b18d177980a92c3a55d82b2e64a68a0f9",
+        "tar_sha256": "4a0b87f3dde237d08c0e9379615b1485876a50bbc0f66297debfd34581d07a79",
+        "path": "testbed/upstream/pikvm/Dockerfile",
+        "blob": "39cf4ebc50c006ad3c578e25fd1e32b39434b743",
+        "historical_receipt": "upstream_testbed_receipt",
+        "historical_verified_file_count": 5
+      },
+      "upstream_runtime": "not_established",
+      "physical_evidence": "not_established",
+      "capability_acceptance": "not_established",
+      "support_promotion": "held"
+    },
+    {
+      "id": "jetkvm",
+      "model": null,
+      "firmware_release": null,
+      "api_version": null,
+      "abi": null,
+      "simulator": "pass_at_reviewed_source",
+      "source_contract": {
+        "scope": "pinned upstream source inspection; not runtime",
+        "execution": "historical_pass_checker_changed",
+        "id": "jetkvm",
+        "repository": "jetkvm/kvm",
+        "commit": "d2d243fe2c07fdb148ef665ff4ed6e732a522f82",
+        "tar_sha256": "e5a3056500059b9921d6087923f13c94713e83254a012be5cab696270c5617f8",
+        "path": "testbed/upstream/jetkvm/Dockerfile",
+        "blob": "d8785d427dfb153b07babd81640fdc5dc2c68ed9",
+        "historical_receipt": "upstream_testbed_receipt",
+        "historical_verified_file_count": 5
+      },
+      "upstream_runtime": "not_established",
+      "physical_evidence": "not_established",
+      "capability_acceptance": "not_established",
+      "support_promotion": "held"
+    },
+    {
+      "id": "nanokvm",
+      "model": null,
+      "firmware_release": null,
+      "api_version": null,
+      "abi": null,
+      "simulator": "pass_at_reviewed_source",
+      "source_contract": {
+        "scope": "pinned upstream source inspection; not runtime",
+        "execution": "historical_pass_checker_changed",
+        "id": "nanokvm",
+        "repository": "sipeed/NanoKVM",
+        "commit": "432e8505082d8df0ab6effc385692e67c1bd7d35",
+        "tar_sha256": "50137ad5f6e5433e518c7b529161af768f3852504d1a841b1f68ecf50dffd7a4",
+        "path": "testbed/upstream/nanokvm/Dockerfile",
+        "blob": "c0b78e1b9c8f78304590cc0bf2ad3ad81c3a8e95",
+        "historical_receipt": "upstream_testbed_receipt",
+        "historical_verified_file_count": 4
+      },
+      "upstream_runtime": "not_established",
+      "physical_evidence": "not_established",
+      "capability_acceptance": "not_established",
+      "support_promotion": "held"
+    },
+    {
+      "id": "tinypilot",
+      "model": null,
+      "firmware_release": null,
+      "api_version": null,
+      "abi": null,
+      "simulator": "pass_at_reviewed_source",
+      "source_contract": {
+        "scope": "pinned upstream source inspection; not runtime",
+        "execution": "historical_pass_checker_changed",
+        "id": "tinypilot",
+        "repository": "tiny-pilot/tinypilot",
+        "commit": "75d8d96e6a6a6fe0cf660290b1caa48ce1d9fbee",
+        "tar_sha256": "123dba608521c994aba978d0333efccb42b82a6af053b697e75bc1b9130c447a",
+        "path": "testbed/upstream/tinypilot/Dockerfile",
+        "blob": "ea75af849e721fa3acb888e71f2655ecbf6d59c6",
+        "historical_receipt": "upstream_testbed_receipt",
+        "historical_verified_file_count": 3
+      },
+      "upstream_runtime": "not_established",
+      "physical_evidence": "not_established",
+      "capability_acceptance": "not_established",
+      "support_promotion": "held"
+    },
+    {
+      "id": "blikvm",
+      "model": null,
+      "firmware_release": null,
+      "api_version": null,
+      "abi": null,
+      "simulator": "pass_at_reviewed_source",
+      "source_contract": {
+        "scope": "pinned upstream source inspection; not runtime",
+        "execution": "historical_pass_checker_changed",
+        "id": "blikvm",
+        "repository": "blikvm/blikvm-web-server",
+        "commit": "cecede74ebe75239576c5eebf2eed7c4003a26fa",
+        "tar_sha256": "a38369849ee0f7d20f48d74f4e6847e8ed70d53801a97e33e9eeea57c8613521",
+        "path": "testbed/upstream/blikvm/Dockerfile",
+        "blob": "df17e1399c4f9f2b532fa22baa1d816716d64f58",
+        "historical_receipt": "upstream_testbed_receipt",
+        "historical_verified_file_count": 5
+      },
+      "upstream_runtime": "not_established",
+      "physical_evidence": "not_established",
+      "capability_acceptance": "not_established",
+      "support_promotion": "held"
+    }
+  ],
+  "physical_recovery": {
+    "historical_path": "bench/baselines/rm1v2-tier-a.json",
+    "git_blob": "afb24c3c1bed93ffc5f1f5b7438ffef87f92e7eb",
+    "timestamp_utc": "20261228-044421",
+    "restored_human": false,
+    "restore_services": {
+      "gl_pion": false,
+      "janus": false,
+      "kvmd_media": true
+    },
+    "independent_human_access": "not_established",
+    "current_device_state": "unknown",
+    "disposition": "failed_historical_gate",
+    "repeat": "not_executed",
+    "repeat_receipt_template": "q04-physical-recovery-template.json",
+    "acceptance_instructions": "q04-physical-recovery.md",
+    "reporting_fix": "candidate_focused_tests_passed_hosted_integration_pending"
+  },
+  "benchmark": {
+    "records": [
+      {
+        "path": "bench/baselines/rm1v2-tier-a.json",
+        "git_blob": "afb24c3c1bed93ffc5f1f5b7438ffef87f92e7eb",
+        "declared_mock": false,
+        "classification": "historical_physical_report_unqualified",
+        "capture_rows": 15,
+        "status_counts": {
+          "skipped_no_playwright": 3,
+          "ok": 9,
+          "unavailable": 3
+        },
+        "reported_sample_total": 45,
+        "raw_samples_present": false,
+        "resolution_observed_field": "1920x1080",
+        "resolution_metadata": null,
+        "missing_values": "legacy_zero_placeholders_not_measurements",
+        "qualification": "held"
+      },
+      {
+        "path": "bench/baselines/pikvm-sim-tier-a.json",
+        "git_blob": "d097712f246ec58309d6befac7d7d1fff3b29101",
+        "declared_mock": true,
+        "classification": "synthetic_fixture",
+        "capture_rows": 15,
+        "status_counts": {
+          "skipped_no_playwright": 3,
+          "ok": 12
+        },
+        "reported_sample_total": 240,
+        "raw_samples_present": false,
+        "resolution_observed_field": "1920x1080",
+        "resolution_metadata": "1280x720",
+        "missing_values": "legacy_zero_placeholders_not_measurements",
+        "qualification": "held"
+      },
+      {
+        "path": "bench/baselines/nanokvm-sim-tier-a.json",
+        "git_blob": "d66d6192e57e8a97107d18751627c4297d28a13c",
+        "declared_mock": true,
+        "classification": "synthetic_fixture",
+        "capture_rows": 15,
+        "status_counts": {
+          "skipped_no_playwright": 3,
+          "ok": 12
+        },
+        "reported_sample_total": 240,
+        "raw_samples_present": false,
+        "resolution_observed_field": "1920x1080",
+        "resolution_metadata": "1280x720",
+        "missing_values": "legacy_zero_placeholders_not_measurements",
+        "qualification": "held"
+      }
+    ],
+    "identical_synthetic_sections": [
+      "scenes",
+      "glass_to_glass",
+      "tier_a",
+      "tier_b",
+      "fault_matrix",
+      "soak",
+      "chaos"
+    ],
+    "independent_cross_vendor_replication": false,
+    "physical_performance_acceptance": "held",
+    "reporting_receipt": {
+      "source_commit": "79488670091a575474937dd125e1b6f6f4344d77",
+      "run_id": 52478722933,
+      "job_id": 162347700456,
+      "benchmark_tests_passed": 50,
+      "failed": 0,
+      "scope": "offline reporting and existing benchmark fixtures; not new physical observations",
+      "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52478722933/job/162347700456"
+    },
+    "raw_evidence_discovery": {
+      "observed_on": "2026-12-29",
+      "repository_artifact_pages_inspected": 5,
+      "listed_artifact_count": 406,
+      "benchmark_labelled_raw_archive_identified": false,
+      "scope": "provider artifact metadata and tracked baseline files; artifact contents and private/local records not searched",
+      "status": "not_located"
+    },
+    "intake_template": "q05-benchmark-intake-v1.json",
+    "methodology": "q05-benchmark-methodology.md"
+  },
+  "promotion": {
+    "Q06_B": "held",
+    "Q09": "held",
+    "Q10": "held_pending_concrete_reviewed_contribution_and_qualified_packages",
+    "new_support_claims": false,
+    "new_device_operations": false
+  },
+  "upstream_testbed_receipt": {
+    "source_commit": "18e029977ea7e2d7fbeb3ef878ec0f3676b610aa",
+    "run_id": 52289186293,
+    "job_id": 161708218964,
+    "attempt": 1,
+    "event": "workflow_dispatch",
+    "conclusion": "success",
+    "workflow_blob": "8cb853974162bbdc67e226d0586d79321bc55f69",
+    "executed_checker_blob": "1c9bd8c7f0821201f79f5056679ffc439e16a5c6",
+    "reviewed_checker_blob": "804349d374d9ac8e10ba0011d97cf3f4541dac93",
+    "checker_bytes_match_reviewed_source": false,
+    "fixture_tests_passed": 4,
+    "vendor_source_files_verified": {
+      "pikvm": 5,
+      "jetkvm": 5,
+      "nanokvm": 4,
+      "tinypilot": 3,
+      "blikvm": 5
+    },
+    "local_glkvm_component_tests_passed": 13,
+    "artifact_metadata": "no_artifacts_listed",
+    "reviewed_from_original_hosted_logs": true,
+    "evidence_class": "historical_source_contract_and_local_component_tests",
+    "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52289186293/job/161708218964"
+  },
+  "simulator_container_receipt": {
+    "source_commit": "dd3f8a048875d654879091dc8c8b7ffb27c9b5b6",
+    "run_id": 52467560762,
+    "job_id": 162311161895,
+    "conclusion": "success",
+    "conformance_tests_passed": 3,
+    "local_glkvm_component_tests_passed": 19,
+    "reviewed_from_original_hosted_logs": true,
+    "source_comparison": {
+      "compared_to": "2f240f0a5632e7ff84ad66d0aae8486571e841dd",
+      "testbed_agent_and_workflow_blobs_compared": 38,
+      "changed": 0,
+      "added": 0
+    },
+    "evidence_class": "simulator_and_local_component_tests_not_vendor_firmware",
+    "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52467560762/job/162311161895"
+  }
+}
