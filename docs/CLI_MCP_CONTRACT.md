@@ -181,9 +181,12 @@ The [request-shape increment](../conductor/tracks/cli_mcp_contract_20261229/tool
 implements and independently reviews the legacy `tools/call` parameter boundary:
 object parameters, string name and object arguments when supplied. Malformed
 shapes receive fixed protocol error `-32602`; valid list defaults and operation
-results are preserved. Hosted qualification and protected receiving are pending
-in that candidate receipt. This narrow correction does not qualify the complete
-error catalogue, modern protocol or operational interoperability below.
+results are preserved. This bounded correction passed its candidate hosted
+checks and was received in [PR #75](https://github.com/edithatogo/glkvm-8021x/pull/75)
+at `07e3b630781e3b1614da69cd917bd5c110457888`. Its receipt also preserves
+the initial formatter failure and separate postmerge macOS toolchain/upload
+failure. It does not qualify the complete error catalogue, modern protocol or
+operational interoperability below.
 
 ## Modern MCP behaviour
 

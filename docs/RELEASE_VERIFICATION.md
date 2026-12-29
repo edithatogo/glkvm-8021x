@@ -172,3 +172,21 @@ no complete release qualification, signing or publication result.
 See the [received candidate evidence receipt](../conductor/tracks/release_evidence_20261229/candidate-receipt.md). The received tag workflow stages the two existing native targets and their target-specific source-lock inventories; the offline helper records actual archive and executable-member bytes, not a resolved native package SBOM. It reads the required target set from the versioned platform registry and records absent targets. The separate verifier job is configured to check exact subjects, signing workflow and source identity using the GitHub CLI and preserve its raw outputs. Hosted PR checks and protected receiving are recorded separately from the outstanding tag execution and provenance-verification receipts.
 
 The workflow removed parallel release uploads and replaced them with one explicitly held publication boundary. It intentionally does not publish until qualified consumer adoption of the central native F05 profile, immutable transport, per-target resolved inventory/audit, complete target qualification, independent rebuilds and release authorization are received. Historical v1.1.0 verification above remains applicable to the original artifacts; no historical release is overwritten.
+
+
+## Consumer profile qualification candidate
+
+The [thin native-profile adapter](../conductor/tracks/release_evidence_20261229/native-profile-adoption.md)
+reuses the received upstream production verifier at
+`598ee311a32e246cb1b0c467cfc9e1a3276ba7a4`. Caller-owned context and the actual
+primary-target registry control the expected source/run/target set. Inert
+fixtures verify byte/contract consistency while the result remains held.
+Publication, verified provenance, inventory-completeness, reproducibility and
+support approval flags remain false.
+Hosted consumer qualification and receiving remain separately recorded gates.
+
+The existing tag staging cannot be relabelled as a native F05 bundle: it lacks
+required evidence. Its publication hold and two-target report remain intact.
+The [Windows repeatability investigation](../conductor/tracks/release_evidence_20261229/windows-reproducibility-20261229.md)
+also preserves the observed timestamp/PDB-identifier differences. A linker
+flag proposal is not proof of matching outputs or full release reproducibility.

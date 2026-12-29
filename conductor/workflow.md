@@ -76,6 +76,15 @@ python3 -m unittest discover -s testbed/upstream -v
 python3 -m unittest discover -s testbed/vm -v
 ```
 
+The scripts suite's Q08 native-profile adapter fixtures also require the complete
+Repository Standards checkout at
+`598ee311a32e246cb1b0c467cfc9e1a3276ba7a4`, its hash-locked
+`tooling/estate-evidence-requirements.txt`, and that checkout's `scripts` and
+`tests` directories on `PYTHONPATH`. The existing lint and Python coverage jobs
+supply these prerequisites. Missing producer/tooling fails the suite; it is not
+an optional skipped qualification. See the
+[bounded adoption record](./tracks/release_evidence_20261229/native-profile-adoption.md).
+
 These are component entry points, not an instruction to execute every suite
 for every change. Read test behavior before running it and retain each suite's
 capability and environment boundaries. Documentation edits need no new runtime

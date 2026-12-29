@@ -57,6 +57,8 @@ jobs:
 
   python-coverage:
     runs-on: ubuntu-26.04
+    env:
+      PYTHONPATH: .standards-native-profile/scripts:.standards-native-profile/tests
     timeout-minutes: 10
     permissions:
       contents: read
@@ -69,6 +71,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check out received native-profile verifier
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/repository-standards
+          ref: 598ee311a32e246cb1b0c467cfc9e1a3276ba7a4
+          path: .standards-native-profile
+          persist-credentials: false
+      - name: Verify producer identity and install hash-locked schema tooling
+        run: |
+          test "$(git -C .standards-native-profile rev-parse HEAD)" = \
+            598ee311a32e246cb1b0c467cfc9e1a3276ba7a4
+          python3 -m pip install --quiet --require-hashes --no-deps --only-binary=:all: \
+            -r .standards-native-profile/tooling/estate-evidence-requirements.txt
       - name: Install aiohttp and Pillow for agent-plane E2E coverage
         run: |
           sudo apt-get update

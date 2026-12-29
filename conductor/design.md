@@ -64,9 +64,12 @@ The existing local F05-named object is a legacy manifest. The original central
 F05 v1 schema retains its six kinds; the existing additive native profile in
 [#783](https://github.com/edithatogo/repository-standards/pull/783) addresses
 native archives without changing that enum. It was received at
-`598ee311a32e246cb1b0c467cfc9e1a3276ba7a4`; consumer adoption remains a
-separate gate. Reuse that central
-contract; do not create a competing profile or label a binary tarball a Rust
+`598ee311a32e246cb1b0c467cfc9e1a3276ba7a4`. The [Q08 consumer adapter](tracks/release_evidence_20261229/native-profile-adoption.md)
+reuses that exact verifier, the existing context validator and primary-target
+registry. Its inert contract tests preserve all release holds; hosted execution
+and protected receiving remain pending in this candidate. Actual tag producer
+adoption remains a separate gate. Reuse the central contract; do not create a
+competing profile or label a binary tarball a Rust
 source crate. Actual builder identity and independently verified subjects matter
 more than a workflow's title. Deterministic tar metadata does not establish
 repeatable binary builds. See [release evidence](../docs/RELEASE_VERIFICATION.md)

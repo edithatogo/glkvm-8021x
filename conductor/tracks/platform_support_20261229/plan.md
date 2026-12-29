@@ -168,3 +168,25 @@ self-receiving task for the ledger snapshot.
 ## Offline follow-through — 29 December 2026
 
 Registry evidence is reconciled with #71. All eight primary targets retain full-runtime, minimum-runtime, lifecycle and production-support holds. Offline GNU linkage and retained-byte revalidation are recorded alongside the original native receipts.
+
+## Received request-shape expansion and repeatability follow-through
+
+PR #75 was received at `07e3b630781e3b1614da69cd917bd5c110457888` with
+the complete three-test legacy stdio and five-test device-list gates passing
+on all eight primary hosts. The [original native verification receipt](native-request-shape-receipt-20261229.json)
+binds run `52549740529` to tested checkout
+`9a9e59553a1270975ded044327a5577949812a9b`; the tested and receiving trees
+both equal `a50ef5a3d45c5763a14b0d2a78d041c55e9b78d4`. Independent byte
+inspection verified eight archives, eight executables, 72 selected source-file
+bindings and 75 command-log hashes. This supersedes the one-test stdio scope
+for the received implementation while retaining the original #71 evidence.
+The separate automatic receiving-main run `52551391479` had seven successful
+jobs and a macOS x64 toolchain/upload DNS failure; its build and contracts were
+skipped. The [original failed observation](native-request-shape-postmerge-20261229.json)
+remains distinct from the successful candidate matrix.
+
+Comparison with the initial PR #75 build found six byte-identical executables
+and two Windows metadata mismatches. The Q08-owned [repeatability increment](../release_evidence_20261229/windows-reproducibility-20261229.md)
+records the mismatch and a bounded Windows linking correction. Its hosted
+and repeated-output acceptance remain pending. This does not change the
+platform registry, minimum-runtime requirements or production-support holds.

@@ -66,6 +66,29 @@ TARGETS = (
     ),
 )
 
+TARGET_ENV_OVERRIDES = {
+    "linux-x64-musl": {
+        "CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER": "musl-gcc",
+        "CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS": "-C target-feature=+crt-static",
+        "CC_x86_64_unknown_linux_musl": "musl-gcc",
+    },
+    "linux-arm64-musl": {
+        "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER": "musl-gcc",
+        "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_RUSTFLAGS": "-C target-feature=+crt-static",
+        "CC_aarch64_unknown_linux_musl": "musl-gcc",
+    },
+    "windows-x64-msvc": {
+        "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS": "-C link-arg=/Brepro",
+        "CC_x86_64_pc_windows_msvc": "clang-cl",
+        "CXX_x86_64_pc_windows_msvc": "clang-cl",
+    },
+    "windows-arm64-msvc": {
+        "CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_RUSTFLAGS": "-C link-arg=/Brepro",
+        "CC_aarch64_pc_windows_msvc": "clang-cl",
+        "CXX_aarch64_pc_windows_msvc": "clang-cl",
+    },
+}
+
 
 def fixture_tree(root: pathlib.Path) -> None:
     for name in INPUT_PATHS:
@@ -419,9 +442,18 @@ class NativeOrchestrationTests(unittest.TestCase):
                 out = prepared_fixture(root, row)
                 with patch(
                     "native_platform_evidence.record_command", side_effect=self.fake_command
-                ):
+                ) as command:
                     self.assertTrue(run_native(root, out))
                 receipt = json.loads((out / "receipt.json").read_text(encoding="utf-8"))
+                expected_env = {
+                    "CARGO_TARGET_DIR": str(root / "ipkvm/target"),
+                    "CARGO_TERM_COLOR": "never",
+                    "LC_ALL": "C",
+                    **TARGET_ENV_OVERRIDES.get(row[0], {}),
+                }
+                self.assertEqual(receipt["build_environment_overrides"], expected_env)
+                for invocation in command.call_args_list:
+                    self.assertEqual(invocation.args[5], expected_env)
                 self.assertEqual(receipt["target"]["triple"], row[1])
                 self.assertEqual(receipt["binary"]["identity"]["arch"], row[3])
                 self.assertEqual(receipt["static_musl_execution_observed"], row[4] == "musl")
@@ -432,6 +464,8 @@ class NativeOrchestrationTests(unittest.TestCase):
                 self.assertFalse(receipt["minimum_runtime_qualified"])
                 self.assertFalse(receipt["application_lifecycle_qualified"])
                 self.assertFalse(receipt["full_native_runtime_qualified"])
+                self.assertFalse(receipt["binary_reproducibility_established"])
+                self.assertFalse(receipt["modern_mcp_qualified"])
                 self.assertEqual(receipt["disposition"], "held")
                 with self.assertRaises(ValueError):
                     run_native(root, out)

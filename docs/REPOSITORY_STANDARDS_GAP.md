@@ -187,3 +187,28 @@ assessment is not a competing readiness ledger. [S4]
 - [C6: Coverage workflow](https://github.com/edithatogo/glkvm-8021x/blob/367599d04a475047661376ee071dc552837526e6/.github/workflows/coverage.yml).
 - [C7: OpenGrep inventory](https://github.com/edithatogo/glkvm-8021x/blob/367599d04a475047661376ee071dc552837526e6/.github/workflows/opengrep.yml).
 - [C8: Baseline benchmark records](https://github.com/edithatogo/glkvm-8021x/tree/367599d04a475047661376ee071dc552837526e6/bench/baselines).
+
+
+## Native profile follow-through — 29 December 2026 UTC
+
+The table above retains its reviewed source baseline. The additive upstream
+native profile was subsequently received in
+[PR #783](https://github.com/edithatogo/repository-standards/pull/783) at
+`598ee311a32e246cb1b0c467cfc9e1a3276ba7a4`; its receiving documentation was
+received in [#790](https://github.com/edithatogo/repository-standards/pull/790)
+at `ed5f3c1f7e612459cc15657830ff67771b065320`.
+
+The [consumer adapter candidate](../conductor/tracks/release_evidence_20261229/native-profile-adoption.md)
+uses that complete immutable producer, its production verifier and its existing
+hash-locked schema tooling. Ten inert integration tests and independent review
+have passed locally. Exact hosted consumer acceptance and protected receiving
+are separately tracked in readiness. The original six-kind F05 contract remains
+unchanged, and native archives are not relabelled as source crates.
+
+This addresses the bounded RS-01 consumer mapping prerequisite. It does not
+supply real native F05 producer inputs, immutable native artifact transport,
+complete built inventory/licensing, authenticated provenance, controlled
+independent rebuild or publisher/support acceptance. Existing release workflow
+pins remain unchanged because the received wheel workflow's interface does not
+accept this repository's source-directory call. Issue #761 remains open for
+its broader acceptance requirements.

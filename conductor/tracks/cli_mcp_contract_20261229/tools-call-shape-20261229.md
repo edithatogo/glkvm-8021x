@@ -1,9 +1,11 @@
 # Legacy tools/call parameter contract — 29 December 2026 UTC
 
-Status: implemented and independently reviewed; exact-candidate hosted Rust
-compilation, tests and protected receiving are pending. This bounded
-CM-M05/CM-M08 increment starts from received
+Status: implemented, independently reviewed, hosted-tested and received in
+[PR #75](https://github.com/edithatogo/glkvm-8021x/pull/75) at
+`07e3b630781e3b1614da69cd917bd5c110457888` on `2026-12-29T15:22:00Z`.
+This bounded CM-M05/CM-M08 increment starts from received
 `c82db17943b689f7c6de5bdfbc7da6a758c69d10` and leaves overall Q07 open.
+Initial failed and corrected successful candidates remain separately identified below.
 
 ## Requirement and correction
 
@@ -66,8 +68,8 @@ helper/test blobs are recorded in programme readiness. Ruff check/format and
 diff checks passed. Fresh independent actual-code reviews accepted the Rust
 boundary and the helper integration without a substantive finding. Reviewers
 verified the red receipt and all four retained stdout/stderr hashes. Source
-inspection found no apparent new MSRV requirement, but only the hosted compiler
-can establish compatibility.
+inspection found no apparent new MSRV requirement; the later hosted compiler
+observation and its limits are recorded below.
 
 | Initially reviewed file | Git blob |
 | --- | --- |
@@ -76,13 +78,12 @@ can establish compatibility.
 | `scripts/native_platform_evidence.py` | `8b717d14315a56c6b190e75bcfc1ed445cf93750` |
 | `scripts/test_native_platform_evidence.py` | `b94b32e4407d57839b53fbf0e25405c36b515141` |
 
-## Continuing gates
+## Remaining qualification
 
-Hosted compilation, rustfmt, Clippy, green Rust execution and actual native
-suite receipts remain pending in this candidate snapshot. Protected receiving
-requires the unchanged required checks. The separate local official-client
-receipt still describes the older exact artifact; it is not relabelled as a
-client test of the new handler. Unknown-tool mapping, per-tool semantic
+The received compilation, rustfmt, Clippy, Rust execution and bounded native
+receipts below close this request-shape increment only. The separate local
+official-client receipt still describes the older exact artifact; it is not
+relabelled as a client test of the new handler. Unknown-tool mapping, per-tool semantic
 validation, modern MCP, two maintained official clients, cancellation/EOF,
 minimum runtime, operational interoperability and release/support acceptance
 remain open. Neither test framing exercises a configured device.
@@ -110,7 +111,8 @@ job's test command. Its only requested change expanded one test array into
 multiline form. The correction applies that exact formatting with unchanged
 request semantics and assertions. The failed check remains part of the history;
 coverage success does not replace format, Clippy or protected receiving.
-The corrected candidate requires fresh applicable hosted checks.
+The corrected candidate therefore required fresh applicable hosted checks;
+their later observed results are recorded separately below.
 
 Independent review confirmed the exact formatter-proposed layout and optional
 trailing comma, with unchanged request expressions, order, framing and test
@@ -121,15 +123,15 @@ native helper/test blobs remain unchanged. No local rustfmt execution is claimed
 The initial [native matrix](https://github.com/edithatogo/glkvm-8021x/actions/runs/52544990745)
 completed all eight jobs successfully at the same tested checkout. The reviewed
 helper requires all three stdio and five device-list tests on each target.
-Independent download/rehashing at this snapshot covers Windows ARM64 artifact
+Independent download/rehashing at the initial snapshot covered Windows ARM64 artifact
 `18153699695` only: archive SHA-256
 `19e1f2123c292f6cc214797b0f3db6435f6ff94c8411ab48fb246fc946ab1729`,
 executable SHA-256
 `779c1b20e6e6b4eba5738ab90eeda60b9e0d850d3f76034cfe521e0c119381e9`,
 nine source bindings and nine original command-log hashes, with the complete
-three/five-test summaries. Provider success for the other seven targets is not
-an independent archive rehash. This first candidate remains unreceived because
-its formatting gate failed.
+three/five-test summaries. Provider success for the other seven targets did not
+then establish independent archive rehashing. This first candidate remains
+unreceived because its formatting gate failed.
 
 The terminal initial-head snapshot at `2026-12-29T15:11:39.144Z` contained
 40 check runs: 37 success, two skips and the one formatter failure, with no
@@ -137,3 +139,86 @@ pending, cancelled or neutral checks. All 12 workflow runs were terminal:
 11 succeeded and Rust CI failed at formatting. The patch coverage check
 `162584018091` reported 100.00% against the unchanged 90.00% gate. These results
 remain bound to the initial head; corrected-candidate checks are separate.
+
+Subsequent read-only inspection completed all eight initial-run archive and
+executable rehashes, 72 source-file bindings and 75 original command-log digests.
+The retained initial verification report has SHA-256
+`d7cabbf2c4545dbbba46a5c324472755bd6e895400f47e898428bf5c69e4b530`.
+It confirms three stdio and five device-list tests per target, without failed,
+ignored, measured or filtered tests. This additional byte verification does
+not erase the initial formatter failure or make that candidate received.
+
+## Corrected candidate, native evidence and protected receiving
+
+The corrected reviewed head
+`0e1b012374a76e6d352e1dfab041f2a0cf810332` was actually tested at
+`9a9e59553a1270975ded044327a5577949812a9b` and received at
+`07e3b630781e3b1614da69cd917bd5c110457888`. All three commits have tree
+`a50ef5a3d45c5763a14b0d2a78d041c55e9b78d4`. The production handler and
+native helper/test blobs above are unchanged; the received stdio test blob is
+the formatter-corrected `3d9a55925d3365a47f9c6e8177f16b444b28ca76`.
+
+At `2026-12-29T15:20:55.995Z`, the corrected head had 40 terminal checks:
+38 success, two skipped, no failures, cancellations, pending or neutral checks.
+All 12 workflows succeeded on attempt 1. The two conditional skips were
+`cargo-mutants sweep (ipkvm)` and `AST mutation smoke (bench/metrics.py)`;
+an interim CodeQL neutral result resolved to success.
+
+| Hosted evidence | Observed result |
+| --- | --- |
+| [Rust CI, run 52549734052, job 162588632924](https://github.com/edithatogo/glkvm-8021x/actions/runs/52549734052/job/162588632924) | `cargo fmt --check`, Clippy with `-D warnings`, and 57/57 nextest tests passed with zero skipped; doc tests reported zero tests. |
+| [Rust coverage, job 162588629551](https://github.com/edithatogo/glkvm-8021x/actions/runs/52549733174/job/162588629551) | All 57 tests passed, including three stdio and five device-list tests. The unchanged 50% line-coverage gate passed; the log is not used to infer an achieved percentage. |
+| [Coverage workflow 52549733174](https://github.com/edithatogo/glkvm-8021x/actions/runs/52549733174) | Rust and Python producers passed. Both separate OIDC publishers passed and recorded matching producer/download digests. [Patch check 162590302489](https://github.com/edithatogo/glkvm-8021x/runs/162590302489) reported 100.00% against the unchanged 90.00% gate. |
+| [Native workflow 52549740529](https://github.com/edithatogo/glkvm-8021x/actions/runs/52549740529) | All eight primary hosts passed 23 helper tests and the locked release-build, complete three-test stdio, five-test device-list, version and help gates. |
+| [Conductor audit, job 162588629413](https://github.com/edithatogo/glkvm-8021x/actions/runs/52549733383/job/162588629413) | All six track audits passed. |
+| [MSRV check, job 162588919297](https://github.com/edithatogo/glkvm-8021x/actions/runs/52549734052/job/162588919297) | Resolved Rust 1.85.1 passed `cargo check --all-targets` without `--locked`; this is neither an exact 1.85.0 nor a test-execution receipt. |
+| [Miri, job 162588919325](https://github.com/edithatogo/glkvm-8021x/actions/runs/52549734052/job/162588919325) | Three selected tests passed, 14 were filtered, on Rust 1.103.0-nightly. |
+
+The independent read-only hosted observation report has SHA-256
+`5ef325f4637d5296df6cdad9ca1fee4e061bded6b627c0bb6366c01fe50cd1e9`.
+It retains exact check/run/job identities, source-tree equality, original log
+excerpts, coverage transport digests and the intermediate observation history.
+
+The [corrected native verification receipt](../platform_support_20261229/native-request-shape-receipt-20261229.json)
+is copied byte for byte from the independent archive inspection, SHA-256
+`86a0b753e59ce6ec05f96f4de41c8dd02b57efc0303a619dadcbbee942c88a90`.
+It records eight archive and executable rehashes, 72 source-file bindings and
+75 original command-log digests. Every target's original logs show all three
+stdio and five device-list tests passed with zero failed, ignored, measured or
+filtered tests. Windows source inputs match the exact Git source after the
+documented LF-to-CRLF checkout conversion; other targets match Git blob bytes.
+A separate reviewer rechecked both candidates' retained archives, binaries,
+source bindings and command logs without executing any downloaded binary.
+
+GitHub reports PR #75 merged at `2026-12-29T15:22:00Z`; the receiving commit's
+tree matches the reviewed and tested tree above. The completed branch
+`fix/mcp-request-shape-receiving-20261229` was pruned and a subsequent ref lookup
+returned 404. The bounded hosted and receiving acceptance items in the
+[plan](plan.md) are complete. The broad Q07 phases remain open.
+
+These records establish bounded host contract execution and byte consistency.
+They grant no physical-device, minimum-runtime, package-lifecycle, operational
+client, modern-protocol, release-reproducibility or production-support approval.
+The native receipt retains `held` disposition and publication authorization false.
+
+## Separate postmerge native observation
+
+The automatic push [run 52551391479](https://github.com/edithatogo/glkvm-8021x/actions/runs/52551391479)
+on received `07e3b630781e3b1614da69cd917bd5c110457888` failed, with seven
+successful jobs and one failed macOS x64 job `162594384090`. Its 23 offline
+helper tests and preparation passed. Rustup then failed DNS resolution while
+fetching the stable-channel checksum; native build and contract execution were
+skipped. Finalization succeeded, but artifact creation also failed with
+`ENOTFOUND`. The broader DNS cause and whether it was transient are not
+established. Provider success for the other seven jobs is not an independent
+artifact rehash.
+
+The [original postmerge failure receipt](../platform_support_20261229/native-request-shape-postmerge-20261229.json)
+has SHA-256 `54e3df51b62c58c0f03e7d198701931c2e6f09aef94ba072074cc7523d393477`.
+The retained decoded UTF-8 job log has SHA-256
+`269d87d81aec4389e588501ebbe2d52df13a10132f7c4af42c315acf2df10db3`;
+this identifies decoded connector text, not raw provider transport bytes.
+No rerun was requested. This separate failure does not erase the successful
+candidate matrix above or establish a code regression. The subsequent Q08
+adapter and Windows linking changes were absent from this source; their
+required new candidate and receiving-tree executions remain separate.
