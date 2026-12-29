@@ -26,6 +26,40 @@ implementation or accepted evidence.
 - [~] **Track: Release evidence, Repository Standards F05 reconciliation and binary reproducibility**
   *Link: [release_evidence_20261229](./tracks/release_evidence_20261229/index.md)*
 
+### Received increments — 29 December 2026
+
+Reconciliation base: `ab31508bffe2914f4b84950fbeff9e2a9739c151`.
+[Q02 receiving evidence](tracks/public_maintenance_20261228/receiving-receipt-20261229.md)
+and the [Q08 coverage boundary](tracks/maturity_alignment_20261229/coverage-boundary-20261229.md)
+record the exact observed and pending scopes.
+
+| PR | Received commit | Scope retained |
+| --- | --- | --- |
+| [#68](https://github.com/edithatogo/glkvm-8021x/pull/68) | `0c64726701e7c44a4fd85f479a4d7debc0e1d1ca` | Read-only Conductor coherence; bounded owner preview verified separately |
+| [#65](https://github.com/edithatogo/glkvm-8021x/pull/65) | `4919b5be2bff843e0bad85f0060b20b41079e18e` | Legacy stdio transport baseline; modern contract qualification open |
+| [#67](https://github.com/edithatogo/glkvm-8021x/pull/67) | `58995387f85812a3adc38ff1a5dca6a42592a91e` | Historical qualification/reporting correction; physical/runtime evidence open |
+| [#69](https://github.com/edithatogo/glkvm-8021x/pull/69) | `f00c3e0d1ab9dbd1b5e183dba610adbb7c3ee65f` | Inert host/archive evidence; native, musl and lifecycle acceptance open |
+| [#66](https://github.com/edithatogo/glkvm-8021x/pull/66) | `4666aa83258e18f0a5b8bd39e7b575c453ef44a4` | Held release staging; final Codecov 96.75%, release qualification open |
+| [#70](https://github.com/edithatogo/glkvm-8021x/pull/70) | `ab31508bffe2914f4b84950fbeff9e2a9739c151` | First shared device-list contract; full modern MCP and remaining operations open |
+
+#69's received head retains the observed Codecov result **88.14% against 90%**.
+A nine-test local correction and the four-test coverage publication boundary
+await hosted checks and receiving. Repository Standards
+[#774](https://github.com/edithatogo/repository-standards/pull/774), received at
+`861502242835c78fec6c8c0c702658ad7504b71a`, supplies held metadata assessment
+only; native-profile [#761](https://github.com/edithatogo/repository-standards/issues/761)
+remains open. Q03–Q10 remain unqualified at their runtime/physical/release scope.
+
+The original #66 83.41%/90% failure remains part of the receipt history; its
+final tested head `8bdfef7de8438763abe72eb1f625937772624201` passed at 96.75%.
+This correction does not close Q08. #70 received tested head
+`144fc27a754499b63504f018a3764edc1d1b8ad8` with 25 successful checks, Codecov
+98.51%, and 55 passing Rust tests including all five device-list contract tests.
+Its earlier pending observation is retained in the [operation receipt](tracks/cli_mcp_contract_20261229/device-list-contract.md).
+Full modern MCP and other-operation qualification remain open. #71, observed
+head `ef9aaa23d1a80344641d0319856d67cc46cb9601`, remains a native-build candidate
+pending the recorded review correction, final qualification and receiving.
+
 ### Historical qualification clarification
 
 The existing records below preserve completed implementation history. At the
@@ -47,8 +81,9 @@ or reinterpreting the prior receipts.
 - [x] **Track: Reversible 802.1X / eduroam toolkit, watchdog, hardening, and upstream submission**
   *Link: [./tracks/eduroam_hardening_20261224/index.md](./tracks/eduroam_hardening_20261224/index.md)*
 
-- [~] **Track: Owner-requested maintenance**
+- [x] **Track: Owner-requested maintenance — bounded preview and read-only Conductor coherence**
   *Link: [./tracks/public_maintenance_20261228/index.md](./tracks/public_maintenance_20261228/index.md)*
+  *Accepted scope: source-bound preview and received context audit; branch/PR publication remains unexecuted and unqualified.*
 
 - [x] **Track: Read-only public checks**
   *Link: [./tracks/public_checks_20261226/index.md](./tracks/public_checks_20261226/index.md)*

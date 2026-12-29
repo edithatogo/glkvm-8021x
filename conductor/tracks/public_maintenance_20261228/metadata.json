@@ -1,10 +1,22 @@
 {
   "track_id": "public_maintenance_20261228",
   "type": "maintenance",
-  "status": "in_progress",
+  "status": "completed",
   "created_at": "2026-12-28T13:16:00Z",
   "updated_at": "2026-12-29",
   "description": "Qualify a manual owner-only proposal alongside the read-only public checks.",
-  "recorded_stage": "coherence_candidate_hosted_check_pending",
-  "coherence_candidate": "coherence-receipt-20261229.md"
+  "recorded_stage": "bounded_preview_and_read_only_coherence_verified",
+  "coherence_candidate": "coherence-receipt-20261229.md",
+  "acceptance_scope": "Source-bound owner-only docs preview and received Conductor context audit; optional publication remains unexecuted and unqualified",
+  "receiving_receipt": "receiving-receipt-20261229.md",
+  "preview_source": "2f240f0a5632e7ff84ad66d0aae8486571e841dd",
+  "preview_run_id": 52468710225,
+  "preview_artifact_id": 18122782799,
+  "coherence_received_commit": "0c64726701e7c44a4fd85f479a4d7debc0e1d1ca",
+  "coherence_reconciliation_source": "4666aa83258e18f0a5b8bd39e7b575c453ef44a4",
+  "coherence_run_id": 52512420794,
+  "publication_executed": false,
+  "publication_qualified": false,
+  "reconciliation_document_receiving": "pending",
+  "reconciliation_document_base": "ab31508bffe2914f4b84950fbeff9e2a9739c151"
 }

@@ -2,7 +2,9 @@
 
 Date: 29 December 2026. Source baseline:
 `4919b5be2bff843e0bad85f0060b20b41079e18e`.
-Status: **behavioral red observed; green verification and receiving pending**.
+Status: **bounded `device.list` contract verified and received; full Q07 remains open**.
+Tested head: `144fc27a754499b63504f018a3764edc1d1b8ad8`; received commit:
+`ab31508bffe2914f4b84950fbeff9e2a9739c151`.
 
 This increment implements `device.list` through one typed operation in
 `ipkvm/src/operations.rs`, used by the CLI and MCP adapters. It reads the
@@ -95,18 +97,18 @@ with empty or fictional configurations. Its five tests cover:
 
 The harness drains stdout and stderr concurrently, closes stdin, waits with a
 deadline and reaps its subprocess. No server, credential file or device is
-needed. These tests and the published schema are prepared before production
-changes so hosted CI can record a behavioral failure against the prior
-implementation. Preserve that exact red receipt and run the same tests after
-the implementation is applied.
+needed. These tests and the published schema were prepared before production changes.
+Hosted CI recorded the behavioral failure against the prior implementation;
+the same tests later passed after implementation. Both observations are retained
+below with their exact source identities.
 
 Local validation checked the published schema against the JSON Schema 2020-12
 metaschema, validated empty and fictional result fixtures, compared the Rust
 schema literal with the published artifact, and validated the additive MCP
 tool/result fixtures against the pinned 2024 schema. These are source/schema
 checks, not execution of the Rust binary. Local Cargo and rustfmt are absent.
-Hosted formatting, Clippy, compilation, MSRV and test results for the green
-candidate remain pending until their run and source identities are recorded.
+Hosted formatting, Clippy, compilation, MSRV and the green test results are
+now recorded in the source-bound receiving receipt below.
 Linux evidence must not be relabelled as native Windows or macOS qualification.
 
 ### Observed test-first receipt
@@ -123,8 +125,36 @@ Linux evidence must not be relabelled as native Windows or macOS qualification.
   separately stopped at rustfmt. The implementation candidate applies its five
   formatting changes to the test file without changing assertions or fixtures.
   This formatting failure is not the behavioral red evidence.
-- The production implementation is prepared after this observed failure.
-  Green tests, independent review and ordinary receiving remain pending.
+- The production implementation was prepared after this observed failure.
+  Green tests, review and receiving were pending at that original snapshot;
+  the later evidence below supersedes that pending status.
+
+### Observed green and normal receiving
+
+The first implementation candidate, `eb2e66e49d33ed4ba6e9830828be2ea438869ec4`,
+passed its tests but failed two Clippy assertion-style checks. That intermediate
+result is retained; it was not an all-green receiving candidate. The assertion
+correction is included in `144fc27a754499b63504f018a3764edc1d1b8ad8`.
+
+On the corrected source, [Rust run 52512561688](https://github.com/edithatogo/glkvm-8021x/actions/runs/52512561688)
+passed, including MSRV and Miri. Its [Rust job 162461712277](https://github.com/edithatogo/glkvm-8021x/actions/runs/52512561688/job/162461712277)
+logged **55/55 tests passed, zero skipped**, including all **five
+`device_list_contract` tests**. [Coverage run 52512561083](https://github.com/edithatogo/glkvm-8021x/actions/runs/52512561083)
+passed and Codecov reported **98.51%**.
+
+The integrator verified all 25 executing checks successful, no failed or pending
+checks, and the exact nine required contexts before normal receiving of
+[PR #70](https://github.com/edithatogo/glkvm-8021x/pull/70). Tested head
+`144fc27a754499b63504f018a3764edc1d1b8ad8` and received commit
+`ab31508bffe2914f4b84950fbeff9e2a9739c151` share tree
+`817adf53c42ffa16bc5ee02b53f0a99296818d71`; the tree equivalence was independently
+checked while reconciling this document.
+
+This accepts the bounded, configuration-only `device.list` CLI/MCP application
+contract on the observed hosted Linux source. It does not claim modern MCP
+conformance, other-operation acceptance, device control, native Windows/macOS
+qualification or release promotion. The original behavioral red, separate
+formatting failure and intermediate Clippy failure remain historical evidence.
 
 ## Modern protocol work still required
 
@@ -146,7 +176,7 @@ string or a metadata-only second process would not complete that interface.
 The SDK/MSRV decision remains separately open; this increment adds no
 dependency or toolchain change.
 
-This candidate advances the `device.list` portions of CM-M02, CM-M03,
+This received increment advances the `device.list` portions of CM-M02, CM-M03,
 CM-M05, CM-M08 and CM-S02. Other operations, full modern behavior, two official
 SDK-client receipts, native platform gates and final release qualification
 remain open. Do not close Q07 or award overall maturity from this increment.

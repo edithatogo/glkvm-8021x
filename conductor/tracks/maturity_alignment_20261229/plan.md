@@ -30,8 +30,10 @@
 
 ## Q02–Q05 follow-through
 
-- [ ] Q02: finish the maintenance caller's hosted receiving preview. Qualify the
-  existing Conductor gitlink, loaded files and applicable coherence adapter.
+- [x] Q02: verify the bounded owner-only preview at its recorded source and
+  the received Conductor gitlink/context audit on the reconciliation base;
+  see the [Q02 receiving receipt](../public_maintenance_20261228/receiving-receipt-20261229.md).
+  Branch/PR publication was not executed or qualified.
 - [ ] Q03: register six vendors with exact model/firmware/API/ABI, capabilities,
   evidence classes and unsupported/unknown fields. Finish ordinary upstream
   runtime conformance under the existing maximal-testing owner.
@@ -105,3 +107,51 @@ This increment leaves the shared readiness record to the active Q07 writer until
 - [ ] Obtain current human-interface and service observations, exact firmware
   and source identities, independently witnessed physical lifecycle evidence,
   and owner review. No physical action is taken by this reporting increment.
+
+## Receiving and coverage reconciliation — 29 December 2026
+
+This dated update supersedes earlier pending receiving statements at their
+original scope. Base `ab31508bffe2914f4b84950fbeff9e2a9739c151` includes:
+
+- [x] #68: read-only Conductor coherence at
+  `0c64726701e7c44a4fd85f479a4d7debc0e1d1ca`; Q02's separate bounded preview
+  is verified from its original run and retained bytes.
+- [x] #65: legacy stdio transport baseline at
+  `4919b5be2bff843e0bad85f0060b20b41079e18e`; modern MCP/application acceptance
+  remains with the Q07 owner.
+- [x] #67: historical qualification/reporting correction at
+  `58995387f85812a3adc38ff1a5dca6a42592a91e`; independent physical recovery,
+  upstream runtime acceptance and new benchmark evidence remain open.
+- [x] #69: inert host/archive evidence at
+  `f00c3e0d1ab9dbd1b5e183dba610adbb7c3ee65f`; native application, musl-runtime, lifecycle and supported
+  release promotion remain pending. Preserve its 88.14%/90% Codecov failure.
+- [x] #66: held release staging at
+  `4666aa83258e18f0a5b8bd39e7b575c453ef44a4`, tested head
+  `8bdfef7de8438763abe72eb1f625937772624201`, identical tree
+  `f5241a472a14d9407b74b8fde955deeb8898a752`, and final Codecov 96.75%/90%.
+  Preserve the earlier 83.41%/90% failure; native/release qualification stays open.
+- [x] Review the local non-release coverage boundary, four passing tests and
+  corrected Ruff/format/type checks; see the [coverage note](coverage-boundary-20261229.md).
+- [ ] Observe hosted producer/publisher behavior and protected receiving for
+  that coverage boundary and the nine-test Q06 coverage correction.
+- [x] #70: receive the first shared device-list contract at
+  `ab31508bffe2914f4b84950fbeff9e2a9739c151`, tested head
+  `144fc27a754499b63504f018a3764edc1d1b8ad8`: 25 successful checks, all nine
+  required contexts, Codecov 98.51%, and 55 passing Rust tests with zero skipped,
+  including all five device-list contract tests. Preserve the historical red
+  and intermediate Clippy failure in the [operation receipt](../cli_mcp_contract_20261229/device-list-contract.md).
+- [ ] Complete full modern MCP and remaining-operation Q07 qualification.
+- [ ] Qualify and receive #71 native-build work under Q06. The [coverage note](coverage-boundary-20261229.md)
+  retains preliminary successful jobs, artifact verification and the timeout-log
+  receipt correction still pending at the recorded observation.
+- [ ] Receive this reconciliation through its own normal checks.
+
+Repository Standards #774 was received at
+`861502242835c78fec6c8c0c702658ad7504b71a` for held metadata assessment only.
+Native-profile issue #761 remains open. This does not close the Q08 release
+component or transfer its ownership.
+
+The coordinator now reconciles shared [readiness](../../readiness.json) after
+these received increments. Historical Q03–Q10 records and remaining acceptance
+gates are preserved; no maturity score, physical recovery or release
+qualification is awarded by this documentation update.
