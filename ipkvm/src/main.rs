@@ -340,10 +340,12 @@ fn run_device_cmd(
         None
     };
 
+    let mut audit_detail: Option<String> = None;
     let result: Result<Option<String>> = match cmd {
         Cmd::Status { wake } => {
             require_capability(dev, cfg, Capability::Read)?;
             let status = open_backend(dev)?.status_with_wake(wake)?;
+            audit_detail = Some(format!("signal_state={:?}", status.signal_state));
             println!("{}", serde_json::to_string_pretty(&status)?);
             Ok(None)
         }
@@ -397,6 +399,15 @@ fn run_device_cmd(
             let bytes = backend.snapshot()?;
             let fetch_ms = t_fetch.elapsed().as_secs_f64() * 1000.0;
             let (matches, ocr_t) = find_text_tsv_timed(&bytes, &text, crop_box)?;
+            let has_crop = crop_box.is_some();
+            audit_detail = Some(format!(
+                "fetch_ms={:.1} decode_ms={:.1} tesseract_ms={:.1} parse_ms={:.1} crop={has_crop} hits={}",
+                fetch_ms,
+                ocr_t.decode_crop_ms,
+                ocr_t.tesseract_ms,
+                ocr_t.parse_ms,
+                matches.len()
+            ));
             if std::env::var_os("IPKVM_TIMINGS").is_some() {
                 let total_ms =
                     fetch_ms + ocr_t.decode_crop_ms + ocr_t.tesseract_ms + ocr_t.parse_ms;
@@ -717,7 +728,7 @@ fn run_device_cmd(
             action: action_name,
             ok,
             duration_ms: start.elapsed().as_millis(),
-            detail: None,
+            detail: audit_detail.as_deref(),
             screenshot: shot,
             prev_hash: None,
             entry_hash: None,
