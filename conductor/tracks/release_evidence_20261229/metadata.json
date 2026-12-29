@@ -1,0 +1,38 @@
+{
+  "track_id": "release_evidence_20261229",
+  "type": "maintenance",
+  "status": "in_progress",
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29",
+  "description": "Q08 continuation for genuine F05 native-binary profile adoption, immutable per-target evidence, independent rebuilds and one verified publisher; execution and receiving pending.",
+  "recommendation_ids": [
+    "Q08"
+  ],
+  "recorded_stage": "planning_prepared",
+  "audit_source_sha": "367599d04a475047661376ee071dc552837526e6",
+  "standards_source_sha": "2507ec6f847e2bcc9f5dc44159b15a47c08c90c5",
+  "readiness": "../../readiness.json",
+  "requirements": "../../requirements.md",
+  "design": "../../design.md",
+  "platform_registry": "../../platform-targets.json",
+  "historical_track": "../release_slsa3_sbom_20261228/index.md",
+  "upstream_dependencies": [
+    {
+      "repository": "edithatogo/repository-standards",
+      "owner": "existing F05 / SEC-21",
+      "capability": "received native-binary archive schema/profile and qualified artifact transport",
+      "status": "pending",
+      "external_issue_or_pr_opened": false
+    }
+  ],
+  "planning_received": false,
+  "runtime_implementation_complete": false,
+  "target_execution_complete": false,
+  "independent_rebuild_complete": false,
+  "hosted_attestation_verified": false,
+  "signing_qualified": false,
+  "publisher_qualified": false,
+  "protected_receiving_complete": false,
+  "publication_authorized": false,
+  "publication_complete": false
+}
