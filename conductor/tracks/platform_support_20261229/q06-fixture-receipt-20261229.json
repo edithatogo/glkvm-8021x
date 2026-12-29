@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "record_type": "q06_host_fixture_candidate",
+  "observed_on": "2026-12-29",
+  "source_base": "2f240f0a5632e7ff84ad66d0aae8486571e841dd",
+  "registry_blob": "7cf65b89ad7ba1194e496b9f96c5e5865a00dcb2",
+  "release": {
+    "tag": "v1.1.0",
+    "id": 500742043,
+    "published_at": "2026-12-28T11:12:09Z",
+    "archives": [
+      {
+        "id": 957977287,
+        "name": "ipkvm-v1.1.0-aarch64-apple-darwin.tar.gz",
+        "size_bytes": 3580007,
+        "provider_reported_digest": "sha256:b83c6de269c560886827b064c4caae447dd2bfa9dc096ced44a0acf8ba35166a",
+        "locally_rehashed": false,
+        "runtime_qualified": false
+      },
+      {
+        "id": 957990950,
+        "name": "ipkvm-v1.1.0-x86_64-unknown-linux-gnu.tar.gz",
+        "size_bytes": 3896206,
+        "provider_reported_digest": "sha256:74060b4adc9ff1403abec70cf3a5dd844753b6817fca80fc1920084397180fcb",
+        "locally_rehashed": false,
+        "runtime_qualified": false
+      }
+    ]
+  },
+  "primary_targets": [
+    {
+      "id": "linux-x64-gnu",
+      "triple": "x86_64-unknown-linux-gnu",
+      "runner": "ubuntu-26.04",
+      "fixture_scope": "host_fixture_only",
+      "host_fixture_status": "queued_after_pr_creation_not_observed",
+      "native_runtime_qualified": false,
+      "promotion": "held"
+    },
+    {
+      "id": "linux-arm64-gnu",
+      "triple": "aarch64-unknown-linux-gnu",
+      "runner": "ubuntu-26.04-arm",
+      "fixture_scope": "host_fixture_only",
+      "host_fixture_status": "queued_after_pr_creation_not_observed",
+      "native_runtime_qualified": false,
+      "promotion": "held"
+    },
+    {
+      "id": "linux-x64-musl",
+      "triple": "x86_64-unknown-linux-musl",
+      "runner": "ubuntu-26.04",
+      "fixture_scope": "host_fixture_only_not_musl_environment",
+      "host_fixture_status": "queued_after_pr_creation_not_observed",
+      "native_runtime_qualified": false,
+      "promotion": "held"
+    },
+    {
+      "id": "linux-arm64-musl",
+      "triple": "aarch64-unknown-linux-musl",
+      "runner": "ubuntu-26.04-arm",
+      "fixture_scope": "host_fixture_only_not_musl_environment",
+      "host_fixture_status": "queued_after_pr_creation_not_observed",
+      "native_runtime_qualified": false,
+      "promotion": "held"
+    },
+    {
+      "id": "macos-x64",
+      "triple": "x86_64-apple-darwin",
+      "runner": "macos-15-intel",
+      "fixture_scope": "host_fixture_only",
+      "host_fixture_status": "queued_after_pr_creation_not_observed",
+      "native_runtime_qualified": false,
+      "promotion": "held"
+    },
+    {
+      "id": "macos-arm64",
+      "triple": "aarch64-apple-darwin",
+      "runner": "macos-15",
+      "fixture_scope": "host_fixture_only",
+      "host_fixture_status": "queued_after_pr_creation_not_observed",
+      "native_runtime_qualified": false,
+      "promotion": "held"
+    },
+    {
+      "id": "windows-x64-msvc",
+      "triple": "x86_64-pc-windows-msvc",
+      "runner": "windows-2025",
+      "fixture_scope": "host_fixture_only",
+      "host_fixture_status": "queued_after_pr_creation_not_observed",
+      "native_runtime_qualified": false,
+      "promotion": "held"
+    },
+    {
+      "id": "windows-arm64-msvc",
+      "triple": "aarch64-pc-windows-msvc",
+      "runner": "windows-11-arm",
+      "fixture_scope": "host_fixture_only",
+      "host_fixture_status": "queued_after_pr_creation_not_observed",
+      "native_runtime_qualified": false,
+      "promotion": "held"
+    }
+  ],
+  "local_test_receipt": {
+    "python": "3.13.5",
+    "red": "ModuleNotFoundError before implementation",
+    "green_passed": 6,
+    "green_failed": 0,
+    "source_blob": "14f2085636e3505bb62c978a4a78f965d29a3d3a",
+    "test_blob": "403dfa8c479d51f5dc86a8792d07326fe1631519"
+  },
+  "new_application_builds": 0,
+  "new_application_runtime_receipts": 0,
+  "publication_authorized": false,
+  "disposition": "held"
+}

@@ -1,0 +1,63 @@
+name: Q06 inert packaging evidence
+
+on:
+  pull_request:
+    paths:
+      - 'conductor/platform-targets.json'
+      - 'scripts/q06_fixture_evidence.py'
+      - 'scripts/test_q06_fixture_evidence.py'
+      - '.github/workflows/q06-inert-packaging.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: q06-inert-packaging-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fixture:
+    name: Inert archive (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: linux-x64-gnu
+            os: ubuntu-26.04
+          - target: linux-arm64-gnu
+            os: ubuntu-26.04-arm
+          - target: linux-x64-musl
+            os: ubuntu-26.04
+          - target: linux-arm64-musl
+            os: ubuntu-26.04-arm
+          - target: macos-x64
+            os: macos-15-intel
+          - target: macos-arm64
+            os: macos-15
+          - target: windows-x64-msvc
+            os: windows-2025
+          - target: windows-arm64-msvc
+            os: windows-11-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - name: Run ordinary inert fixture tests
+        run: python -m unittest discover -s scripts -p test_q06_fixture_evidence.py -v
+      - name: Stage a non-executable archive and held receipt
+        env:
+          TARGET: ${{ matrix.target }}
+          EXPECTED_RUNNER: ${{ matrix.os }}
+        run: python scripts/q06_fixture_evidence.py --registry conductor/platform-targets.json --target "${{ env.TARGET }}" --runner "${{ env.EXPECTED_RUNNER }}" --out q06-inert
+      - name: Retain fixture evidence, including mismatched host observations
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: q06-inert-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.target }}
+          path: q06-inert/
+          if-no-files-found: warn

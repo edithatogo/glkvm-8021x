@@ -1,0 +1,38 @@
+# Q06 — eight-target inert packaging evidence candidate
+
+Observed 29 December 2026, source base `2f240f0a5632e7ff84ad66d0aae8486571e841dd`. The existing
+[platform registry](../../platform-targets.json) remains authoritative for
+the actual primary target set. The [candidate receipt](q06-fixture-receipt-20261229.json)
+records the eight rows, current release asset metadata, and evidence limits.
+
+The v1.1.0 release (ID 500742043) still has two primary archives.
+Their provider-reported sizes and SHA-256 digests match the historical
+target records. No binary was downloaded, executed, rebuilt or promoted.
+
+## Fixture boundary
+
+The proposed read-only Actions matrix covers all eight declared runner
+rows in parallel, including both musl rows from the start. Each job stages
+an archive containing only a fixed non-executable text member, verifies
+the member bytes and retains the archive and receipt. Windows uses ZIP;
+the other rows use tar.gz. Receipt fields identify registry bytes, tested
+source, workflow run/attempt, runner host OS/architecture and observed
+Python/libc metadata. No application build, runtime control, credentials,
+device access, installation, release upload or publication occurs.
+
+For the musl rows the specified runner is the architecture-matched Ubuntu
+host, not an established musl runtime. The fixture does not qualify libc,
+static linkage, minimum runtime, the actual packaged application, or
+application install/upgrade/rollback. Every receipt is explicitly held.
+No target registry support state is promoted. Runtime acceptance needs
+separate evidence on actual packaged bytes and the applicable Q07/Q08
+gates; fixture results cannot substitute for that evidence.
+
+## Test and receiving boundary
+
+Isolated local Python 3.13.5 test-first import failed before the helper
+existed. Six focused tests then passed. Exact source/test blobs are listed
+in the receipt. Repository-wide lint/type checks, actual hosted runner
+availability, all eight fixture executions, independent review and protected
+receiving are pending. The Q09 lifecycle work and Q06-B promotion remain
+separate and unqualified.

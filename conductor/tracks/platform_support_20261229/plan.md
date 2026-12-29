@@ -88,3 +88,10 @@ the current source and v1.1.0 release metadata. Two primary assets were observed
 their provider-reported digests were not independently downloaded or rehashed.
 The documentation and initial registry are prepared for review. No native,
 emulated, guest, appliance or hardware execution is claimed by this receipt.
+
+## Q06 inert evidence increment — 29 December 2026
+
+- [x] Re-observe the existing two release archives and all eight primary target records without promoting support.
+- [x] Prepare the separate eight-row non-executable fixture workflow, including both musl rows, and six passing isolated regression tests.
+- [ ] Observe actual hosted fixture outcomes and normal receiving; see [candidate receipt](q06-fixture-evidence.md).
+- [ ] Retain separate actual application/native-runtime and lifecycle qualification gates. The fixture is not Q06-A acceptance and cannot close Q06-B.
