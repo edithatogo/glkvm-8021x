@@ -69,7 +69,7 @@ verified the red receipt and all four retained stdout/stderr hashes. Source
 inspection found no apparent new MSRV requirement, but only the hosted compiler
 can establish compatibility.
 
-| Reviewed file | Git blob |
+| Initially reviewed file | Git blob |
 | --- | --- |
 | `ipkvm/src/mcp.rs` | `7384e73475021442e400c3a2bd4cef6643fa871a` |
 | `ipkvm/tests/stdio_contract.rs` | `9d65ed9e82ad31e2884c19564727758bfd799971` |
@@ -86,3 +86,54 @@ client test of the new handler. Unknown-tool mapping, per-tool semantic
 validation, modern MCP, two maintained official clients, cancellation/EOF,
 minimum runtime, operational interoperability and release/support acceptance
 remain open. Neither test framing exercises a configured device.
+
+
+## Initial hosted attempt and formatter correction
+
+PR [#75](https://github.com/edithatogo/glkvm-8021x/pull/75) first reviewed head
+`f7d5092150896cbe60a5120623190174007bb72c` was actually checked out as
+`6ba1dd43ae74ff280050290df4b734bd574666cf`; both have tree
+`1e6093bc97442de129435d97f42d80477e230843`.
+
+The original Rust [coverage execution](https://github.com/edithatogo/glkvm-8021x/actions/runs/52544990647/job/162572260256)
+passed all 57 tests, including both new parameter-shape tests and the complete
+three-test stdio suite, with no failures, ignored or filtered tests. It used
+`cargo llvm-cov --locked --all-targets --fail-under-lines 50`. The unchanged
+50% gate passed; no achieved percentage is inferred from the log. Provider
+coverage artifact `18153539917` has SHA-256
+`a5703f4e98d933be3c59fb6e7d139e155b08aff67f06cf20e141d983b2a4477a`.
+This provider digest alone is not independent artifact rehashing.
+
+The separate Rust [CI job](https://github.com/edithatogo/glkvm-8021x/actions/runs/52544991397/job/162572262844)
+failed `cargo fmt --check` at `2026-12-29T15:02:06Z`, before Clippy or that
+job's test command. Its only requested change expanded one test array into
+multiline form. The correction applies that exact formatting with unchanged
+request semantics and assertions. The failed check remains part of the history;
+coverage success does not replace format, Clippy or protected receiving.
+The corrected candidate requires fresh applicable hosted checks.
+
+Independent review confirmed the exact formatter-proposed layout and optional
+trailing comma, with unchanged request expressions, order, framing and test
+count. The corrected test blob is
+`3d9a55925d3365a47f9c6e8177f16b444b28ca76`; the production handler and
+native helper/test blobs remain unchanged. No local rustfmt execution is claimed.
+
+The initial [native matrix](https://github.com/edithatogo/glkvm-8021x/actions/runs/52544990745)
+completed all eight jobs successfully at the same tested checkout. The reviewed
+helper requires all three stdio and five device-list tests on each target.
+Independent download/rehashing at this snapshot covers Windows ARM64 artifact
+`18153699695` only: archive SHA-256
+`19e1f2123c292f6cc214797b0f3db6435f6ff94c8411ab48fb246fc946ab1729`,
+executable SHA-256
+`779c1b20e6e6b4eba5738ab90eeda60b9e0d850d3f76034cfe521e0c119381e9`,
+nine source bindings and nine original command-log hashes, with the complete
+three/five-test summaries. Provider success for the other seven targets is not
+an independent archive rehash. This first candidate remains unreceived because
+its formatting gate failed.
+
+The terminal initial-head snapshot at `2026-12-29T15:11:39.144Z` contained
+40 check runs: 37 success, two skips and the one formatter failure, with no
+pending, cancelled or neutral checks. All 12 workflow runs were terminal:
+11 succeeded and Rust CI failed at formatting. The patch coverage check
+`162584018091` reported 100.00% against the unchanged 90.00% gate. These results
+remain bound to the initial head; corrected-candidate checks are separate.

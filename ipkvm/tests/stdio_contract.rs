@@ -113,7 +113,10 @@ fn check_tool_call_parameter_contract(framed: bool) -> Result<()> {
             request["params"] = params.clone();
         }
         let responses = metadata_responses(
-            &[request, json!({"jsonrpc": "2.0", "id": "after", "method": "ping"})],
+            &[
+                request,
+                json!({"jsonrpc": "2.0", "id": "after", "method": "ping"}),
+            ],
             framed,
         )?;
         assert_eq!(responses.len(), 2, "{case}, framed={framed}");

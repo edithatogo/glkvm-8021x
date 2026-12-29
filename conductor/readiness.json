@@ -411,7 +411,7 @@
         "scope": "Legacy tools/call request shape and fixed protocol Invalid params response; empty-device configuration fixtures only",
         "official_schema_source": "b01915d4bbce59b39f65a36a89282f40e72921a4",
         "protocol_revision": "2024-11-05",
-        "hosted_testing": "pending",
+        "hosted_testing": "initial_57_tests_passed_formatter_failed_corrected_candidate_pending",
         "independent_review": "accepted_actual_code_no_substantive_findings",
         "receiving": "pending",
         "modern_qualified": false,
@@ -436,7 +436,7 @@
         },
         "receipt": "tracks/cli_mcp_contract_20261229/tools-call-shape-20261229.md",
         "source_blob": "7384e73475021442e400c3a2bd4cef6643fa871a",
-        "test_blob": "9d65ed9e82ad31e2884c19564727758bfd799971",
+        "test_blob": "3d9a55925d3365a47f9c6e8177f16b444b28ca76",
         "local_rust_compilation": false,
         "local_rust_test_execution": false,
         "local_original_binary_red": {
@@ -449,7 +449,79 @@
           "positive_checks_passed": 44,
           "exit_code": 1,
           "hosted": false
-        }
+        },
+        "hosted_attempts": [
+          {
+            "head": "f7d5092150896cbe60a5120623190174007bb72c",
+            "tested_checkout": "6ba1dd43ae74ff280050290df4b734bd574666cf",
+            "tested_tree": "1e6093bc97442de129435d97f42d80477e230843",
+            "test_blob": "9d65ed9e82ad31e2884c19564727758bfd799971",
+            "rust_coverage": {
+              "run_id": 52544990647,
+              "job_id": 162572260256,
+              "tests_passed": 57,
+              "tests_failed": 0,
+              "tests_ignored": 0,
+              "tests_filtered": 0,
+              "stdio_tests_passed": 3,
+              "line_threshold": 50,
+              "gate": "passed",
+              "achieved_line_percent": null,
+              "artifact_id": 18153539917,
+              "provider_artifact_sha256": "a5703f4e98d933be3c59fb6e7d139e155b08aff67f06cf20e141d983b2a4477a"
+            },
+            "rust_ci": {
+              "run_id": 52544991397,
+              "job_id": 162572262844,
+              "conclusion": "failure",
+              "failed_step": "cargo fmt --check",
+              "observed_at": "2026-12-29T15:02:06Z",
+              "cause": "One test array requires multiline rustfmt layout",
+              "clippy_executed": false,
+              "tests_executed_in_this_job": false
+            },
+            "correction": "Exact formatter-proposed layout and optional trailing comma; request semantics and assertions unchanged",
+            "independent_correction_review": "accepted_actual_diff_against_original_formatter_output",
+            "receiving": "not_received",
+            "remaining_initial_checks": "all_terminal",
+            "native": {
+              "run_id": 52544990745,
+              "run_attempt": 1,
+              "successful_targets": 8,
+              "stdio_tests_required_per_target": 3,
+              "device_list_tests_required_per_target": 5,
+              "source": "6ba1dd43ae74ff280050290df4b734bd574666cf",
+              "evidence_scope": "Provider job conclusions and reviewed exact helper gate; independent archive verification recorded separately",
+              "independently_rehashed_archives": 1,
+              "independently_rehashed_target": "windows-arm64-msvc",
+              "independent_source_bindings_verified": 9,
+              "independent_command_log_hashes_verified": 9
+            },
+            "final_checks": {
+              "observed_at": "2026-12-29T15:11:39.144Z",
+              "total": 40,
+              "success": 37,
+              "skipped": 2,
+              "failure": 1,
+              "cancelled": 0,
+              "pending": 0,
+              "neutral": 0
+            },
+            "workflow_runs": {
+              "total": 12,
+              "success": 11,
+              "failure": 1,
+              "cancelled": 0,
+              "pending": 0
+            },
+            "patch_coverage": {
+              "check_id": 162584018091,
+              "percent": 100.0,
+              "required_percent": 90.0,
+              "passed": true
+            }
+          }
+        ]
       }
     },
     {
