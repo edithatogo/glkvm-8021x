@@ -13,3 +13,19 @@ If a locked SDK prototype and the required native target gates pass, record the 
 ## Reconciled decision — legacy maintenance scope
 
 Re-read the official pinned workspace manifest at `07b4ea9142046aa33d202ec3bc5a86ab64b606ce` (blob `75d637404405ebe3c75e69dd6110fc093b900d9c`): version 3.17.1, edition 2024, rust-version 1.88. Current Rust CI at `dd3f8a048875d654879091dc8c8b7ffb27c9b5b6` passed the declared 1.85 MSRV check. Accordingly the bounded legacy maintenance route retains 1.85 and the existing dependency lock; rmcp 3.17.1 is not a compatible drop-in selection under that floor. No new SDK dependency or modern protocol support is asserted. The final modern adapter decision remains contingent on measured locked-build and interoperability evidence. The Q06 hosted inert packaging fixture results do not establish native application or SDK compatibility.
+
+
+## Subsequent compiler-selection correction
+
+The earlier references above to a passing declared-1.85 job describe its
+historical name and result. They do not prove that Cargo used 1.85: the action
+installed 1.85.1 globally, while the repository toolchain file selected `stable`.
+The effective Cargo compiler was unrecorded. Preserve the original receipts.
+
+Exact 1.85.0 later failed against this repository's existing lock in PR #78.
+The [adjudication and compiler correction](exact-msrv-qualification.md) explicitly
+select the existing-policy 1.99 development floor without changing dependencies;
+1.88 is only the graph's declared lower bound. Actual exact 1.99.0 locked checks/tests and ordinary receiving must precede acceptance.
+This supersedes only the earlier compiler-floor rationale, not the SDK gate:
+`rmcp` adoption still requires its own measured, locked, platform and official-
+client qualification. No production SDK or modern-protocol change is made.

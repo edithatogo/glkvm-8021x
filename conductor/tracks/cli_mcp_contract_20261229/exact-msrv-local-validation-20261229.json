@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "scope": "Focused offline workflow-path trigger execution, YAML extraction, shell syntax, unchanged boundaries and patch applicability only. No Cargo check/test or exact MSRV execution.",
+  "owning_track": "cli_mcp_contract_20261229",
+  "requirements": [
+    "Q07",
+    "CM-S01",
+    "Q02"
+  ],
+  "integration_base_commit": "e6d5419eee0f78ad9a5a6302630fdfee7c970ebb",
+  "candidate_workflow_sha256": "043fcbf3941a4b128ff4a8bf26aa0e9d4c2dcd1430b81a86ac9291a7320cb9aa",
+  "candidate_workflow_git_blob": "e4b510782312b7b49412096c7e77dc4d37bed964",
+  "patch_sha256": "0359002ad5134c8a4de650344e09c10d6ab58dfa6cc3661ff7ea5221419104dd",
+  "before_trigger": {
+    "passed": 5,
+    "failed": 1,
+    "failure": "workflow-only change incorrectly emits ipkvm=false",
+    "receipt_sha256": "cb4a32c164b108e9f024ee66d4bc40c17dc8988e361af48d51d544494de8208b"
+  },
+  "after_trigger": {
+    "passed": 6,
+    "failed": 0,
+    "receipt_sha256": "ded4c85b278f6c1c0c5d68d4a8f75a433822c0b93315124aa78aed4aecbfa3f3"
+  },
+  "harness_sha256": "b2efc649493833395a707efea3739471fda6f7459039e52ec0dc13be6e2514ca",
+  "yaml_parser": {
+    "library": "PyYAML",
+    "version": "6.0.3",
+    "python": "3.12.16",
+    "github_actions_authoritative_validation": false
+  },
+  "shell_syntax": [
+    {
+      "script": "change_detector",
+      "command": [
+        "bash",
+        "--noprofile",
+        "--norc",
+        "-n"
+      ],
+      "returncode": 0,
+      "script_sha256": "0b53cd2589a57eb29bae84d4264e43028502c1f6e038d4262301bddd4531c232",
+      "stderr": ""
+    },
+    {
+      "script": "msrv",
+      "command": [
+        "bash",
+        "--noprofile",
+        "--norc",
+        "-n"
+      ],
+      "returncode": 0,
+      "script_sha256": "6d1f33b02e16bc69b1d05cdd06f163958f452d6c0738430b9fc453fb66a1196c",
+      "stderr": ""
+    }
+  ],
+  "git_apply_check": {
+    "returncode": 0,
+    "stderr": "",
+    "repository": "/workspace/scratch/08c3b32fcc72/msrv-qualification",
+    "repository_mutated": false
+  },
+  "unchanged_jobs": [
+    "rust",
+    "miri",
+    "advisory-audit",
+    "dependency-policy"
+  ],
+  "all_action_pins_unchanged": true,
+  "top_level_permissions_unchanged": true,
+  "checkout_credentials_not_persisted": true,
+  "job_conditions_and_dependencies_unchanged": true,
+  "declared_msrv_unchanged": "1.85",
+  "exact_requested_toolchain": "1.85.0",
+  "explicit_rustup_selection": true,
+  "expected_commands": [
+    "cargo +1.85.0 check --locked --all-targets",
+    "cargo +1.85.0 test --locked --all-targets"
+  ],
+  "expected_lock_observation": "SHA256 before and after; git diff --exit-code -- Cargo.lock must pass",
+  "cargo_lock_sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+  "repository_workflow_manifest_lock_toolchain_unchanged_during_preparation": true,
+  "shared_filter_effect": "Existing MSRV and Miri jobs both become eligible for an exact rust.yml-only PR; neither job condition or the Miri implementation changes.",
+  "local_actionlint_available": false,
+  "local_shellcheck_available": false,
+  "hosted_exact_msrv_qualified": false,
+  "eight_platform_minimum_runtime_qualified": false,
+  "dependency_changes": false,
+  "sdk_changes": false,
+  "runtime_or_device_control_changes": false,
+  "independent_review_pending": true,
+  "protected_receiving_pending": true,
+  "remote_mutations": false,
+  "limits": [
+    "The local trigger fixtures execute the actual extracted shell and real Git diff; they do not demonstrate Cargo or Rust compatibility.",
+    "Authoritative workflow lint and exact 1.85.0 locked checks/tests require the candidate hosted run.",
+    "This remains one Linux x64 hosted compiler and test profile, not eight-platform minimum-runtime qualification.",
+    "Preserve any hosted failure; do not relax the exact compiler, lock, declared floor or protections.",
+    "Root owns integration and reservation/reconciliation in the existing Q07 track."
+  ]
+}

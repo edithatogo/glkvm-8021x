@@ -1,5 +1,10 @@
 # Official-client metadata observation — 29 December 2026
 
+Compiler-evidence adjudication: historical references below to a passing MSRV
+job do not prove 1.85 compatibility. The action installed 1.85.1; unqualified
+Cargo did not record its effective compiler. See the [later exact failure and
+correction](exact-msrv-qualification.md). Original receipts remain unchanged.
+
 Scope: local Linux x64 development evidence, with no configured device or
 operational tool call. This is a bounded Q07 increment; modern MCP, other
 operations, additional clients and production integration remain open.

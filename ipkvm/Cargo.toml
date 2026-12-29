@@ -2,7 +2,7 @@
 name = "ipkvm-rs"
 version = "1.1.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.99"
 license = "MIT OR Apache-2.0"
 description = "Rust CLI and MCP server for out-of-band agentic control of IP-KVMs (GLKVM, PiKVM, BliKVM, JetKVM, NanoKVM, TinyPilot)"
 repository = "https://github.com/edithatogo/glkvm-8021x"

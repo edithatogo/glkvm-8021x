@@ -10,7 +10,7 @@ work. Read [readiness](./readiness.json) before claiming a proposal is implement
 | Component | Runtime and dependencies | Current scope |
 | --- | --- | --- |
 | Root 802.1X toolkit | POSIX `#!/bin/sh`; BusyBox `ash`; `wpa_supplicant`, `wpa_cli`, `udhcpc`, `iw`, `ip`, `iptables`/`ip6tables`, optional `jq` | Comet Buildroot 2024.02, Linux 6.1.x baseline; zero added runtime dependencies applies here |
-| `ipkvm/` | Rust **edition 2024**, declared **MSRV 1.85**; `clap`, blocking `reqwest` with `rustls`/`aws_lc_rs`, `tungstenite`, `image`, `serde`, `toml`, `zeroize`; optional local Tesseract | Version 1.1.0; library/CLI and bespoke stdio JSON-RPC MCP; `MIT OR Apache-2.0` |
+| `ipkvm/` | Rust **edition 2024**; proposed compiler floor **1.99**, exact hosted qualification pending; `clap`, blocking `reqwest` with `rustls`/`aws_lc_rs`, `tungstenite`, `image`, `serde`, `toml`, `zeroize`; optional local Tesseract | Version 1.1.0; library/CLI and bespoke stdio JSON-RPC MCP; `MIT OR Apache-2.0` |
 | `agent-plane/` | POSIX service/install/controller scripts and Python 3.12; `aiohttp`, Pillow, Unix sockets and `ustreamer-dump` shared-memory capture | Comet-specific SysV/cron, `/userdata` and service integration; human/hybrid/agent modes |
 | `bench/` | Python 3.12+ measurement and report code, existing Tier A/B and layered suites | Mock, simulator and recorded device measurements; optional external tools have separate capability states |
 | `testbed/` | Python simulators, Docker Compose, SHA-pinned upstream source snapshots, Lima/QEMU and Linux virtual hardware tools | Protocol/source-contract/guest layers, with physical qualification separate |
@@ -30,11 +30,12 @@ stable **2026-07-28**, using a pinned specification snapshot and a separately
 versioned shared operation/CLI contract. Changing an advertised date cannot
 establish conformance.
 
-The proposed official Rust SDK route requires an explicit dependency and MSRV
-decision: the reviewed `rmcp` release declares Rust 1.88, while this project
-currently declares 1.85. No dependency or MSRV changes are made by this planning
-update. Retaining the bespoke implementation remains conditional on owning and
-qualifying all applicable protocol behavior.
+The proposed official Rust SDK route still requires a dependency and measured
+compatibility decision. The reviewed `rmcp` release declares Rust 1.88. The
+separate compiler correction below responds to this repository's existing
+locked dependencies; it does not adopt or qualify that SDK. Retaining the
+bespoke implementation remains conditional on owning and qualifying all
+applicable protocol behavior.
 
 Version 1.1.0 published x86-64 Linux GNU and ARM64 macOS artifacts. Received
 PR #71 adds eight-target native build/startup and bounded metadata contracts
@@ -84,7 +85,30 @@ separate from that producer's own completed checks.
 
 ## Q07 SDK decision (29 December 2026)
 
-The initial transport baseline retains the declared Rust 1.85 floor and existing dependencies; no SDK or toolchain change is authorised by this increment. The candidate SDK is `rmcp` 3.17.1 (declared Rust 1.88), evaluated only against an isolated stdio metadata fixture before any production integration. See [Q07 SDK decision](tracks/cli_mcp_contract_20261229/sdk-decision.md). The legacy advertised version is unchanged.
+The historical initial transport baseline retained the then-declared Rust 1.85
+floor and existing dependencies. Its green job did not record the effective
+Cargo compiler. The candidate SDK remains `rmcp` 3.17.1 (declared Rust 1.88),
+evaluated only against an isolated stdio metadata fixture before production
+integration. See [Q07 SDK decision](tracks/cli_mcp_contract_20261229/sdk-decision.md).
+The legacy advertised version is unchanged.
+
+### Compiler correction selected before implementation
+
+Exact 1.85.0 failed against the committed lock in PR #78. The reviewed 1.88
+lower-bound proposal was not hosted or received. Subsequent reconciliation of
+the existing Repository Standards N-2 policy selects a proposed development
+floor of **1.99**, against official stable **1.101.0** observed on 29 December
+2026 UTC. No exception is recorded. Preserve all dependency identities and use
+explicit `+1.99.0` for locked checking and existing tests.
+
+The final candidate requires hosted evidence, independent review and ordinary
+protected receiving; package `--all-targets` does not mean all eight platforms.
+This withdraws development compiler support below 1.99 and requires a disclosed
+minor-version change at the next release. Existing tags, publication holds and
+the floating development `stable` toolchain file remain unchanged. Recheck the
+window at each stable update; this observation does not qualify other runtimes
+or continuous drift control. See [D2a](design.md#d2a-correct-compiler-support-and-apply-the-existing-maintenance-window)
+and the [exact compiler record](tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md).
 
 A separately recorded local observation uses the official Python SDK 1.29.0
 against the hash-verified Linux x64 musl artifact with an explicit empty
@@ -92,3 +116,21 @@ configuration. Legacy negotiation, ping, stable discovery, schema checks and
 empty device-list equivalence passed. This is neither an `rmcp` execution nor
 modern/operational interoperability qualification. See the
 [probe evidence](tracks/cli_mcp_contract_20261229/official-client-metadata.md).
+
+### Existing fuzz-builder compiler maintenance
+
+Decision recorded before the builder edit: retain the immutable base image and
+select `nightly-2026-12-28` explicitly for the existing ClusterFuzzLite job.
+Its previous 1.91 nightly cannot build the declared 1.99 package. The inspected
+current upstream image still selects the old nightly, so an image refresh alone
+does not resolve the failure. The dated official distribution manifest has
+SHA-256 `f68231bd0f8ea92e39d76885e460ec6a056c1f446e8be17bf5268def5aa3f679`
+and declares Rust 1.103.0-nightly with the required host components and
+`rust-src` available. Install that toolchain without self-updating Rustup and
+record actual manager/compiler/Cargo versions. Manifest availability is not a
+successful container build.
+
+This maintenance keeps the existing targets, sanitizer, flags, time limits,
+permissions and action pins. It does not change the stable support floor or
+activate an additional test campaign. Hosted build compatibility and the
+existing bounded checks must pass before this candidate can be received.

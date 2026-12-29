@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-29",
+  "scope": "Compiler-selection adjudication; preserves original logs and observations, no retroactive 1.85 qualification.",
+  "source_parent": "7ed7b4ebe768c784866fb528243a104720895438",
+  "historical": {
+    "old_installed_rustc": "1.85.1 (4eb161250 2025-03-15)",
+    "effective_cargo_compiler": "not_recorded",
+    "command": "cargo check --all-targets",
+    "locked": false,
+    "lock_mutation": "not_established",
+    "lock_immutability": "not_established",
+    "action_commit": "e3de266d830a87de7ef0d2a8fd0427848d6e58f1",
+    "action_blob": "62252504fab44d94e1bf3a73df1c976b3dec35c4",
+    "toolchain_file_blob": "33893d44f1f0a199f3db7918178b5f751f3f8bbb",
+    "explanation": "The action sets a global default; the repository toolchain file selects stable and takes precedence. The Cargo command did not select +1.85. Neither the effective historical compiler nor lock changes may be inferred.",
+    "rustup_reference": "https://rust-lang.github.io/rustup/overrides.html",
+    "representative_run": 52564705778,
+    "representative_job": 162640776318,
+    "representative_log_sha256": "c99b2468a8635ae708a85ee65267bf4b8b53e173f124fc385841e8d425687c10"
+  },
+  "exact_1_85_failure": {
+    "candidate": {
+      "candidate_head_sha": "7ed7b4ebe768c784866fb528243a104720895438",
+      "candidate_tree_sha": "5b24e10423aea963cceb230f35abff0c0441bc0e",
+      "base_sha": "e6d5419eee0f78ad9a5a6302630fdfee7c970ebb",
+      "actual_tested_checkout_sha": "9fc00bcf275fc2c51cc364eb671117522dd8ed7b",
+      "actual_tested_tree_sha": "5b24e10423aea963cceb230f35abff0c0441bc0e",
+      "actual_tested_checkout_parents": [
+        "e6d5419eee0f78ad9a5a6302630fdfee7c970ebb",
+        "7ed7b4ebe768c784866fb528243a104720895438"
+      ],
+      "checkout_tree_matches_reviewed_candidate": true,
+      "source_verification": "GitHub Git commit payload independently binds tested merge checkout to reviewed tree; eleven retained original job logs each print that checkout. Workflow-run head_sha identifies the PR head, not the checkout.",
+      "source_files": {
+        ".github/workflows/rust.yml": {
+          "blob": "e4b510782312b7b49412096c7e77dc4d37bed964",
+          "sha256": "043fcbf3941a4b128ff4a8bf26aa0e9d4c2dcd1430b81a86ac9291a7320cb9aa",
+          "bytes": 4065
+        },
+        ".github/workflows/native-platforms.yml": {
+          "blob": "ba62403c968e6c5f4570333f3735083e7c408eb5",
+          "sha256": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "bytes": 4231
+        },
+        ".github/workflows/coverage.yml": {
+          "blob": "85ed37e64e0e2b0a01f7828e613a7e90f440c725",
+          "sha256": "53afeab12cff65b42a10d01c44c0efe03e57b02f1ddbd58724a096633fe6e237",
+          "bytes": 6128
+        },
+        "ipkvm/Cargo.toml": {
+          "blob": "04405d0781620e3a1f2e2251f6a1f7d4dcae6881",
+          "sha256": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "bytes": 1836
+        },
+        "ipkvm/Cargo.lock": {
+          "blob": "2fcf5677a710400a70c1126c33352bb670d79b5d",
+          "sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "bytes": 55007
+        },
+        "ipkvm/rust-toolchain.toml": {
+          "blob": "33893d44f1f0a199f3db7918178b5f751f3f8bbb",
+          "sha256": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "bytes": 86,
+          "content": "[toolchain]\nchannel = \"stable\"\nprofile = \"minimal\"\ncomponents = [\"clippy\", \"rustfmt\"]\n"
+        }
+      },
+      "changed_paths": [
+        ".github/workflows/rust.yml",
+        "conductor/readiness.json",
+        "conductor/tracks/cli_mcp_contract_20261229/exact-msrv-local-validation-20261229.json",
+        "conductor/tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md",
+        "conductor/tracks/cli_mcp_contract_20261229/exact-msrv-trigger-green-20261229.json",
+        "conductor/tracks/cli_mcp_contract_20261229/exact-msrv-trigger-red-20261229.json",
+        "conductor/tracks/cli_mcp_contract_20261229/metadata.json",
+        "conductor/tracks/cli_mcp_contract_20261229/plan.md"
+      ]
+    },
+    "final_counts": {
+      "checks": {
+        "total": 21,
+        "conclusions": {
+          "success": 20,
+          "failure": 1
+        },
+        "status": {
+          "completed": 21
+        },
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "workflow_runs": {
+        "total": 7,
+        "conclusions": {
+          "success": 6,
+          "failure": 1
+        },
+        "all_attempts_one": true,
+        "cancelled": 0
+      },
+      "workflow_jobs": {
+        "total": 19,
+        "conclusions": {
+          "success": 18,
+          "failure": 1
+        },
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "commit_statuses": {
+        "total": 0,
+        "contexts": [],
+        "provider_aggregate_state": "pending",
+        "interpretation": "The legacy combined-status endpoint has no status contexts. Its default pending value is not an additional queued check."
+      },
+      "accounting": "The two additional check runs are the CodeQL and zizmor GitHub Advanced Security results; zizmor's Actions job is a separate success. No check IDs are deduplicated by name."
+    },
+    "run_id": 52566925169,
+    "job_id": 162648682758,
+    "rustc": "1.85.0 (4d91de4e4 2025-02-17)",
+    "cargo": "1.85.0 (d73d2caf9 2024-12-31)",
+    "command": "cargo +1.85.0 check --locked --all-targets",
+    "exit_code": 101,
+    "input_lock_sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+    "tests_reached": false,
+    "after_lock_hash_reached": false,
+    "git_diff_reached": false,
+    "received": false,
+    "original_log_sha256": "ef9b0b39ac5e31948fa8973065745085c99c65caefb6492a6c50fce9a31ff4a9",
+    "ci_observation_sha256": "f6d728367ed29f28d3bbd357705ee6b1897ab8c537cb9df2d0868c671b765809",
+    "provider_observation_sha256": "36e61674b432b534ffcbefd609ddf5be9d9f3ae98c2441e48a2b44461d8be22d"
+  },
+  "registry_index_commit": "2b5826a8620e1b3eaca8d330e30a5200b8008612",
+  "registry_comparison_sha256": "5d8dd0a4fd14f10271a6e42b59908d8d13489f8c44eebb5e833d1a7ee5a2c8c2",
+  "remediation_assessment_sha256": "a67ae9f1efee3a8e1c15f32f3efe6c2328939056a83e5c9da2a3dd1eb6b877c9",
+  "independent_compatibility_receipt_sha256": "b0620a21b9995543602e09569a7341fab479ebd7ca00d13d7b18109878306210",
+  "decision_before_implementation_sha256": "479502d3ade197b40f2a89e3a564b021fa94818ef60e18ed2edf4ad7b71e21af",
+  "correction": {
+    "proposed_floor": "1.99",
+    "required_exact_toolchain": "1.99.0",
+    "lock_unchanged": true,
+    "sdk_adopted": false,
+    "next_release": "Disclose compiler compatibility change and use a new appropriate minor version; preserve v1.1.0.",
+    "rolling_standards_window_compliance": "declared_candidate_within_observed_1_101_window_execution_and_receiving_pending",
+    "dependency_declared_lower_bound": "1.88",
+    "hosted_1_99_qualified": false
+  },
+  "corrected_claim_history": [
+    {
+      "record": "readiness Q07 request_shape_increment.msrv",
+      "previous": {
+        "run_id": 52549734052,
+        "job_id": 162588919297,
+        "actual_compiler": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "command": "cargo check --all-targets",
+        "locked": false,
+        "tests_executed": false,
+        "claim_boundary": "Hosted check on resolved 1.85.1, not an exact 1.85.0 or --locked MSRV test."
+      }
+    },
+    {
+      "record": "readiness Q08 offline_native_adapter.postmerge.msrv_actual_version",
+      "previous": "1.85.1"
+    },
+    {
+      "record": "readiness offline_assurance_followthrough.postmerge_receipt.msrv",
+      "previous": {
+        "run_id": 52536209109,
+        "job_id": 162542077665,
+        "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52536209109/job/162542077665",
+        "actual_checkout": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
+        "requested_toolchain": "1.85",
+        "actual_toolchain": "1.85-x86_64-unknown-linux-gnu",
+        "actual_rustc": "1.85.1 (4eb161250 2025-03-15)",
+        "command": "cargo check --all-targets",
+        "locked_flag": false,
+        "result": "success",
+        "scope": "Compile/typecheck on the hosted Linux x86_64 host. This does not establish exact Rust 1.85.0 compatibility, runtime minimums, all platform targets or package lifecycle support."
+      }
+    }
+  ],
+  "superseded_1_88_proposal": {
+    "local_tree": "683072250c2700c1e84eb5d6f201ad665844d570",
+    "patch_sha256": "183fe5424767f62100fa255f9e6c1618c8d99b699ee03c1f778440f0f4149637",
+    "local_validation_sha256": "9917f57e1ec4d3f59cbe6a1a2b114ae724d11f6090704f56fe37d44966516222",
+    "independent_correctness_review_sha256": "b449fd4e10c2b733f665077654b584ddb47a179f2dc64348e1bc85b48ff92b9d",
+    "hosted_executed": false,
+    "remote_published": false,
+    "received": false,
+    "reason": "Existing normative N-2 policy makes 1.99 the oldest supported floor against observed stable 1.101."
+  },
+  "policy_decision_before_implementation_sha256": "980a5b8f2009585bc5db85200f83e24a7044e94bda34ec5148c78d6313c62d0d",
+  "runtime_policy": {
+    "source_commit": "17dd98be1b5e9851b19c79e0b6d622bd420e1992",
+    "current_observed_commit": "81ea2e3fbd8692ed684bc5a75aa20c36518d3a4c",
+    "registry_blob": "dd2e11c644d638e5e8682ecc3e8088d772f80f62",
+    "policy": "MSRV within 2 minor releases of stable",
+    "observed_stable": "1.101.0",
+    "observed_on": "2026-12-29",
+    "selected_floor": "1.99",
+    "exception_recorded": false,
+    "assessment_sha256": "419420b42522cac3a35532a0cec83f1254e47ba31656a58c39553abd742655ec",
+    "full_standards_compliance_claimed": false
+  },
+  "first_1_99_attempt": {
+    "candidate_head": "3ce512744fb74926052d3ef1d2966be2c6a6adae",
+    "tested_checkout": "820d053c9956c6f0d19dd8a4a8be58dc460d95ca",
+    "candidate_and_tested_tree": "a090edd6dfaf627ec9ccf0f1c44e6bcce1ab8c33",
+    "received": false,
+    "workflow_counts": {
+      "total": 11,
+      "success": 9,
+      "failure": 2,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "check_counts": {
+      "total": 36,
+      "success": 34,
+      "failure": 2,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "job_counts": {
+      "total": 33,
+      "success": 31,
+      "failure": 2,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "all_attempts_one": true,
+    "exact_msrv": {
+      "run": 52571574827,
+      "job": 162664884911,
+      "actual_rustc": "1.99.0 (b940084d7 2026-09-28)",
+      "actual_cargo": "1.99.0 (5f94df478 2026-08-27)",
+      "locked_check": "passed",
+      "tests": {
+        "passed": 57,
+        "failed": 0,
+        "ignored": 0,
+        "filtered": 0
+      },
+      "before_and_after_lock_sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+      "step_containing_final_clean_diff": "success",
+      "log_sha256": "e7061bb63e5395d7e46e13651a6b2720a773ce0db4eab98a73bf3a0bf0211e8e"
+    },
+    "failures": [
+      {
+        "run": 52571574827,
+        "job": 162664778314,
+        "cause": "nine denied Clippy diagnostics",
+        "diagnostics": {
+          "collapsible_if": 3,
+          "map_unwrap_or": 4,
+          "chunks_exact_to_as_chunks": 2
+        },
+        "skipped_steps": [
+          "nextest installation",
+          "stable nextest and doctests",
+          "unsafe-code invariant"
+        ],
+        "log_sha256": "356175b2ef6f06edb2f21903d4258ad97dc58aac0b1767f189f06a1a247532a3"
+      },
+      {
+        "run": 52571574377,
+        "job": 162664777664,
+        "cause": "existing builder rustc 1.91.0-nightly is below package floor 1.99",
+        "skipped_steps": [
+          "Run fuzzers"
+        ],
+        "log_sha256": "098d85d165e372f71458b3d207d8f8bfdec551cb69c363d0a061a696ebe73f6a"
+      }
+    ],
+    "native": {
+      "run": 52571574171,
+      "provider_jobs_passed": 8,
+      "provider_artifacts_listed": 8,
+      "archives_downloaded_for_qualification": false,
+      "scope": "Superseded source provider outcomes only; full byte qualification assigned to corrected candidate."
+    },
+    "ci_observation_sha256": "5eb6777be9ce3d586b23fe8474da6e4712308490f826cf8a9cb927ec5d78b221",
+    "provider_responses_sha256": "5fcf66ddb0140d160fce3ecbff0183a95a2d795c45cf2e9ed6704633b605d2c6",
+    "evidence_manifest_sha256": "69c63be0eb39c94b5f44bae79081e347b3e9c1bdc776cf477c33fe16fe4fdf85",
+    "later_changed_source_qualified": false
+  },
+  "source_and_builder_correction": {
+    "parent": "3ce512744fb74926052d3ef1d2966be2c6a6adae",
+    "scope": "Nine lint diagnostics corrected across seven existing Rust files; dated compiler selection for existing builder. Operation behavior and test limits retained.",
+    "lint_review_sha256": "22b0cea4a3032cc1b4f5972f3209f7fb9648f5f66fbdb26c038b19fcb7f869d9",
+    "diagnostic_review_sha256": "9d8062653603b0f38a97abb9a9401278489ef404d2be3d34d3321094211f7519",
+    "builder_review_sha256": "dd07f3b6fe4a8e3b8f58a709ada0022ca759bee029f802d77df44225f6592051",
+    "builder_decision_before_implementation_sha256": "023493d41a1e0a1bad72e0a29ae15ee9e65531f7b51153803696dac999b6a48b",
+    "base_image_manifest": "sha256:d00c92d66544aff1f020219c68ea9c5fabfd1dce786b4a7fefe1a3672d14ebff",
+    "dated_toolchain": "nightly-2026-12-28",
+    "dated_manifest_sha256": "f68231bd0f8ea92e39d76885e460ec6a056c1f446e8be17bf5268def5aa3f679",
+    "rustup_self_update": false,
+    "dockerfile_sha256": "b4e0dd225836dd7d828e2f9ad014be054401c93d0dd089dc600f0f378d8c2fbe",
+    "build_script_sha256": "f1c6096894cb6f169140795e67eed892122ca8f54dc0e084b37b780eb345968a",
+    "local_rust_execution": false,
+    "hosted_qualified": false,
+    "received": false,
+    "transitive_action_image": "Existing action retains mutable clusterfuzzlite-build-fuzzers:v1 reference; this repair does not establish a fully immutable or hermetic build chain.",
+    "builder_additional_review_sha256": "91d048b8ba72a7360ae7d090034d1495b722523ae1c0bb74c9359786f165612f",
+    "archived_manifest_checksum_enforced_by_install": false
+  }
+}

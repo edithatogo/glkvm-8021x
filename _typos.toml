@@ -7,6 +7,8 @@ extend-ignore-re = ["helo world"]
 RELA = "RELA"
 # Eight-byte PE section name in preserved executable inspection evidence.
 eh_fram = "eh_fram"
+# Cargo 1.85.0 commit identifier in the original failed qualification receipt.
+d73d2caf9 = "d73d2caf9"
 
 [files]
 extend-exclude = ["bench/baselines/*", "conductor/archive/*"]

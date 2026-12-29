@@ -4,11 +4,11 @@
   "status": "in_progress",
   "created_at": "2026-12-29",
   "updated_at": "2026-12-29",
-  "description": "Received legacy transport and shared device-list contracts; request-shape correction independently reviewed with hosted receiving pending; modern and operational qualification remain open.",
+  "description": "Received bounded legacy contracts; exact 1.99 job passed on an unreceived candidate with Clippy and builder failures. Corrected source awaits hosted qualification; modern and operational acceptance remain open.",
   "recommendations": [
     "Q07"
   ],
-  "recorded_stage": "legacy_and_device_list_received_request_shape_candidate_reviewed",
+  "recorded_stage": "first_1_99_exact_job_passed_source_builder_correction_awaiting_qualification",
   "audit_source_sha": "367599d04a475047661376ee071dc552837526e6",
   "target_mcp_revision": "2026-07-28",
   "mcp_release_source_sha": "5f5440bb26a62e2cf3440b92da5a667efa03b267",
@@ -25,6 +25,20 @@
   "historical_recorded_stage": "legacy_transport_green_followup_pending",
   "bounded_receiving_commits": [
     "4919b5be2bff843e0bad85f0060b20b41079e18e",
-    "ab31508bffe2914f4b84950fbeff9e2a9739c151"
+    "ab31508bffe2914f4b84950fbeff9e2a9739c151",
+    "07e3b630781e3b1614da69cd917bd5c110457888",
+    "e6d5419eee0f78ad9a5a6302630fdfee7c970ebb"
+  ],
+  "recorded_stage_history": [
+    {
+      "stage": "legacy_and_device_list_received_request_shape_candidate_reviewed",
+      "description": "Received legacy transport and shared device-list contracts; request-shape correction independently reviewed with hosted receiving pending; modern and operational qualification remain open.",
+      "scope": "Historical pre-PR75 receiving observation, retained before exact-MSRV follow-through"
+    },
+    {
+      "stage": "exact_1_85_failed_policy_floor_1_99_awaiting_qualification",
+      "description": "Received bounded legacy contracts; exact 1.85 failed and policy-aligned compiler floor 1.99 awaits qualification; modern and operational acceptance remain open.",
+      "scope": "Pre-execution first 1.99 candidate observation retained before source/builder maintenance."
+    }
   ]
 }

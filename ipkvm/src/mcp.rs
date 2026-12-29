@@ -596,13 +596,12 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<ToolResu
             let mods: Vec<String> = args
                 .get("modifiers")
                 .and_then(Value::as_array)
-                .map(|arr| {
+                .map_or_default(|arr| {
                     arr.iter()
                         .filter_map(Value::as_str)
                         .map(str::to_string)
                         .collect()
-                })
-                .unwrap_or_default();
+                });
             let backend = open_backend(dev)?;
             if mods.is_empty() {
                 backend.key_tap(key)?;

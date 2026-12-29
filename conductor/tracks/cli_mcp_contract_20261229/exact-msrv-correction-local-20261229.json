@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "scope": "Offline workflow selection, syntax, manifest-only compatibility change and preserved policy/dependency boundaries; no Rust or application execution.",
+  "parent": "7ed7b4ebe768c784866fb528243a104720895438",
+  "workflow": {
+    "blob": "5727a9ba57727eec57640a7b1c603f37960f0c31",
+    "sha256": "5d9f5c30c590b6049a4cb40a955cbd36735d116b91b36ab66aafadd79d204bda"
+  },
+  "manifest": {
+    "blob": "3d684cec6f9eaaeb54d74136a7e0eaabb63c32d6",
+    "sha256": "9e14fd6509f65b97e3ff51265a2ddeb3268fee7809fd1a5e60e1c93bbda2ff9c",
+    "declared_rust_version": "1.99",
+    "only_change": "rust-version 1.85 to 1.99"
+  },
+  "lock": {
+    "blob": "2fcf5677a710400a70c1126c33352bb670d79b5d",
+    "sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+    "unchanged": true
+  },
+  "toolchain_file_unchanged": true,
+  "other_jobs_unchanged": true,
+  "permissions_and_pins_unchanged": true,
+  "workflow_only_and_other_trigger_cases": {
+    "passed": 6,
+    "failed": 0,
+    "receipt_sha256": "ec61f6e5096b3db74c14ff433331f4a80182bd7052edc21fcd54596529102eae",
+    "actual_shell_sha256": "0b53cd2589a57eb29bae84d4264e43028502c1f6e038d4262301bddd4531c232",
+    "harness_sha256": "b2efc649493833395a707efea3739471fda6f7459039e52ec0dc13be6e2514ca"
+  },
+  "syntax": [
+    {
+      "job": "changes",
+      "script_sha256": "0b53cd2589a57eb29bae84d4264e43028502c1f6e038d4262301bddd4531c232",
+      "exit_code": 0
+    },
+    {
+      "job": "msrv",
+      "script_sha256": "7475c09390ac1590458cbad816c20552e2c5157f3f5f0fe7d835238264e35e08",
+      "exit_code": 0
+    }
+  ],
+  "yaml_parsed": true,
+  "local_cargo_execution": false,
+  "local_actionlint_available": false,
+  "local_shellcheck_available": false,
+  "hosted_qualified": false,
+  "protected_receiving": false
+}

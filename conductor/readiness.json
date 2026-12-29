@@ -127,6 +127,12 @@
         "workflow_or_checker_changed": false,
         "final_local_result": "passed",
         "tracks_passed": 23
+      },
+      "rust_runtime_policy_followthrough": {
+        "owner": "cli_mcp_contract_20261229",
+        "state": "first_exact_job_passed_existing_lint_builder_correction_pending",
+        "receipt": "tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md",
+        "next_maintenance_trigger": "each Rust stable release; current observation does not establish automatic drift control"
       }
     },
     {
@@ -665,11 +671,13 @@
         "msrv": {
           "run_id": 52549734052,
           "job_id": 162588919297,
-          "actual_compiler": "rustc 1.85.1 (4eb161250 2025-03-15)",
           "command": "cargo check --all-targets",
           "locked": false,
           "tests_executed": false,
-          "claim_boundary": "Hosted check on resolved 1.85.1, not an exact 1.85.0 or --locked MSRV test."
+          "claim_boundary": "Installed compiler version only; unqualified Cargo success does not prove 1.85 compatibility or lock immutability.",
+          "installed_compiler": "rustc 1.85.1 (4eb161250 2025-03-15)",
+          "effective_cargo_compiler": "not_recorded",
+          "adjudication": "tracks/cli_mcp_contract_20261229/msrv-adjudication-20261229.json"
         },
         "miri": {
           "run_id": 52549734052,
@@ -751,6 +759,86 @@
         "operational_interoperability_qualified": false,
         "physical_qualification": false,
         "production_support_approved": false
+      },
+      "exact_msrv_qualification": {
+        "state": "first_1_99_exact_job_passed_source_builder_correction_awaiting_qualification",
+        "source_baseline": "e6d5419eee0f78ad9a5a6302630fdfee7c970ebb",
+        "declared_rust_version": "1.99",
+        "candidate_exact_toolchain": "1.99.0",
+        "scope": "Existing Linux x64 compiler and fixture tests using committed lock; package all-targets is not eight platform targets",
+        "receipt": "tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md",
+        "cargo_manifest_blob": "3d684cec6f9eaaeb54d74136a7e0eaabb63c32d6",
+        "cargo_lock_blob": "2fcf5677a710400a70c1126c33352bb670d79b5d",
+        "hosted_candidate_verified": false,
+        "protected_receiving_verified": false,
+        "new_dependency_or_sdk": false,
+        "declared_floor_changed": true,
+        "all_platform_msrv_qualified": false,
+        "minimum_os_runtime_qualified": false,
+        "modern_mcp_qualified": false,
+        "production_support_approved": false,
+        "workflow_blob": "5727a9ba57727eec57640a7b1c603f37960f0c31",
+        "local_workflow_trigger_cases": 6,
+        "local_workflow_trigger_failures": 0,
+        "initial_local_trigger_failures": 1,
+        "local_cargo_execution": false,
+        "local_receipt": "tracks/cli_mcp_contract_20261229/exact-msrv-correction-local-20261229.json",
+        "local_receipt_sha256": "05d7b7208795901d470907451b99a5cb167c2d11e859d99e6ccd7173fc767fbc",
+        "historical_candidate": {
+          "state": "implemented_local_workflow_checks_awaiting_review_and_hosted",
+          "source_baseline": "e6d5419eee0f78ad9a5a6302630fdfee7c970ebb",
+          "declared_rust_version": "1.85",
+          "candidate_exact_toolchain": "1.85.0",
+          "cargo_manifest_blob": "04405d0781620e3a1f2e2251f6a1f7d4dcae6881",
+          "cargo_lock_blob": "2fcf5677a710400a70c1126c33352bb670d79b5d",
+          "hosted_candidate_verified": false,
+          "protected_receiving_verified": false,
+          "new_dependency_or_sdk": false,
+          "declared_floor_changed": false,
+          "all_platform_msrv_qualified": false,
+          "minimum_os_runtime_qualified": false,
+          "modern_mcp_qualified": false,
+          "production_support_approved": false,
+          "workflow_blob": "e4b510782312b7b49412096c7e77dc4d37bed964",
+          "local_workflow_trigger_cases": 6,
+          "local_workflow_trigger_failures": 0,
+          "initial_local_trigger_failures": 1,
+          "local_cargo_execution": false,
+          "local_receipt": "tracks/cli_mcp_contract_20261229/exact-msrv-local-validation-20261229.json",
+          "local_receipt_sha256": "665010bf90d32f1c11c273a57a95627f465ad987543edb2688f34fcdc9427094"
+        },
+        "adjudication": "tracks/cli_mcp_contract_20261229/msrv-adjudication-20261229.json",
+        "original_failed_candidate": "7ed7b4ebe768c784866fb528243a104720895438",
+        "original_failed_run": 52566925169,
+        "original_failed_job": 162648682758,
+        "original_failed_1_85_tests_reached": false,
+        "rolling_standards_window_compliance": "candidate_declaration_within_observed_window_hosted_and_receiving_pending",
+        "next_release_requires_disclosed_compatibility_change": true,
+        "dependency_declared_lower_bound": "1.88",
+        "superseded_local_proposal": {
+          "local_tree": "683072250c2700c1e84eb5d6f201ad665844d570",
+          "patch_sha256": "183fe5424767f62100fa255f9e6c1618c8d99b699ee03c1f778440f0f4149637",
+          "local_validation_sha256": "9917f57e1ec4d3f59cbe6a1a2b114ae724d11f6090704f56fe37d44966516222",
+          "independent_correctness_review_sha256": "b449fd4e10c2b733f665077654b584ddb47a179f2dc64348e1bc85b48ff92b9d",
+          "hosted_executed": false,
+          "remote_published": false,
+          "received": false,
+          "reason": "Existing normative N-2 policy makes 1.99 the oldest supported floor against observed stable 1.101."
+        },
+        "rolling_policy_observed_stable": "1.101.0",
+        "rolling_policy_observed_on": "2026-12-29",
+        "rolling_policy_exception": false,
+        "first_1_99_attempt": {
+          "head": "3ce512744fb74926052d3ef1d2966be2c6a6adae",
+          "tested_checkout": "820d053c9956c6f0d19dd8a4a8be58dc460d95ca",
+          "tree": "a090edd6dfaf627ec9ccf0f1c44e6bcce1ab8c33",
+          "exact_job": 162664884911,
+          "exact_check_and_57_tests": "passed",
+          "all_applicable_checks": "failed_clippy_and_existing_builder",
+          "received": false,
+          "ci_observation_sha256": "5eb6777be9ce3d586b23fe8474da6e4712308490f826cf8a9cb927ec5d78b221"
+        },
+        "source_builder_correction": "Seven Rust files receive lint-only refactors; existing immutable fuzz image selects dated nightly without self-updating Rustup. Final source requires new hosted receipts."
       }
     },
     {
@@ -1036,7 +1124,6 @@
           "lint_tooling_tests_passed": 77,
           "coverage_tooling_tests_passed": 77,
           "conductor_tracks_passed": 6,
-          "msrv_actual_version": "1.85.1",
           "msrv_command_used_locked": false,
           "miri_tests_passed": 3,
           "miri_tests_filtered": 14,
@@ -1053,7 +1140,10 @@
             "survivors": 13
           },
           "ci_receipt_sha256": "38eecdfc4afc662df7041fb8bf6d810c444faad77dbf6715451a0c56c49039ae",
-          "native_run_id": 52558119822
+          "native_run_id": 52558119822,
+          "msrv_installed_version": "1.85.1",
+          "msrv_effective_cargo_compiler": "not_recorded",
+          "msrv_adjudication": "tracks/cli_mcp_contract_20261229/msrv-adjudication-20261229.json"
         }
       },
       "windows_repeatability": {
@@ -1145,7 +1235,8 @@
         "https://github.com/edithatogo/repository-standards/pull/790",
         "https://github.com/edithatogo/glkvm-8021x/pull/76"
       ],
-      "received_scope": "Central held metadata/context contracts and supplied-byte offline native profile received, followed by the consumer offline adapter in PR76; full native production qualification, actual consumer release adoption, vendor acceptance and distribution qualification remain pending"
+      "received_scope": "Central held metadata/context contracts and supplied-byte offline native profile received, followed by the consumer offline adapter in PR76; full native production qualification, actual consumer release adoption, vendor acceptance and distribution qualification remain pending",
+      "rust_runtime_policy_followthrough": "Q07 applies existing N-2 policy. First exact 1.99 job passed, but candidate failed Clippy and existing builder; corrected-source qualification and receiving pending. No exception or full standards adoption."
     }
   ],
   "dependency_semantics": "Dependencies gate milestone acceptance; independent preparation may run in parallel. Per-proposal upstream dependencies remain in the strategy.",
@@ -1448,12 +1539,14 @@
         "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52536209109/job/162542077665",
         "actual_checkout": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
         "requested_toolchain": "1.85",
-        "actual_toolchain": "1.85-x86_64-unknown-linux-gnu",
-        "actual_rustc": "1.85.1 (4eb161250 2025-03-15)",
         "command": "cargo check --all-targets",
         "locked_flag": false,
         "result": "success",
-        "scope": "Compile/typecheck on the hosted Linux x86_64 host. This does not establish exact Rust 1.85.0 compatibility, runtime minimums, all platform targets or package lifecycle support."
+        "scope": "Successful unqualified hosted check with installed 1.85.1; effective Cargo compiler not recorded. Does not establish 1.85 compatibility, lock immutability, runtime minimums, platform matrix or lifecycle support.",
+        "installed_toolchain": "1.85-x86_64-unknown-linux-gnu",
+        "installed_rustc": "1.85.1 (4eb161250 2025-03-15)",
+        "effective_cargo_compiler": "not_recorded",
+        "adjudication": "tracks/cli_mcp_contract_20261229/msrv-adjudication-20261229.json"
       },
       "miri": {
         "run_id": 52536209109,

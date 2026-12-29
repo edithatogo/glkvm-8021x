@@ -40,6 +40,50 @@ official Rust SDK against MSRV, binary-size and platform constraints.
 The current 2024-11-05 implementation remains labelled legacy until qualified.
 See [matched contract and operation diagram](../docs/CLI_MCP_CONTRACT.md).
 
+### D2a. Correct compiler support and apply the existing maintenance window
+
+Decision revised before implementation on 29 December 2026 UTC: propose
+Rust **1.99** as the development compiler floor, retaining the existing
+`Cargo.lock`. Exact Rust 1.85.0 rejected ten locked packages in
+[PR #78's original hosted check](https://github.com/edithatogo/glkvm-8021x/actions/runs/52566925169/job/162648682758).
+Older successful jobs installed 1.85.1 but invoked unqualified Cargo; the
+project's `stable` toolchain file takes precedence over that global default.
+Their effective compiler was not recorded. Preserve those results and withdraw
+the interpretation as verified 1.85 compatibility.
+
+The locked package declarations establish a lower bound of 1.88, without a
+successful 1.88 build. An initial reviewed 1.88 proposal at tree
+`683072250c2700c1e84eb5d6f201ad665844d570` was never hosted, published or received.
+The subsequent standards review confirmed the applicable
+[existing policy](https://github.com/edithatogo/repository-standards/blob/17dd98be1b5e9851b19c79e0b6d622bd420e1992/registry/runtime-support-policy.json):
+MSRV within two minor versions of current stable. Official stable
+[1.101.0](https://github.com/rust-lang/rust/releases/tag/1.101.0) makes 1.99 the
+oldest in-window choice at this observation. No consumer exception is recorded.
+This policy requirement supersedes the unexecuted 1.88 proposal and explicitly
+withdraws compiler support below 1.99 for this development branch. It is not a
+claim that the code intrinsically requires 1.99 or a new SDK selection.
+
+Keep the dependency graph and require exact `+1.99.0` locked checking and existing
+tests on the final candidate before acceptance. The manifest changes only its
+declared floor. Failure keeps the candidate unqualified and unreceived. No
+ignored Rust-version checks, relaxed dependency policy or reduced tests are
+permitted. The current-date window calculation does not establish ongoing drift
+control or other runtime-policy compliance; reassess at each Rust stable update.
+
+The next release must disclose the compatibility change and use an appropriate
+new minor version; this increment does not retag or republish version 1.1.0.
+Qualification remains scoped to the observed host, features and tests. Other
+compiler/platform combinations, minimum operating-system runtimes and modern
+MCP retain separate gates. See the [source-bound decision and acceptance](tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md).
+
+The first 1.99 candidate passed the exact compiler check and tests but exposed
+newly applicable Clippy diagnostics and the existing fuzz image's older nightly.
+Preserve those failures. Apply only the semantics-preserving lint suggestions
+and the [dated builder decision](tech-stack.md#existing-fuzz-builder-compiler-maintenance),
+then qualify the final source again. The builder override retains the immutable
+image and existing bounded test configuration; it is not a supported-release
+toolchain or a broader testing requirement.
+
 ## D3. Qualify exact release bytes before publication
 
 Build once per target, retain immutable artifacts, test those artifacts and

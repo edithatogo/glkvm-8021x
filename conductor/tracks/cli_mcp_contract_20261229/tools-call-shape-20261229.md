@@ -171,7 +171,7 @@ an interim CodeQL neutral result resolved to success.
 | [Coverage workflow 52549733174](https://github.com/edithatogo/glkvm-8021x/actions/runs/52549733174) | Rust and Python producers passed. Both separate OIDC publishers passed and recorded matching producer/download digests. [Patch check 162590302489](https://github.com/edithatogo/glkvm-8021x/runs/162590302489) reported 100.00% against the unchanged 90.00% gate. |
 | [Native workflow 52549740529](https://github.com/edithatogo/glkvm-8021x/actions/runs/52549740529) | All eight primary hosts passed 23 helper tests and the locked release-build, complete three-test stdio, five-test device-list, version and help gates. |
 | [Conductor audit, job 162588629413](https://github.com/edithatogo/glkvm-8021x/actions/runs/52549733383/job/162588629413) | All six track audits passed. |
-| [MSRV check, job 162588919297](https://github.com/edithatogo/glkvm-8021x/actions/runs/52549734052/job/162588919297) | Resolved Rust 1.85.1 passed `cargo check --all-targets` without `--locked`; this is neither an exact 1.85.0 nor a test-execution receipt. |
+| [MSRV check, job 162588919297](https://github.com/edithatogo/glkvm-8021x/actions/runs/52549734052/job/162588919297) | Installed Rust 1.85.1, then passed unqualified `cargo check --all-targets` without `--locked`; the effective Cargo compiler was not recorded. The [adjudication](exact-msrv-qualification.md) withdraws the earlier 1.85.1 compatibility inference. No test execution or lock immutability is established. |
 | [Miri, job 162588919325](https://github.com/edithatogo/glkvm-8021x/actions/runs/52549734052/job/162588919325) | Three selected tests passed, 14 were filtered, on Rust 1.103.0-nightly. |
 
 The independent read-only hosted observation report has SHA-256

@@ -1,0 +1,86 @@
+{
+  "scope": "Offline execution of the extracted workflow change-detector shell in temporary inert Git repositories; no Cargo, native binary or device execution.",
+  "workflow": "rust.baseline.yml",
+  "workflow_sha256": "b9d65d5441b81b03f62a0ce566884b96b7e0827def11509ca5aa67e7a2eead18",
+  "actual_shell_sha256": "1047c8f4ebaf4c7c5e5210d7826210bb099f34a56ef2f418275864a70d0b6522",
+  "harness_sha256": "b2efc649493833395a707efea3739471fda6f7459039e52ec0dc13be6e2514ca",
+  "python": "3.12.16",
+  "pyyaml": "6.0.3",
+  "cases": [
+    {
+      "case": "workflow_only",
+      "changed_path": ".github/workflows/rust.yml",
+      "expected": "ipkvm=true",
+      "actual": "ipkvm=false",
+      "passed": false,
+      "base_sha": "0063cb112691f695924e7c268819f89ff295de59",
+      "head_sha": "68508a1b9c8a43698daf5668e18d612e0371f5e2",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "rust_source",
+      "changed_path": "ipkvm/src/main.rs",
+      "expected": "ipkvm=true",
+      "actual": "ipkvm=true",
+      "passed": true,
+      "base_sha": "0063cb112691f695924e7c268819f89ff295de59",
+      "head_sha": "eb144ef13446f8428d1d5ebda54f354af932958a",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "dependency_lock",
+      "changed_path": "ipkvm/Cargo.lock",
+      "expected": "ipkvm=true",
+      "actual": "ipkvm=true",
+      "passed": true,
+      "base_sha": "0063cb112691f695924e7c268819f89ff295de59",
+      "head_sha": "0db58be7ee2704e50f51e74dec029af66e1247e1",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "documentation_only",
+      "changed_path": "docs/README.md",
+      "expected": "ipkvm=false",
+      "actual": "ipkvm=false",
+      "passed": true,
+      "base_sha": "0063cb112691f695924e7c268819f89ff295de59",
+      "head_sha": "324fa8f8c1135f654c7fd67005c14c7a33e3486a",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "similar_workflow_name",
+      "changed_path": ".github/workflows/rust.yml.bak",
+      "expected": "ipkvm=false",
+      "actual": "ipkvm=false",
+      "passed": true,
+      "base_sha": "0063cb112691f695924e7c268819f89ff295de59",
+      "head_sha": "f8bde4df128f0f818f75b36d65551220d9c1973a",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "no_changes",
+      "changed_path": null,
+      "expected": "ipkvm=false",
+      "actual": "ipkvm=false",
+      "passed": true,
+      "base_sha": "0063cb112691f695924e7c268819f89ff295de59",
+      "head_sha": "0063cb112691f695924e7c268819f89ff295de59",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "passed": 5,
+  "failed": 1,
+  "hosted_msrv_qualification": false
+}

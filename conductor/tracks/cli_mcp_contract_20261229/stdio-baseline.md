@@ -1,5 +1,10 @@
 # Q07: legacy stdio transport baseline
 
+Compiler-evidence adjudication: historical references below to a passing MSRV
+job do not prove 1.85 compatibility. The action installed 1.85.1; unqualified
+Cargo did not record its effective compiler. See the [later exact failure and
+correction](exact-msrv-qualification.md). Original receipts remain unchanged.
+
 Date: 2026-12-29. Scope: protocol-only request/reply with an empty configuration; no device tool calls, credentials, remote endpoints, or changes to the operation/policy layer.
 
 ## Red evidence (observed)
