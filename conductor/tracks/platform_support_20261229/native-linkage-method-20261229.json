@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "execution_class": "offline_binary_metadata_only",
+  "tool": "GNU readelf (GNU Binutils for Debian) 2.44",
+  "binary_execution": false,
+  "records": [
+    {
+      "target_id": "linux-arm64-gnu",
+      "artifact_id": 18143065901,
+      "archive_sha256": "5d6c3fb9a3fdb24ab10ee9059020a9f5430594ddd69dc8495b1e8b8d560415f8",
+      "member": "ipkvm",
+      "binary_sha256": "88102f285525ea615bea54e2b1f199311bccae22621ba0fcd3d09c12b410ef97",
+      "argv": [
+        "readelf",
+        "-W",
+        "--dynamic",
+        "--version-info",
+        "<verified-ipkvm-member>"
+      ],
+      "raw_output": "native-linkage-linux-arm64-gnu-20261229.json",
+      "raw_output_sha256": "b7ee3180ac4540b56fab1c12d1fd8a26edae4d207101dc6dc133cfac79931ae1",
+      "raw_stdout_sha256": "c7e8e7a8ac121c7344225e9d7299a3feea3ea915e22592fe4335f33ce907fed3",
+      "raw_output_encoding": "JSON object with UTF-8 stdout; decode stdout to reproduce the original bytes."
+    },
+    {
+      "target_id": "linux-x64-gnu",
+      "artifact_id": 18141054518,
+      "archive_sha256": "859bb29d51a42cd069f536bc575e800a32e349bddec4da3a1666e907d020888e",
+      "member": "ipkvm",
+      "binary_sha256": "22ac78bc1d36d5e0bbcefc3a4c171c7f3ecea02b8a24c855792d21d8f48b684b",
+      "argv": [
+        "readelf",
+        "-W",
+        "--dynamic",
+        "--version-info",
+        "<verified-ipkvm-member>"
+      ],
+      "raw_output": "native-linkage-linux-x64-gnu-20261229.json",
+      "raw_output_sha256": "19d2dd764bcf4fcb87ba7221d042b2fe2c89bdf41e6bf0808a9101a03c8beff5",
+      "raw_stdout_sha256": "829b7081de089fba4418406a9a94a46c49fc2f209998865fdaf6d19a96d0e609",
+      "raw_output_encoding": "JSON object with UTF-8 stdout; decode stdout to reproduce the original bytes."
+    }
+  ]
+}

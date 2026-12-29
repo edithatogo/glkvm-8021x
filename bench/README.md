@@ -40,7 +40,7 @@ python3 bench/run_bench.py --tier a --device <device-id> --ssh-alias <ssh-alias>
 - Sanitized baselines: `bench/baselines/<name>.json` and `<name>.md` (IPv4/IPv6, `.ts.net` hostnames, `user@host`, MACs, SSIDs, cert CNs, and local home paths stripped; fail-closed privacy check before write).
 
 ## Safety (`#17`)
-- Tier A and chaos runners always revert to `human` mode via `try/finally` and `SIGINT`/`SIGTERM` handlers.
+- Tier A and chaos runners attempt restoration to `human` mode via `try/finally` and `SIGINT`/`SIGTERM` handlers. Verify actual human access and service health separately; the historical RM1V2 receipt records a failed restoration. See [recovery acceptance](../conductor/tracks/maturity_alignment_20261229/q04-physical-recovery.md) and [benchmark evidence](../docs/BENCHMARK_EVIDENCE.md).
 - Live Tier B requires explicit `--allow-hid`; live chaos requires explicit `--allow-chaos`.
 
 ## Historical baseline interpretation — 29 December 2026

@@ -1,7 +1,7 @@
 # Tech Stack — `glkvm-8021x`
 
 Reconciled on 29 December 2026 against implementation
-[`367599d04a475047661376ee071dc552837526e6`](https://github.com/edithatogo/glkvm-8021x/tree/367599d04a475047661376ee071dc552837526e6).
+[`398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a`](https://github.com/edithatogo/glkvm-8021x/tree/398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a).
 The observed stack below is distinct from the proposed portability and protocol
 work. Read [readiness](./readiness.json) before claiming a proposal is implemented.
 
@@ -36,9 +36,11 @@ currently declares 1.85. No dependency or MSRV changes are made by this planning
 update. Retaining the bespoke implementation remains conditional on owning and
 qualifying all applicable protocol behavior.
 
-Version 1.1.0 publishes x86-64 Linux GNU and ARM64 macOS artifacts. The broader
-Linux GNU/musl, Windows, macOS, RISC-V and conditional target coverage is proposed
-in [platform support](../docs/PLATFORM_SUPPORT.md) and
+Version 1.1.0 published x86-64 Linux GNU and ARM64 macOS artifacts. Received
+PR #71 adds eight-target native build/startup and bounded metadata contracts
+across Linux GNU/musl, Windows and macOS. Full runtime, package lifecycle and
+production support remain open. RISC-V, ARMv7 and conditional routes remain
+proposals in [platform support](../docs/PLATFORM_SUPPORT.md) and
 [platform-targets.json](./platform-targets.json). Rust compiler target support
 does not establish this dependency graph's or appliance firmware's support.
 
@@ -58,10 +60,13 @@ does not establish this dependency graph's or appliance firmware's support.
   This planning update does not dispatch or broaden them.
 - GitHub Actions references are full-SHA pinned, with top-level `contents: read`.
   Release builds currently select floating Rust `stable`; immutable release
-  toolchain qualification and build/publication separation remain planned work.
+  toolchain qualification remains open. Received #66 separates staged build,
+  aggregate verification and a failing publication hold; received #72 separates
+  coverage producers from authenticated report publication.
 - Conductor uses the official submodule at
-  `6e8f9a860bcdd6a2c423473c12e745200688c633`. Release/lock/loaded-file coherence
-  and update qualification remain explicit maintenance work.
+  `7a5c560a4fdf5297be58594cc37527eb12790272`. The received read-only audit checks
+  gitlink/lock/loaded-context coherence for six tracks. Changes still require
+  their own update qualification; no agent execution is implied by the audit.
 
 ## Proposed architecture changes
 
@@ -80,3 +85,10 @@ separate from that producer's own completed checks.
 ## Q07 SDK decision (29 December 2026)
 
 The initial transport baseline retains the declared Rust 1.85 floor and existing dependencies; no SDK or toolchain change is authorised by this increment. The candidate SDK is `rmcp` 3.17.1 (declared Rust 1.88), evaluated only against an isolated stdio metadata fixture before any production integration. See [Q07 SDK decision](tracks/cli_mcp_contract_20261229/sdk-decision.md). The legacy advertised version is unchanged.
+
+A separately recorded local observation uses the official Python SDK 1.29.0
+against the hash-verified Linux x64 musl artifact with an explicit empty
+configuration. Legacy negotiation, ping, stable discovery, schema checks and
+empty device-list equivalence passed. This is neither an `rmcp` execution nor
+modern/operational interoperability qualification. See the
+[probe evidence](tracks/cli_mcp_contract_20261229/official-client-metadata.md).

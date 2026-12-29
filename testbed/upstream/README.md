@@ -9,7 +9,7 @@ This directory complements the fast Tier 1A protocol simulator (`testbed/docker-
 
 | Platform | Upstream Repo | Pinned Commit SHA | Tarball SHA256 | Base Image |
 | --- | --- | --- | --- | --- |
-| GLKVM | `gl-inet/glkvm` (`agent-plane/`) | repo HEAD | local build context | `python:3.12-slim@sha256:df5f43...` |
+| GLKVM local component | `edithatogo/glkvm-8021x` (`agent-plane/`) | exact checkout recorded by each run | local build context; not vendor firmware | `python:3.12-slim@sha256:df5f43...` |
 | PiKVM | `pikvm/kvmd` | `19605c0b18d177980a92c3a55d82b2e64a68a0f9` | `4a0b87f3dde237d0...` | `python:3.12-slim@sha256:df5f43...` |
 | JetKVM | `jetkvm/kvm` | `d2d243fe2c07fdb148ef665ff4ed6e732a522f82` | `e5a3056500059b99...` | `python:3.12-slim@sha256:df5f43...` |
 | NanoKVM | `sipeed/NanoKVM` | `432e8505082d8df0ab6effc385692e67c1bd7d35` | `50137ad5f6e5433e...` | `python:3.12-slim@sha256:df5f43...` |
@@ -29,3 +29,11 @@ done
 ## Observed scope and receipts — 29 December 2026
 
 See [the original hosted evidence reconciliation](../../conductor/tracks/maturity_alignment_20261229/q03-upstream-receipts-20261229.md). The historical five source-contract inspections passed; the local component container is not vendor firmware. The reviewed checker differs from the historical executed blob. Vendor-runtime and physical qualification are separate and remain open.
+
+Reconciliation at `398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a` confirmed that
+all five pinned upstream commits still resolve and that the Dockerfile blobs,
+commit pins and complete tarball digests match the
+[compatibility register](../../conductor/tracks/maturity_alignment_20261229/qualification-evidence-20261229.json).
+This was a source-identity check and a reread of the original hosted logs;
+it did not redownload the tarballs, rerun the containers or establish new
+vendor-runtime or device evidence.

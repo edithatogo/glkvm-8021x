@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "original_probe_sha256": "5d6fbed98b6be6afc546052de07a384bac5c5d555466c30f7b9f8bf7dc153bf4",
+  "original_probe_git_blob": "4e09b23838d5252048aaaffdd608505f0e9dadec",
+  "guarded_probe_sha256": "8ff93e0e7274871ae60aab4e61cf5f03b5e6ffb7ca0334554d498f27c4481b14",
+  "guarded_probe_git_blob": "1afb83a6bdd94a5d5f0baee5197535f606af55eb",
+  "correction": "Refuse optimized Python before assertion-dependent work.",
+  "inert_optimized_guard": {
+    "returncode": 1,
+    "stderr": "Run without Python optimization: assertions are acceptance checks.\n",
+    "stdout_empty": true
+  },
+  "guarded_local_repeat_matches_original_receipt_byte_for_byte": true,
+  "receipt_sha256": "f63085fd4891208aa045bf1cdb2ebed82a3decb75e374a2178fde3e6df6d2351",
+  "binary_origin": {
+    "run_id": 52516287502,
+    "target_id": "linux-x64-musl",
+    "artifact_id": 18142772739,
+    "tested_checkout": "2ccfa972dee6ea892ef55024a4d1d1a7e6e5794c",
+    "received_commit": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b"
+  },
+  "hosted_execution": false,
+  "device_operations": false
+}

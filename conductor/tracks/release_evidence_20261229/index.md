@@ -1,6 +1,7 @@
 # Q08 — Release evidence qualification
 
-Status: **planning prepared; implementation, execution and receiving pending**.
+Status: **held staging received through #66; native F05, target execution,
+rebuild, support and publication qualification remain pending**.
 
 This track owns Q08's release-contract, artifact-transport, inventory,
 reproducibility and publisher qualification. It continues the bounded work
@@ -17,7 +18,7 @@ without treating its title or completed wiring tasks as SLSA3 certification.
 - [Repository Standards gaps](../../../docs/REPOSITORY_STANDARDS_GAP.md)
 - [Current release verification guidance](../../../docs/RELEASE_VERIFICATION.md)
 
-The planning package changes documentation only. It creates no release, tag,
-attestation, producer rollout or new assurance claim. The eventual release
-integrator must reconcile the current candidate, central producer and platform
-qualification evidence before implementation.
+The original planning package changed documentation only. Received held staging
+is recorded in the [candidate receipt](candidate-receipt.md). It does not create
+a release or establish native F05, SLSA, support or publication qualification.
+The release integrator must receive the remaining central and platform evidence.

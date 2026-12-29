@@ -57,6 +57,82 @@ This is not the complete repository suite. Exact local Git blob identities:
 - `bench/recovery_evidence.py`: `cd23b664600d02ed3045ed316d6d1aaa05298503`
 - `bench/test_recovery_evidence.py`: `7d5aef3cfacca011a9e9cbb0072f5d80288db8b3`
 
-Renderer integration tests, full hosted checks, independent review and protected
-receiving are pending. No physical restoration, firmware acceptance or maturity
-promotion is claimed.
+That initial local record preceded hosted integration. Original
+[run 52478722933, job 162347700456](https://github.com/edithatogo/glkvm-8021x/actions/runs/52478722933/job/162347700456)
+subsequently passed 50 benchmark tests, including the two renderer recovery
+cases and all eight classifier tests. The actual checkout was
+`c37e2f7067dc39a138ee8292025a19b83b76652f`, a merge of candidate
+`79488670091a575474937dd125e1b6f6f4344d77` into
+`2f240f0a5632e7ff84ad66d0aae8486571e841dd`.
+[PR #67](https://github.com/edithatogo/glkvm-8021x/pull/67) was received at
+`58995387f85812a3adc38ff1a5dca6a42592a91e`; that does not relabel the earlier
+test checkout or establish physical restoration. The original baseline still
+has blob `afb24c3c1bed93ffc5f1f5b7438ffef87f92e7eb` at reconciliation main
+`398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a`.
+
+## Owner-operated checklist
+
+1. Confirm the responsible human operator, authorised lab window, an independent
+   human-access route and an approved vendor-supported recovery procedure.
+   Establish current condition first; an unknown or unhealthy condition holds
+   qualification until the responsible operator resolves it.
+2. Record exact model, firmware version, tested source and installed-artifact
+   identities. Record a firmware digest where available, otherwise the reason
+   it cannot be obtained. Agree the expected service set for this firmware.
+3. Protect the configuration and credentials using the approved vendor
+   procedure. Decide in advance what must survive each lifecycle case and
+   what must be deliberately removed; retain that plan with restricted evidence.
+4. Observe ordinary human access and expected service health. Then, only within
+   the approved scope and vendor procedures, record installation, lease expiry,
+   restart, upgrade, rollback, removal and approved recovery separately.
+   Cases that cannot be safely observed remain skipped or not executed.
+5. After each observed case, record actual human-interface usability, the exact
+   expected services, stable safe state and whether the agreed configuration
+   policy was satisfied. A command returning success is not an observation.
+6. Preserve every failure and missing reason. Any later recovery or correction
+   gets a separate receipt; it never overwrites the failed attempt. The operator
+   uses the already-approved vendor procedure for any recovery intervention.
+7. Retain timestamps and original evidence privately. Public records contain no
+   names, deployment addresses, credentials or private screenshots. Bind the
+   evidence and any independent witness account using SHA-256 digests.
+8. Submit the original evidence for independent adjudication and protected
+   receiving. A declaration, digest, observer checkbox or successful validator
+   invocation cannot authenticate an observation or approve production support.
+
+## Offline intake contract, version 2
+
+The updated blank template remains **not executed**. Version 2 adds an explicit
+physical evidence class, firmware-specific service inventory, rollback,
+configuration-policy observations, reasons for missing observations and separate
+independent-observation digests. Version 1 was a draft template; historical
+executed evidence remains unchanged.
+
+Validate a completed copy without contacting any device:
+
+```sh
+python3 -m bench.recovery_evidence path/to/sanitised-recovery-receipt.json
+```
+
+The validator requires the eight distinct cases, exact expected service
+observations, real booleans, UTC timestamps, immutable source/artifact identities
+and the unchanged historical-failure reference. All digests use 64 lowercase
+hexadecimal SHA-256 characters; source commits use 40 hexadecimal characters.
+It checks format and declared completeness only; it does not resolve or verify
+evidence bytes. The responsible reviewer must check the original evidence,
+firmware applicability, observer independence and configuration plan.
+
+`reported_failure` preserves explicit adverse observations even where other
+fields are missing. `incomplete` retains missing, skipped or unavailable cases;
+`invalid` rejects a wrong schema, synthetic evidence, conflicting case inventory
+or self-awarded acceptance. Complete declarations are
+`reported_restoration_unverified`, or `reported_independent_observations` when
+every case names a witness-evidence digest and asserts independent observation.
+The latter is still a declaration requiring review. Every output retains
+`physical_qualification: not_established` and `support_promotion: held`.
+Exit 0 means a complete declared intake; failures/incomplete/invalid records
+exit 1, and an unreadable JSON file exits 2. No exit status awards qualification.
+
+The acceptance fields in this intake remain held. A later independent
+adjudication and receiving receipt must record any actual acceptance separately.
+This separates owner-supplied observations from independently verified
+restoration without adding an automated recovery or deployment path.

@@ -4,6 +4,7 @@
 - [Plan and recommendation ownership](plan.md)
 - [Metadata](metadata.json)
 - [Planning review receipt](review.md)
+- [Offline assurance and owner acceptance checklist](assurance-followthrough-20261229.md)
 - [Programme readiness](../../readiness.json)
 - [MoSCoW requirements](../../requirements.md)
 - [Mermaid design](../../design.md)

@@ -1,5 +1,30 @@
 # Plan: maturity and standards alignment
 
+## Active offline assurance follow-through — 29 December 2026
+
+Baseline: `398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a`; upstream standards
+`47d11100b2be3174c9f00d2031e532e3171eb304`. No open consumer PR was observed
+before reserving this increment. One integrator owns readiness, shared plans
+and documentation. Separate contributors own recovery evidence, benchmark
+analysis and the upstream held-intake correction; reviewers do not edit.
+
+- [x] Q03/Q04/Q09: reconcile original source/simulator/recovery receipts, add
+  offline physical-recovery receipt validation and an owner-operated checklist.
+- [x] Q05: validate versioned raw observations, retain missingness, distinguish
+  experimental units from repeats, and qualify descriptive reporting with inert
+  fixtures. Physical observations and independent replication remain separate.
+- [x] Q06/Q07/Q08: revalidate retained native artifact/source identities without
+  repeating builds, inspect metadata interoperability and reconcile upstream
+  held evidence. Minimum runtime, lifecycle and publication remain held.
+- [x] Q01/Q02/Q10: correct stale references and unsupported claims, map the
+  remaining owners and evidence dependencies, and reconcile maturity/readiness.
+- [ ] Run focused tests, independent review and exact-candidate hosted checks;
+  receive normally and verify the protected branch and final evidence state.
+
+Acceptance is limited to offline analytical/evidence-processing corrections and
+the observations actually obtained. This package does not operate a device,
+implement a new control adapter, publish a release or promote platform support.
+
 ## Q01 — planning and documentation reconciliation
 
 - [x] Inspect source at `367599d04a475047661376ee071dc552837526e6` and standards
@@ -45,8 +70,10 @@
 - [ ] Q04: obtain independent observations of human access and service recovery
   across lease expiry, restart, installation/upgrade/removal and approved recovery.
   Retain unsuccessful attempts.
-- [ ] Q05: add versioned environment/raw-observation receipts, missing reasons
-  and resolution checks. Keep synthetic fixtures separate from physical data.
+- [x] Q05: implement versioned raw-observation intake and offline analysis with
+  missing reasons and separate synthetic/physical declarations; see
+  [assessment](../../../docs/BENCHMARK_EVIDENCE.md). Actual environment/raw
+  observations and resolution reconciliation remain in the following gate.
 - [ ] Q05: predeclare warm-up/order controls, paired conditions, uncertainty,
   effective samples and tail-estimation limits; repeat applicable measurements
   on qualified hardware and independently replicate material claims.
@@ -102,15 +129,16 @@ workstream have accepted evidence.
 - [ ] Independent repeat physical acceptance, actual upstream runtime qualification and new benchmark evidence remain open.
 - [ ] Q06-B/Q09/Q10 remain held; no package promotion, second adapter, external vendor submission or distribution expansion established.
 
-This increment leaves the shared readiness record to the active Q07 writer until normal integration reconciliation.
+Historical ownership note: the active Q07 writer previously held shared readiness; the integration owner now reconciles all shared records.
 
 ## Q04 follow-through — 29 December 2026
 
 - [x] Add a fail-closed legacy report disposition that remains visible without
   successful capture rows; an all-true report remains unverified.
 - [x] Run eight isolated standard-library classifier tests (test-first import
-  failure, then eight passes). Renderer integration tests are added for hosted
-  CI; the full suite and exact candidate receiving remain pending.
+  failure, then eight passes). Original hosted run `52478722933`, job
+  `162347700456`, passed 50 benchmark tests including classifier/renderer checks;
+  this bounded fix was received through #67 at `58995387f85812a3adc38ff1a5dca6a42592a91e`.
 - [x] Prepare an unexecuted [physical recovery receipt](q04-physical-recovery-template.json)
   and [acceptance instructions](q04-physical-recovery.md).
 - [ ] Obtain current human-interface and service observations, exact firmware
@@ -183,3 +211,10 @@ The coordinator now reconciles shared [readiness](../../readiness.json) after
 these received increments. Historical Q03–Q10 records and remaining acceptance
 gates are preserved; no maturity score, physical recovery or release
 qualification is awarded by this documentation update.
+
+## Current offline follow-through
+
+See [the source-bound follow-through record](assurance-followthrough-20261229.md)
+for local tests, resolved independent review findings, central #779 receiving,
+remaining control owners and the consolidated human acceptance checklist.
+The full Q03–Q10 requirements remain open as recorded in readiness.

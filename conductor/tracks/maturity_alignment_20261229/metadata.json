@@ -7,8 +7,10 @@
   "description": "Reconcile product, standards and Q01-Q10 recommendations with owned qualification gates.",
   "source_sha": "367599d04a475047661376ee071dc552837526e6",
   "standards_sha": "2507ec6f847e2bcc9f5dc44159b15a47c08c90c5",
-  "recorded_stage": "planning_reviewed_receiving_pending",
+  "recorded_stage": "planning_received_offline_assurance_candidate",
   "readiness_record": "../../readiness.json",
-  "planning_received": false,
-  "runtime_qualification_complete": false
+  "planning_received": true,
+  "runtime_qualification_complete": false,
+  "historical_recorded_stage": "planning_reviewed_receiving_pending",
+  "planning_received_commit": "2f240f0a5632e7ff84ad66d0aae8486571e841dd"
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "record_type": "q04_physical_recovery_observation",
   "state": "not_executed",
   "historical_failure_ref": {
@@ -14,7 +14,9 @@
     "tested_source_commit": null,
     "tested_artifact_digest": null,
     "approved_lab_window": null,
-    "independent_human_access_confirmed": null
+    "independent_human_access_confirmed": null,
+    "firmware_digest_unavailable_reason": null,
+    "expected_services": []
   },
   "current_condition": {
     "observed_at_utc": null,
@@ -31,7 +33,10 @@
       "expected_service_health": null,
       "stable_safe_state": null,
       "evidence_digest": null,
-      "reviewed_by_independent_observer": null
+      "reviewed_by_independent_observer": null,
+      "missing_reason": "Not executed; authorised human observation required",
+      "configuration_policy_satisfied": null,
+      "independent_observation_digest": null
     },
     {
       "scenario": "lease_expiry",
@@ -41,7 +46,10 @@
       "expected_service_health": null,
       "stable_safe_state": null,
       "evidence_digest": null,
-      "reviewed_by_independent_observer": null
+      "reviewed_by_independent_observer": null,
+      "missing_reason": "Not executed; authorised human observation required",
+      "configuration_policy_satisfied": null,
+      "independent_observation_digest": null
     },
     {
       "scenario": "restart",
@@ -51,7 +59,10 @@
       "expected_service_health": null,
       "stable_safe_state": null,
       "evidence_digest": null,
-      "reviewed_by_independent_observer": null
+      "reviewed_by_independent_observer": null,
+      "missing_reason": "Not executed; authorised human observation required",
+      "configuration_policy_satisfied": null,
+      "independent_observation_digest": null
     },
     {
       "scenario": "installation",
@@ -61,7 +72,10 @@
       "expected_service_health": null,
       "stable_safe_state": null,
       "evidence_digest": null,
-      "reviewed_by_independent_observer": null
+      "reviewed_by_independent_observer": null,
+      "missing_reason": "Not executed; authorised human observation required",
+      "configuration_policy_satisfied": null,
+      "independent_observation_digest": null
     },
     {
       "scenario": "upgrade",
@@ -71,7 +85,23 @@
       "expected_service_health": null,
       "stable_safe_state": null,
       "evidence_digest": null,
-      "reviewed_by_independent_observer": null
+      "reviewed_by_independent_observer": null,
+      "missing_reason": "Not executed; authorised human observation required",
+      "configuration_policy_satisfied": null,
+      "independent_observation_digest": null
+    },
+    {
+      "scenario": "rollback",
+      "result": "not_executed",
+      "observed_at_utc": null,
+      "independent_human_interface_observation": null,
+      "expected_service_health": null,
+      "stable_safe_state": null,
+      "evidence_digest": null,
+      "reviewed_by_independent_observer": null,
+      "missing_reason": "Not executed; authorised human observation required",
+      "configuration_policy_satisfied": null,
+      "independent_observation_digest": null
     },
     {
       "scenario": "removal",
@@ -81,7 +111,10 @@
       "expected_service_health": null,
       "stable_safe_state": null,
       "evidence_digest": null,
-      "reviewed_by_independent_observer": null
+      "reviewed_by_independent_observer": null,
+      "missing_reason": "Not executed; authorised human observation required",
+      "configuration_policy_satisfied": null,
+      "independent_observation_digest": null
     },
     {
       "scenario": "approved_recovery",
@@ -91,7 +124,10 @@
       "expected_service_health": null,
       "stable_safe_state": null,
       "evidence_digest": null,
-      "reviewed_by_independent_observer": null
+      "reviewed_by_independent_observer": null,
+      "missing_reason": "Not executed; authorised human observation required",
+      "configuration_policy_satisfied": null,
+      "independent_observation_digest": null
     }
   ],
   "acceptance": {
@@ -99,5 +135,6 @@
     "physical_repeat_passed": false,
     "independent_review": "not_established",
     "support_promotion": "held"
-  }
+  },
+  "evidence_class": "physical"
 }

@@ -279,7 +279,7 @@ def run_tier_a(
     wake_input: bool = False,
     mode_hook: Callable[[str], dict[str, bool]] | None = None,
 ) -> dict[str, Any]:
-    """Run Tier A mode sweep & capture micro-benchmark with guaranteed restore to human mode."""
+    """Run the Tier A sweep and attempt restoration; observe recovery separately."""
     switch_mode = (
         mode_hook
         if mode_hook is not None

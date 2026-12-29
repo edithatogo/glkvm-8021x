@@ -2,10 +2,11 @@
 
 ## Status and scope
 
-Decision recorded on **2026-12-29** against repository commit
-`367599d04a475047661376ee071dc552837526e6`.
-This is the proposed support envelope and acceptance design, not evidence that
-the proposed targets already pass. The canonical inventory is
+Initial design recorded on **2026-12-29** at `367599d04a475047661376ee071dc552837526e6`;
+evidence reconciled against `398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a`.
+The eight primary targets now have received native build and bounded metadata
+contract evidence. Minimum runtime, package lifecycle and production support
+remain unqualified. The canonical inventory is
 [platform-targets.json](../conductor/platform-targets.json); implementation and
 acceptance belong to the
 [platform support track](../conductor/tracks/platform_support_20261229/index.md).
@@ -13,7 +14,8 @@ acceptance belong to the
 The reviewed [release workflow](../.github/workflows/release.yml) configures
 Linux x86-64 GNU and macOS ARM64, the two published v1.1.0 binary targets.
 The current [agent plane](../agent-plane/AGENT_KVM.md) targets GL.iNet Comet
-Buildroot/SysVinit. The other targets below are planned or explicitly deferred.
+Buildroot/SysVinit. The eight-target native qualification workflow is distinct
+from that two-target, publication-held release workflow.
 Existing simulator results do not establish native support on every host or
 physical support on every appliance.
 
@@ -54,14 +56,29 @@ and distribution gates must pass before a target is advertised as qualified.
 
 | Rust target | Current state | Proposed Actions runner/runtime | Required milestone evidence |
 | --- | --- | --- | --- |
-| `x86_64-unknown-linux-gnu` | v1.1.0 artifact published | `ubuntu-26.04`; minimum-glibc runtime check | Native contract tests and packaged installation |
-| `aarch64-unknown-linux-gnu` | Planned | `ubuntu-26.04-arm` | Native ARM64 tests and installation |
-| `x86_64-unknown-linux-musl` | Planned | Ubuntu x64 with pinned musl toolchain and Alpine/minimal runtime | Packaged binary executed in the intended musl environment |
-| `aarch64-unknown-linux-musl` | Planned | Ubuntu ARM64 with pinned musl toolchain and matching runtime | Native ARM64 musl execution and installation |
-| `x86_64-apple-darwin` | Planned | `macos-15-intel` | Native tests, declared deployment target and installation |
-| `aarch64-apple-darwin` | v1.1.0 artifact published | `macos-15` | Native tests, declared deployment target and installation |
-| `x86_64-pc-windows-msvc` | Planned | `windows-2025` | Native tests, `.exe` packaging, paths and credentials |
-| `aarch64-pc-windows-msvc` | Planned | `windows-11-arm` | Native ARM64 tests, dependency/tooling checks and installation |
+| `x86_64-unknown-linux-gnu` | Native build + bounded contracts received; older v1.1.0 asset published | `ubuntu-26.04`; minimum-glibc runtime check | Minimum runtime, complete applicable contracts and package lifecycle |
+| `aarch64-unknown-linux-gnu` | Native build + bounded contracts received | `ubuntu-26.04-arm` | Minimum runtime, complete applicable contracts and package lifecycle |
+| `x86_64-unknown-linux-musl` | Native build + bounded contracts received; static ELF observed | Ubuntu x64 with pinned musl toolchain and Alpine/minimal runtime | Minimum runtime, DNS/trust stores and package lifecycle |
+| `aarch64-unknown-linux-musl` | Native build + bounded contracts received; static ELF observed | Ubuntu ARM64 with pinned musl toolchain and matching runtime | Minimum runtime, DNS/trust stores and package lifecycle |
+| `x86_64-apple-darwin` | Native build + bounded contracts received | `macos-15-intel` | Declared deployment target, credentials and package lifecycle |
+| `aarch64-apple-darwin` | Native build + bounded contracts received; older v1.1.0 asset published | `macos-15` | Declared deployment target, credentials and package lifecycle |
+| `x86_64-pc-windows-msvc` | Native build + bounded contracts received | `windows-2025` | Paths, credentials, minimum runtime and package lifecycle |
+| `aarch64-pc-windows-msvc` | Native build + bounded contracts received | `windows-11-arm` | Paths, credentials, minimum runtime and package lifecycle |
+
+[PR #71](https://github.com/edithatogo/glkvm-8021x/pull/71), received at
+`6f7f4a05c502717c0b7c523d900e4347d7b9ec8b`, binds all eight targets to
+[run 52516287502](https://github.com/edithatogo/glkvm-8021x/actions/runs/52516287502).
+Each target passed staged version/help, one legacy stdio test and five shared
+device-list tests. The [retained-byte revalidation](../conductor/tracks/platform_support_20261229/native-revalidation-20261229.json)
+reproduced eight archive hashes, eight executable hashes, 72 source-file bindings
+and 75 command-log hashes against unchanged inputs at the reconciliation base.
+This does not expand the contract-test scope or repeat the native builds.
+
+Offline [GNU linkage inspection](../conductor/tracks/platform_support_20261229/native-linkage-20261229.json)
+found `GLIBC_2.39` version requirements in both GNU executables. This is a binary
+metadata constraint, not a tested minimum-runtime claim. Both musl executables
+have neither an ELF interpreter nor dynamic needed-library entries. Static
+linkage does not establish DNS, trust-store, kernel or installation compatibility.
 
 The native runner combinations above are listed in GitHub's current
 [hosted-runner reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
@@ -230,5 +247,6 @@ also require model/revision/firmware and provider/adapter identities.
 
 Publish only artifact bytes already tested and bound to checksums, provenance
 and the release manifest. A cross-build or skipped job cannot close native
-qualification. No build, emulator or physical-device execution was performed
-to create this design record.
+qualification. The initial design record performed no execution; the later
+received native observations above are attributed to their original workflow.
+No physical-device qualification follows from this reconciliation.

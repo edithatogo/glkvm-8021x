@@ -176,7 +176,11 @@
     "repeat": "not_executed",
     "repeat_receipt_template": "q04-physical-recovery-template.json",
     "acceptance_instructions": "q04-physical-recovery.md",
-    "reporting_fix": "candidate_focused_tests_passed_hosted_integration_pending"
+    "reporting_fix": "hosted_verified_and_received_in_pr67",
+    "historical_reporting_status": {
+      "value": "candidate_focused_tests_passed_hosted_integration_pending",
+      "superseded_by": "Original hosted job162347700456 and PR67 receiving58995387f85812a3adc38ff1a5dca6a42592a91e"
+    }
   },
   "benchmark": {
     "records": [
@@ -251,7 +255,10 @@
       "benchmark_tests_passed": 50,
       "failed": 0,
       "scope": "offline reporting and existing benchmark fixtures; not new physical observations",
-      "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52478722933/job/162347700456"
+      "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52478722933/job/162347700456",
+      "tested_checkout": "c37e2f7067dc39a138ee8292025a19b83b76652f",
+      "received_commit": "58995387f85812a3adc38ff1a5dca6a42592a91e",
+      "pull_request": 67
     },
     "raw_evidence_discovery": {
       "observed_on": "2026-12-29",
@@ -262,7 +269,14 @@
       "status": "not_located"
     },
     "intake_template": "q05-benchmark-intake-v1.json",
-    "methodology": "q05-benchmark-methodology.md"
+    "methodology": "q05-benchmark-methodology.md",
+    "offline_analysis": {
+      "schema_version": 1,
+      "implementation": "bench/measurement_evidence.py",
+      "assessment": "docs/BENCHMARK_EVIDENCE.md",
+      "raw_observations_added": false,
+      "scope": "Strict raw-observation validation and conditional unit-level summaries; declarations remain unverified."
+    }
   },
   "promotion": {
     "Q06_B": "held",
@@ -311,6 +325,15 @@
       "added": 0
     },
     "evidence_class": "simulator_and_local_component_tests_not_vendor_firmware",
-    "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52467560762/job/162311161895"
+    "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52467560762/job/162311161895",
+    "tested_checkout": "f436e3f351d9c57b7457b1429a59bf2aee7accf7"
+  },
+  "source_reconciliation": {
+    "baseline": "398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a",
+    "upstream_commit_objects_resolve": 5,
+    "dockerfile_blob_and_pin_strings_match": true,
+    "upstream_tar_bytes_redownloaded": false,
+    "changed_checker_requalified": false,
+    "physical_observations_added": false
   }
 }

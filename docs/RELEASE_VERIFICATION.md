@@ -1,11 +1,33 @@
 # Release verification: checksums, inventories and build attestations
 
-## Current artifact status
+## Current received state: publication held
 
-The release workflow at reviewed source
+At reconciliation source
+[`398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a`](https://github.com/edithatogo/glkvm-8021x/tree/398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a),
+the tag workflow is the held staging implementation received in
+[PR #66](https://github.com/edithatogo/glkvm-8021x/pull/66) at
+[`4666aa83258e18f0a5b8bd39e7b575c453ef44a4`](https://github.com/edithatogo/glkvm-8021x/blob/4666aa83258e18f0a5b8bd39e7b575c453ef44a4/.github/workflows/release.yml).
+The workflow blob is unchanged between those sources:
+`ca750e70f59037734f9f067a7b084294356cd851`.
+
+It stages the existing `x86_64-unknown-linux-gnu` and
+`aarch64-apple-darwin` targets under distinct names, records archive and
+executable-member hashes, and aggregates evidence with explicit missing-target
+and publication holds. Build and verifier jobs have no release-write
+permission; no publisher is implemented. The separate
+[eight-target build/contract receipt](../conductor/tracks/platform_support_20261229/native-platform-final-receipt-20261229.json)
+does not expand this two-target tag matrix or establish release qualification.
+Actual tag execution, accepted native F05 evidence, resolved built-package
+inventory, verified provenance and independent rebuilds remain open. See the
+[received staging receipt](../conductor/tracks/release_evidence_20261229/candidate-receipt.md)
+for the bounded hosted and receiving evidence.
+
+## Historical artifact profile before PR #66
+
+The historical release workflow at reviewed source
 [`367599d04a475047661376ee071dc552837526e6`](https://github.com/edithatogo/glkvm-8021x/blob/367599d04a475047661376ee071dc552837526e6/.github/workflows/release.yml)
-checks formatting, Clippy, tests, Cargo audit and Cargo deny before its build
-jobs. Its configured output comprises:
+checked formatting, Clippy, tests, Cargo audit and Cargo deny before its build
+jobs. Its configured output comprised:
 
 - `ipkvm-<tag>-<target>.tar.gz` and a SHA-256 sidecar.
 - `ipkvm-<tag>.cdx.json` and a SHA-256 sidecar: a deterministic CycloneDX 1.5
@@ -19,15 +41,18 @@ jobs. Its configured output comprises:
   observed attestation; a configured step is not a verification receipt.
 
 The legacy manifest's default builder identifier names a different generator
-from the workflow's attestation action. Do not use that string as the trusted
-builder identity. The existing matrix also shares inventory/manifest filenames,
+from that workflow's attestation action. Do not use that string as the trusted
+builder identity. The historical matrix also shared inventory/manifest filenames,
 so one downloaded legacy manifest is not proof of complete multi-target release
 coverage. Preserve historical assets and evaluate their actual contents.
 
 The [Q08 release qualification track](../conductor/tracks/release_evidence_20261229/index.md)
 owns the genuine F05 migration, native-binary archive profile dependency,
-per-target evidence, immutable transport and one verified publisher. These are
-planned improvements; this documentation changes no released artifact.
+per-target evidence, immutable transport and one verified publisher. The first
+held staging increment is received; full qualification and publication remain
+open. The verification examples below concern the historical asset names and
+do not assert that such assets or attestations exist for a new tag. This guide
+changes no released artifact.
 
 ## 1. Verify SHA-256 consistency
 
@@ -102,26 +127,31 @@ two-build receipt remain part of Q08's qualification work.
 
 ## 5. Central F05 and publication boundaries
 
-The existing `supply-chain-evidence.yml` call runs alongside the matrix build
-on the `ipkvm/` directory. It receives no `contract-path`; central contract
-verification is therefore skipped, and the build/publisher does not depend on
-that evidence job. This is not a gate on the exact published archives.
+At the historical source above, the `supply-chain-evidence.yml` call ran
+alongside the matrix build on the `ipkvm/` directory, received no
+`contract-path`, and did not gate the publisher. In the received staging
+workflow, aggregation depends on that shared evidence job and the build.
+The shared job still receives the source directory without a native release
+contract; it is not an audit of the exact built archives or complete central
+F05 verification.
 
-The central schema also lacks a native executable archive archetype/kind at
-the reviewed revision. Q08 requires a received upstream profile and actual
-consumer qualification; an executable archive must not be labelled a Rust
-source crate to make the schema accept it. See the
+The central schema lacked a native executable archive archetype/kind at the
+historical reviewed revision. The received staging implementation has not
+qualified or adopted a native archive profile. Q08 retains the existing
+[upstream profile request #761](https://github.com/edithatogo/repository-standards/issues/761)
+and requires actual consumer qualification; an executable archive must not be
+labelled a Rust source crate to make the schema accept it. See the
 [full standards assessment](./REPOSITORY_STANDARDS_GAP.md) and
 [Q08 specification](../conductor/tracks/release_evidence_20261229/spec.md).
 
 Future qualified releases must bind the complete target set, immutable tested
 artifact bytes, actual per-target inventories, fresh audit results, independent
 rebuild evidence, verified signing/provenance and one authorized publication
-transaction. Missing evidence remains an open release gate. No such execution,
-signing, publication or receiving result is asserted by this guide.
+transaction. Missing evidence remains an open release gate. This guide asserts
+no complete release qualification, signing or publication result.
 
-## 6. Q08 staged native archive candidate (pending receiving)
+## 6. Q08 received held native archive staging
 
-See the [candidate evidence receipt](../conductor/tracks/release_evidence_20261229/candidate-receipt.md). This proposed tag workflow stages the two existing native targets and their target-specific source-lock inventories; the offline helper records actual archive and executable-member bytes, not a resolved native package SBOM. It reads the required target set from the versioned platform registry and records absent targets. The separate verifier job is designed to check exact subjects, signing workflow and source identity using the GitHub CLI and preserve its raw outputs. No hosted verification result is claimed here.
+See the [received candidate evidence receipt](../conductor/tracks/release_evidence_20261229/candidate-receipt.md). The received tag workflow stages the two existing native targets and their target-specific source-lock inventories; the offline helper records actual archive and executable-member bytes, not a resolved native package SBOM. It reads the required target set from the versioned platform registry and records absent targets. The separate verifier job is configured to check exact subjects, signing workflow and source identity using the GitHub CLI and preserve its raw outputs. Hosted PR checks and protected receiving are recorded separately from the outstanding tag execution and provenance-verification receipts.
 
-The proposed workflow removes parallel release uploads and replaces them with one explicitly held publication boundary. It intentionally does not publish until the central native F05 profile, immutable transport, per-target resolved inventory/audit, complete target qualification, independent rebuilds and release authorization are received. Historical v1.1.0 verification above remains applicable to the original artifacts; no historical release is overwritten.
+The workflow removed parallel release uploads and replaced them with one explicitly held publication boundary. It intentionally does not publish until the central native F05 profile, immutable transport, per-target resolved inventory/audit, complete target qualification, independent rebuilds and release authorization are received. Historical v1.1.0 verification above remains applicable to the original artifacts; no historical release is overwritten.

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "source_baseline": "398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a",
+  "original_run_id": 52516287502,
+  "original_receipt_sha256": "e32a209f4a67d7ff101d35acaa2a7af61a11e5c4784a5b2e1f5295e786573d93",
+  "counts_reverified": {
+    "archive_digests": 8,
+    "executable_digests": 8,
+    "source_input_bindings": 72,
+    "final_command_log_digests": 75
+  },
+  "nine_input_files_unchanged": true,
+  "application_source_and_contract_tests_unchanged_since_receiving": true,
+  "original_report_reproduced_byte_for_byte": true,
+  "builds_repeated": false,
+  "binary_execution_during_revalidation": false,
+  "original_receiving_commit": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b",
+  "support_dispositions_changed": false,
+  "qualification_scope": "Retained artifacts and source applicability; native execution remains attributed to original workflow.",
+  "applicability_note": "The unchanged-input statements apply to the explicit 398dad6 reconciliation base. This increment appends registry evidence annotations; application source, dependency locks, target identities, runner labels, contracts, helper and build workflow remain unchanged. New hosted checks are attributed separately."
+}

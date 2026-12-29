@@ -3,7 +3,7 @@
 Status: scoped qualification remains pending.
 
 Reviewed 29 December 2026 against source
-`367599d04a475047661376ee071dc552837526e6`. Earlier scores were qualitative
+`398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a` and the bounded offline follow-through. Earlier scores were qualitative
 review estimates. This documentation change does not award a new rating.
 
 ## Meaning of 10/10
@@ -56,7 +56,7 @@ contract, identity, publication and consumer-verification gaps. The
 [matched protocol specification](CLI_MCP_CONTRACT.md) records the legacy runtime
 and modern target separately. The [platform design](PLATFORM_SUPPORT.md) and
 [target registry](../conductor/platform-targets.json) distinguish two published
-packages from the desired eight qualified primary targets.
+packages from eight targets with received build/bounded-contract evidence and still-unqualified production support.
 
 ## Closure and maintenance
 
@@ -73,3 +73,27 @@ without treating documentation completion as product qualification.
 ## Historical qualification reconciliation — 29 December 2026
 
 [Source-bound adjudication](../conductor/tracks/maturity_alignment_20261229/qualification-adjudication-20261229.md) and [evidence register](../conductor/tracks/maturity_alignment_20261229/qualification-evidence-20261229.json) reconcile the failed historical recovery, simulator pass, source-only vendor pins and synthetic benchmark limitations. They confer no new maturity rating or supported package status.
+
+## Evidence-based reassessment — offline assurance follow-through
+
+These are ordinal rubric bands, not calibrated measurements or new maturity
+awards. A single decimal score would imply precision the evidence does not
+support. The older estimates above remain historical and are not comparable
+with these explicit gates. Hosted/receiving state of the new increment is
+tracked in [readiness](../conductor/readiness.json).
+
+| Dimension | Defensible current band | Evidence basis and gate preventing 10 |
+| --- | --- | --- |
+| Architecture | 4–6 | Shared typed device-list slice and clear boundaries; remaining operations and second real Linux adapter unqualified |
+| CI and software assurance | 7–8 | Required checks, received eight-native-target receipts, independent byte verification, coverage transport and coherence; incomplete declared-scope/lifecycle qualification and coverage ratchets |
+| Security governance | 4–6 | Existing dependency/privacy/static gates and fail-closed held release; built inventory, provenance/rebuild and complete consumer controls unqualified |
+| Cross-vendor interoperability | 4–6 | Six simulator backends and exact source-pin register; actual upstream firmware runtime and firmware-specific physical capability receipts missing |
+| Physical qualification | 1–3 | Historical physical report with failed recovery; no independently accepted repeat or lifecycle series |
+| Benchmark methodology | 4–6 | Independently reviewed offline validator/statistical construction and deterministic fixtures; valid physical raw data, sampling design verification and replication missing |
+| Distribution | 4–6 | Eight received native build/startup/metadata checks and verified artifacts; minimum runtimes, package lifecycle, complete release evidence and support approval missing |
+| Documentation consistency | 7–8 | Requirements/readiness/registry/history reconciled and unsupported recovery claims corrected; operational installation and recovery instructions still need human qualification |
+
+The [follow-through record](../conductor/tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md)
+binds these conclusions to actual receipts, review outcomes, owners and remaining
+requirements. No dimension is 10/10, and no overall average is awarded. Stronger
+CI evidence cannot compensate for failed or absent physical/release gates.

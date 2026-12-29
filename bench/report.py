@@ -7,7 +7,7 @@ import json
 import re
 from typing import TYPE_CHECKING, Any
 
-from bench.measurement_evidence import capture_view
+from bench.measurement_evidence import analyze_observations, capture_view, task_view
 from bench.recovery_evidence import classify_recovery
 
 if TYPE_CHECKING:
@@ -73,11 +73,63 @@ def _fmt_num(val: Any) -> str:
     return str(val)
 
 
+def _observation_markdown(dataset: dict[str, Any]) -> list[str]:
+    analysis = analyze_observations(dataset)
+    lines = [
+        "## Offline observation assessment",
+        "",
+        f"- Declared evidence class: `{analysis['evidence_class']}`.",
+        f"- Canonical input SHA-256: `{analysis['input_canonical_sha256']}`.",
+        "- Sampling-unit and provenance declarations are not independently verified.",
+        "- Intervals describe sampling uncertainty conditional on the declared design;",
+        "  they do not include calibration error or establish comparisons between conditions.",
+        "- Declared measurement uncertainty: "
+        f"{_fmt_num(analysis['measurement_uncertainty_ms'])} ms.",
+        "- Physical and comparative performance qualification: held.",
+        "",
+        "| Condition | Listed | Attempted | Observed | Missing | Observed units |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    lines.extend(
+        f"| `{group['condition_id']}` | {group['listed_count']} | "
+        f"{group['attempted_count']} | {group['observed_count']} | "
+        f"{group['missing_count']} | {group['observed_unit_count']} |"
+        for group in analysis["conditions"]
+    )
+    lines.extend(
+        [
+            "",
+            "| Condition | Median of unit medians (ms) | Conditional 95% interval (ms) |"
+            " Coverage lower bound | Withheld reason |",
+            "| --- | ---: | --- | --- | --- |",
+        ]
+    )
+    for group in analysis["conditions"]:
+        interval = group["median_ci95_ms"]
+        interval_text = "n/a" if interval is None else "–".join(_fmt_num(x) for x in interval)
+        coverage = group["ci_coverage_lower_bound"]
+        coverage_text = "n/a" if coverage is None else f"{coverage * 100:.2f}%"
+        lines.append(
+            f"| `{group['condition_id']}` | {_fmt_num(group['median_of_unit_medians_ms'])} | "
+            f"{interval_text} | {coverage_text} | {group['ci_withheld_reason'] or 'none'} |"
+        )
+    lines.append("")
+    for group in analysis["conditions"]:
+        if group["missing_reason_counts"]:
+            reasons = ", ".join(
+                f"{key}: {value}" for key, value in group["missing_reason_counts"].items()
+            )
+            lines.extend([f"Missing reasons for `{group['condition_id']}`: {reasons}.", ""])
+    return lines
+
+
 def render_markdown(data: dict[str, Any]) -> str:
     lines: list[str] = [
         f"# IP-KVM Efficiency Benchmark ({data.get('device_profile', 'target-kvm')})",
         "",
     ]
+    if "benchmark_observations" in data:
+        lines.extend(_observation_markdown(data["benchmark_observations"]))
     tier_a = data.get("tier_a")
     if tier_a:
         lines.extend(["## Tier A — Mode & Capture Micro-Benchmark", ""])
@@ -152,16 +204,18 @@ def render_markdown(data: dict[str, Any]) -> str:
         lines.extend(["## Tier B — Controlled 5-Step UI Task", ""])
         lines.extend(
             [
-                "| Profile | Status | Wall (s) | Success/Total | EAM | KB/Action | Tokens/Action |",
+                "| Profile | Status | Wall (s) | Success/Total | EAM | KiB/Action"
+                " | Tokens/Action |",
                 "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
             ]
         )
         for prof in tier_b.get("profiles", []):
-            eff = prof.get("efficiency", {})
+            view = task_view(prof)
+            eff = view["efficiency"]
             lines.append(
                 f"| `{prof.get('name')}` | {prof.get('status')} | "
-                f"{_fmt_num(prof.get('total_wall_seconds'))} | "
-                f"{prof.get('successful_steps')}/{prof.get('total_steps')} | "
+                f"{_fmt_num(view['total_wall_seconds'])} | "
+                f"{_fmt_num(view['successful_steps'])}/{_fmt_num(view['total_steps'])} | "
                 f"{_fmt_num(eff.get('eam'))} | {_fmt_num(eff.get('kb_per_action'))} | "
                 f"{_fmt_num(eff.get('tokens_per_action'))} |"
             )
@@ -301,9 +355,10 @@ def render_markdown(data: dict[str, Any]) -> str:
 
 
 def write_reports(data: dict[str, Any], out_dir: Path) -> None:
+    markdown = render_markdown(data)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "report.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-    (out_dir / "report.md").write_text(render_markdown(data), encoding="utf-8")
+    (out_dir / "report.md").write_text(markdown, encoding="utf-8")
 
     csv_path = out_dir / "summary.csv"
     with csv_path.open("w", encoding="utf-8", newline="") as fh:
@@ -327,7 +382,8 @@ def write_reports(data: dict[str, Any], out_dir: Path) -> None:
             )
         tier_b = data.get("tier_b") or {}
         for prof in tier_b.get("profiles", []):
-            eff = prof.get("efficiency", {})
+            eff = task_view(prof)["efficiency"]
+            kib_per_action = eff["kb_per_action"]
             writer.writerow(
                 [
                     "tier_b",
@@ -336,7 +392,7 @@ def write_reports(data: dict[str, Any], out_dir: Path) -> None:
                     prof.get("status", ""),
                     "",
                     "",
-                    eff.get("kb_per_action", ""),
+                    kib_per_action * 1024 if kib_per_action is not None else None,
                     eff.get("tokens_per_action", ""),
                 ]
             )

@@ -26,7 +26,8 @@
       "requires": [],
       "evidence": [
         "tracks/maturity_alignment_20261229/review.md",
-        "https://github.com/edithatogo/glkvm-8021x/pull/64"
+        "https://github.com/edithatogo/glkvm-8021x/pull/64",
+        "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md"
       ]
     },
     {
@@ -43,7 +44,8 @@
         "https://github.com/edithatogo/glkvm-8021x/actions/runs/52512420794",
         "tracks/maturity_alignment_20261229/coverage-boundary-20261229.md",
         "https://github.com/edithatogo/glkvm-8021x/pull/72",
-        "https://github.com/edithatogo/glkvm-8021x/actions/runs/52515323727/job/162470966881"
+        "https://github.com/edithatogo/glkvm-8021x/actions/runs/52515323727/job/162470966881",
+        "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md"
       ],
       "acceptance_scope": "Owner-only docs preview at 2f240f0a5632e7ff84ad66d0aae8486571e841dd and received read-only Conductor audit; latest tested source 832ab97e7ff67e8c41b226da31ea1359ce8c60be received at d7e3fe3de2293889570282b065ae8c5cf271abc9 with identical tree",
       "preview": {
@@ -87,7 +89,8 @@
       ],
       "evidence": [
         "tracks/maturity_alignment_20261229/qualification-evidence-20261229.json",
-        "https://github.com/edithatogo/glkvm-8021x/pull/67"
+        "https://github.com/edithatogo/glkvm-8021x/pull/67",
+        "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md"
       ],
       "received_scope": "Vendor source and simulator evidence register only; firmware runtime and physical acceptance remain pending"
     },
@@ -102,9 +105,11 @@
       "evidence": [
         "tracks/maturity_alignment_20261229/qualification-adjudication-20261229.md",
         "tracks/maturity_alignment_20261229/q04-physical-recovery-template.json",
-        "https://github.com/edithatogo/glkvm-8021x/pull/67"
+        "https://github.com/edithatogo/glkvm-8021x/pull/67",
+        "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md"
       ],
-      "received_scope": "Historical adjudication and reporting dispositions; physical receipt remains unexecuted"
+      "received_scope": "Historical adjudication and reporting dispositions; physical receipt remains unexecuted",
+      "offline_followthrough": "Schema-v2 physical receipt validator and eight-scenario owner checklist implemented; human observations and independent acceptance pending."
     },
     {
       "id": "Q05",
@@ -115,9 +120,12 @@
       ],
       "evidence": [
         "tracks/maturity_alignment_20261229/qualification-adjudication-20261229.md",
-        "https://github.com/edithatogo/glkvm-8021x/pull/67"
+        "https://github.com/edithatogo/glkvm-8021x/pull/67",
+        "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md",
+        "../docs/BENCHMARK_EVIDENCE.md"
       ],
-      "received_scope": "Historical measurement classification and reporting correction; new qualified observations and independent replication remain pending"
+      "received_scope": "Historical measurement classification and reporting correction; new qualified observations and independent replication remain pending",
+      "offline_followthrough": "Strict versioned observation analysis and reporting implemented; physical raw evidence, design verification and independent replication pending."
     },
     {
       "id": "Q06",
@@ -140,7 +148,10 @@
         "https://github.com/edithatogo/glkvm-8021x/pull/72",
         "tracks/platform_support_20261229/native-platform-final-receipt-20261229.json",
         "tracks/platform_support_20261229/native-platform-receipt-20261229.json",
-        "https://github.com/edithatogo/glkvm-8021x/actions/runs/52516287502"
+        "https://github.com/edithatogo/glkvm-8021x/actions/runs/52516287502",
+        "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md",
+        "tracks/platform_support_20261229/native-revalidation-20261229.json",
+        "tracks/platform_support_20261229/native-linkage-method-20261229.json"
       ],
       "received_commit": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b",
       "received_scope": "Inert fixture evidence plus actual locked native builds, staged version/help and one legacy stdio plus five matched-list metadata tests on each of eight primary targets; full runtime, minimum-runtime, lifecycle and supported-release qualification remain pending",
@@ -299,7 +310,9 @@
         "https://github.com/edithatogo/glkvm-8021x/pull/70",
         "tracks/cli_mcp_contract_20261229/device-list-contract.md",
         "https://github.com/edithatogo/glkvm-8021x/actions/runs/52512561688/job/162461712277",
-        "tracks/platform_support_20261229/native-platform-final-receipt-20261229.json"
+        "tracks/platform_support_20261229/native-platform-final-receipt-20261229.json",
+        "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md",
+        "tracks/cli_mcp_contract_20261229/official-client-metadata.md"
       ],
       "received_commit": "ab31508bffe2914f4b84950fbeff9e2a9739c151",
       "received_scope": "Legacy stdio baseline and first shared typed device-list CLI/MCP application contract only; full modern MCP and remaining operation qualification stay open",
@@ -355,6 +368,13 @@
         "scope": "First shared device-list and legacy stdio only",
         "modern_mcp_qualified": false,
         "remaining_operations_qualified": false
+      },
+      "local_official_client": {
+        "receipt": "tracks/cli_mcp_contract_20261229/official-client-metadata-20261229.json",
+        "scope": "Legacy initialization, ping, discovery, advertised schemas and empty device-list equivalence only",
+        "hosted": false,
+        "modern_qualified": false,
+        "operational_interoperability_qualified": false
       }
     },
     {
@@ -375,7 +395,8 @@
         "https://github.com/edithatogo/repository-standards/issues/761",
         "https://github.com/edithatogo/glkvm-8021x/pull/66",
         "https://github.com/edithatogo/glkvm-8021x/pull/72",
-        "https://github.com/edithatogo/glkvm-8021x/actions/runs/52515323852"
+        "https://github.com/edithatogo/glkvm-8021x/actions/runs/52515323852",
+        "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md"
       ],
       "non_release_controls": {
         "state": "coverage_boundary_received_remaining_controls_pending",
@@ -458,7 +479,8 @@
           "Further thin verification receipts and measured coverage ratchets",
           "Pinned-toolchain policy and CI budgets",
           "Applicable central registry/coherence follow-ups"
-        ]
+        ],
+        "owner_inventory": "assurance-followthrough-20261229.md maps existing owners; full applicability and control qualification remain open"
       },
       "upstream_native_profile": {
         "metadata_intake_pr": 774,
@@ -467,7 +489,10 @@
         "native_profile_issue": 761,
         "native_profile_state": "open",
         "publication_authorized": false,
-        "consumer_native_profile_qualified": false
+        "consumer_native_profile_qualified": false,
+        "context_validation_pr": 779,
+        "context_validation_received_commit": "535380b9da2579ac0a49961c3d9e6cb6bccc5e0d",
+        "context_validation_scope": "Caller-owned declaration comparison; still held metadata only"
       },
       "release_staging": {
         "state": "received_held",
@@ -496,14 +521,15 @@
     {
       "id": "Q09",
       "owner": "platform_support_20261229",
-      "state": "implementation_pending",
+      "state": "defensive_evidence_prerequisites_implemented_adapter_and_physical_qualification_pending",
       "requires": [
         "Q03",
         "Q04",
         "Q07"
       ],
       "evidence": [
-        "tracks/maturity_alignment_20261229/qualification-adjudication-20261229.md"
+        "tracks/maturity_alignment_20261229/qualification-adjudication-20261229.md",
+        "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md"
       ]
     },
     {
@@ -515,14 +541,16 @@
       ],
       "evidence": [
         "https://github.com/edithatogo/repository-standards/pull/774",
-        "https://github.com/edithatogo/repository-standards/issues/761"
+        "https://github.com/edithatogo/repository-standards/issues/761",
+        "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md",
+        "https://github.com/edithatogo/repository-standards/pull/779"
       ],
-      "received_scope": "Central held metadata intake coordination only; native profile acceptance, vendor qualification and distribution expansion remain pending"
+      "received_scope": "Central held metadata intake and expected-context validation received; native profile, vendor acceptance and distribution qualification remain pending"
     }
   ],
   "dependency_semantics": "Dependencies gate milestone acceptance; independent preparation may run in parallel. Per-proposal upstream dependencies remain in the strategy.",
   "claim_boundary": "Planning and source review do not establish runtime, native platform, physical recovery, benchmark or release qualification.",
-  "reconciliation_source": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b",
+  "reconciliation_source": "398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a",
   "reconciliation_receipt": "tracks/maturity_alignment_20261229/coverage-boundary-20261229.md",
   "reconciliation_document_status": "received",
   "received_increments": [
@@ -576,11 +604,28 @@
       "received_commit": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b",
       "tested_and_received_tree": "2a2ad5c5f4c364bdbd77ad20927bd5d9bf91db4c",
       "scope": "Eight-target locked native build/startup and one legacy plus five matched-list tests; full Q06/Q07/Q08/Q09 qualification remains open"
+    },
+    {
+      "pull_request": 73,
+      "reviewed_head": "491242b95be8d95a61544b934a0469fb3fd77abc",
+      "received_commit": "398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a",
+      "scope": "Historical native/coverage/receiving documentation snapshot"
     }
   ],
-  "latest_recorded_receiving": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b",
+  "latest_recorded_receiving": "398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a",
   "reconciliation_document_pull_request": 72,
   "reconciliation_document_tested_head": "832ab97e7ff67e8c41b226da31ea1359ce8c60be",
   "reconciliation_document_received_commit": "d7e3fe3de2293889570282b065ae8c5cf271abc9",
-  "reconciliation_document_tested_and_received_tree": "185bec4cf3526300517d87688a6dccdf65348a27"
+  "reconciliation_document_tested_and_received_tree": "185bec4cf3526300517d87688a6dccdf65348a27",
+  "offline_assurance_followthrough": {
+    "state": "implemented_locally_tested_independently_reviewed",
+    "source_baseline": "398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a",
+    "receipt": "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md",
+    "hosted_testing": "pending_exact_candidate",
+    "receiving": "pending",
+    "physical_qualification": false,
+    "production_support_approved": false,
+    "new_device_operations": false,
+    "upstream_received_commit": "535380b9da2579ac0a49961c3d9e6cb6bccc5e0d"
+  }
 }
