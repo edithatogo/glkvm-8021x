@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "record_type": "q06_host_fixture_candidate",
+  "observed_on": "2026-12-29",
+  "source_base": "2f240f0a5632e7ff84ad66d0aae8486571e841dd",
+  "registry_blob": "7cf65b89ad7ba1194e496b9f96c5e5865a00dcb2",
+  "release": {
+    "tag": "v1.1.0",
+    "id": 500742043,
+    "published_at": "2026-12-28T11:12:09Z",
+    "archives": [
+      {
+        "id": 957977287,
+        "name": "ipkvm-v1.1.0-aarch64-apple-darwin.tar.gz",
+        "size_bytes": 3580007,
+        "provider_reported_digest": "sha256:b83c6de269c560886827b064c4caae447dd2bfa9dc096ced44a0acf8ba35166a",
+        "locally_rehashed": false,
+        "runtime_qualified": false
+      },
+      {
+        "id": 957990950,
+        "name": "ipkvm-v1.1.0-x86_64-unknown-linux-gnu.tar.gz",
+        "size_bytes": 3896206,
+        "provider_reported_digest": "sha256:74060b4adc9ff1403abec70cf3a5dd844753b6817fca80fc1920084397180fcb",
+        "locally_rehashed": false,
+        "runtime_qualified": false
+      }
+    ]
+  },
+  "primary_targets": [
+    {
+      "id": "linux-x64-gnu",
+      "triple": "x86_64-unknown-linux-gnu",
+      "runner": "ubuntu-26.04",
+      "fixture_scope": "host_fixture_only",
+      "host_fixture_status": "queued_after_pr_creation_not_observed",
+      "native_runtime_qualified": false,
+      "promotion": "held"
+    },
+    {
+      "id": "linux-arm64-gnu",
+      "triple": "aarch64-unknown-linux-gnu",
+      "runner": "ubuntu-26.04-arm",
+      "fixture_scope": "host_fixture_only",
+      "host_fixture_status": "queued_after_pr_creation_not_observed",
+      "native_runtime_qualified": false,
+      "promotion": "held"
+    },
+    {
+      "id": "linux-x64-musl",
+      "triple": "x86_64-unknown-linux-musl",
+      "runner": "ubuntu-26.04",
+      "fixture_scope": "host_fixture_only_not_musl_environment",
+      "host_fixture_status": "queued_after_pr_creation_not_observed",
+      "native_runtime_qualified": false,
+      "promotion": "held"
+    },
+    {
+      "id": "linux-arm64-musl",
+      "triple": "aarch64-unknown-linux-musl",
+      "runner": "ubuntu-26.04-arm",
+      "fixture_scope": "host_fixture_only_not_musl_environment",
+      "host_fixture_status": "queued_after_pr_creation_not_observed",
+      "native_runtime_qualified": false,
+      "promotion": "held"
+    },
+    {
+      "id": "macos-x64",
+      "triple": "x86_64-apple-darwin",
+      "runner": "macos-15-intel",
+      "fixture_scope": "host_fixture_only",
+      "host_fixture_status": "queued_after_pr_creation_not_observed",
+      "native_runtime_qualified": false,
+      "promotion": "held"
+    },
+    {
+      "id": "macos-arm64",
+      "triple": "aarch64-apple-darwin",
+      "runner": "macos-15",
+      "fixture_scope": "host_fixture_only",
+      "host_fixture_status": "queued_after_pr_creation_not_observed",
+      "native_runtime_qualified": false,
+      "promotion": "held"
+    },
+    {
+      "id": "windows-x64-msvc",
+      "triple": "x86_64-pc-windows-msvc",
+      "runner": "windows-2025",
+      "fixture_scope": "host_fixture_only",
+      "host_fixture_status": "queued_after_pr_creation_not_observed",
+      "native_runtime_qualified": false,
+      "promotion": "held"
+    },
+    {
+      "id": "windows-arm64-msvc",
+      "triple": "aarch64-pc-windows-msvc",
+      "runner": "windows-11-arm",
+      "fixture_scope": "host_fixture_only",
+      "host_fixture_status": "queued_after_pr_creation_not_observed",
+      "native_runtime_qualified": false,
+      "promotion": "held"
+    }
+  ],
+  "local_test_receipt": {
+    "python": "3.13.5",
+    "red": "ModuleNotFoundError before implementation",
+    "green_passed": 6,
+    "green_failed": 0,
+    "source_blob": "14f2085636e3505bb62c978a4a78f965d29a3d3a",
+    "test_blob": "403dfa8c479d51f5dc86a8792d07326fe1631519"
+  },
+  "new_application_builds": 0,
+  "new_application_runtime_receipts": 0,
+  "publication_authorized": false,
+  "disposition": "held",
+  "historical_host_fixture_execution": {
+    "source_commit": "bf47be28606c0c0c85ef10f20a4bf7c0720444fb",
+    "run_id": 52495985736,
+    "attempt": 1,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 162405661220,
+        "name": "Inert archive (macos-arm64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162405661521,
+        "name": "Inert archive (linux-arm64-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162405661537,
+        "name": "Inert archive (windows-x64-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162405661654,
+        "name": "Inert archive (macos-x64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162405661686,
+        "name": "Inert archive (linux-arm64-musl)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162405661723,
+        "name": "Inert archive (linux-x64-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162405661767,
+        "name": "Inert archive (windows-arm64-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162405661940,
+        "name": "Inert archive (linux-x64-musl)",
+        "conclusion": "success"
+      }
+    ],
+    "provider_reported_artifacts": [
+      {
+        "id": 18134650256,
+        "name": "q06-inert-52495985736-1-linux-arm64-musl",
+        "digest": "sha256:14790b5e2be57f04040e5c408e8eb391d81fe571ffde5f773cfce52d1cd859a5",
+        "size_bytes": 1034,
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18134495781,
+        "name": "q06-inert-52495985736-1-linux-x64-musl",
+        "digest": "sha256:24801df64c2df85892df69a7a68cf3cf90e541ac4cdb749a0b105f0f217d9e65",
+        "size_bytes": 1023,
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18134151529,
+        "name": "q06-inert-52495985736-1-macos-arm64",
+        "digest": "sha256:4ba0cd551f0fd3516325667c5b485063b35bf175f856e321ed5d9c6766475983",
+        "size_bytes": 1005,
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18133952665,
+        "name": "q06-inert-52495985736-1-linux-x64-gnu",
+        "digest": "sha256:3a2906b3d4f33dacf0e53233c707b9b31f24d89401bf9a2fa221782fd5de551e",
+        "size_bytes": 1021,
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18133277758,
+        "name": "q06-inert-52495985736-1-macos-x64",
+        "digest": "sha256:7c6d1da43985c9f3114ea587a1375a5112a2d25fb573fc965301fc72adbc78cd",
+        "size_bytes": 1003,
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18133018667,
+        "name": "q06-inert-52495985736-1-linux-arm64-gnu",
+        "digest": "sha256:137050371d935869b0c7026a9f4a8b2cbd8f8da1b4baa97181df9c9a9fe8ad4c",
+        "size_bytes": 1031,
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18132684284,
+        "name": "q06-inert-52495985736-1-windows-arm64-msvc",
+        "digest": "sha256:ff765b04c78896ef89eff6e91e194703940ed42c39c5757a48b91754a4e10eb4",
+        "size_bytes": 997,
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18132669462,
+        "name": "q06-inert-52495985736-1-windows-x64-msvc",
+        "digest": "sha256:1b4a2b52d033097a0eed592b430e760689e3816169de1b79be769568d5781c02",
+        "size_bytes": 989,
+        "expired": false,
+        "independently_rehashed": false
+      }
+    ],
+    "scope": "inert archive and host identity only"
+  },
+  "lint_correction": {
+    "observed_failed_run": 52495985486,
+    "job": 162405660462,
+    "diagnostics": "SIM112 for actual case-sensitive GitHub runner variables ImageOS and ImageVersion",
+    "corrected_source_blob": "f0d2663f98e20775528816479ec0709a931a30f2",
+    "focused_local_retest_passed": 6,
+    "hosted_correction_status": "pass"
+  },
+  "corrected_host_fixture_execution": {
+    "source_commit": "93f2913f3336cd99599f43d24d1ad2579ba72d29",
+    "run_id": 52496246379,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 162406566389,
+        "name": "Inert archive (linux-arm64-musl)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162406566660,
+        "name": "Inert archive (macos-arm64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162406566738,
+        "name": "Inert archive (macos-x64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162406566746,
+        "name": "Inert archive (windows-arm64-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162406566758,
+        "name": "Inert archive (windows-x64-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162406566763,
+        "name": "Inert archive (linux-x64-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162406566857,
+        "name": "Inert archive (linux-arm64-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162406566899,
+        "name": "Inert archive (linux-x64-musl)",
+        "conclusion": "success"
+      }
+    ],
+    "provider_reported_artifacts": [
+      {
+        "id": 18134950004,
+        "name": "q06-inert-52496246379-1-macos-x64",
+        "digest": "sha256:4199fce88e997c99f1e496c51b1be0e7a7d6219eb481f6e1e6250d46a2378f2b",
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18134670557,
+        "name": "q06-inert-52496246379-1-linux-x64-gnu",
+        "digest": "sha256:c3a667d9502d94e0c68c0b0c89fcd7b967575351d237ec5110e61969d58be944",
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18134097775,
+        "name": "q06-inert-52496246379-1-windows-x64-msvc",
+        "digest": "sha256:0276c2c1c1d70274ed6a772bd4cac3263a3217e079d4a9a383fd0bb768727450",
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18133672819,
+        "name": "q06-inert-52496246379-1-windows-arm64-msvc",
+        "digest": "sha256:4571ca4c60d4d494c4de77e794c4b2f67b83d1c718872892555fe2d3ca993b35",
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18133472636,
+        "name": "q06-inert-52496246379-1-linux-x64-musl",
+        "digest": "sha256:a36b7e775fbf00308e0ac1f7c3cc30a40115cb12b6ff1d995bdd29c43e8a8502",
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18133428138,
+        "name": "q06-inert-52496246379-1-linux-arm64-gnu",
+        "digest": "sha256:2eae26eb21e9f43a195abd16a224e4aea5ef57f42aaf5c4ee30758a5dac4d99f",
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18132959175,
+        "name": "q06-inert-52496246379-1-macos-arm64",
+        "digest": "sha256:bdb859a8505e40c2d47be02313c175c10e40394a8dae5d1c6c19c05900012142",
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18132634861,
+        "name": "q06-inert-52496246379-1-linux-arm64-musl",
+        "digest": "sha256:157d6513348d8dd7fecd62ed57ab1e3a084fb6f65ae99556a42e99fc917ffe81",
+        "expired": false,
+        "independently_rehashed": false
+      }
+    ],
+    "scope": "inert archive and host identity only"
+  },
+  "quality_gate_correction": {
+    "observed_failed_run": 52496246453,
+    "job": 162406565064,
+    "diagnostic": "actionlint 1.7.12 rejects ubuntu-26.04-arm despite observed hosted success",
+    "action": "explicit observed label plus shell environment indirection for two review findings",
+    "hosted_correction_status": "pending"
+  }
+}
