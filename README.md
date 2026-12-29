@@ -65,6 +65,8 @@ Stock GL.iNet Comet firmware (`connmand` + `repeater` + `gl_kvm_monitor`) fails 
 
 This toolkit isolates a standalone `wpa_supplicant` + persistent `udhcpc -b` + `wpa_cli -a` roam hook + cron watchdog in a persistent overlay directory (`/userdata/glkvm-8021x` or `/etc/kvmd/user/glkvm-8021x`), keeping stock files backed up with `cp -a`.
 
+> **OS compatibility:** Unlike `ipkvm/` (which supports 6 IP-KVM backends), this root 802.1X toolkit targets **GL.iNet Comet / Buildroot only** — it assumes GL.iNet `/etc/init.d/S*` scripts (`S45connman`, `S80repeater`, `S99gl_kvm_monitor`), `connman`, and `udhcpc`. PiKVM (Arch ARM), TinyPilot, and BliKVM (Debian/Raspbian) use `systemd` (`NetworkManager` / `systemd-networkd` / `wpa_supplicant@`), and base JetKVM/NanoKVM units are typically Ethernet-only. The `wpa_supplicant-8021x.conf` generation, `domain_suffix_match` pinning, and dead-man's-switch / watchdog patterns are portable if you adapt the init hooks.
+
 ### Guardrails
 - **Secrets hygiene:** `setup.sh` uses `stty -echo`, never echoes secrets or writes them to shell history, and enforces `chmod 600` on `wpa_supplicant-8021x.conf`.
 - **Reversible:** `apply.sh` creates a one-time baseline backup (`backups/.baseline_complete`); `rollback.sh` restores stock daemons.
