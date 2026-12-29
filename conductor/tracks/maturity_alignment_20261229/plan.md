@@ -10,7 +10,7 @@
 - [x] Map Q01–Q10 to the owners below; preserve historical implementation scopes.
 - [x] Complete independent planning review and structural validation; see
   [review receipt](review.md). Acceptance covers documents, not runtime.
-- [ ] Observe normal protected receiving and record the receiving identity.
+- [x] Observe planning receiving: PR #64, `2f240f0a5632e7ff84ad66d0aae8486571e841dd`; receiving-main Rust CI passed 49 tests.
 
 ## Recommendation ownership
 
@@ -80,3 +80,13 @@ evidence to Q07/Q08. Q06-B promotes supported releases only after Q07/Q08 pass;
 it is not a prerequisite for those tracks to test candidate artifacts.
 Q08 closes only when both its release owner and this track's non-release control
 workstream have accepted evidence.
+
+## Evidence adjudication increment — 29 December 2026
+
+- [x] Record the failed historical physical recovery and contradictory prior checklist in [adjudication](qualification-adjudication-20261229.md).
+- [x] Record six vendor evidence scopes, exact available source pins, observed simulator CI and unknown runtime/physical evidence in [register](qualification-evidence-20261229.json).
+- [x] Adjudicate historical missing values, sample counts, synthetic duplication and resolution inconsistency; preserve original baselines.
+- [ ] Independent repeat physical acceptance, actual upstream runtime qualification and new benchmark evidence remain open.
+- [ ] Q06-B/Q09/Q10 remain held; no package promotion, second adapter, external vendor submission or distribution expansion established.
+
+This increment leaves the shared readiness record to the active Q07 writer until normal integration reconciliation.

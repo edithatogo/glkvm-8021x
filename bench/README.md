@@ -42,3 +42,7 @@ python3 bench/run_bench.py --tier a --device <device-id> --ssh-alias <ssh-alias>
 ## Safety (`#17`)
 - Tier A and chaos runners always revert to `human` mode via `try/finally` and `SIGINT`/`SIGTERM` handlers.
 - Live Tier B requires explicit `--allow-hid`; live chaos requires explicit `--allow-chaos`.
+
+## Historical baseline interpretation — 29 December 2026
+
+See the [qualification adjudication](../conductor/tracks/maturity_alignment_20261229/qualification-adjudication-20261229.md). The RM1V2 restoration result failed; zero-valued summaries for skipped/unavailable rows are placeholders. PiKVM and NanoKVM reports are identical synthetic fixtures, with inconsistent resolution metadata. Retain original bytes but do not use these records as independent physical comparisons.

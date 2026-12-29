@@ -41,3 +41,7 @@ evidence class. Physical Q04 receipts and benchmark Q05 qualification are separa
 The new host-target matrix belongs to
 [platform support](../platform_support_20261229/index.md), avoiding a duplicate
 owner for the same CI paths.
+
+### Q03 historical evidence increment — 29 December 2026
+
+See the [six-vendor register](../maturity_alignment_20261229/qualification-evidence-20261229.json) and [adjudication](../maturity_alignment_20261229/qualification-adjudication-20261229.md). The receiving-main six-backend loopback test passed. Pinned source checks are not firmware runtime qualification; the Phase 4 upstream-runtime task remains open.
