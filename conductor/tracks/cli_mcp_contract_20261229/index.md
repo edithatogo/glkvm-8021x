@@ -1,12 +1,16 @@
 # Track: `cli_mcp_contract_20261229`
 
 Owns assessment recommendation **Q07: matched CLI and current MCP contracts**.
-This is a planning package. Runtime implementation, interoperability and
-receiving gates remain pending.
+This successor contains received planning and bounded legacy implementation.
+Full modern protocol, application parity and native interoperability gates
+remain open.
 
 - [Specification](./spec.md)
 - [Plan](./plan.md)
 - [Metadata](./metadata.json)
+- [SDK and MSRV decision](./sdk-decision.md)
+- [Legacy stdio baseline](./stdio-baseline.md)
+- [Shared device-list increment](./device-list-contract.md)
 - [Matched CLI/MCP contract](../../../docs/CLI_MCP_CONTRACT.md)
 - [Master requirements](../../requirements.md)
 - [Master design](../../design.md)

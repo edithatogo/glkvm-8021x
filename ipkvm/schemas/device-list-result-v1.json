@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ipkvm:device-list-result:v1",
+  "title": "Configured device list result v1",
+  "type": "object",
+  "required": [
+    "devices"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "devices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "driver",
+          "aliases",
+          "hosts",
+          "capabilities"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "driver": {
+            "type": "string",
+            "enum": [
+              "glkvm",
+              "pikvm",
+              "blikvm",
+              "jetkvm",
+              "nanokvm",
+              "tinypilot"
+            ]
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "host",
+                    "tls_verify"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "host": {
+                      "type": "string"
+                    },
+                    "tls_verify": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "read",
+                "input",
+                "power",
+                "observe",
+                "operate",
+                "interrupt",
+                "mutate",
+                "destroy"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
