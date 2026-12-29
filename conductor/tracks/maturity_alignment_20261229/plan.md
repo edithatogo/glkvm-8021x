@@ -52,6 +52,12 @@
 
 ## Q08 non-release alignment
 
+This workstream owns the hosted validation and protected receiving of #72,
+including its programme reconciliation documents. Q02's completed bounded
+preview/coherence scope remains with its original owner. The current candidate
+gates appear under "Receiving and coverage reconciliation" below; the
+[coverage receipt](coverage-boundary-20261229.md) retains the first audit failure.
+
 - [ ] Map inventories and gate owners. Resolve testbed scope and profile-policy
   differences through reviewed consumer changes; preserve existing required gates.
 - [ ] Qualify coverage test/publication separation and exact artifact transport.
@@ -144,7 +150,11 @@ original scope. Base `ab31508bffe2914f4b84950fbeff9e2a9739c151` includes:
 - [ ] Qualify and receive #71 native-build work under Q06. The [coverage note](coverage-boundary-20261229.md)
   retains preliminary successful jobs, artifact verification and the timeout-log
   receipt correction still pending at the recorded observation.
-- [ ] Receive this reconciliation through its own normal checks.
+- [ ] Validate and receive #72's reconciliation through its own normal checks,
+  including the programme documents that record completed Q02 evidence.
+  Preserve the first failed audit at run `52514458399`, job `162468042129`,
+  and require a successful audit of the corrected source. This is a new
+  programme-document receiving gate, not an unmet Q02 implementation task.
 
 Repository Standards #774 was received at
 `861502242835c78fec6c8c0c702658ad7504b71a` for held metadata assessment only.

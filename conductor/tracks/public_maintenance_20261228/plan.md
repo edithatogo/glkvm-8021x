@@ -25,8 +25,15 @@ qualified against this consumer without claiming the existing preview passed.
 
 - [x] Re-observe consumer gitlink and central stable lock; identify the missing extension descriptor and command files at the old pin.
 - [x] Prepare the reviewed-release pin, lock and read-only central checker workflow; see [source receipt](coherence-receipt-20261229.md).
-- [ ] Observe actual hosted read-only context audit and receive the candidate through normal checks.
-- [ ] Obtain the separate owner-only maintenance preview receipt. No autonomous maintenance task was dispatched by this increment.
+- [x] Observe actual hosted read-only context audit and receive the candidate through normal checks. Completed on 29 December: #68 received at `0c64726701e7c44a4fd85f479a4d7debc0e1d1ca`; the [receiving receipt](receiving-receipt-20261229.md) retains its passing source-bound audits.
+- [x] Obtain the separate owner-only maintenance preview receipt. Verified on 29 December from run `52468710225` and retained artifact bytes in the [receiving receipt](receiving-receipt-20261229.md). No autonomous maintenance task was dispatched by the coherence increment.
+
+Both receipt tasks were pending in the original candidate snapshot and in
+the first #72 reconciliation at `158328856807755d42c2252df0a61c2bacdc5220`.
+The dated updates above reflect the independently observed completions;
+the original [coherence candidate receipt](coherence-receipt-20261229.md)
+and [#72 audit failure](../maturity_alignment_20261229/coverage-boundary-20261229.md)
+remain recorded.
 
 ## Receiving reconciliation — 29 December 2026
 
@@ -43,8 +50,13 @@ status:
   The documentation base is now `ab31508bffe2914f4b84950fbeff9e2a9739c151`; no fresh audit of that source is claimed.
 - [x] Reconcile bounded Q02 acceptance in the programme register; keep later
   publication, native/runtime and physical qualifications separate.
-- [ ] Observe hosted validation and protected receiving of this reconciliation
-  document. The implementation/preview receipts above remain independently valid.
+
+Hosted validation and protected receiving of the new #72 reconciliation
+remain pending under the active
+[maturity/Q08 plan](../maturity_alignment_20261229/plan.md).
+That programme owns the new document candidate; the completed Q02
+implementation/preview receipts above remain independently valid. This
+track does not claim its reconciliation document has received itself.
 
 This increment dispatches no task and publishes no candidate branch or PR.
 

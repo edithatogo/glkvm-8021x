@@ -63,8 +63,41 @@ Four ordinary boundary tests passed. Independent review accepted the boundary;
 the reported import/format findings were corrected using the repository
 configuration, and Ruff check, format check and `ty` passed. The initial local
 test-first run reported five assertion failures across four tests; the final
-four-test result was independently rerun. No hosted execution or receiving of
-this candidate is claimed.
+four-test result was independently rerun. That local review snapshot did not
+claim hosted execution or receiving. Subsequent observations are recorded below.
+
+## First #72 hosted audit failure and ownership correction
+
+[PR #72](https://github.com/edithatogo/glkvm-8021x/pull/72) was published at
+head `158328856807755d42c2252df0a61c2bacdc5220`, tree
+`8d4b499270f4fb4bc1b47fd479198ddeae90af37`, parent
+`ab31508bffe2914f4b84950fbeff9e2a9739c151`. Its first
+[Conductor audit run 52514458399, job 162468042129](https://github.com/edithatogo/glkvm-8021x/actions/runs/52514458399/job/162468042129)
+failed on the PR test merge `5f69ad520bdaea785e0a8c6aed5bfab724e6446d`.
+The actual log reports `public_maintenance_20261228: fail` and
+`completed track still contains unfinished tasks`; all five other audited
+tracks passed.
+
+The pinned central checker at `2507ec6f847e2bcc9f5dc44159b15a47c08c90c5`,
+blob `39cb523e1cd14288620fa763e70d6b70266a72c9`, correctly rejected
+completed Q02 metadata paired with unfinished task boxes. Two boxes described
+audit/preview work already verified from the [Q02 receiving receipt](../public_maintenance_20261228/receiving-receipt-20261229.md);
+the third described receiving of the new programme reconciliation itself.
+
+The local correction dates the two observed Q02 completions and retains their
+earlier pending history in prose and source receipts. The active
+[maturity/Q08 plan](plan.md) owns #72's still-pending hosted validation and
+protected receiving. Q02 metadata retains
+`reconciliation_document_receiving: pending`, `publication_executed: false`
+and `publication_qualified: false`. No Q02 implementation requirement is moved,
+no checker is weakened, and no self-receiving or publication is claimed.
+
+Successful producer jobs alone, or `fail_ci_if_error: false`, do not establish
+successful Codecov publication. Acceptance still requires both publisher logs
+to confirm their exact producer artifact IDs and successful uploads, a fresh
+Codecov result against the unchanged 90% patch target, a passing Conductor
+audit on the corrected source and normal protected receiving. The first failed
+audit remains evidence even after a later correction passes.
 
 ## Received increments and retained qualification limits
 
