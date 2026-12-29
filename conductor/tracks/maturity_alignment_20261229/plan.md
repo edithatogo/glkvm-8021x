@@ -18,8 +18,15 @@ analysis and the upstream held-intake correction; reviewers do not edit.
   held evidence. Minimum runtime, lifecycle and publication remain held.
 - [x] Q01/Q02/Q10: correct stale references and unsupported claims, map the
   remaining owners and evidence dependencies, and reconcile maturity/readiness.
-- [ ] Run focused tests, independent review and exact-candidate hosted checks;
+- [x] Run focused tests, independent review and exact-candidate hosted checks;
   receive normally and verify the protected branch and final evidence state.
+  [#74](https://github.com/edithatogo/glkvm-8021x/pull/74) was received at
+  `c82db17943b689f7c6de5bdfbc7da6a758c69d10`, with reviewed head
+  `c744fc600e74deebdc2e7ccce910c10cabb520bd` and identical tested/received tree
+  `173a8fd2498f75a71d06973379e244ae5dc08b2b`. All 46 candidate checks finished:
+  44 success, two expected skips and no failures or cancellations. See the
+  [receiving record](assurance-followthrough-20261229.md) for the original
+  failed spelling check and the exact hosted execution receipts.
 
 Acceptance is limited to offline analytical/evidence-processing corrections and
 the observations actually obtained. This package does not operate a device,
@@ -215,6 +222,7 @@ qualification is awarded by this documentation update.
 ## Current offline follow-through
 
 See [the source-bound follow-through record](assurance-followthrough-20261229.md)
-for local tests, resolved independent review findings, central #779 receiving,
+for local/hosted tests, resolved independent review findings, #74 receiving,
+central release-evidence contributions,
 remaining control owners and the consolidated human acceptance checklist.
 The full Q03–Q10 requirements remain open as recorded in readiness.

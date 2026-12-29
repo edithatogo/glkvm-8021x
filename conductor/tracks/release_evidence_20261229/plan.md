@@ -17,9 +17,17 @@ publication remain open. Current programme state is recorded in
 
 - [x] Re-observe producer `2507ec6f847e2bcc9f5dc44159b15a47c08c90c5`, consumer `2f240f0a5632e7ff84ad66d0aae8486571e841dd`, central F05/SEC-21 PR #758 and consumer Q07 PR #65.
 - [x] Open the owner-repository [native archive profile request](https://github.com/edithatogo/repository-standards/issues/761) coordinated with #758. The user requested profile resolution; this is an issue, not acceptance. Synthetic consumer fixtures are prepared.
-- [ ] Receive and qualify the schema/profile extension, version compatibility
-  and native archive fields. Keep the gate open while the central enum lacks
-  an applicable kind.
+- [x] Reconcile received metadata/context intake and the additive native
+  profile [#783](https://github.com/edithatogo/repository-standards/pull/783)
+  in the [producer receipt](candidate-receipt.md#producer).
+- [x] Receive the exact reviewed central offline native profile at
+  `598ee311a32e246cb1b0c467cfc9e1a3276ba7a4` after its three strict required
+  checks and 4,829 hosted policy tests (140 skips, no failures/errors). Preserve
+  the original six-kind F05 v1 schema and use the closed named additive profile.
+  This closes the central offline prerequisite only; consumer adoption remains
+  below.
+- [ ] Qualify the selected profile version and native archive fields in this
+  consumer; upstream offline acceptance alone does not complete this gate.
 - [ ] Pin the selected central schema/verifier and coordinate immutable
   artifact transport with SEC-21; no automatic whole-estate producer bump.
 - [ ] Bind the release to the Q06 target registry and Q07 matched contract,
@@ -106,7 +114,8 @@ the [programme evidence](../../readiness.json).
 Acceptance covers archive/member/source-lock records and held aggregation.
 It does not establish native F05 acceptance, immutable artifact-ID transport,
 built-package inventory/audit, actual provenance, independent reproducibility
-or a published release. The central native profile and applicable Q06/Q07
-receipts remain prerequisites. Broad implementation and qualification phases
+or a published release. Qualified consumer adoption of the central native
+profile and applicable Q06/Q07 receipts remain prerequisites. Broad
+implementation and qualification phases
 remain open; this snapshot records prior receiving and requires no later
 self-edit to insert its own eventual commit identity.

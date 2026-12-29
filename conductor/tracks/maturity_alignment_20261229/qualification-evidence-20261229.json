@@ -2,7 +2,7 @@
   "schema_version": 1,
   "source_commit": "2f240f0a5632e7ff84ad66d0aae8486571e841dd",
   "observed_on": "2026-12-29",
-  "scope": "Historical evidence adjudication; no new device operation or support qualification",
+  "scope": "Historical evidence adjudication with appended current-checker hosted source inspection; no new device operation or support qualification",
   "simulator_receipt": {
     "run_id": 52465016586,
     "job_id": 162302786236,
@@ -25,8 +25,9 @@
       "simulator": "pass_at_reviewed_source",
       "source_contract": {
         "scope": "local agent container; not full upstream firmware",
-        "execution": "historical_local_component_pass",
-        "historical_receipt": "upstream_testbed_receipt"
+        "execution": "hosted_local_component_pass",
+        "historical_receipt": "upstream_testbed_receipt",
+        "current_receipt": "current_checker_receipt"
       },
       "upstream_runtime": "not_established",
       "physical_evidence": "historical_failed_restoration_report",
@@ -48,7 +49,7 @@
       "simulator": "pass_at_reviewed_source",
       "source_contract": {
         "scope": "pinned upstream source inspection; not runtime",
-        "execution": "historical_pass_checker_changed",
+        "execution": "hosted_source_inspection_pass_current_checker",
         "id": "pikvm",
         "repository": "pikvm/kvmd",
         "commit": "19605c0b18d177980a92c3a55d82b2e64a68a0f9",
@@ -56,7 +57,9 @@
         "path": "testbed/upstream/pikvm/Dockerfile",
         "blob": "39cf4ebc50c006ad3c578e25fd1e32b39434b743",
         "historical_receipt": "upstream_testbed_receipt",
-        "historical_verified_file_count": 5
+        "historical_verified_file_count": 5,
+        "current_receipt": "current_checker_receipt",
+        "current_verified_file_count": 5
       },
       "upstream_runtime": "not_established",
       "physical_evidence": "not_established",
@@ -72,7 +75,7 @@
       "simulator": "pass_at_reviewed_source",
       "source_contract": {
         "scope": "pinned upstream source inspection; not runtime",
-        "execution": "historical_pass_checker_changed",
+        "execution": "hosted_source_inspection_pass_current_checker",
         "id": "jetkvm",
         "repository": "jetkvm/kvm",
         "commit": "d2d243fe2c07fdb148ef665ff4ed6e732a522f82",
@@ -80,7 +83,9 @@
         "path": "testbed/upstream/jetkvm/Dockerfile",
         "blob": "d8785d427dfb153b07babd81640fdc5dc2c68ed9",
         "historical_receipt": "upstream_testbed_receipt",
-        "historical_verified_file_count": 5
+        "historical_verified_file_count": 5,
+        "current_receipt": "current_checker_receipt",
+        "current_verified_file_count": 5
       },
       "upstream_runtime": "not_established",
       "physical_evidence": "not_established",
@@ -96,7 +101,7 @@
       "simulator": "pass_at_reviewed_source",
       "source_contract": {
         "scope": "pinned upstream source inspection; not runtime",
-        "execution": "historical_pass_checker_changed",
+        "execution": "hosted_source_inspection_pass_current_checker",
         "id": "nanokvm",
         "repository": "sipeed/NanoKVM",
         "commit": "432e8505082d8df0ab6effc385692e67c1bd7d35",
@@ -104,7 +109,9 @@
         "path": "testbed/upstream/nanokvm/Dockerfile",
         "blob": "c0b78e1b9c8f78304590cc0bf2ad3ad81c3a8e95",
         "historical_receipt": "upstream_testbed_receipt",
-        "historical_verified_file_count": 4
+        "historical_verified_file_count": 4,
+        "current_receipt": "current_checker_receipt",
+        "current_verified_file_count": 4
       },
       "upstream_runtime": "not_established",
       "physical_evidence": "not_established",
@@ -120,7 +127,7 @@
       "simulator": "pass_at_reviewed_source",
       "source_contract": {
         "scope": "pinned upstream source inspection; not runtime",
-        "execution": "historical_pass_checker_changed",
+        "execution": "hosted_source_inspection_pass_current_checker",
         "id": "tinypilot",
         "repository": "tiny-pilot/tinypilot",
         "commit": "75d8d96e6a6a6fe0cf660290b1caa48ce1d9fbee",
@@ -128,7 +135,9 @@
         "path": "testbed/upstream/tinypilot/Dockerfile",
         "blob": "ea75af849e721fa3acb888e71f2655ecbf6d59c6",
         "historical_receipt": "upstream_testbed_receipt",
-        "historical_verified_file_count": 3
+        "historical_verified_file_count": 3,
+        "current_receipt": "current_checker_receipt",
+        "current_verified_file_count": 3
       },
       "upstream_runtime": "not_established",
       "physical_evidence": "not_established",
@@ -144,7 +153,7 @@
       "simulator": "pass_at_reviewed_source",
       "source_contract": {
         "scope": "pinned upstream source inspection; not runtime",
-        "execution": "historical_pass_checker_changed",
+        "execution": "hosted_source_inspection_pass_current_checker",
         "id": "blikvm",
         "repository": "blikvm/blikvm-web-server",
         "commit": "cecede74ebe75239576c5eebf2eed7c4003a26fa",
@@ -152,7 +161,9 @@
         "path": "testbed/upstream/blikvm/Dockerfile",
         "blob": "df17e1399c4f9f2b532fa22baa1d816716d64f58",
         "historical_receipt": "upstream_testbed_receipt",
-        "historical_verified_file_count": 5
+        "historical_verified_file_count": 5,
+        "current_receipt": "current_checker_receipt",
+        "current_verified_file_count": 5
       },
       "upstream_runtime": "not_established",
       "physical_evidence": "not_established",
@@ -329,11 +340,91 @@
     "tested_checkout": "f436e3f351d9c57b7457b1429a59bf2aee7accf7"
   },
   "source_reconciliation": {
+    "scope": "Historical local reconciliation before reviewing the current-checker hosted receipt below",
     "baseline": "398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a",
     "upstream_commit_objects_resolve": 5,
     "dockerfile_blob_and_pin_strings_match": true,
     "upstream_tar_bytes_redownloaded": false,
     "changed_checker_requalified": false,
-    "physical_observations_added": false
+    "physical_observations_added": false,
+    "current_checker_followthrough": "current_checker_receipt"
+  },
+  "current_checker_receipt": {
+    "observed_on": "2026-12-29",
+    "source_commit": "5b6a0c5ff6f3491067ec2c958daac9e61da66292",
+    "tested_checkout": "686b27ac21921e3547adc3ad392d1559f29697c1",
+    "pull_request": 74,
+    "run_id": 52527742516,
+    "job_id": 162513011921,
+    "attempt": 1,
+    "event": "pull_request",
+    "conclusion": "success",
+    "executed_checker_blob": "804349d374d9ac8e10ba0011d97cf3f4541dac93",
+    "checker_bytes_match_reviewed_source": true,
+    "changed_checker_requalified_for_source_inspection": true,
+    "fixture_tests_passed": 4,
+    "local_glkvm_component_tests_passed": 19,
+    "vendor_source_files_verified": {
+      "pikvm": 5,
+      "jetkvm": 5,
+      "nanokvm": 4,
+      "tinypilot": 3,
+      "blikvm": 5
+    },
+    "vendor_source_root": "/upstream",
+    "fixture_output_boundary": "Temporary-directory source checks and the expected missing-marker failure belong to passing checker unit tests, not vendor runtime qualification or a failed hosted source inspection",
+    "hosted_archive_acquisition": {
+      "pinned_download_and_sha256_steps_passed": 5,
+      "steps_executed_not_cached": true,
+      "independent_local_tar_bytes_redownloaded": false
+    },
+    "source_comparison": {
+      "applicable_to": "c744fc600e74deebdc2e7ccce910c10cabb520bd",
+      "intervening_changed_paths": [
+        "_typos.toml",
+        "conductor/readiness.json",
+        "conductor/tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md"
+      ],
+      "relevant_workflow_and_component_inputs_changed": false,
+      "unchanged_blobs": {
+        ".github/workflows/testbed-upstream.yml": "8cb853974162bbdc67e226d0586d79321bc55f69",
+        "testbed/upstream/verify_upstream_contracts.py": "804349d374d9ac8e10ba0011d97cf3f4541dac93",
+        "testbed/upstream/test_verify_upstream_contracts.py": "036cad64e089cb7b4a978d5cdb2cc3b8982bbdf3",
+        "testbed/upstream/docker-compose.upstream.yml": "1bd5859f72288ce1f9b6b393c58555af0334228a",
+        "testbed/upstream/glkvm-agent/Dockerfile": "0bcbc246f12f0e8a2e61ff5b99ef453a22b85b36",
+        "testbed/upstream/pikvm/Dockerfile": "39cf4ebc50c006ad3c578e25fd1e32b39434b743",
+        "testbed/upstream/jetkvm/Dockerfile": "d8785d427dfb153b07babd81640fdc5dc2c68ed9",
+        "testbed/upstream/nanokvm/Dockerfile": "c0b78e1b9c8f78304590cc0bf2ad3ad81c3a8e95",
+        "testbed/upstream/tinypilot/Dockerfile": "ea75af849e721fa3acb888e71f2655ecbf6d59c6",
+        "testbed/upstream/blikvm/Dockerfile": "df17e1399c4f9f2b532fa22baa1d816716d64f58"
+      }
+    },
+    "reviewed_from_original_hosted_logs": true,
+    "conclusion_verified_from_provider_metadata": true,
+    "evidence_class": "hosted_pinned_source_contract_and_local_component_tests",
+    "upstream_runtime_qualified": false,
+    "physical_qualification": false,
+    "support_promotion": "held",
+    "historical_checker_mismatch_preserved_in": "upstream_testbed_receipt",
+    "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52527742516/job/162513011921",
+    "receiving": {
+      "pull_request": 74,
+      "reviewed_head": "c744fc600e74deebdc2e7ccce910c10cabb520bd",
+      "received_commit": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
+      "reviewed_and_received_tree": "173a8fd2498f75a71d06973379e244ae5dc08b2b",
+      "relevant_source_bindings_unchanged": true
+    },
+    "confirming_corrected_candidate_run": {
+      "run_id": 52533404740,
+      "job_id": 162532405242,
+      "head": "c744fc600e74deebdc2e7ccce910c10cabb520bd",
+      "tested_checkout": "eee493a23a8f1e0c1bcbbd97d6e1c2b10fb59b80",
+      "conclusion": "success",
+      "checker_tests_passed": 4,
+      "local_component_tests_passed": 19,
+      "pinned_source_files_verified": 22,
+      "checker_and_workflow_blobs_unchanged": true,
+      "evidence_class": "pinned_source_and_local_component_only"
+    }
   }
 }

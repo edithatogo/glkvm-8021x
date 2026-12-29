@@ -47,7 +47,7 @@
         "https://github.com/edithatogo/glkvm-8021x/actions/runs/52515323727/job/162470966881",
         "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md"
       ],
-      "acceptance_scope": "Owner-only docs preview at 2f240f0a5632e7ff84ad66d0aae8486571e841dd and received read-only Conductor audit; latest tested source 832ab97e7ff67e8c41b226da31ea1359ce8c60be received at d7e3fe3de2293889570282b065ae8c5cf271abc9 with identical tree",
+      "acceptance_scope": "Owner-only docs preview at 2f240f0a5632e7ff84ad66d0aae8486571e841dd and received read-only Conductor audit; latest tested source c744fc600e74deebdc2e7ccce910c10cabb520bd received at c82db17943b689f7c6de5bdfbc7da6a758c69d10 with identical tree",
       "preview": {
         "run_id": 52468710225,
         "attempt": 1,
@@ -61,9 +61,9 @@
       "coherence": {
         "pull_request": 68,
         "received_commit": "0c64726701e7c44a4fd85f479a4d7debc0e1d1ca",
-        "current_source": "832ab97e7ff67e8c41b226da31ea1359ce8c60be",
-        "run_id": 52515323727,
-        "job_id": 162470966881,
+        "current_source": "c744fc600e74deebdc2e7ccce910c10cabb520bd",
+        "run_id": 52533404679,
+        "job_id": 162532400791,
         "tracks_passed": 6,
         "agent_execution": false,
         "previous_source_audits": [
@@ -72,11 +72,20 @@
             "run_id": 52512420794,
             "job_id": 162461234120,
             "tracks_passed": 6
+          },
+          {
+            "source_commit": "832ab97e7ff67e8c41b226da31ea1359ce8c60be",
+            "run_id": 52515323727,
+            "job_id": 162470966881,
+            "tracks_passed": 6,
+            "reconciliation_pull_request": 72,
+            "received_commit": "d7e3fe3de2293889570282b065ae8c5cf271abc9",
+            "tested_and_received_tree": "185bec4cf3526300517d87688a6dccdf65348a27"
           }
         ],
-        "reconciliation_pull_request": 72,
-        "reconciliation_received_commit": "d7e3fe3de2293889570282b065ae8c5cf271abc9",
-        "tested_and_received_tree": "185bec4cf3526300517d87688a6dccdf65348a27"
+        "reconciliation_pull_request": 74,
+        "reconciliation_received_commit": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
+        "tested_and_received_tree": "173a8fd2498f75a71d06973379e244ae5dc08b2b"
       },
       "publication_qualified": false
     },
@@ -92,7 +101,9 @@
         "https://github.com/edithatogo/glkvm-8021x/pull/67",
         "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md"
       ],
-      "received_scope": "Vendor source and simulator evidence register only; firmware runtime and physical acceptance remain pending"
+      "received_scope": "Vendor source/simulator register plus current-checker hosted pinned-source inspection and local-component tests; actual upstream runtime and physical acceptance remain pending",
+      "current_checker_receipt": "tracks/maturity_alignment_20261229/qualification-evidence-20261229.json",
+      "current_checker_record": "current_checker_receipt"
     },
     {
       "id": "Q04",
@@ -108,8 +119,8 @@
         "https://github.com/edithatogo/glkvm-8021x/pull/67",
         "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md"
       ],
-      "received_scope": "Historical adjudication and reporting dispositions; physical receipt remains unexecuted",
-      "offline_followthrough": "Schema-v2 physical receipt validator and eight-scenario owner checklist implemented; human observations and independent acceptance pending."
+      "received_scope": "Historical adjudication, strict schema-v2 recovery intake and owner checklist received through #74; physical receipt remains unexecuted",
+      "offline_followthrough": "Received offline validator/checklist; human observations and independent physical adjudication remain pending"
     },
     {
       "id": "Q05",
@@ -124,8 +135,8 @@
         "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md",
         "../docs/BENCHMARK_EVIDENCE.md"
       ],
-      "received_scope": "Historical measurement classification and reporting correction; new qualified observations and independent replication remain pending",
-      "offline_followthrough": "Strict versioned observation analysis and reporting implemented; physical raw evidence, design verification and independent replication pending."
+      "received_scope": "Historical reporting corrections and versioned observation validation/descriptive analysis received through #74; qualified physical observations, design verification and replication remain pending",
+      "offline_followthrough": "Received offline analytical/reporting increment; no physical performance or comparative claims qualified"
     },
     {
       "id": "Q06",
@@ -294,7 +305,19 @@
           "outcome": "cancelled",
           "scope": "Working-directory fixture correction; incomplete matrix does not qualify all eight targets"
         }
-      ]
+      ],
+      "current_native_regression": {
+        "head": "c744fc600e74deebdc2e7ccce910c10cabb520bd",
+        "tested_checkout": "eee493a23a8f1e0c1bcbbd97d6e1c2b10fb59b80",
+        "received_commit": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
+        "run_id": 52533404685,
+        "run_attempt": 1,
+        "native_target_jobs_passed": 8,
+        "new_archives_independently_rehashed": false,
+        "scope": "Hosted build/startup and bounded metadata contracts; original independently rehashed #71 receipt remains separate",
+        "minimum_runtime_qualified": false,
+        "production_support_approved": false
+      }
     },
     {
       "id": "Q07",
@@ -312,7 +335,8 @@
         "https://github.com/edithatogo/glkvm-8021x/actions/runs/52512561688/job/162461712277",
         "tracks/platform_support_20261229/native-platform-final-receipt-20261229.json",
         "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md",
-        "tracks/cli_mcp_contract_20261229/official-client-metadata.md"
+        "tracks/cli_mcp_contract_20261229/official-client-metadata.md",
+        "tracks/cli_mcp_contract_20261229/tools-call-shape-20261229.md"
       ],
       "received_commit": "ab31508bffe2914f4b84950fbeff9e2a9739c151",
       "received_scope": "Legacy stdio baseline and first shared typed device-list CLI/MCP application contract only; full modern MCP and remaining operation qualification stay open",
@@ -374,7 +398,130 @@
         "scope": "Legacy initialization, ping, discovery, advertised schemas and empty device-list equivalence only",
         "hosted": false,
         "modern_qualified": false,
-        "operational_interoperability_qualified": false
+        "operational_interoperability_qualified": false,
+        "record_received_commit": "c82db17943b689f7c6de5bdfbc7da6a758c69d10"
+      },
+      "request_shape_increment": {
+        "state": "implemented_independently_reviewed_hosted_pending",
+        "source_baseline": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
+        "requirements": [
+          "CM-M05",
+          "CM-M08"
+        ],
+        "scope": "Legacy tools/call request shape and fixed protocol Invalid params response; empty-device configuration fixtures only",
+        "official_schema_source": "b01915d4bbce59b39f65a36a89282f40e72921a4",
+        "protocol_revision": "2024-11-05",
+        "hosted_testing": "initial_57_tests_passed_formatter_failed_corrected_candidate_pending",
+        "independent_review": "accepted_actual_code_no_substantive_findings",
+        "receiving": "pending",
+        "modern_qualified": false,
+        "operational_interoperability_qualified": false,
+        "new_device_operations": false,
+        "native_helper_integration": {
+          "stdio_tests_required": 3,
+          "ignored_tests_allowed": 0,
+          "filtered_tests_allowed": 0,
+          "local_helper_tests": 23,
+          "local_tooling_tests": 67,
+          "suite_counts_overlap": true,
+          "helper_test_red_failures": 20,
+          "red_log_sha256": "c4f33a958aefc9ac19e06d6da1ea711f92ad5ce21d2a99ec9f3b6a5401044b00",
+          "green_log_sha256": "92675e716e0bc9bbb7643e373c3958c28f13f094b0628547e594ea3f6822f730",
+          "tooling_log_sha256": "a87ca632b8f91e7bd25e5b6fb274bc572ac8d941e9471c4d520dbfb25cf919fa",
+          "helper_blob": "8b717d14315a56c6b190e75bcfc1ed445cf93750",
+          "test_blob": "b94b32e4407d57839b53fbf0e25405c36b515141",
+          "independent_review": "accepted_no_substantive_findings",
+          "hosted_execution": "pending",
+          "scope": "Offline orchestration fixtures; actual eight-target execution requires candidate hosted receipts"
+        },
+        "receipt": "tracks/cli_mcp_contract_20261229/tools-call-shape-20261229.md",
+        "source_blob": "7384e73475021442e400c3a2bd4cef6643fa871a",
+        "test_blob": "3d9a55925d3365a47f9c6e8177f16b444b28ca76",
+        "local_rust_compilation": false,
+        "local_rust_test_execution": false,
+        "local_original_binary_red": {
+          "receipt": "tracks/cli_mcp_contract_20261229/tools-call-shape-red-20261229.json",
+          "sha256": "9fc1fc089497070aec3aa25a9d002465cdd467a0ac60daa903a421cd929c0716",
+          "binary_sha256": "2908d869d6339aa8e3d2492c0febc870b714257a6e34847917e527ba43398a9e",
+          "source": "2ccfa972dee6ea892ef55024a4d1d1a7e6e5794c",
+          "application_source_applicable_to_baseline": true,
+          "malformed_shape_checks_failed": 34,
+          "positive_checks_passed": 44,
+          "exit_code": 1,
+          "hosted": false
+        },
+        "hosted_attempts": [
+          {
+            "head": "f7d5092150896cbe60a5120623190174007bb72c",
+            "tested_checkout": "6ba1dd43ae74ff280050290df4b734bd574666cf",
+            "tested_tree": "1e6093bc97442de129435d97f42d80477e230843",
+            "test_blob": "9d65ed9e82ad31e2884c19564727758bfd799971",
+            "rust_coverage": {
+              "run_id": 52544990647,
+              "job_id": 162572260256,
+              "tests_passed": 57,
+              "tests_failed": 0,
+              "tests_ignored": 0,
+              "tests_filtered": 0,
+              "stdio_tests_passed": 3,
+              "line_threshold": 50,
+              "gate": "passed",
+              "achieved_line_percent": null,
+              "artifact_id": 18153539917,
+              "provider_artifact_sha256": "a5703f4e98d933be3c59fb6e7d139e155b08aff67f06cf20e141d983b2a4477a"
+            },
+            "rust_ci": {
+              "run_id": 52544991397,
+              "job_id": 162572262844,
+              "conclusion": "failure",
+              "failed_step": "cargo fmt --check",
+              "observed_at": "2026-12-29T15:02:06Z",
+              "cause": "One test array requires multiline rustfmt layout",
+              "clippy_executed": false,
+              "tests_executed_in_this_job": false
+            },
+            "correction": "Exact formatter-proposed layout and optional trailing comma; request semantics and assertions unchanged",
+            "independent_correction_review": "accepted_actual_diff_against_original_formatter_output",
+            "receiving": "not_received",
+            "remaining_initial_checks": "all_terminal",
+            "native": {
+              "run_id": 52544990745,
+              "run_attempt": 1,
+              "successful_targets": 8,
+              "stdio_tests_required_per_target": 3,
+              "device_list_tests_required_per_target": 5,
+              "source": "6ba1dd43ae74ff280050290df4b734bd574666cf",
+              "evidence_scope": "Provider job conclusions and reviewed exact helper gate; independent archive verification recorded separately",
+              "independently_rehashed_archives": 1,
+              "independently_rehashed_target": "windows-arm64-msvc",
+              "independent_source_bindings_verified": 9,
+              "independent_command_log_hashes_verified": 9
+            },
+            "final_checks": {
+              "observed_at": "2026-12-29T15:11:39.144Z",
+              "total": 40,
+              "success": 37,
+              "skipped": 2,
+              "failure": 1,
+              "cancelled": 0,
+              "pending": 0,
+              "neutral": 0
+            },
+            "workflow_runs": {
+              "total": 12,
+              "success": 11,
+              "failure": 1,
+              "cancelled": 0,
+              "pending": 0
+            },
+            "patch_coverage": {
+              "check_id": 162584018091,
+              "percent": 100.0,
+              "required_percent": 90.0,
+              "passed": true
+            }
+          }
+        ]
       }
     },
     {
@@ -485,14 +632,38 @@
       "upstream_native_profile": {
         "metadata_intake_pr": 774,
         "metadata_intake_received_commit": "861502242835c78fec6c8c0c702658ad7504b71a",
-        "scope": "held_declared_metadata_only",
+        "scope": "Received held metadata/context intake and supplied-byte offline native profile only",
         "native_profile_issue": 761,
-        "native_profile_state": "open",
+        "native_profile_state": "offline_profile_received_full_native_qualification_open",
         "publication_authorized": false,
         "consumer_native_profile_qualified": false,
         "context_validation_pr": 779,
         "context_validation_received_commit": "535380b9da2579ac0a49961c3d9e6cb6bccc5e0d",
-        "context_validation_scope": "Caller-owned declaration comparison; still held metadata only"
+        "context_validation_scope": "Caller-owned declaration comparison; still held metadata only",
+        "consumer_workflow_pin": "17dd98be1b5e9851b19c79e0b6d622bd420e1992",
+        "consumer_adopted_offline_profile": false,
+        "metadata_intake_scope": "held_declared_metadata_only",
+        "offline_profile_receiving": {
+          "pull_request": 783,
+          "head": "5b343d2c16e7efba188bd1dea57d71654b306aca",
+          "tree": "b8022ca69d0db9fbea0b1b232f1e618712e31e08",
+          "base": "cdc457cca03fef0f0bbfa84187e89c116fa040eb",
+          "state": "received_offline_only",
+          "scope": "Offline supplied-byte consistency; publication, provenance, inventory completeness and support remain held",
+          "tested_checkout": "e2f0bfd6c5ff5846e722f51f677cbf52430cdaf2",
+          "received_commit": "598ee311a32e246cb1b0c467cfc9e1a3276ba7a4",
+          "required_contexts_passed": 3,
+          "policy_run_id": 52542602719,
+          "policy_job_id": 162563989960,
+          "policy_tests": 4829,
+          "policy_modules": 371,
+          "policy_skips": 140,
+          "policy_failures": 0,
+          "policy_errors": 0,
+          "full_check_set": "finishing_at_receiving_snapshot",
+          "receiving_method": "ordinary_protected_auto_merge",
+          "completed_branch_absent": true
+        }
       },
       "release_staging": {
         "state": "received_held",
@@ -521,7 +692,7 @@
     {
       "id": "Q09",
       "owner": "platform_support_20261229",
-      "state": "defensive_evidence_prerequisites_implemented_adapter_and_physical_qualification_pending",
+      "state": "defensive_evidence_prerequisites_received_adapter_and_physical_qualification_pending",
       "requires": [
         "Q03",
         "Q04",
@@ -550,8 +721,8 @@
   ],
   "dependency_semantics": "Dependencies gate milestone acceptance; independent preparation may run in parallel. Per-proposal upstream dependencies remain in the strategy.",
   "claim_boundary": "Planning and source review do not establish runtime, native platform, physical recovery, benchmark or release qualification.",
-  "reconciliation_source": "398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a",
-  "reconciliation_receipt": "tracks/maturity_alignment_20261229/coverage-boundary-20261229.md",
+  "reconciliation_source": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
+  "reconciliation_receipt": "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md",
   "reconciliation_document_status": "received",
   "received_increments": [
     {
@@ -610,19 +781,27 @@
       "reviewed_head": "491242b95be8d95a61544b934a0469fb3fd77abc",
       "received_commit": "398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a",
       "scope": "Historical native/coverage/receiving documentation snapshot"
+    },
+    {
+      "pull_request": 74,
+      "reviewed_head": "c744fc600e74deebdc2e7ccce910c10cabb520bd",
+      "tested_checkout": "eee493a23a8f1e0c1bcbbd97d6e1c2b10fb59b80",
+      "received_commit": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
+      "tested_and_received_tree": "173a8fd2498f75a71d06973379e244ae5dc08b2b",
+      "scope": "Offline recovery/benchmark validation, current-source/vendor/platform evidence and documentation; physical, modern-protocol, full release and support qualification remain open"
     }
   ],
-  "latest_recorded_receiving": "398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a",
-  "reconciliation_document_pull_request": 72,
-  "reconciliation_document_tested_head": "832ab97e7ff67e8c41b226da31ea1359ce8c60be",
-  "reconciliation_document_received_commit": "d7e3fe3de2293889570282b065ae8c5cf271abc9",
-  "reconciliation_document_tested_and_received_tree": "185bec4cf3526300517d87688a6dccdf65348a27",
+  "latest_recorded_receiving": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
+  "reconciliation_document_pull_request": 74,
+  "reconciliation_document_tested_head": "c744fc600e74deebdc2e7ccce910c10cabb520bd",
+  "reconciliation_document_received_commit": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
+  "reconciliation_document_tested_and_received_tree": "173a8fd2498f75a71d06973379e244ae5dc08b2b",
   "offline_assurance_followthrough": {
-    "state": "implemented_locally_tested_independently_reviewed",
+    "state": "received_bounded_offline_assurance",
     "source_baseline": "398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a",
     "receipt": "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md",
-    "hosted_testing": "pending_exact_candidate",
-    "receiving": "pending",
+    "hosted_testing": "verified_exact_candidate",
+    "receiving": "verified",
     "physical_qualification": false,
     "production_support_approved": false,
     "new_device_operations": false,
@@ -646,8 +825,247 @@
         "local_red_log_sha256": "e6ddce2f3bc833f1f675ccfd9cb8774f7ae405b8f9fd1b306e2552018c5360ad",
         "local_green_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "vocabulary_blob": "c5c44f2de864cc622bc23cdbabdda7f18dd536ef",
-        "corrected_candidate_hosted_acceptance": "pending"
+        "corrected_candidate_hosted_acceptance": "verified",
+        "observed_at_utc": "2026-12-29T13:42:36Z",
+        "final_checks": {
+          "total": 46,
+          "successful": 43,
+          "skipped": 2,
+          "failed": 1,
+          "cancelled": 0,
+          "pending": 0,
+          "neutral": 0
+        },
+        "patch_coverage": {
+          "check_id": 162531544147,
+          "percent": 97.95,
+          "required_percent": 90,
+          "conclusion": "success"
+        },
+        "native_run": {
+          "run_id": 52527742342,
+          "attempt": 1,
+          "targets_passed": 8,
+          "helper_tests_per_target": 23,
+          "provider_artifact_records_observed": true,
+          "new_archives_independently_rehashed": false,
+          "scope": "Locked build/startup and bounded stdio/device-list contracts; no support or release promotion"
+        },
+        "conductor": {
+          "run_id": 52527742561,
+          "job_id": 162513009509,
+          "tracks_passed": 6
+        },
+        "current_upstream_source_checker": {
+          "run_id": 52527742516,
+          "job_id": 162513011921,
+          "checker_blob": "804349d374d9ac8e10ba0011d97cf3f4541dac93",
+          "unit_tests_passed": 4,
+          "local_gl_component_tests_passed": 19,
+          "pinned_vendor_source_files_verified": 22,
+          "evidence_class": "pinned_source_and_local_component_only",
+          "upstream_runtime_qualified": false,
+          "physical_qualification": false
+        },
+        "coverage_run_id": 52527742345,
+        "coverage_publishers": [
+          {
+            "flag": "python",
+            "producer_job_id": 162513009983,
+            "publisher_job_id": 162526287061,
+            "artifact_id": 18147244555,
+            "artifact_sha256": "d72b18125d27d422724044ad31c039a6fc1d0511595efe1ebbf1ff0502478bfe",
+            "exact_artifact_digest_verified": true,
+            "oidc_succeeded": true,
+            "uploaded_bytes": 31469
+          },
+          {
+            "flag": "rust",
+            "producer_job_id": 162513009519,
+            "publisher_job_id": 162526286919,
+            "artifact_id": 18148369773,
+            "artifact_sha256": "6a3bec37e3c2e9d20561c08f9d853020e04fb92c3e9b20201c70c8d37cb174c9",
+            "exact_artifact_digest_verified": true,
+            "oidc_succeeded": true,
+            "uploaded_bytes": 40966
+          }
+        ],
+        "corrected_head": "c744fc600e74deebdc2e7ccce910c10cabb520bd"
       }
-    ]
-  }
+    ],
+    "reviewed_head": "c744fc600e74deebdc2e7ccce910c10cabb520bd",
+    "tested_checkout": "eee493a23a8f1e0c1bcbbd97d6e1c2b10fb59b80",
+    "received_commit": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
+    "tested_and_received_tree": "173a8fd2498f75a71d06973379e244ae5dc08b2b",
+    "final_checks": {
+      "total": 46,
+      "successful": 44,
+      "skipped": 2,
+      "failed": 0,
+      "cancelled": 0,
+      "pending": 0,
+      "neutral": 0,
+      "required_contexts_passed": 9,
+      "skipped_contexts": [
+        "MSRV check (1.85)",
+        "Miri (pure-Rust modules)"
+      ]
+    },
+    "hosted_receipts": {
+      "test_run_id": 52533404781,
+      "test_job_id": 162532401325,
+      "suite_counts": [
+        19,
+        87,
+        67,
+        1,
+        2
+      ],
+      "skips_in_19_test_suite": 2,
+      "rust_coverage_tests_passed": 55,
+      "python_coverage_suite_counts": [
+        26,
+        89,
+        67,
+        1,
+        2,
+        4
+      ],
+      "native_run_id": 52533404685,
+      "native_target_jobs_passed": 8,
+      "native_helper_tests_per_target": 23,
+      "native_new_archives_independently_rehashed": false,
+      "upstream_run_id": 52533404740,
+      "upstream_job_id": 162532405242,
+      "source_checker_unit_tests_passed": 4,
+      "local_gl_component_tests_passed": 19,
+      "vendor_source_files_verified": 22,
+      "upstream_runtime_qualified": false,
+      "conductor_run_id": 52533404679,
+      "conductor_job_id": 162532400791,
+      "conductor_tracks_passed": 6,
+      "quality_run_id": 52533404663,
+      "quality_job_id": 162532401308,
+      "coverage_run_id": 52533404697,
+      "patch_coverage": {
+        "check_id": 162539029380,
+        "percent": 97.95,
+        "required_percent": 90,
+        "conclusion": "success"
+      },
+      "coverage_publishers": [
+        {
+          "flag": "python",
+          "producer_job_id": 162532401921,
+          "publisher_job_id": 162536535346,
+          "artifact_id": 18151245588,
+          "artifact_sha256": "7ff56d80b11cd2412dac7396ce254bbc8688a934a5ea7524a9bc46e981db70c8",
+          "exact_artifact_digest_verified": true,
+          "oidc_succeeded": true,
+          "uploaded_bytes": 31469
+        },
+        {
+          "flag": "rust",
+          "producer_job_id": 162532401195,
+          "publisher_job_id": 162536535303,
+          "artifact_id": 18150680972,
+          "artifact_sha256": "613333706011647966826f002ddfb27f1ec391e6c5889559d6ee1bace1f058b4",
+          "exact_artifact_digest_verified": true,
+          "oidc_succeeded": true,
+          "uploaded_bytes": 40958
+        }
+      ]
+    },
+    "postmerge_receipt": {
+      "source_commit": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
+      "tree": "173a8fd2498f75a71d06973379e244ae5dc08b2b",
+      "observed_at_utc": "2026-12-29T14:21:16.698Z",
+      "checks": {
+        "total": 34,
+        "successful": 32,
+        "skipped": 2,
+        "failed": 0,
+        "cancelled": 0,
+        "pending": 0,
+        "skipped_contexts": [
+          "Detect ipkvm changes",
+          "dependency-review"
+        ]
+      },
+      "test_run_id": 52536208014,
+      "test_job_id": 162542072790,
+      "conductor_run_id": 52536207931,
+      "conductor_job_id": 162542072851,
+      "tracks_passed": 6,
+      "native_run_id": 52536207961,
+      "native_targets_passed": 8,
+      "native_archives_independently_rehashed": false,
+      "msrv": {
+        "run_id": 52536209109,
+        "job_id": 162542077665,
+        "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52536209109/job/162542077665",
+        "actual_checkout": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
+        "requested_toolchain": "1.85",
+        "actual_toolchain": "1.85-x86_64-unknown-linux-gnu",
+        "actual_rustc": "1.85.1 (4eb161250 2025-03-15)",
+        "command": "cargo check --all-targets",
+        "locked_flag": false,
+        "result": "success",
+        "scope": "Compile/typecheck on the hosted Linux x86_64 host. This does not establish exact Rust 1.85.0 compatibility, runtime minimums, all platform targets or package lifecycle support."
+      },
+      "miri": {
+        "run_id": 52536209109,
+        "job_id": 162542077719,
+        "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52536209109/job/162542077719",
+        "actual_checkout": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
+        "actual_rustc": "1.103.0-nightly (543beefeb 2026-12-28)",
+        "command": "cargo +nightly miri test --test integration -- coords_conversion_and_bounds policy_paste_limit_rate_limit_and_exit_codes config_alias_and_tls_defaults",
+        "tests": {
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 14
+        },
+        "scope": "Selected pure-Rust integration tests only; not the full integration suite or device operations."
+      },
+      "coverage_run_id": 52536207864,
+      "coverage_publishers": [
+        {
+          "flag": "python",
+          "producer_job_id": 162542073263,
+          "publisher_job_id": 162551463766,
+          "artifact_id": 18150569441,
+          "artifact_sha256": "1f2650eb36c2174b3f6e5f06ec0d4d42f7dda5b2a758f51081cf1f3e19657eba",
+          "exact_artifact_digest_verified": true,
+          "oidc_succeeded": true,
+          "uploaded_bytes": 31469,
+          "external_processing_completion_inferred": false
+        },
+        {
+          "flag": "rust",
+          "producer_job_id": 162542072766,
+          "publisher_job_id": 162551463827,
+          "artifact_id": 18150593499,
+          "artifact_sha256": "5409d9f911bfa18df84cf87a776c889358247998b58fdc79cf38f82dc0673976",
+          "exact_artifact_digest_verified": true,
+          "oidc_succeeded": true,
+          "uploaded_bytes": 40962,
+          "external_processing_completion_inferred": false
+        }
+      ],
+      "scope": "Provider check/job receipts on the receiving commit; no new archive rehash, physical, minimum-runtime, package lifecycle or support qualification"
+    }
+  },
+  "reconciliation_document_history": [
+    {
+      "reconciliation_source": "398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a",
+      "reconciliation_receipt": "tracks/maturity_alignment_20261229/coverage-boundary-20261229.md",
+      "reconciliation_document_status": "received",
+      "reconciliation_document_pull_request": 72,
+      "reconciliation_document_tested_head": "832ab97e7ff67e8c41b226da31ea1359ce8c60be",
+      "reconciliation_document_received_commit": "d7e3fe3de2293889570282b065ae8c5cf271abc9",
+      "reconciliation_document_tested_and_received_tree": "185bec4cf3526300517d87688a6dccdf65348a27"
+    }
+  ]
 }

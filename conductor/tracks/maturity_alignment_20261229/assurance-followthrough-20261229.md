@@ -1,9 +1,16 @@
 # Offline assurance follow-through — 29 December 2026
 
 Baseline: `398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a` (received #73).
-This record describes the implemented and locally verified candidate. Its
-exact hosted and receiving identities are recorded separately in programme
-readiness after those events. No physical qualification or release is claimed.
+The bounded increment was received in
+[#74](https://github.com/edithatogo/glkvm-8021x/pull/74) at
+`c82db17943b689f7c6de5bdfbc7da6a758c69d10`. Exact hosted and receiving identities
+are also recorded in programme readiness. No physical qualification or release
+is claimed. This documentation snapshot records that prior receiving event.
+
+A subsequent [Q07 request-shape correction](../cli_mcp_contract_20261229/tools-call-shape-20261229.md)
+has its own source, red-evidence and pending hosted/receiving record. It does
+not inherit the earlier binary's qualification merely because that binary's
+metadata probe passed.
 
 ## Baseline and concurrency
 
@@ -35,7 +42,7 @@ separate conflict/maintenance work and shares none of this increment's paths.
 | Q05 | Versioned observation validation, explicit missingness, unit-weighted condition summaries, conditional median intervals and corrected Tier B KiB/bytes reporting | No physical measurements, independence authentication, treatment effect or vendor ranking is inferred |
 | Q06 | Original archive/source/log revalidation, GNU linkage metadata and registry reconciliation | Minimum runtime, installation/upgrade/removal, credentials and full runtime remain unqualified |
 | Q07 | Official Python client legacy metadata probe of the exact static Linux artifact | Local evidence only; modern MCP, other operations, second maintained client and remaining platform behavior stay open |
-| Q08/Q10 | Reused central held-intake contract; upstream #779 adds caller-owned expected source/run/target comparisons | Metadata consistency never grants publication, provenance authenticity or support approval |
+| Q08/Q10 | Received central caller-context intake #779 and offline native profile #783; exact supplied bytes and target sets are validated | Metadata consistency never grants publication, provenance authenticity or support approval |
 
 The [benchmark assessment](../../../docs/BENCHMARK_EVIDENCE.md) records the
 historical dataset hashes and scientific limitations. The [recovery checklist](q04-physical-recovery.md)
@@ -58,12 +65,58 @@ disable probe assertions; an inert refusal check and bounded local repeat now
 verify the guard. All substantive findings in these reviewed code slices were
 resolved. Local development checks passed 87 benchmark tests, 67 tooling tests and all
 six Conductor audits; Ruff 0.17.8 check/format and ty 1.5.0 passed. The local
-coverage package was unavailable, so coverage remains an exact-candidate hosted
-check. See the [local receipt](local-validation-20261229.json).
+coverage package was unavailable; the exact-candidate hosted coverage result
+is recorded below. See the [local receipt](local-validation-20261229.json).
 
 The scientific review accepted the stated estimand, exact conditional
 order-statistic interval and explicit withholding rules. Review does not supply
 missing physical observations or authenticate a submitter's declarations.
+
+## Hosted checks and protected receiving
+
+Reviewed head `c744fc600e74deebdc2e7ccce910c10cabb520bd` was tested at checkout
+`eee493a23a8f1e0c1bcbbd97d6e1c2b10fb59b80` and received normally at
+`c82db17943b689f7c6de5bdfbc7da6a758c69d10`. All three identities have tree
+`173a8fd2498f75a71d06973379e244ae5dc08b2b`. GitHub reported 44 successful
+checks and two skipped checks, with no failure, cancellation or pending check.
+All nine strict required contexts passed; no protection or threshold changed.
+The completed branch was automatically deleted and independently observed absent.
+
+| Hosted scope | Exact evidence | Result and boundary |
+| --- | --- | --- |
+| Lint/smoke tests | [52533404781 / 162532401325](https://github.com/edithatogo/glkvm-8021x/actions/runs/52533404781/job/162532401325) | Suites of 19, 87, 67, 1 and 2 tests passed; the 19-test suite retained two skips. |
+| Native matrix | [52533404685](https://github.com/edithatogo/glkvm-8021x/actions/runs/52533404685) | All eight jobs passed 23 helper tests and build/startup/legacy/device-list checks. New archive identities are provider records; the earlier independently rehashed receipt remains separate. |
+| Current upstream checker | [52533404740 / 162532405242](https://github.com/edithatogo/glkvm-8021x/actions/runs/52533404740/job/162532405242) | Four checker tests, 19 local-component tests and 22 pinned-source files passed. This establishes no actual upstream firmware runtime or hardware compatibility. |
+| Conductor | [52533404679 / 162532400791](https://github.com/edithatogo/glkvm-8021x/actions/runs/52533404679/job/162532400791) | All six track audits passed. |
+| Spelling/workflow/link checks | [52533404663 / 162532401308](https://github.com/edithatogo/glkvm-8021x/actions/runs/52533404663/job/162532401308) | The reviewed exact-identifier spelling correction passed the original tool and checksum. |
+| Coverage producer/publisher | [52533404697](https://github.com/edithatogo/glkvm-8021x/actions/runs/52533404697) | Rust: 55 tests. Python: suites of 26, 89, 67, 1, 2 and 4. Both publishers verified exact producer-artifact digests and used OIDC. Patch check 162539029380 passed at 97.95%, against 90%. |
+
+The two skipped CI contexts were MSRV 1.85 and Miri; they are distinct from
+the two skipped smoke tests. No Rust application or dependency bytes changed.
+The local official-client observation remains local, even though its receipt
+is now received. New current-checker evidence is appended to the
+[qualification register](qualification-evidence-20261229.json), retaining the
+historical checker mismatch and earlier local acquisition limitations.
+
+### Receiving-main checks
+
+At 14:21:16 UTC on 29 December, receiving commit
+`c82db17943b689f7c6de5bdfbc7da6a758c69d10` had 32 successful and two skipped
+checks, with no failures, cancellations or pending checks. The skipped contexts
+were change detection and dependency review. All six Conductor audits and
+eight native jobs passed; this provider observation does not independently
+rehash those newly produced archives. Detailed IDs and coverage digests are
+recorded in programme readiness.
+
+The [MSRV job](https://github.com/edithatogo/glkvm-8021x/actions/runs/52536209109/job/162542077665)
+used actual Rust 1.85.1 and `cargo check --all-targets` without `--locked`.
+It establishes neither exact 1.85.0 compatibility nor minimum platform runtime.
+The [Miri job](https://github.com/edithatogo/glkvm-8021x/actions/runs/52536209109/job/162542077719)
+passed three selected integration tests, with 14 filtered out. Both
+[coverage publishers](https://github.com/edithatogo/glkvm-8021x/actions/runs/52536207864)
+verified their exact producer-artifact digests and submitted with OIDC. The
+logs supply no new achieved coverage percentage; the earlier 97.95% PR patch
+result remains a distinct observation.
 
 ### First hosted candidate: technical vocabulary correction
 
@@ -75,8 +128,8 @@ Typos 1.53.0 incorrectly classified the literal ELF relocation identifier
 (exit 2) is retained. A narrowly scoped identifier entry in `_typos.toml`
 admits that technical token; neither evidence file nor a directory exclusion
 changes. The same checksum-verified tool reproduced the failure locally and
-then passed repository-wide after the correction. Hosted acceptance still
-requires the corrected candidate's own check results.
+then passed repository-wide after the correction. The corrected candidate's
+own successful hosted check and receiving identities are recorded above.
 
 ## Upstream release boundary
 
@@ -93,9 +146,17 @@ six skipped, zero failures. Policy run `52524792478`, job `162503017842`,
 reported 4,806 tests across 370 modules, zero failures/errors and 140 skips.
 Seventeen focused local tests and independent actual-code review passed.
 
-Issue [#761](https://github.com/edithatogo/repository-standards/issues/761)
-still owns the actual native F05 profile. No duplicate vendor issue or release
-producer was created. The consumer's source-lock inventory remains explicitly
+The additive offline native profile [#783](https://github.com/edithatogo/repository-standards/pull/783)
+was normally received at `598ee311a32e246cb1b0c467cfc9e1a3276ba7a4`, with
+reviewed head `5b343d2c16e7efba188bd1dea57d71654b306aca`, tested checkout
+`e2f0bfd6c5ff5846e722f51f677cbf52430cdaf2` and identical tree
+`b8022ca69d0db9fbea0b1b232f1e618712e31e08`. All three required contexts and
+4,829 policy tests passed, with 140 skips and no failures or errors. The
+[producer receipt](../release_evidence_20261229/candidate-receipt.md#producer)
+records the boundary. Issue [#761](https://github.com/edithatogo/repository-standards/issues/761)
+still owns native transport, actual inventory/provenance/rebuild qualification
+and consumer acceptance. No duplicate vendor issue or release producer was
+created. The consumer's source-lock inventory remains explicitly
 incomplete as a built-artifact SBOM. Exact artifact identity, target-set
 reconciliation and held metadata intake do not establish licensed built
 contents, authentic provenance, independent rebuild equality or an SLSA level.
@@ -108,7 +169,7 @@ contents, authentic provenance, independent rebuild equality or an SLSA level.
 | Source privacy, workflow permissions and static checks | Existing privacy, CodeQL, quality and workflow-lint gates | Consumer applicability/profile mapping and maintained incident procedures |
 | Test coverage transport | Received #72 producer/publisher split | Further measured component ratchets and CI budgets; current thresholds retained |
 | Source and Conductor coherence | Received six-track read-only audit | Every changed candidate must pass; central workflow updates require their own evidence |
-| Native release authenticity | Received held staging + central F05 owner | Native profile, immutable transport, builder/source constraints, full target set, rebuild and package lifecycle |
+| Native release authenticity | Received held staging + central F05 owner | Consumer adoption of the received offline profile, immutable transport, builder/source constraints, full target set, rebuild and package lifecycle |
 | Appliance lifecycle | Q04 human operator + Q09 adapter owner | Firmware-specific access, preservation, rollback, service health, privacy and second-adapter implementation |
 
 ## Consolidated owner-operated acceptance
@@ -134,12 +195,13 @@ contents, authentic provenance, independent rebuild equality or an SLSA level.
 
 ## Next implementation sequence
 
-Complete exact-candidate hosted checks and normal receiving of this offline
-increment, then record those immutable results. Next, the F05 owner should
-qualify genuine target-built inventory, provenance transport and an independent
-rebuild using inert evidence-processing fixtures before consumer adoption.
-Q07 should qualify a locked maintained-client/SDK route and non-actuating modern
-metadata/error contracts, with an explicit MSRV decision. Q06 can then qualify
-minimum runtimes and package lifecycle. Q04 human evidence gates physical Q05
-claims; Q09's adapter implementation and physical lifecycle remain separately
-owned. Q10 distribution follows accepted release and support evidence.
+The offline consumer increment and central additive native profile are
+received. Qualify pinned consumer adoption of that profile using inert fixtures,
+and finish the separately reviewed Q07 request-shape increment's exact-candidate
+hosted checks and protected receiving. Actual target-built inventory,
+native artifact transport, provenance and independent rebuilds retain separate
+acceptance gates. Q07 should qualify a locked maintained-client/SDK route and
+non-actuating modern metadata/error contracts, with an explicit MSRV decision.
+Q06 can qualify minimum runtimes and package lifecycle. Q04 human evidence gates
+physical Q05 claims; Q09's adapter implementation and physical lifecycle remain
+separately owned. Q10 distribution follows accepted release and support evidence.

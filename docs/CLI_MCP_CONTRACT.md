@@ -175,6 +175,16 @@ operations must not be automatically retried merely because a response was
 lost: whether an operation took effect can be unknown. Transport errors and
 application outcomes must keep that distinction.
 
+## Bounded legacy request validation
+
+The [request-shape increment](../conductor/tracks/cli_mcp_contract_20261229/tools-call-shape-20261229.md)
+implements and independently reviews the legacy `tools/call` parameter boundary:
+object parameters, string name and object arguments when supplied. Malformed
+shapes receive fixed protocol error `-32602`; valid list defaults and operation
+results are preserved. Hosted qualification and protected receiving are pending
+in that candidate receipt. This narrow correction does not qualify the complete
+error catalogue, modern protocol or operational interoperability below.
+
 ## Modern MCP behaviour
 
 The dated specification changes the lifecycle substantially:

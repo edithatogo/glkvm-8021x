@@ -136,11 +136,28 @@ contract; it is not an audit of the exact built archives or complete central
 F05 verification.
 
 The central schema lacked a native executable archive archetype/kind at the
-historical reviewed revision. The received staging implementation has not
-qualified or adopted a native archive profile. Q08 retains the existing
-[upstream profile request #761](https://github.com/edithatogo/repository-standards/issues/761)
-and requires actual consumer qualification; an executable archive must not be
-labelled a Rust source crate to make the schema accept it. See the
+historical reviewed revision. The received held intake and expected-context
+contracts in [#774](https://github.com/edithatogo/repository-standards/pull/774)
+and [#779](https://github.com/edithatogo/repository-standards/pull/779) validate
+declared metadata; they do not establish complete native release evidence.
+
+The additive native profile in
+[#783](https://github.com/edithatogo/repository-standards/pull/783) was received
+at `598ee311a32e246cb1b0c467cfc9e1a3276ba7a4`, with independent review,
+passing required checks and 4,829 hosted policy tests (140 skips, no failures
+or errors). Its reviewed head, tested checkout and received tree match; see the
+[producer receipt](../conductor/tracks/release_evidence_20261229/candidate-receipt.md#producer).
+The closed named profile adds genuine native archive and exact-target aggregate
+contracts while preserving the old F05 v1 schema's six kinds. An executable
+archive must not be labelled a Rust source crate to make validation pass.
+
+That received offline profile checks supplied archive/member, inventory, licence and audit
+bytes. Its offline result always holds publication, provenance and support;
+byte-bound reported inventory is not proof of built-artifact completeness.
+The consumer staging workflow has not adopted or qualified it and retains its
+shared-workflow pin `17dd98be1b5e9851b19c79e0b6d622bd420e1992`. Q08 continues
+[issue #761](https://github.com/edithatogo/repository-standards/issues/761) and
+requires actual consumer integration and qualification. See the
 [full standards assessment](./REPOSITORY_STANDARDS_GAP.md) and
 [Q08 specification](../conductor/tracks/release_evidence_20261229/spec.md).
 
@@ -154,4 +171,4 @@ no complete release qualification, signing or publication result.
 
 See the [received candidate evidence receipt](../conductor/tracks/release_evidence_20261229/candidate-receipt.md). The received tag workflow stages the two existing native targets and their target-specific source-lock inventories; the offline helper records actual archive and executable-member bytes, not a resolved native package SBOM. It reads the required target set from the versioned platform registry and records absent targets. The separate verifier job is configured to check exact subjects, signing workflow and source identity using the GitHub CLI and preserve its raw outputs. Hosted PR checks and protected receiving are recorded separately from the outstanding tag execution and provenance-verification receipts.
 
-The workflow removed parallel release uploads and replaced them with one explicitly held publication boundary. It intentionally does not publish until the central native F05 profile, immutable transport, per-target resolved inventory/audit, complete target qualification, independent rebuilds and release authorization are received. Historical v1.1.0 verification above remains applicable to the original artifacts; no historical release is overwritten.
+The workflow removed parallel release uploads and replaced them with one explicitly held publication boundary. It intentionally does not publish until qualified consumer adoption of the central native F05 profile, immutable transport, per-target resolved inventory/audit, complete target qualification, independent rebuilds and release authorization are received. Historical v1.1.0 verification above remains applicable to the original artifacts; no historical release is overwritten.

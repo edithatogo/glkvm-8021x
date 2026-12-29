@@ -306,16 +306,18 @@ def run_native(root: pathlib.Path, out: pathlib.Path) -> bool:
                 triple,
                 "--test",
                 "stdio_contract",
-                "--",
-                "--exact",
-                "legacy_stdio_ping_notification_and_eof",
             ],
             900,
         )
         stdio_log = (out / "stdio_contract.log").read_text(encoding="utf-8", errors="replace")
-        if not re.search(r"test result: ok\. 1 passed; 0 failed; 0 ignored;", stdio_log):
-            raise ValueError("the required stdio test did not report exactly one successful test")
-        receipt["commands"]["stdio_contract"]["validated_test_count"] = 1
+        if not re.search(
+            r"^test result: ok\. 3 passed; 0 failed; 0 ignored; "
+            r"0 measured; 0 filtered out(?:;|$)",
+            stdio_log,
+            re.MULTILINE,
+        ):
+            raise ValueError("the complete stdio suite did not report three successful tests")
+        receipt["commands"]["stdio_contract"]["validated_test_count"] = 3
         run(
             "device_list_contract",
             [

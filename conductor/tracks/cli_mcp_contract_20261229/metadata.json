@@ -4,11 +4,11 @@
   "status": "in_progress",
   "created_at": "2026-12-29",
   "updated_at": "2026-12-29",
-  "description": "Received legacy transport and shared device-list contracts; local official-client metadata evidence observed; modern and operational qualification remain open.",
+  "description": "Received legacy transport and shared device-list contracts; request-shape correction independently reviewed with hosted receiving pending; modern and operational qualification remain open.",
   "recommendations": [
     "Q07"
   ],
-  "recorded_stage": "legacy_and_device_list_received_local_official_client_observed",
+  "recorded_stage": "legacy_and_device_list_received_request_shape_candidate_reviewed",
   "audit_source_sha": "367599d04a475047661376ee071dc552837526e6",
   "target_mcp_revision": "2026-07-28",
   "mcp_release_source_sha": "5f5440bb26a62e2cf3440b92da5a667efa03b267",

@@ -374,8 +374,20 @@ class NativeOrchestrationTests(unittest.TestCase):
             binary.write_bytes(data)
         elif name == "stdio_contract":
             self.assertIn("--locked", argv)
-            self.assertEqual(argv[-3:], ["--", "--exact", "legacy_stdio_ping_notification_and_eof"])
-            text = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\n"
+            self.assertEqual(
+                argv,
+                [
+                    "cargo",
+                    "test",
+                    "--locked",
+                    "--release",
+                    "--target",
+                    triple,
+                    "--test",
+                    "stdio_contract",
+                ],
+            )
+            text = "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\n"
         elif name == "device_list_contract":
             self.assertEqual(
                 argv,
@@ -414,7 +426,7 @@ class NativeOrchestrationTests(unittest.TestCase):
                 self.assertEqual(receipt["binary"]["identity"]["arch"], row[3])
                 self.assertEqual(receipt["static_musl_execution_observed"], row[4] == "musl")
                 self.assertTrue(receipt["matched_device_list_contract_passed"])
-                self.assertIn("stdio_contract", receipt["commands"])
+                self.assertEqual(receipt["commands"]["stdio_contract"]["validated_test_count"], 3)
                 self.assertIn("device_list_contract", receipt["commands"])
                 self.assertFalse(receipt["publication_authorized"])
                 self.assertFalse(receipt["minimum_runtime_qualified"])
@@ -536,27 +548,39 @@ class NativeOrchestrationTests(unittest.TestCase):
             self.assertNotIn("device_list_contract", receipt["commands"])
             self.assertNotIn("cli_version", receipt["commands"])
 
-    def test_zero_selected_stdio_tests_cannot_pass(self) -> None:
-        with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):
-            root = pathlib.Path(temp)
-            fixture_tree(root)
-            out = prepared_fixture(root, TARGETS[0])
+    def test_incomplete_stdio_suite_cannot_pass(self) -> None:
+        for counts in (
+            "0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+            "1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out",
+            "2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out",
+            "3 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out",
+            "4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+        ):
+            with (
+                self.subTest(counts=counts),
+                tempfile.TemporaryDirectory() as temp,
+                redirect_stdout(io.StringIO()),
+            ):
+                root = pathlib.Path(temp)
+                fixture_tree(root)
+                out = prepared_fixture(root, TARGETS[0])
 
-            def no_test(receipt, name, argv, cwd, evidence_out, *args):
-                result = self.fake_command(receipt, name, argv, cwd, evidence_out, *args)
-                if name == "stdio_contract":
-                    (evidence_out / "stdio_contract.log").write_text(
-                        "test result: ok. 0 passed; 0 failed;\n", encoding="utf-8"
-                    )
-                return result
+                def incomplete_suite(receipt, name, argv, cwd, evidence_out, *args, counts=counts):
+                    result = self.fake_command(receipt, name, argv, cwd, evidence_out, *args)
+                    if name == "stdio_contract":
+                        (evidence_out / "stdio_contract.log").write_text(
+                            f"test result: ok. {counts}\n", encoding="utf-8"
+                        )
+                    return result
 
-            with patch("native_platform_evidence.record_command", side_effect=no_test):
-                self.assertFalse(run_native(root, out))
-            self.assertFalse(
-                json.loads((out / "receipt.json").read_text(encoding="utf-8"))[
-                    "build_and_no_device_smoke_passed"
-                ]
-            )
+                with patch("native_platform_evidence.record_command", side_effect=incomplete_suite):
+                    self.assertFalse(run_native(root, out))
+                receipt = json.loads((out / "receipt.json").read_text(encoding="utf-8"))
+                self.assertEqual(receipt["receipt_state"], "failed")
+                self.assertFalse(receipt["build_and_no_device_smoke_passed"])
+                self.assertFalse(receipt["publication_authorized"])
+                self.assertEqual(receipt["disposition"], "held")
+                self.assertNotIn("device_list_contract", receipt["commands"])
 
     def test_incomplete_device_list_suite_cannot_pass(self) -> None:
         for counts in (

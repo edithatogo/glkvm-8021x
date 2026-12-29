@@ -2,8 +2,10 @@
 
 Status: scoped qualification remains pending.
 
-Reviewed 29 December 2026 against source
-`398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a` and the bounded offline follow-through. Earlier scores were qualitative
+Reconciled from the 29 December 2026 baseline
+`398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a` through the bounded offline follow-through
+received in [#74](https://github.com/edithatogo/glkvm-8021x/pull/74) at
+`c82db17943b689f7c6de5bdfbc7da6a758c69d10`. Earlier scores were qualitative
 review estimates. This documentation change does not award a new rating.
 
 ## Meaning of 10/10
