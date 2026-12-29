@@ -46,3 +46,11 @@ python3 bench/run_bench.py --tier a --device <device-id> --ssh-alias <ssh-alias>
 ## Historical baseline interpretation — 29 December 2026
 
 See the [qualification adjudication](../conductor/tracks/maturity_alignment_20261229/qualification-adjudication-20261229.md). The RM1V2 restoration result failed; zero-valued summaries for skipped/unavailable rows are placeholders. PiKVM and NanoKVM reports are identical synthetic fixtures, with inconsistent resolution metadata. Retain original bytes but do not use these records as independent physical comparisons.
+
+## Missing-measurement display (Q05 candidate)
+
+Legacy JSON remains the original reported observation. Markdown distinguishes
+missing/skipped/unavailable and incomplete summaries, displays reported counts,
+and does not infer raw observations or qualified comparative rankings. CSV keeps
+its existing column layout with blank numeric fields for missing measurements.
+The Q04 recovery hold remains separate. No new physical measurement is claimed.
