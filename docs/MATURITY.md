@@ -10,8 +10,15 @@ correction received in [#75](https://github.com/edithatogo/glkvm-8021x/pull/75)
 at `07e3b630781e3b1614da69cd917bd5c110457888`, followed by the bounded offline
 native-profile adapter and build-profile correction received in
 [#76](https://github.com/edithatogo/glkvm-8021x/pull/76) at
-`2b52f17b0f0db37dbca79806488268fb87b97b29`. Earlier scores were qualitative
-review estimates. This documentation change does not award a new rating.
+`2b52f17b0f0db37dbca79806488268fb87b97b29`. PR #77 received that snapshot and
+the bounded current-source official-client observation at
+`e6d5419eee0f78ad9a5a6302630fdfee7c970ebb`. PR #78 was automatically received
+at `e51b1cbc32897c55e0cef298d4f29d6c1a28c152` with exact compiler, lint,
+builder and native-job passes, but failed PR-only mutation and patch coverage.
+See the [source-bound adjudication](../conductor/tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md).
+It is received but not fully qualified; later main-branch checks do not erase
+the failed PR gates. Earlier scores were qualitative review estimates. This
+documentation change does not award a new rating.
 
 ## Meaning of 10/10
 
@@ -127,3 +134,8 @@ eight byte-identical executable pairs at the same source tree. This bounded
 two-run result leaves independent-builder, full-environment, authenticated
 provenance and complete release reproducibility requirements open.
 These bounded changes confer no higher maturity band or release/support approval.
+
+The current [credential and modifier fixture correction](../conductor/tracks/cli_mcp_contract_20261229/credential-metadata-contract.md)
+is implemented and statically reviewed. Hosted execution and protected receiving
+remain pending for those changed bytes. The existing maturity bands remain
+unchanged while this observed assurance gap and the broader gates are open.

@@ -1,17 +1,21 @@
 # Exact MSRV and locked dependencies — 29 December 2026 UTC
 
-Status: original exact 1.85.0 qualification failed. The first policy-aligned
-1.99 candidate passed its exact compiler check and tests but failed Clippy and
-the existing fuzz-builder compiler gate. The source and builder correction
-requires fresh hosted qualification and protected receiving. Earlier successful
-commands are not receipts for the changed candidate.
+Status: PR #78 was automatically received at
+`e51b1cbc32897c55e0cef298d4f29d6c1a28c152` with failed mutation and
+patch-coverage acceptance. Its exact 1.99.0 check, 57 tests, lint, existing
+builder checks and eight native jobs passed. **Received is not fully qualified.**
+The original 1.85.0 failure and first 1.99 Clippy/builder failures remain below.
+The [credential and modifier correction](credential-metadata-contract.md)
+requires its own hosted qualification and protected receiving.
 
 ## Owner and decision
 
 Q07 owns CM-S01/R-S04 compiler and SDK compatibility; Q02 owns existing-workflow
 reliability. The baseline is received PR #77 at
 `e6d5419eee0f78ad9a5a6302630fdfee7c970ebb`, tree
-`2f2aad404e3cad079c2174cbbf95f34e4fcf50bc`. One existing PR #78 owns this work.
+`2f2aad404e3cad079c2174cbbf95f34e4fcf50bc`. PR #78 owns the recorded compiler
+and builder correction; its actual receiving and outstanding acceptance are
+reconciled below. The follow-up stays in the same Conductor track.
 The [design decision D2a](../../design.md#d2a-correct-compiler-support-and-apply-the-existing-maintenance-window)
 and [tech stack](../../tech-stack.md#compiler-correction-selected-before-implementation)
 record the compiler-support correction before implementation.
@@ -40,7 +44,9 @@ or application operation changes are selected.
 
 Exact 1.99.0 checking and tests run on the final candidate before acceptance.
 A separate diagnostic head is not a policy prerequisite. A failed candidate
-stays unqualified and unreceived. Do not use `--ignore-rust-version`, remove
+stays unqualified; corrective PRs remain draft until all applicable gates pass.
+The actual automatic receiving below did not satisfy this acceptance contract.
+Do not use `--ignore-rust-version`, remove
 `--locked`, downgrade dependencies without review, reduce tests or bypass checks.
 
 ## Original exact-floor failure
@@ -145,6 +151,68 @@ qualification, with SHA-256 receipts
 `dd07f3b6fe4a8e3b8f58a709ada0022ca759bee029f802d77df44225f6592051`
 and `91d048b8ba72a7360ae7d090034d1495b722523ae1c0bb74c9359786f165612f`.
 
+## Received correction and outstanding acceptance
+
+The corrected head `fd4f5abda1331163a60173511428dd464c2611e0`, actual tested
+checkout `4e427bceba8897163153124553a9e31cf9f03035` and received commit
+`e51b1cbc32897c55e0cef298d4f29d6c1a28c152` share tree
+`43cfd299eef4ec7f701be391880e08a2349f3178`. The final PR observation records
+**39 checks: 35 success, two failure, two skipped; 12 workflows: 11 success,
+one failure; 36 jobs: 33 success, one failure, two skipped**. All runs were
+attempt 1, with no cancellation. The skipped jobs were the full Cargo mutation
+sweep and benchmark AST smoke; the existing PR-diff mutation job did execute.
+
+| Execution | Original result |
+| --- | --- |
+| [Stable Rust 52574770815 / 162675915521](https://github.com/edithatogo/glkvm-8021x/actions/runs/52574770815/job/162675915521) | Formatting, denied-warning Clippy and all 57 tests passed; zero skipped and zero doc tests. |
+| [Exact compiler 52574770815 / 162677065244](https://github.com/edithatogo/glkvm-8021x/actions/runs/52574770815/job/162677065244) | Actual rustc/Cargo 1.99.0; locked check and 57 tests passed, with zero failed, ignored or filtered. Before/after lock SHA-256 remained `5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f`; the step containing the final clean-diff assertion passed. |
+| [Existing builder 52574770164 / 162675913368](https://github.com/edithatogo/glkvm-8021x/actions/runs/52574770164/job/162675913368) | Rustup 1.29.4, rustc/Cargo 1.103.0-nightly from selected `nightly-2026-12-28`; existing build and four bounded targets passed. This is not broader security qualification or immutable provenance. |
+| [PR-diff mutation 52574770334 / 162675927369](https://github.com/edithatogo/glkvm-8021x/actions/runs/52574770334/job/162675927369) | Unmutated baseline passed. Of 13 substitutions, three were caught, three missed and seven unviable; exit 2. The missed cases replaced `resolve_password` with constant results. There was no timeout or harness failure. |
+| [Patch check 162680274100](https://github.com/edithatogo/glkvm-8021x/runs/162680274100) | **64.29% against 90.00%**, with five missing changed lines across credential and modifier handling. Original provider percentage was 64.28571; exact annotation line numbers were unavailable. |
+| [Native 52574770168](https://github.com/edithatogo/glkvm-8021x/actions/runs/52574770168) | Eight successful jobs and eight artifact metadata records. No ZIPs from this candidate were downloaded for independent archive/member verification; that work belongs to the final corrective candidate. |
+
+Miri passed three with fourteen filtered. The configured six Conductor audits
+passed. Both coverage publishing jobs recorded digest agreement, OIDC token
+acquisition and upload-queue completion; provider processing completion is not
+inferred. The temporary CodeQL neutral observation resolved to success.
+The original CI observation has SHA-256
+`036fcd795d9d9e90af56b78bfcd6390b71dea5c889b8da5512a74ba5e0455f89`,
+provider response set
+`23fa00bd0764d414e675d3b281f09c2323a22d72ec2985c322253d37a0906683`
+and 23-file manifest
+`f5d6e18a11d4b648a87f8ad4e3c48a562a9437b6a20a09c995a23bfedc27f191`.
+Original job-log identities and the complete failure summaries are retained in
+the [adjudication](msrv-adjudication-20261229.json).
+
+GitHub's [PR #78 timeline](https://github.com/edithatogo/glkvm-8021x/pull/78)
+records `auto_squash_enabled` event 41143888367 at `2026-12-29T17:20:51Z`,
+merge event 41145292440 at `17:33:54Z`, and branch deletion event 41145295268
+at `17:33:56Z`, all attributed to the public account `edithatogo`. The session
+integrator did not enable or request that merge. The account event does not
+identify which person or automation acted. No branch-protection bypass is
+inferred: the nine required contexts were narrower than this package's full
+acceptance. The merge preceded the exact MSRV job's completion at `17:34:54Z`
+and did not resolve the failed mutation/coverage gates.
+
+The later receiving-branch observation of `e51b1cbc` recorded 34 checks with
+32 successes and two skips, and 12 successful workflow runs, all attempt 1.
+Those main runs do not replace the PR-only gates. The main CI receipt has
+SHA-256 `000f8880e17ed5be421c5a44d29b1bf31a916768e8dbbd009ff405903567cd07`;
+its provider bundle is
+`1ffba19456b7ca22177d0a9812c1093252f8be253f5ce23ab4676af9477dc63e`.
+Keep the corrective PR draft until all applicable acceptance passes; leave
+existing thresholds, protections, publication and production-support holds intact.
+
+## Builder evidence limitation
+
+Original successful job 162675913368 also records failed prior-coverage retrieval
+and four historical-corpus downloads. Adjacent responses are HTTP 401,
+`Bad credentials`; the underlying cause is unknown. Each target started with
+one supplied seed file. Provider success is preserved, but historical-corpus
+reuse and prior-coverage comparison are not established. No rerun or broader
+qualification is inferred; original log SHA-256 remains
+`ae05ef5441b464e5d6513c2f2b3df76ee46da15ce083e31aa7f3ce602f587191`.
+
 ## Historical compiler-selection adjudication
 
 Earlier green MSRV jobs installed alias `1.85` and reported explicit
@@ -211,9 +279,10 @@ checks do not execute Rust.
 expects supported functionality to be verified and treats an increased floor as
 a compatibility change. Record it in Unreleased and disclose it in the next
 appropriate minor release, without changing or reissuing historical v1.1.0.
-This candidate does not authorize publication. The declared 1.99 floor is within
-the observed Rust window; corrected-source qualification and receiving remain
-pending. Reassess the window with each stable release. This
+This increment does not authorize publication. The declared 1.99 floor is within
+the observed Rust window; exact execution at received PR #78 passed, while its
+additional assurance acceptance failed. Later corrections need fresh evidence.
+Reassess the window with each stable release. This
 does not establish continuous drift control, other runtime-policy compliance
 or complete Repository Standards adoption.
 

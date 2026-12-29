@@ -179,12 +179,34 @@ an unsupported compiler-floor claim; it does not adopt an SDK.
   eight native provider outcomes. This candidate was not received.
 - [x] Apply independently reviewed semantics-preserving lint corrections and
   the dated builder decision while retaining existing test limits and guards.
-- [ ] Verify corrected-source formatting, Clippy, exact locked tests, native
-  artifacts and the existing builder checks; earlier passes do not transfer.
-- [ ] Receive through ordinary protections and record the bounded outcome,
-  retaining other-platform, modern-protocol and support qualification holds.
+- [x] Verify PR #78 corrected-source formatting, Clippy, exact locked tests and
+  existing builder checks. Eight native jobs passed; original ZIP verification
+  was deferred to the final corrective candidate. See [adjudication](exact-msrv-qualification.md).
+- [x] Record actual automatic receiving of PR #78 at `e51b1cbc32897c55e0cef298d4f29d6c1a28c152`,
+  with failed PR-only mutation and patch-coverage acceptance. Receiving does
+  not satisfy the open acceptance task above or the remaining support gates.
 - [x] Reconcile the applicable Repository Standards Rust N-2 policy against
   observed stable 1.101.0 and select its oldest floor, 1.99. Preserve the locally
   reviewed, never-hosted 1.88 proposal as superseded.
 - [ ] Reassess the runtime window at stable releases through the existing
   maintenance owner; this dated candidate does not establish drift automation.
+
+## Credential and modifier regression follow-up
+
+See [bounded scope, source and review](credential-metadata-contract.md).
+
+- [x] Preserve the original missed constant-result substitutions and failed
+  patch check without suppressions, exclusions or threshold reductions.
+- [x] Add isolated synthetic credential assertions and pure Keychain decision
+  and modifier conversion fixtures; preserve existing public behavior.
+- [x] Obtain independent actual-file architecture, correctness, privacy and
+  evidence review with fixture authorship separated from review.
+- [x] Verify local documentation/coherence checks: 23 track audits, changed-file
+  links/JSON, reviewed code hashes, whitespace and typos passed.
+- [ ] Obtain independent final-diff evidence and Conductor review.
+- [ ] Keep the corrective PR draft until all applicable exact-candidate hosted
+  gates, including mutation and patch coverage, pass.
+- [ ] Independently verify the final eight native artifacts and selected
+  receipt inputs/logs without executing downloaded binaries.
+- [ ] Receive normally with expected head, verify the receiving tree/results
+  and prune the completed branch; leave broader Q07 and publication held.

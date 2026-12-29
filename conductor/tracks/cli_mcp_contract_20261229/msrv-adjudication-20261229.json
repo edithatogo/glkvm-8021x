@@ -141,9 +141,11 @@
     "lock_unchanged": true,
     "sdk_adopted": false,
     "next_release": "Disclose compiler compatibility change and use a new appropriate minor version; preserve v1.1.0.",
-    "rolling_standards_window_compliance": "declared_candidate_within_observed_1_101_window_execution_and_receiving_pending",
+    "rolling_standards_window_compliance": "declared_floor_within_observed_1_101_window_exact_linux_x64_passed_other_acceptance_failed",
     "dependency_declared_lower_bound": "1.88",
-    "hosted_1_99_qualified": false
+    "hosted_1_99_qualified": true,
+    "hosted_1_99_scope": "Exact Linux x64 check and existing 57 tests at received tree43cfd299; other platform/compiler combinations and overall increment acceptance remain unqualified.",
+    "all_increment_acceptance": false
   },
   "corrected_claim_history": [
     {
@@ -298,10 +300,254 @@
     "dockerfile_sha256": "b4e0dd225836dd7d828e2f9ad014be054401c93d0dd089dc600f0f378d8c2fbe",
     "build_script_sha256": "f1c6096894cb6f169140795e67eed892122ca8f54dc0e084b37b780eb345968a",
     "local_rust_execution": false,
-    "hosted_qualified": false,
-    "received": false,
+    "hosted_qualified": true,
+    "received": true,
     "transitive_action_image": "Existing action retains mutable clusterfuzzlite-build-fuzzers:v1 reference; this repair does not establish a fully immutable or hermetic build chain.",
     "builder_additional_review_sha256": "91d048b8ba72a7360ae7d090034d1495b722523ae1c0bb74c9359786f165612f",
-    "archived_manifest_checksum_enforced_by_install": false
+    "archived_manifest_checksum_enforced_by_install": false,
+    "hosted_scope": "Formatting, Clippy, exact locked tests and existing dated-builder checks passed; mutation and patch-coverage acceptance failed.",
+    "received_commit": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152",
+    "all_increment_acceptance": false
+  },
+  "received_correction_with_failed_acceptance": {
+    "source": {
+      "head": "fd4f5abda1331163a60173511428dd464c2611e0",
+      "tested_checkout": "4e427bceba8897163153124553a9e31cf9f03035",
+      "received_commit": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152",
+      "tree": "43cfd299eef4ec7f701be391880e08a2349f3178",
+      "candidate_tested_received_trees_equal": true
+    },
+    "counts": {
+      "workflow_runs": 12,
+      "workflow_conclusions": {
+        "success": 11,
+        "failure": 1
+      },
+      "check_runs": 39,
+      "check_conclusions": {
+        "failure": 2,
+        "success": 35,
+        "skipped": 2
+      },
+      "jobs": 36,
+      "job_conclusions": {
+        "success": 33,
+        "skipped": 2,
+        "failure": 1
+      },
+      "all_runs_attempt_one": true,
+      "cancelled_runs": 0,
+      "cancelled_jobs": 0
+    },
+    "qualification": {
+      "accepted": false,
+      "state": "received_with_failed_scoped_qualification",
+      "failed_gates": [
+        "cargo-mutants (--in-diff)",
+        "codecov/patch"
+      ],
+      "publication_approved": false,
+      "production_support_approved": false
+    },
+    "receiving": {
+      "observed": true,
+      "commit": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152",
+      "merged_at": "2026-12-29T17:33:54Z",
+      "events": [
+        {
+          "id": 41143888367,
+          "event": "auto_squash_enabled",
+          "created_at": "2026-12-29T17:20:51Z",
+          "commit_id": null,
+          "actor": "edithatogo"
+        },
+        {
+          "id": 41145292440,
+          "event": "merged",
+          "created_at": "2026-12-29T17:33:54Z",
+          "commit_id": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152",
+          "actor": "edithatogo"
+        },
+        {
+          "id": 41145295268,
+          "event": "head_ref_deleted",
+          "created_at": "2026-12-29T17:33:56Z",
+          "commit_id": null,
+          "actor": "edithatogo"
+        }
+      ],
+      "reviewer_enabled_auto_merge": false,
+      "reviewer_requested_merge": false,
+      "merge_preceded_exact_msrv_completion": true,
+      "mutation_failure_preceded_merge": true,
+      "branch_protection_bypass_not_inferred": true,
+      "interpretation": "GitHub records auto-squash enablement and receiving by the named public actor. This does not establish that all task acceptance criteria were satisfied or infer intent behind the event."
+    },
+    "failures": [
+      {
+        "kind": "ordinary_functional_mutation_gap",
+        "run": 52574770334,
+        "job": 162675927369,
+        "tool": "cargo-mutants27.1.0",
+        "baseline": "passed",
+        "tested": 13,
+        "missed": 3,
+        "caught": 3,
+        "unviable": 7,
+        "exit_code": 2,
+        "missed_scope": "Three whole-function constant-result substitutions for resolve_password. No setup failure or timeout reported.",
+        "log": {
+          "path": "logs/job-162675927369.log",
+          "bytes": 67382,
+          "sha256": "1da664b60436562d6cc13e6512c69c6a86f7970cbe217239416eb02ebbf8781b"
+        }
+      },
+      {
+        "kind": "patch_coverage",
+        "check": 162680274100,
+        "reported_percent": 64.28571,
+        "required_percent": 90.0,
+        "missing_changed_lines": 5,
+        "per_file": [
+          {
+            "path": "ipkvm/src/creds.rs",
+            "patch_percent": 25.0,
+            "missing": 3
+          },
+          {
+            "path": "ipkvm/src/mcp.rs",
+            "patch_percent": 0.0,
+            "missing": 2
+          }
+        ],
+        "comment_id": 8193518258,
+        "comment_updated_at": "2026-12-29T17:33:52Z",
+        "comment_response": {
+          "path": "provider-codecov-comment.json",
+          "bytes": 6949,
+          "sha256": "52dec02ab1d3b6d2a2874476ae56ce2fb2a09d596505688b6f13ffcc04f51a3c"
+        },
+        "exact_annotation_line_numbers_not_obtained": true,
+        "annotation_endpoint_limitation": {
+          "path": "provider-annotations-unavailable.json",
+          "bytes": 554,
+          "sha256": "e8a08d3f569fafa54919489ab6f977a64940e8cd2cb9e3b35c35f8d335616a52"
+        }
+      }
+    ],
+    "exact_msrv": {
+      "run": 52574770815,
+      "job": 162677065244,
+      "rustc": "1.99.0 (b940084d7 2026-09-28)",
+      "cargo": "1.99.0 (5f94df478 2026-08-27)",
+      "locked_check": "success",
+      "tests": {
+        "passed": 57,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 0
+      },
+      "before_after_lock_sha256": [
+        "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+        "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f"
+      ],
+      "strict_shell_step_containing_final_clean_diff": "success",
+      "last_test_summary_at": "2026-12-29T17:34:52.3488627Z",
+      "completed_at": "2026-12-29T17:34:54Z",
+      "log": {
+        "path": "logs/job-162677065244.log",
+        "bytes": 78058,
+        "sha256": "4e616f42d136cadbbf6f2a7cb0ff9d9fdbb80ea30f1ff5990e99cdad617481fb"
+      }
+    },
+    "stable_rust": {
+      "job": 162675915521,
+      "formatting": "success",
+      "strict_clippy": "success",
+      "tests_passed": 57,
+      "tests_skipped": 0,
+      "doctests": 0,
+      "unsafe_invariant_step": "success",
+      "log": {
+        "path": "logs/job-162675915521.log",
+        "bytes": 85604,
+        "sha256": "82205e1d603190b2d766d0cefa1705867b7b17d59fb48e1cfa37ddade56e93dd"
+      }
+    },
+    "builder": {
+      "run": 52574770164,
+      "job": 162675913368,
+      "result": "success",
+      "dated_toolchain": "nightly-2026-12-28",
+      "rustup": "1.29.4 (373310ae7 2026-12-15)",
+      "rustc": "1.103.0-nightly (69d1f356e 2026-12-27)",
+      "cargo": "1.103.0-nightly (02e765c49 2026-12-25)",
+      "build_check": "passed",
+      "existing_targets": [
+        "fuzz_vision_image",
+        "fuzz_mcp_io",
+        "fuzz_config_toml",
+        "fuzz_tesseract_tsv"
+      ],
+      "observed_bounded_result": "All four existing targets completed without reportable crashes.",
+      "scope": "Existing configuration only; no broader security or physical qualification inferred.",
+      "log": {
+        "path": "logs/job-162675913368.log",
+        "bytes": 1391894,
+        "sha256": "ae05ef5441b464e5d6513c2f2b3df76ee46da15ce083e31aa7f3ce602f587191"
+      },
+      "observed_limitations": {
+        "prior_coverage_retrieval": "failed",
+        "historical_corpus_downloads_failed": 4,
+        "adjacent_provider_response": "HTTP 401: Bad credentials",
+        "initial_seed_files_per_target": 1,
+        "historical_corpus_reuse_verified": false,
+        "prior_coverage_comparison_verified": false,
+        "underlying_token_or_configuration_cause": "not_established",
+        "provider_success_unchanged": true,
+        "rerun_or_campaign_expansion": false
+      }
+    },
+    "conductor": {
+      "job": 162675913706,
+      "tracks": [
+        "public_maintenance_20261228",
+        "maturity_alignment_20261229",
+        "maximal_testing_kvm_testbed_20261228",
+        "cli_mcp_contract_20261229",
+        "release_evidence_20261229",
+        "platform_support_20261229"
+      ],
+      "passed": 6
+    },
+    "ci_observation_sha256": "036fcd795d9d9e90af56b78bfcd6390b71dea5c889b8da5512a74ba5e0455f89",
+    "provider_responses_sha256": "23fa00bd0764d414e675d3b281f09c2323a22d72ec2985c322253d37a0906683",
+    "evidence_manifest_sha256": "f5d6e18a11d4b648a87f8ad4e3c48a562a9437b6a20a09c995a23bfedc27f191",
+    "native": {
+      "run": 52574770168,
+      "jobs_passed": 8,
+      "artifact_metadata_records": 8,
+      "zip_downloads": 0,
+      "independent_archive_verification": false,
+      "provider_only_receipt_sha256": "ae7e6f1cc244b674746861e11837d66b0336a457e3567360bad1780aeb675d96"
+    },
+    "main_receipt": {
+      "commit": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152",
+      "ci_observation_sha256": "000f8880e17ed5be421c5a44d29b1bf31a916768e8dbbd009ff405903567cd07",
+      "provider_sha256": "1ffba19456b7ca22177d0a9812c1093252f8be253f5ce23ab4676af9477dc63e",
+      "manifest_sha256": "36991d253c774bb79a258c9b4a770d98920ff3bd7a7e504b6dd898fc85e39275",
+      "checks": {
+        "total": 34,
+        "success": 32,
+        "skipped": 2
+      },
+      "workflows": {
+        "total": 12,
+        "success": 12
+      },
+      "all_attempts_one": true,
+      "replaces_failed_pr_only_gates": false
+    }
   }
 }

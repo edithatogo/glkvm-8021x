@@ -1,7 +1,11 @@
 # Q05 — benchmark evidence intake and scientific acceptance
 
-Status: reporting checks passed at the observed candidate; physical evidence
-and independent scientific qualification remain held.
+Status: the historical reporting checks below and the later PR #74 offline
+analytical contract have been received. Physical evidence and study-level
+scientific qualification remain held. See the current
+[analytical assessment](../../../docs/BENCHMARK_EVIDENCE.md) for the independently
+reviewed validator, conditional intervals and deterministic regression results.
+The earlier counts below retain their original source and reporting scope.
 
 ## Observed evidence
 

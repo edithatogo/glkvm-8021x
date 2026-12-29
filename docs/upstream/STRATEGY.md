@@ -189,12 +189,18 @@ F05 v1 schema and its six artifact kinds; no old-kind relabelling or change to
 that enum is required. This is bounded offline acceptance.
 
 Continue #761 and reuse this central work; do not create a duplicate profile
-submission. Consumer integration, native immutable transport, producer-qualified
+submission. Release-staging integration, native immutable transport,
+producer-qualified
 built inventory/licences, independently verified provenance and rebuilds remain
 engineering prerequisites. Supplied-byte consistency does not establish a
 complete built-artifact SBOM, and all offline publication/support holds remain.
-The local consumer remains pending until its selected upstream contract and
-its own integration and qualification have been received.
+The thin offline consumer adapter was received in PR #76 at
+`2b52f17b0f0db37dbca79806488268fb87b97b29`, using the immutable central pin
+`598ee311a32e246cb1b0c467cfc9e1a3276ba7a4`. Its
+[adoption scope](../../conductor/tracks/release_evidence_20261229/native-profile-adoption.md)
+and [receiving evidence](../../conductor/tracks/release_evidence_20261229/native-profile-receiving-20261229.md)
+cover fixture-based offline validation. Native production, release-staging
+adoption and full release qualification remain pending.
 
 ### Repository Standards: reconcile existing enrollment
 
