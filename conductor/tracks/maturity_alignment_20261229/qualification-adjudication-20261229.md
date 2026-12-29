@@ -118,3 +118,12 @@ historical failure, present condition and new independent observations. The
 legacy report classifier and unconditional recovery display prevent missing
 capture data or positive service flags alone from implying physical acceptance.
 The original baseline bytes and its failed adjudication are preserved.
+
+## Q03 hosted evidence follow-through
+
+[Original hosted receipts](q03-upstream-receipts-20261229.md) establish the
+historical five source-contract checks and the local component tests, plus the
+later isolated simulator/container results. This supersedes the earlier
+source-only execution-unknown classification for the historical revision.
+The checker bytes differ from the reviewed main source. Vendor runtime and
+physical acceptance remain unestablished; no new support claim.
