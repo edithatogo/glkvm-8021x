@@ -118,13 +118,20 @@ fn run(config: &Path, args: &[&str], requests: &[Value]) -> Result<Output> {
         if let Some(status) = child.0.try_wait()? {
             break status;
         }
-        ensure!(Instant::now() < deadline, "fixture process exceeded deadline");
+        ensure!(
+            Instant::now() < deadline,
+            "fixture process exceeded deadline"
+        );
         thread::sleep(Duration::from_millis(10));
     };
     Ok(Output {
         status,
-        stdout: stdout.join().map_err(|_| anyhow!("stdout reader panicked"))??,
-        stderr: stderr.join().map_err(|_| anyhow!("stderr reader panicked"))??,
+        stdout: stdout
+            .join()
+            .map_err(|_| anyhow!("stdout reader panicked"))??,
+        stderr: stderr
+            .join()
+            .map_err(|_| anyhow!("stderr reader panicked"))??,
     })
 }
 
@@ -220,7 +227,11 @@ fn mcp_list_data_matches_cli_and_has_a_versioned_output_schema() -> Result<()> {
 
 #[test]
 fn list_json_configuration_errors_are_stable_and_redacted() -> Result<()> {
-    for config in ["", "fixture = [not-valid-fixture-value", "schema_version = 2"] {
+    for config in [
+        "",
+        "fixture = [not-valid-fixture-value",
+        "schema_version = 2",
+    ] {
         let fixture = Fixture::new(config)?;
         let path = if config.is_empty() {
             fixture.0.join("missing.toml")
@@ -235,7 +246,10 @@ fn list_json_configuration_errors_are_stable_and_redacted() -> Result<()> {
                 "outcome":"error", "error":{"code":"configuration_error",
                 "message":"Could not load or validate the device configuration"}})
         );
-        assert_eq!(String::from_utf8(output.stderr)?, "Error: configuration_error\n");
+        assert_eq!(
+            String::from_utf8(output.stderr)?,
+            "Error: configuration_error\n"
+        );
     }
     Ok(())
 }
@@ -243,7 +257,11 @@ fn list_json_configuration_errors_are_stable_and_redacted() -> Result<()> {
 #[test]
 fn list_json_parser_errors_keep_clap_exit_behavior() -> Result<()> {
     let fixture = Fixture::new(FIXTURE)?;
-    let output = run(&fixture.config(), &["list", "--json", "--fixture-unknown"], &[])?;
+    let output = run(
+        &fixture.config(),
+        &["list", "--json", "--fixture-unknown"],
+        &[],
+    )?;
     assert_eq!(output.status.code(), Some(2));
     assert!(output.stdout.is_empty());
     assert!(!output.stderr.is_empty());
