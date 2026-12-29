@@ -1,6 +1,6 @@
 # Plan: Matched CLI and MCP contracts (`cli_mcp_contract_20261229`)
 
-Owner: Q07. Status: planning prepared; implementation and qualification pending.
+Owner: Q07. Status: bounded legacy transport fix implemented; hosted verification pending. Modern application and protocol qualification remain open.
 Follow [master requirements](../../requirements.md),
 [master design](../../design.md), [readiness register](../../readiness.json)
 and the [detailed contract](../../../docs/CLI_MCP_CONTRACT.md).
@@ -65,14 +65,13 @@ These completed planning tasks do not establish runtime protocol support.
 
 ## Evidence boundaries
 
-This planning package changes documentation only. It does not upgrade the
-runtime protocol, alter MSRV/dependencies, operate a device, execute a protocol
-test campaign or confer release acceptance. All runtime checkboxes remain open.
+The initial planning package changed documentation only. The transport-baseline follow-up adds one no-device subprocess test and a protocol ping response. No modern protocol, device-operation, dependency or release qualification is established.
 
 ## Q07 first implementation increment
 
-- [~] Add an actual binary subprocess test with an empty device configuration for legacy initialization, notification silence, ping and bounded EOF. The test-first candidate is not yet executed; no production dispatch changes are included.
-- [ ] Record the hosted failing assertion before applying a minimal protocol-only fix.
-- [ ] Verify the same test and full required CI after the fix.
+- [x] Add an actual binary subprocess test with an empty device configuration for legacy initialization, notification silence, ping and bounded EOF.
+- [x] Observe the expected failing assertion at `86c3ceb30d876b08d21abd4a4602f4f18f57cfe2`: 49 passed, 1 failed, 0 skipped in Rust CI. The same assertion stopped Rust coverage; declared MSRV check, Miri and dependency gates passed. See [transport receipt](stdio-baseline.md).
+- [x] Implement a minimal legacy protocol ping response without changing tool dispatch, device permissions, dependencies or the advertised protocol version.
+- [ ] Verify the same test and full required CI after the fix; separately record protected receiving.
 
 No physical devices, remote endpoints, device operations, new protocol claims or additional tool capabilities are exercised by this increment.

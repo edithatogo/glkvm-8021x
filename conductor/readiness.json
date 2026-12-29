@@ -83,11 +83,14 @@
     {
       "id": "Q07",
       "owner": "cli_mcp_contract_20261229",
-      "state": "in_progress_transport_baseline_candidate",
+      "state": "in_progress_legacy_transport_fix_ci_pending",
       "requires": [
         "Q01"
       ],
-      "evidence": []
+      "evidence": [
+        "tracks/cli_mcp_contract_20261229/stdio-baseline.md",
+        "https://github.com/edithatogo/glkvm-8021x/pull/65"
+      ]
     },
     {
       "id": "Q08",
