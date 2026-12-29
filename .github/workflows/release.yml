@@ -35,8 +35,8 @@ jobs:
         with:
           components: rustfmt, clippy
       - run: cargo fmt --check
-      - run: cargo clippy --all-targets -- -D warnings
-      - run: cargo test
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
 
   advisory-audit:
     uses: edithatogo/repository-standards/.github/workflows/rust-audit.yml@17dd98be1b5e9851b19c79e0b6d622bd420e1992
@@ -62,7 +62,7 @@ jobs:
   build:
     needs: [gate, advisory-audit, dependency-policy]
     permissions:
-      contents: write
+      contents: read
       id-token: write
       attestations: write
     strategy:
@@ -78,6 +78,7 @@ jobs:
     env:
       CARGO_INCREMENTAL: "0"
       SOURCE_DATE_EPOCH: "1700000000"
+      TARGET: ${{ matrix.target }}
     steps:
       - if: runner.os == 'Linux'
         uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
@@ -87,56 +88,105 @@ jobs:
         with:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
-      - name: Build release binary
-        working-directory: ipkvm
-        env:
-          TARGET: ${{ matrix.target }}
-        run: cargo build --release --locked --target "$TARGET"
-      - name: Package deterministic tarball, SBOM, and checksums
-        id: pkg
-        env:
-          TARGET: ${{ matrix.target }}
+      - name: Check tag and crate version agreement
         run: |
-          out="ipkvm-${GITHUB_REF_NAME}-${TARGET}.tar.gz"
-          sbom="ipkvm-${GITHUB_REF_NAME}.cdx.json"
+          python3 - <<'PY'
+          import os
+          import re
+          import tomllib
+          from pathlib import Path
+
+          tag = os.environ["GITHUB_REF_NAME"]
+          version = tomllib.loads(Path("ipkvm/Cargo.toml").read_text())["package"]["version"]
+          if not re.fullmatch(r"v[0-9][A-Za-z0-9._+-]{0,63}", tag) or tag != f"v{version}":
+              raise SystemExit("Release tag and crate version must agree")
+          PY
+      - name: Build release candidate
+        working-directory: ipkvm
+        run: cargo build --release --locked --target "$TARGET"
+      - name: Stage archive and distinct source-lock inventory
+        run: |
+          mkdir staged
+          stem="ipkvm-${GITHUB_REF_NAME}-${TARGET}"
           python3 scripts/deterministic_tar.py \
             --dir "ipkvm/target/${TARGET}/release" \
             --mtime "$SOURCE_DATE_EPOCH" \
-            --out "$out" \
-            ipkvm
-          shasum -a 256 "$out" > "${out}.sha256"
-          python3 scripts/generate_sbom.py --lock ipkvm/Cargo.lock --name ipkvm-rs --version "$GITHUB_REF_NAME" --out "$sbom"
-          shasum -a 256 "$sbom" > "${sbom}.sha256"
-          f05="ipkvm-${GITHUB_REF_NAME}.f05.json"
-          python3 scripts/generate_f05_contract.py --tag "$GITHUB_REF_NAME" --commit "$GITHUB_SHA" --out "$f05" "$out" "$sbom"
-          shasum -a 256 "$f05" > "${f05}.sha256"
-          {
-            echo "archive=$out"
-            echo "sbom=$sbom"
-            echo "f05=$f05"
-          } >> "$GITHUB_OUTPUT"
-      - name: Attest build provenance (Sigstore)
+            --out "staged/${stem}.tar.gz" ipkvm
+          python3 scripts/generate_sbom.py \
+            --lock ipkvm/Cargo.lock --name ipkvm-rs \
+            --version "$GITHUB_REF_NAME" \
+            --out "staged/${stem}.source-lock.cdx.json"
+          python3 scripts/native_release_evidence.py target --directory staged --target "$TARGET"
+      - name: Attest the staged subjects
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: |
-            ${{ steps.pkg.outputs.archive }}
-            ${{ steps.pkg.outputs.sbom }}
-            ${{ steps.pkg.outputs.f05 }}
-      - name: Upload release artifacts
+          subject-path: staged/*
+      - name: Retain per-target candidate artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-target-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.target }}
+          path: staged/
+          if-no-files-found: error
+
+  aggregate:
+    name: Assemble and verify staged evidence
+    needs: [build, supply-chain-evidence]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+      attestations: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: release-target-${{ github.run_id }}-${{ github.run_attempt }}-*
+          path: incoming
+          merge-multiple: false
+      - name: Rehash exact archive bytes and assemble held candidate
+        run: |
+          mkdir -p candidate/verification
+          python3 scripts/native_release_evidence.py aggregate \
+            --incoming incoming --registry conductor/platform-targets.json \
+            --out candidate/release-candidate.json
+      - name: Verify exact subjects with signing workflow and source constraints
         env:
           GH_TOKEN: ${{ github.token }}
-          ARCHIVE: ${{ steps.pkg.outputs.archive }}
-          SBOM: ${{ steps.pkg.outputs.sbom }}
-          F05: ${{ steps.pkg.outputs.f05 }}
         run: |
-          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes || true
-          fi
-          gh release upload "$GITHUB_REF_NAME" \
-            "$ARCHIVE" \
-            "${ARCHIVE}.sha256" \
-            "$SBOM" \
-            "${SBOM}.sha256" \
-            "$F05" \
-            "${F05}.sha256" \
-            --clobber
+          for directory in incoming/*; do
+            for subject in "$directory"/*; do
+              gh attestation verify "$subject" \
+                --repo "$GITHUB_REPOSITORY" \
+                --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
+                --signer-digest "$GITHUB_WORKFLOW_SHA" \
+                --source-digest "$GITHUB_SHA" \
+                --source-ref "$GITHUB_REF" \
+                --predicate-type https://slsa.dev/provenance/v1 \
+                --format json > "candidate/verification/${directory##*/}-${subject##*/}.json"
+            done
+          done
+      - name: Retain candidate and observed verifier outputs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: candidate/
+          if-no-files-found: error
+
+  publication-gate:
+    name: Hold publication pending complete F05 and platform evidence
+    needs: aggregate
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      # The only future publication boundary. No release write permission or
+      # publication command is admitted until F05, Q06 and Q07 are qualified.
+      - name: Explicit held state
+        run: |
+          echo "Publication held: central native F05, transport, audit, rebuild and Q06/Q07 qualification pending." >&2
+          exit 1

@@ -119,3 +119,9 @@ artifact bytes, actual per-target inventories, fresh audit results, independent
 rebuild evidence, verified signing/provenance and one authorized publication
 transaction. Missing evidence remains an open release gate. No such execution,
 signing, publication or receiving result is asserted by this guide.
+
+## 6. Q08 staged native archive candidate (pending receiving)
+
+See the [candidate evidence receipt](../conductor/tracks/release_evidence_20261229/candidate-receipt.md). This proposed tag workflow stages the two existing native targets and their target-specific source-lock inventories; the offline helper records actual archive and executable-member bytes, not a resolved native package SBOM. It reads the required target set from the versioned platform registry and records absent targets. The separate verifier job is designed to check exact subjects, signing workflow and source identity using the GitHub CLI and preserve its raw outputs. No hosted verification result is claimed here.
+
+The proposed workflow removes parallel release uploads and replaces them with one explicitly held publication boundary. It intentionally does not publish until the central native F05 profile, immutable transport, per-target resolved inventory/audit, complete target qualification, independent rebuilds and release authorization are received. Historical v1.1.0 verification above remains applicable to the original artifacts; no historical release is overwritten.
