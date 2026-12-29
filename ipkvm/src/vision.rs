@@ -163,6 +163,14 @@ pub struct OcrTimings {
 
 /// Run local `tesseract` on image bytes (optionally cropped). Returns `None` if `tesseract` is missing.
 pub fn local_tesseract_ocr(bytes: &[u8], crop: Option<NormCrop>) -> Result<Option<String>> {
+    local_tesseract_ocr_with_bin(bytes, crop, "tesseract")
+}
+
+fn local_tesseract_ocr_with_bin(
+    bytes: &[u8],
+    crop: Option<NormCrop>,
+    bin: &str,
+) -> Result<Option<String>> {
     let data = if let Some(c) = crop {
         crop_to_png(bytes, c)?
     } else {
@@ -173,7 +181,7 @@ pub fn local_tesseract_ocr(bytes: &[u8], crop: Option<NormCrop>) -> Result<Optio
         .map_or(0, |d| d.as_nanos());
     let tmp = std::env::temp_dir().join(format!("ipkvm-ocr-{ts}.img"));
     fs::write(&tmp, &data)?;
-    let out = Command::new("tesseract")
+    let out = Command::new(bin)
         .arg(&tmp)
         .arg("stdout")
         .arg("--psm")
@@ -343,6 +351,15 @@ pub fn find_text_tsv_timed(
     needle: &str,
     crop: Option<NormCrop>,
 ) -> Result<(Vec<TextMatch>, OcrTimings)> {
+    find_text_tsv_timed_with_bin(bytes, needle, crop, "tesseract")
+}
+
+fn find_text_tsv_timed_with_bin(
+    bytes: &[u8],
+    needle: &str,
+    crop: Option<NormCrop>,
+    bin: &str,
+) -> Result<(Vec<TextMatch>, OcrTimings)> {
     let t_decode = std::time::Instant::now();
     let (data, w, h) = if let Some(c) = crop {
         let img = image::load_from_memory(bytes).context("failed to decode image for crop")?;
@@ -372,7 +389,7 @@ pub fn find_text_tsv_timed(
     let tmp = std::env::temp_dir().join(format!("ipkvm-tsv-{ts}.img"));
     fs::write(&tmp, &data)?;
     let t_tess = std::time::Instant::now();
-    let out = Command::new("tesseract")
+    let out = Command::new(bin)
         .arg(&tmp)
         .arg("stdout")
         .arg("--psm")
@@ -612,5 +629,79 @@ where
             return Ok(false);
         }
         std::thread::sleep(interval);
+    }
+}
+
+#[cfg(all(test, unix))]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+    use std::os::unix::fs::PermissionsExt;
+
+    fn tiny_png() -> Vec<u8> {
+        let img = RgbImage::from_pixel(40, 20, image::Rgb([255, 255, 255]));
+        let mut buf = Vec::new();
+        img.write_to(&mut std::io::Cursor::new(&mut buf), ImageFormat::Png)
+            .unwrap();
+        buf
+    }
+
+    fn write_script(dir: &Path, name: &str, body: &str) -> String {
+        let p = dir.join(name);
+        fs::write(&p, body).unwrap();
+        fs::set_permissions(&p, fs::Permissions::from_mode(0o755)).unwrap();
+        p.to_string_lossy().into_owned()
+    }
+
+    #[test]
+    fn ocr_and_find_text_timed_cover_crop_uncropped_missing_and_error() {
+        let dir = std::env::temp_dir().join(format!(
+            "ipkvm_vision_test_{}",
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        fs::create_dir_all(&dir).unwrap();
+        let png = tiny_png();
+
+        let fake_tsv = write_script(
+            &dir,
+            "fake_tsv.sh",
+            "#!/bin/sh\nprintf 'level\\tpage_num\\tblock_num\\tpar_num\\tline_num\\tword_num\\tleft\\ttop\\twidth\\theight\\tconf\\ttext\\n'\nprintf '5\\t1\\t1\\t1\\t1\\t1\\t4\\t2\\t10\\t8\\t95\\tReady\\n'\n",
+        );
+        let fake_ocr = write_script(&dir, "fake_ocr.sh", "#!/bin/sh\nprintf 'Hello\\n'\n");
+        let fake_fail = write_script(&dir, "fake_fail.sh", "#!/bin/sh\necho boom >&2\nexit 2\n");
+
+        // Uncropped + cropped TSV timed paths.
+        let (m1, t1) = find_text_tsv_timed_with_bin(&png, "Ready", None, &fake_tsv).unwrap();
+        assert_eq!(m1.len(), 1);
+        assert!(t1.decode_crop_ms >= 0.0 && t1.tesseract_ms >= 0.0 && t1.parse_ms >= 0.0);
+
+        let crop = NormCrop::parse("0.25,0.0,0.5,1.0").unwrap();
+        let (m2, t2) = find_text_tsv_timed_with_bin(&png, "Ready", Some(crop), &fake_tsv).unwrap();
+        assert_eq!(m2.len(), 1);
+        assert!(t2.decode_crop_ms >= 0.0);
+
+        // Missing binary returns Ok(None) for ocr and Err for find-text.
+        assert!(
+            local_tesseract_ocr_with_bin(&png, None, "definitely-no-such-bin-xyz")
+                .unwrap()
+                .is_none()
+        );
+        assert!(
+            find_text_tsv_timed_with_bin(&png, "Ready", None, "definitely-no-such-bin-xyz")
+                .is_err()
+        );
+
+        // Non-zero exit returns Err for both.
+        assert!(local_tesseract_ocr_with_bin(&png, None, &fake_fail).is_err());
+        assert!(find_text_tsv_timed_with_bin(&png, "Ready", None, &fake_fail).is_err());
+
+        // Successful plain OCR returns stdout.
+        let text = local_tesseract_ocr_with_bin(&png, None, &fake_ocr).unwrap();
+        assert_eq!(text.as_deref(), Some("Hello\n"));
+
+        let _ = fs::remove_dir_all(&dir);
     }
 }
