@@ -169,7 +169,7 @@ contents, authentic provenance, independent rebuild equality or an SLSA level.
 | Source privacy, workflow permissions and static checks | Existing privacy, CodeQL, quality and workflow-lint gates | Consumer applicability/profile mapping and maintained incident procedures |
 | Test coverage transport | Received #72 producer/publisher split | Further measured component ratchets and CI budgets; current thresholds retained |
 | Source and Conductor coherence | Received six-track read-only audit | Every changed candidate must pass; central workflow updates require their own evidence |
-| Native release authenticity | Received held staging + central F05 owner | Consumer adoption of the received offline profile, immutable transport, builder/source constraints, full target set, rebuild and package lifecycle |
+| Native release authenticity | Received held staging + central F05 owner | Actual native-producer adoption of the received offline profile, immutable transport, builder/source constraints, full target set, rebuild and package lifecycle |
 | Appliance lifecycle | Q04 human operator + Q09 adapter owner | Firmware-specific access, preservation, rollback, service health, privacy and second-adapter implementation |
 
 ## Consolidated owner-operated acceptance
@@ -195,10 +195,16 @@ contents, authentic provenance, independent rebuild equality or an SLSA level.
 
 ## Next implementation sequence
 
-The offline consumer increment and central additive native profile are
-received. Qualify pinned consumer adoption of that profile using inert fixtures,
-and finish the separately reviewed Q07 request-shape increment's exact-candidate
-hosted checks and protected receiving. Actual target-built inventory,
+Subsequent receiving supersedes the earlier pending recommendations for the
+legacy request-shape increment and thin offline consumer adoption:
+[PR #75's receipt](../cli_mcp_contract_20261229/tools-call-shape-20261229.md)
+and [PR #76's receipt](../release_evidence_20261229/native-profile-receiving-20261229.md)
+record their hosted checks, independent review and protected receiving.
+The latter also records eight matching untouched executable pairs from
+separate candidate and receiving-tree runs, within the stated limits.
+
+The remaining sequence starts with actual native production of the received
+profile rather than relabelling the existing source-lock report. Target-built inventory,
 native artifact transport, provenance and independent rebuilds retain separate
 acceptance gates. Q07 should qualify a locked maintained-client/SDK route and
 non-actuating modern metadata/error contracts, with an explicit MSRV decision.

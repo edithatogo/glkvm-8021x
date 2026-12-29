@@ -84,6 +84,10 @@ implement a new control adapter, publish a release or promote platform support.
 - [ ] Q05: predeclare warm-up/order controls, paired conditions, uncertainty,
   effective samples and tail-estimation limits; repeat applicable measurements
   on qualified hardware and independently replicate material claims.
+- [ ] Q05: receive actual raw observations, verify identities and reproduce
+  uncertainty analysis; obtain independent scientific review and protected
+  receiving. This remains the active qualification obligation formerly listed
+  in the completed [historical implementation plan](../bench_beyond_frontier_20261228/plan.md).
 
 ## Q08 non-release alignment
 
@@ -226,3 +230,11 @@ for local/hosted tests, resolved independent review findings, #74 receiving,
 central release-evidence contributions,
 remaining control owners and the consolidated human acceptance checklist.
 The full Q03–Q10 requirements remain open as recorded in readiness.
+
+Subsequent bounded increments are received: [PR #75's legacy request-shape
+validation](../cli_mcp_contract_20261229/tools-call-shape-20261229.md) at
+`07e3b630781e3b1614da69cd917bd5c110457888`, and [PR #76's offline native
+adapter and Windows build-profile correction](../release_evidence_20261229/native-profile-receiving-20261229.md)
+at `2b52f17b0f0db37dbca79806488268fb87b97b29`. Their original candidate,
+receiving and failed/skipped historical observations remain separate. Full
+native producer, runtime, physical, lifecycle and support gates stay open.

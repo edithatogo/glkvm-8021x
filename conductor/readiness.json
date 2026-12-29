@@ -47,7 +47,7 @@
         "https://github.com/edithatogo/glkvm-8021x/actions/runs/52515323727/job/162470966881",
         "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md"
       ],
-      "acceptance_scope": "Owner-only docs preview at 2f240f0a5632e7ff84ad66d0aae8486571e841dd and received read-only Conductor audit; latest tested source c744fc600e74deebdc2e7ccce910c10cabb520bd received at c82db17943b689f7c6de5bdfbc7da6a758c69d10 with identical tree",
+      "acceptance_scope": "Owner-only documentation preview and received read-only Conductor audit; latest bounded coherence receipt in PR76, with implementation/native-profile scope distinguished and four completed consolidation branches pruned",
       "preview": {
         "run_id": 52468710225,
         "attempt": 1,
@@ -59,11 +59,11 @@
         "publication_executed": false
       },
       "coherence": {
-        "pull_request": 68,
-        "received_commit": "0c64726701e7c44a4fd85f479a4d7debc0e1d1ca",
-        "current_source": "c744fc600e74deebdc2e7ccce910c10cabb520bd",
-        "run_id": 52533404679,
-        "job_id": 162532400791,
+        "pull_request": 76,
+        "received_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "current_source": "5605ffc2fcb9ac78c2179b116e788074998946db",
+        "run_id": 52556173657,
+        "job_id": 162611081169,
         "tracks_passed": 6,
         "agent_execution": false,
         "previous_source_audits": [
@@ -81,13 +81,53 @@
             "reconciliation_pull_request": 72,
             "received_commit": "d7e3fe3de2293889570282b065ae8c5cf271abc9",
             "tested_and_received_tree": "185bec4cf3526300517d87688a6dccdf65348a27"
+          },
+          {
+            "pull_request": 68,
+            "received_commit": "0c64726701e7c44a4fd85f479a4d7debc0e1d1ca",
+            "current_source": "c744fc600e74deebdc2e7ccce910c10cabb520bd",
+            "run_id": 52533404679,
+            "job_id": 162532400791,
+            "tracks_passed": 6,
+            "agent_execution": false,
+            "reconciliation_pull_request": 74,
+            "reconciliation_received_commit": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
+            "tested_and_received_tree": "173a8fd2498f75a71d06973379e244ae5dc08b2b"
           }
         ],
-        "reconciliation_pull_request": 74,
-        "reconciliation_received_commit": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
-        "tested_and_received_tree": "173a8fd2498f75a71d06973379e244ae5dc08b2b"
+        "reconciliation_pull_request": 76,
+        "reconciliation_received_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "tested_and_received_tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "tested_checkout": "90e0164bb55448794624574567358a20b14edb99"
       },
-      "publication_qualified": false
+      "publication_qualified": false,
+      "completed_branch_pruning": {
+        "state": "completed_after_received_consolidation_adjudication",
+        "original_pull_requests": [
+          38,
+          39,
+          44,
+          45
+        ],
+        "consolidation_pull_request": 46,
+        "consolidation_received_commit": "7f242e0fcef1a894b963b8c35b499afd0dbd614f",
+        "branches_pruned": 4,
+        "exact_tips_rechecked_before_each_deletion": true,
+        "deleted_refs_independently_404": true,
+        "receipt": "tracks/public_maintenance_20261228/completed-branch-pruning-20261229.json",
+        "receipt_sha256": "df3f390f38b5029db5bf66d32d5a4d1fd7834200cee17f31cc7a2e3e6eebff7f"
+      },
+      "local_all_track_reconciliation": {
+        "scope": "Local structural audit of all 23 tracks; hosted workflow remains its six declared tracks",
+        "initial_failed_track": "bench_beyond_frontier_20261228",
+        "initial_failure": "Completed historical implementation track contained later unfinished Q05 qualification task",
+        "initial_receipt_sha256": "c68ac750a6bd076f6ff199bdbebe7e261848eae68feea03c8bcb992c5281ee22",
+        "correction": "Retain historical implementation status; move explicit outstanding raw-observation/scientific acceptance checkbox to its existing active maturity_alignment Q05 owner",
+        "qualification_marked_complete": false,
+        "workflow_or_checker_changed": false,
+        "final_local_result": "passed",
+        "tracks_passed": 23
+      }
     },
     {
       "id": "Q03",
@@ -162,7 +202,8 @@
         "https://github.com/edithatogo/glkvm-8021x/actions/runs/52516287502",
         "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md",
         "tracks/platform_support_20261229/native-revalidation-20261229.json",
-        "tracks/platform_support_20261229/native-linkage-method-20261229.json"
+        "tracks/platform_support_20261229/native-linkage-method-20261229.json",
+        "tracks/release_evidence_20261229/native-profile-receiving-20261229.md"
       ],
       "received_commit": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b",
       "received_scope": "Inert fixture evidence plus actual locked native builds, staged version/help and one legacy stdio plus five matched-list metadata tests on each of eight primary targets; full runtime, minimum-runtime, lifecycle and supported-release qualification remain pending",
@@ -334,6 +375,26 @@
         "physical_qualification": false,
         "full_runtime_qualification": false,
         "publication_authorized": false
+      },
+      "latest_native_build_profile_receiving": {
+        "pull_request": 76,
+        "received_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "tested_checkout": "90e0164bb55448794624574567358a20b14edb99",
+        "run_id": 52556173706,
+        "targets": 8,
+        "stdio_tests_per_target": 3,
+        "device_list_tests_per_target": 5,
+        "archives_and_executables_rehashed": 8,
+        "source_bindings": 72,
+        "command_log_hashes": 75,
+        "receipt": "tracks/release_evidence_20261229/native-profile-candidate-receipt-20261229.json",
+        "minimum_runtime_qualified": false,
+        "package_lifecycle_qualified": false,
+        "production_support_approved": false,
+        "separate_main_native_run": 52558119822,
+        "separate_main_targets_passed": 8,
+        "same_tree_untouched_executable_pairs_equal": 8,
+        "full_release_reproducibility_qualified": false
       }
     },
     {
@@ -666,12 +727,36 @@
           "decoded_log_sha256": "269d87d81aec4389e588501ebbe2d52df13a10132f7c4af42c315acf2df10db3",
           "rerun_requested": false
         }
+      },
+      "local_official_client_current_source": {
+        "receipt": "tracks/cli_mcp_contract_20261229/official-client-current-source-20261229.json",
+        "receipt_sha256": "f7e6768836e8de6f6aa762a8648f873ffcc6ed6f13f9f26c386879e4c530ffea",
+        "execution_wrapper": "tracks/cli_mcp_contract_20261229/official-client-current-source-wrapper-20261229.json",
+        "execution_wrapper_sha256": "53eb47c14a74c29f75f4eb399596bf4177229179d6d463d258bbc89602614e1b",
+        "source_received_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "tested_and_received_tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "binary_sha256": "81815b342a828a0d6e88de5b7d86b80d1c6d74d71f2dd24e3cc91132ea7aeb10",
+        "sdk": "mcp 1.29.0",
+        "python": "3.12.16",
+        "preferred_protocol": "2025-11-25",
+        "negotiated_protocol": "2024-11-05",
+        "exit_code": 0,
+        "stderr_empty": true,
+        "probe_optimization_disabled": true,
+        "unique_tool_names": 14,
+        "scope": "Explicit empty configuration; CLI list, initialize, ping, two tool lists and kvm_list_devices {} only",
+        "hosted": false,
+        "dependency_resolution_reproduced": false,
+        "modern_qualified": false,
+        "operational_interoperability_qualified": false,
+        "physical_qualification": false,
+        "production_support_approved": false
       }
     },
     {
       "id": "Q08",
       "owner": "release_evidence_20261229",
-      "state": "in_progress_coverage_boundary_received_release_and_remaining_controls_pending",
+      "state": "in_progress_coverage_and_offline_native_adapter_received_full_release_controls_pending",
       "requires": [
         "Q01"
       ],
@@ -689,7 +774,8 @@
         "https://github.com/edithatogo/glkvm-8021x/actions/runs/52515323852",
         "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md",
         "tracks/release_evidence_20261229/native-profile-adoption.md",
-        "tracks/release_evidence_20261229/windows-reproducibility-20261229.md"
+        "tracks/release_evidence_20261229/windows-reproducibility-20261229.md",
+        "tracks/release_evidence_20261229/native-profile-receiving-20261229.md"
       ],
       "non_release_controls": {
         "state": "coverage_boundary_received_remaining_controls_pending",
@@ -787,7 +873,7 @@
         "context_validation_received_commit": "535380b9da2579ac0a49961c3d9e6cb6bccc5e0d",
         "context_validation_scope": "Caller-owned declaration comparison; still held metadata only",
         "consumer_workflow_pin": "17dd98be1b5e9851b19c79e0b6d622bd420e1992",
-        "consumer_adopted_offline_profile": false,
+        "consumer_adopted_offline_profile": true,
         "metadata_intake_scope": "held_declared_metadata_only",
         "offline_profile_receiving": {
           "pull_request": 783,
@@ -846,7 +932,8 @@
           "closed_event": 41126033396,
           "reopened_event": 41126472508,
           "full_acceptance_remains_open": true
-        }
+        },
+        "consumer_offline_adoption_scope": "Received thin offline adapter and existing lint/coverage fixture integration in PR76; tag staging, native production and publication qualification remain pending"
       },
       "release_staging": {
         "state": "received_held",
@@ -872,7 +959,7 @@
         "scope": "Archive/member/source-lock records and held aggregate staging; native tag execution, central native F05, immutable transport, built inventory/audit, provenance, rebuild and applicable Q06/Q07 acceptance remain unqualified"
       },
       "offline_native_adapter": {
-        "state": "implemented_locally_tested_independently_reviewed_hosted_pending",
+        "state": "hosted_tested_independently_reviewed_received_offline_scope",
         "development_base": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
         "integration_base": "07e3b630781e3b1614da69cd917bd5c110457888",
         "producer_pin": "598ee311a32e246cb1b0c467cfc9e1a3276ba7a4",
@@ -884,8 +971,8 @@
         "suite_counts_overlap": true,
         "independent_behavioral_tests": 10,
         "independent_reviews": "correctness_and_architecture_supply_chain_accepted",
-        "hosted_testing": "pending",
-        "receiving": "pending",
+        "hosted_testing": "passed_exact_candidate",
+        "receiving": "received",
         "actual_release_staging_wired": false,
         "immutable_transport_qualified": false,
         "built_inventory_complete": false,
@@ -893,10 +980,84 @@
         "independent_reproducibility_qualified": false,
         "production_support_approved": false,
         "publication_authorized": false,
-        "integration_test_log_sha256": "0c357c04be8b74723661757cf319a74596e52c8a6bbcf7e305224ce1ce035d82"
+        "integration_test_log_sha256": "0c357c04be8b74723661757cf319a74596e52c8a6bbcf7e305224ce1ce035d82",
+        "pull_request": 76,
+        "head": "5605ffc2fcb9ac78c2179b116e788074998946db",
+        "tested_checkout": "90e0164bb55448794624574567358a20b14edb99",
+        "received_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "tested_and_received_tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "received_at_utc": "2026-12-29T15:57:52Z",
+        "completed_branch_absent": true,
+        "hosted_lint_tooling_tests": 77,
+        "hosted_coverage_tooling_tests": 77,
+        "hosted_adapter_tests_named": 10,
+        "hosted_checks": {
+          "total": 37,
+          "success": 35,
+          "skipped": 2,
+          "failure": 0,
+          "cancelled": 0,
+          "pending": 0,
+          "neutral": 0
+        },
+        "hosted_workflows": {
+          "total": 10,
+          "success": 10,
+          "failure": 0,
+          "cancelled": 0,
+          "pending": 0
+        },
+        "hosted_ci_receipt_sha256": "3e9b113d610a2ac715d95167647e04010833b71070bb612cdc6b00655f44537a",
+        "hosted_native_run": 52556173706,
+        "hosted_native_receipt": "tracks/release_evidence_20261229/native-profile-candidate-receipt-20261229.json",
+        "hosted_native_receipt_sha256": "28e0a772f5894d9c14c073ec3bae62cea327de14bd704f1e1fd3da63ea9a3bea",
+        "receiving_record": "tracks/release_evidence_20261229/native-profile-receiving-20261229.md",
+        "postmerge": {
+          "received_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+          "checks": {
+            "total": 34,
+            "success": 32,
+            "skipped": 2,
+            "failure": 0,
+            "cancelled": 0,
+            "pending": 0,
+            "neutral": 0
+          },
+          "workflows": {
+            "total": 12,
+            "success": 12,
+            "failure": 0,
+            "cancelled": 0,
+            "pending": 0,
+            "all_attempts": 1
+          },
+          "rust_tests_passed": 57,
+          "rust_tests_skipped": 0,
+          "lint_tooling_tests_passed": 77,
+          "coverage_tooling_tests_passed": 77,
+          "conductor_tracks_passed": 6,
+          "msrv_actual_version": "1.85.1",
+          "msrv_command_used_locked": false,
+          "miri_tests_passed": 3,
+          "miri_tests_filtered": 14,
+          "conditional_check_skips": [
+            "Detect ipkvm changes",
+            "dependency-review"
+          ],
+          "lint_capability_skips": 2,
+          "mutation": {
+            "killed": 27,
+            "total": 40,
+            "percent": 67.5,
+            "required_percent": 60,
+            "survivors": 13
+          },
+          "ci_receipt_sha256": "38eecdfc4afc662df7041fb8bf6d810c444faad77dbf6715451a0c56c49039ae",
+          "native_run_id": 52558119822
+        }
       },
       "windows_repeatability": {
-        "state": "observed_metadata_differences_correction_locally_tested_independently_reviewed_hosted_pending",
+        "state": "historical_differences_preserved_correction_received_eight_same_tree_pairs_equal",
         "initial_run": 52544990745,
         "corrected_request_shape_run": 52549740529,
         "matching_binary_targets": 6,
@@ -923,12 +1084,34 @@
           "red_log_sha256": "ca7b147637952bee643456a6f6b90196b6c08b70b97977b8e6d6038bc4580637",
           "green_log_sha256": "971e580dfd57b54294a9f9cb6261dd3441c17c80f8c674541d2e24621cf8a219",
           "independent_review": "accepted_with_environment_wording_precision_resolved",
-          "hosted_native_compatibility": "pending",
-          "separate_received_tree_comparison": "pending",
-          "receiving": "pending",
-          "environment_limit": "Recorded overrides only; inherited CARGO_ENCODED_RUSTFLAGS/RUSTFLAGS take precedence; actual linker effect awaits hosted output comparison",
+          "hosted_native_compatibility": "passed_eight_primary_targets",
+          "separate_received_tree_comparison": "eight_untouched_executable_pairs_equal",
+          "receiving": "received_in_pr76",
+          "environment_limit": "Recorded overrides and observed PE REPRO entries/output equality; complete inherited environment, effective invocation and linker/SDK binary identities remain unqualified.",
           "independent_tests_passed": 23,
-          "independent_review_sha256": "8b7ab55585a2b6dc57320b0edf41e95ed3e4afdd05485e95f05990cfd8b2759c"
+          "independent_review_sha256": "8b7ab55585a2b6dc57320b0edf41e95ed3e4afdd05485e95f05990cfd8b2759c",
+          "received_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+          "candidate_native_run": 52556173706,
+          "both_windows_repro_debug_entry_observed": true,
+          "candidate_observation": "tracks/release_evidence_20261229/windows-profile-candidate-observation-20261229.json",
+          "candidate_observation_sha256": "521cf95a2ccdc8845deb9032c637cb3d5740bdf255829891877f342772c262e2"
+        },
+        "historical_comparison_scope": "The six matches and two differing targets above describe pre-correction runs only.",
+        "bounded_pair_observation": {
+          "candidate_run_id": 52556173706,
+          "receiving_run_id": 52558119822,
+          "identical_source_tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+          "matching_targets": 8,
+          "mismatching_targets": 0,
+          "untouched_bytes_compared": true,
+          "distinct_provider_runner_ids": true,
+          "physical_or_cache_independence_inferred": false,
+          "full_release_reproducibility_qualified": false,
+          "receipt": "tracks/release_evidence_20261229/candidate-receiving-comparison-20261229.json",
+          "receipt_sha256": "6d276bbc31784242ac3208ad6350bef6e3db7d6ad995dd3a02a3d3b3617bef2b",
+          "receiving_native_receipt": "tracks/release_evidence_20261229/native-profile-received-receipt-20261229.json",
+          "receiving_native_receipt_sha256": "d20a0c3c7695776652938a5257282f4d4535ced3e4f39098d8c8f1bfbda535d9",
+          "independent_integrator_byte_check_sha256": "a2ce10f9ed9b4bdcee853b4c9e08c3c518608fb45816f76cd240764703dd3273"
         }
       }
     },
@@ -959,16 +1142,17 @@
         "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md",
         "https://github.com/edithatogo/repository-standards/pull/779",
         "https://github.com/edithatogo/repository-standards/pull/783",
-        "https://github.com/edithatogo/repository-standards/pull/790"
+        "https://github.com/edithatogo/repository-standards/pull/790",
+        "https://github.com/edithatogo/glkvm-8021x/pull/76"
       ],
-      "received_scope": "Central held metadata intake, expected-context validation and supplied-byte offline native profile received; full native production qualification, consumer release adoption, vendor acceptance and distribution qualification remain pending"
+      "received_scope": "Central held metadata/context contracts and supplied-byte offline native profile received, followed by the consumer offline adapter in PR76; full native production qualification, actual consumer release adoption, vendor acceptance and distribution qualification remain pending"
     }
   ],
   "dependency_semantics": "Dependencies gate milestone acceptance; independent preparation may run in parallel. Per-proposal upstream dependencies remain in the strategy.",
   "claim_boundary": "Planning and source review do not establish runtime, native platform, physical recovery, benchmark or release qualification.",
-  "reconciliation_source": "07e3b630781e3b1614da69cd917bd5c110457888",
-  "reconciliation_receipt": "tracks/cli_mcp_contract_20261229/tools-call-shape-20261229.md",
-  "reconciliation_document_status": "snapshot_authored_pending_receiving_records_prior_received_increment",
+  "reconciliation_source": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+  "reconciliation_receipt": "tracks/release_evidence_20261229/native-profile-receiving-20261229.md",
+  "reconciliation_document_status": "snapshot_authored_before_own_receiving_records_prior_received_increment",
   "received_increments": [
     {
       "pull_request": 68,
@@ -1040,13 +1224,20 @@
       "reviewed_head": "0e1b012374a76e6d352e1dfab041f2a0cf810332",
       "received_commit": "07e3b630781e3b1614da69cd917bd5c110457888",
       "scope": "Legacy tools/call shape validation and complete three-test stdio/native evidence gate; Q03-Q10 remain open"
+    },
+    {
+      "pull_request": 76,
+      "head": "5605ffc2fcb9ac78c2179b116e788074998946db",
+      "received_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+      "scope": "Offline native-profile adapter, existing-job fixture integration, Windows native link flag and source-bound receiving reconciliation",
+      "receipt": "tracks/release_evidence_20261229/native-profile-receiving-20261229.md"
     }
   ],
-  "latest_recorded_receiving": "07e3b630781e3b1614da69cd917bd5c110457888",
-  "reconciliation_document_pull_request": 75,
-  "reconciliation_document_tested_head": "0e1b012374a76e6d352e1dfab041f2a0cf810332",
-  "reconciliation_document_received_commit": "07e3b630781e3b1614da69cd917bd5c110457888",
-  "reconciliation_document_tested_and_received_tree": "a50ef5a3d45c5763a14b0d2a78d041c55e9b78d4",
+  "latest_recorded_receiving": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+  "reconciliation_document_pull_request": 76,
+  "reconciliation_document_tested_head": "5605ffc2fcb9ac78c2179b116e788074998946db",
+  "reconciliation_document_received_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+  "reconciliation_document_tested_and_received_tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
   "offline_assurance_followthrough": {
     "state": "received_bounded_offline_assurance",
     "source_baseline": "398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a",
@@ -1326,7 +1517,18 @@
       "reconciliation_document_tested_head": "c744fc600e74deebdc2e7ccce910c10cabb520bd",
       "reconciliation_document_received_commit": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
       "reconciliation_document_tested_and_received_tree": "173a8fd2498f75a71d06973379e244ae5dc08b2b"
+    },
+    {
+      "reconciliation_source": "07e3b630781e3b1614da69cd917bd5c110457888",
+      "reconciliation_receipt": "tracks/cli_mcp_contract_20261229/tools-call-shape-20261229.md",
+      "reconciliation_document_status": "snapshot_authored_pending_receiving_records_prior_received_increment",
+      "latest_recorded_receiving": "07e3b630781e3b1614da69cd917bd5c110457888",
+      "reconciliation_document_pull_request": 75,
+      "reconciliation_document_tested_head": "0e1b012374a76e6d352e1dfab041f2a0cf810332",
+      "reconciliation_document_received_commit": "07e3b630781e3b1614da69cd917bd5c110457888",
+      "reconciliation_document_tested_and_received_tree": "a50ef5a3d45c5763a14b0d2a78d041c55e9b78d4",
+      "reconciliation_document_scope": "The reconciliation identifiers describe the already received PR75 implementation. This changed snapshot was authored before its own protected receiving; its new receipt bytes must not be attributed to the PR75 tree. A dated receiving record does not require a recursive self-receiving edit."
     }
   ],
-  "reconciliation_document_scope": "The reconciliation identifiers describe the already received PR75 implementation. This changed snapshot was authored before its own protected receiving; its new receipt bytes must not be attributed to the PR75 tree. A dated receiving record does not require a recursive self-receiving edit."
+  "reconciliation_document_scope": "The identifiers describe received PR76 implementation. This dated snapshot is authored before its own protected receiving; its new receipt text is not attributed to PR76. Its later receiving is independently observable in Git history and requires no recursive self-receiving edit."
 }

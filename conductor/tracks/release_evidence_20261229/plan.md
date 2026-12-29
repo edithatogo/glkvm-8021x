@@ -1,8 +1,8 @@
 # Plan: Q08 release evidence qualification
 
-Status: the first held release-staging increment is received. Native tag
-execution, producer/profile acceptance, full consumer qualification and release
-publication remain open. Current programme state is recorded in
+Status: held release staging, the central offline native profile and the thin
+consumer adapter are received. Native tag/producer execution, full consumer
+and release qualification, and publication remain open. Current programme state is recorded in
 [readiness](../../readiness.json).
 
 ## Phase 0 — reconciled planning
@@ -132,10 +132,10 @@ starts from received PR #75 at `07e3b630781e3b1614da69cd917bd5c110457888`.
 - [x] Supply the exact producer and its hash-locked schema dependency in the existing lint and Python coverage producers; preserve the authenticated publisher boundary.
 - [x] Rehash the two completed request-shape native matrices and record the six matching binaries and two Windows metadata-only differences in [the repeatability record](windows-reproducibility-20261229.md).
 - [x] Implement, locally test and independently review the Windows-only linking option; retain two expected Windows red cases, 23 passing helper tests and the distinction between recorded overrides and effective linker behavior.
-- [ ] Qualify the scoped Windows native-build flag correction and unchanged other-target behavior.
-- [ ] Pass exact-candidate hosted adapter, native, coverage and existing required checks.
-- [ ] Receive through ordinary protections; verify a separate receiving-tree native run and compare untouched outputs.
-- [ ] Record actual hosted/receiving and repeatability outcomes without closing the remaining full release/support gates.
+- [x] Qualify the scoped Windows native-build flag correction and unchanged other-target behavior through the exact-candidate eight-host build/contract matrix and independently inspected artifacts; broader repeatability remains a separate gate.
+- [x] Pass exact-candidate hosted adapter, native, coverage and existing required checks in PR #76; see the [source-bound receiving record](native-profile-receiving-20261229.md).
+- [x] Receive through ordinary protections; verify separate receiving-tree native run `52558119822` and compare all eight untouched executable pairs with candidate run `52556173706` at their identical source tree.
+- [x] Record the eight matching pairs, actual hosted/receiving results and limitations in the [receiving record](native-profile-receiving-20261229.md), without closing the remaining full release/support gates.
 
 This is an offline adapter and bounded build-profile increment. It does not
 replace the two-target tag staging format with fabricated native F05 fields,

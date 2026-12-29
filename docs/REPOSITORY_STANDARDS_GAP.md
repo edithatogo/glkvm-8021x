@@ -198,11 +198,13 @@ native profile was subsequently received in
 received in [#790](https://github.com/edithatogo/repository-standards/pull/790)
 at `ed5f3c1f7e612459cc15657830ff67771b065320`.
 
-The [consumer adapter candidate](../conductor/tracks/release_evidence_20261229/native-profile-adoption.md)
+The [received consumer adapter](../conductor/tracks/release_evidence_20261229/native-profile-adoption.md)
 uses that complete immutable producer, its production verifier and its existing
 hash-locked schema tooling. Ten inert integration tests and independent review
-have passed locally. Exact hosted consumer acceptance and protected receiving
-are separately tracked in readiness. The original six-kind F05 contract remains
+passed locally and in the existing hosted lint/coverage jobs. The bounded
+increment was received in PR #76 at `2b52f17b0f0db37dbca79806488268fb87b97b29`;
+the [receiving record](../conductor/tracks/release_evidence_20261229/native-profile-receiving-20261229.md)
+retains the exact checks, artifacts and limits. The original six-kind F05 contract remains
 unchanged, and native archives are not relabelled as source crates.
 
 This addresses the bounded RS-01 consumer mapping prerequisite. It does not

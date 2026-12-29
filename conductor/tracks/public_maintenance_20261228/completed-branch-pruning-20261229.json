@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "scope": "Ordinary completed-branch pruning, using the documented cloud CUA fallback and an existing authorized signed-in GitHub session.",
+  "state": "completed_verified",
+  "completed_observation_utc": "2026-12-29 15:59:29 UTC",
+  "repository": "edithatogo/glkvm-8021x",
+  "authorization": "Original owner instruction authorizes completed-branch pruning; integration owner explicitly authorized documented cloud-browser fallback after the preferred plugin could not access its originating extension context.",
+  "completion_proof": {
+    "adjudication_path": "completed-branch-adjudication.json",
+    "adjudication_sha256": "f9c1da01abc3a1371364635a1efc2f4819dc8f3f32e5ebfd535e74f0a5fedc13",
+    "consolidated_pr": 46,
+    "receiving_commit": "7f242e0fcef1a894b963b8c35b499afd0dbd614f",
+    "source_receiving_tree": "f6e4e214b86ddf2107192d382a112a4ae992a571"
+  },
+  "branches": [
+    {
+      "branch": "chore/add-codeowners",
+      "verified_before_at_utc": "2026-12-29 15:57:55 UTC",
+      "verified_before_sha": "b8a59287559959adc707ea2e2176a23d4ba92d5c",
+      "exact_adjudicated_tip": "b8a59287559959adc707ea2e2176a23d4ba92d5c",
+      "active_pr_references_before": [],
+      "ui_action": "GitHub branches UI Delete branch",
+      "ui_observation": "Screenshot showed Deleted 10 seconds ago and a restore control; no JavaScript dialog or sign-in required.",
+      "verified_after_at_utc": "2026-12-29 15:58:34 UTC",
+      "exact_ref_url": "https://api.github.com/repos/edithatogo/glkvm-8021x/git/ref/heads/chore/add-codeowners",
+      "after_status": "404",
+      "after_error_code": "NOT_FOUND",
+      "deleted": true
+    },
+    {
+      "branch": "chore/ci-path-filters",
+      "verified_before_at_utc": "2026-12-29 15:58:34 UTC",
+      "verified_before_sha": "49b9cc89be1d94a568089b92e6aa6c5defeebc35",
+      "exact_adjudicated_tip": "49b9cc89be1d94a568089b92e6aa6c5defeebc35",
+      "active_pr_references_before": [],
+      "ui_action": "GitHub branches UI Delete branch scoped to exact row",
+      "ui_observation": "Exact Your branches row rendered Deleted.",
+      "verified_after_at_utc": "2026-12-29 15:59:05 UTC",
+      "exact_ref_url": "https://api.github.com/repos/edithatogo/glkvm-8021x/git/ref/heads/chore/ci-path-filters",
+      "after_status": "404",
+      "after_error_code": "NOT_FOUND",
+      "deleted": true
+    },
+    {
+      "branch": "chore/consolidate-renovate-40-43",
+      "verified_before_at_utc": "2026-12-29 15:59:05 UTC",
+      "verified_before_sha": "165853099c7181f5a591ded6b1539cea2836eb5f",
+      "exact_adjudicated_tip": "165853099c7181f5a591ded6b1539cea2836eb5f",
+      "active_pr_references_before": [],
+      "ui_action": "GitHub branches UI Delete branch scoped to exact row",
+      "ui_observation": "Exact Your branches row rendered Deleted.",
+      "verified_after_at_utc": "2026-12-29 15:59:18 UTC",
+      "exact_ref_url": "https://api.github.com/repos/edithatogo/glkvm-8021x/git/ref/heads/chore/consolidate-renovate-40-43",
+      "after_status": "404",
+      "after_error_code": "NOT_FOUND",
+      "deleted": true
+    },
+    {
+      "branch": "fix/scorecard-pinned-pip-hashes",
+      "verified_before_at_utc": "2026-12-29 15:59:18 UTC",
+      "verified_before_sha": "2ac7405173d176cfe2ef4619d24efc436e24d53a",
+      "exact_adjudicated_tip": "2ac7405173d176cfe2ef4619d24efc436e24d53a",
+      "active_pr_references_before": [],
+      "ui_action": "GitHub branches UI Delete branch scoped to exact row",
+      "ui_observation": "Exact Your branches row rendered Deleted.",
+      "verified_after_at_utc": "2026-12-29 15:59:29 UTC",
+      "exact_ref_url": "https://api.github.com/repos/edithatogo/glkvm-8021x/git/ref/heads/fix/scorecard-pinned-pip-hashes",
+      "after_status": "404",
+      "after_error_code": "NOT_FOUND",
+      "deleted": true
+    }
+  ],
+  "after_inventory": {
+    "observed_at_utc": "2026-12-29 15:59:29 UTC",
+    "branches": [
+      {
+        "branch": "main",
+        "sha": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "protected": true
+      }
+    ],
+    "open_pull_requests": [],
+    "main_and_pr76_branch_were_not_mutated_by_this_pruning_task": true,
+    "concurrent_integration_note": "Main advancement and candidate-branch disappearance were observed concurrently with the integration lane; their receiving/deletion receipts belong to that lane. No deletion or update of either was attempted here."
+  },
+  "historical_limitations_preserved": {
+    "preferred_browser_plugin_block": {
+      "path": "completed-branch-pruning-blocked.json",
+      "sha256": "657e3d8acbc5bc2701db700226cc0195154432f6b748be30d3246071340ec3f0",
+      "disposition": "Historical failed preferred-browser attempt; later documented cloud fallback completed the action."
+    },
+    "initial_ref_read_error": "The connector rejected an encoded slash in the /branches/ path with INVALID_ARGUMENT before any mutation. The documented Git reference endpoint then returned the exact original ref and was used consistently for subsequent reads and 404 verification."
+  },
+  "safety_boundaries": {
+    "credential_entry": false,
+    "sign_in_attempt": false,
+    "user_takeover": false,
+    "policy_changes": false,
+    "force_updates": false,
+    "main_mutation": false,
+    "current_candidate_mutation": false,
+    "source_edits": false,
+    "other_remote_mutations": false
+  },
+  "provider_capture": {
+    "path": "completed-branch-pruning-provider.json",
+    "sha256": "995edd622cb0a29fd910fb9fbc5aa6a4fc6e8c9b0e35b7bad9a226873324cbf2",
+    "bytes": 66456
+  }
+}

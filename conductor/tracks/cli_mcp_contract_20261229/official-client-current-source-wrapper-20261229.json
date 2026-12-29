@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "execution_class": "local_linux_x64_metadata_only",
+  "started_at_utc": "2026-12-29T16:10:57.495695+00:00",
+  "completed_at_utc": "2026-12-29T16:10:58.143558+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-E",
+    "/workspace/scratch/08c3b32fcc72/q08-native-adoption/conductor/tracks/cli_mcp_contract_20261229/official-client-metadata-probe.py",
+    "/workspace/scratch/08c3b32fcc72/evidence/q07-current-client-20261229/ipkvm-pr76-linux-x64-musl",
+    "81815b342a828a0d6e88de5b7d86b80d1c6d74d71f2dd24e3cc91132ea7aeb10",
+    "/workspace/scratch/08c3b32fcc72/q08-native-adoption/ipkvm/schemas/device-list-result-v1.json"
+  ],
+  "cwd": "/workspace/scratch/08c3b32fcc72/evidence/q07-current-client-20261229",
+  "optimization_disabled": true,
+  "python_environment_flags_ignored_by_E": true,
+  "environment": {
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "optimization": 0,
+    "debug_checks": true,
+    "dependencies": {
+      "mcp": "1.29.0",
+      "pydantic": "2.13.4",
+      "anyio": "4.14.2",
+      "jsonschema": "4.26.0"
+    }
+  },
+  "source": {
+    "received_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+    "reviewed_head": "5605ffc2fcb9ac78c2179b116e788074998946db",
+    "tested_checkout": "90e0164bb55448794624574567358a20b14edb99",
+    "received_and_reviewed_tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+    "probe_path": "conductor/tracks/cli_mcp_contract_20261229/official-client-metadata-probe.py",
+    "probe_sha256": "8ff93e0e7274871ae60aab4e61cf5f03b5e6ffb7ca0334554d498f27c4481b14",
+    "probe_git_blob": "1afb83a6bdd94a5d5f0baee5197535f606af55eb",
+    "schema_path": "ipkvm/schemas/device-list-result-v1.json",
+    "schema_sha256": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+    "schema_git_blob": "dcc97b5d88755291386c335825ac88f6ae8adada",
+    "historical_receipt_sha256": "f63085fd4891208aa045bf1cdb2ebed82a3decb75e374a2178fde3e6df6d2351"
+  },
+  "native_origin": {
+    "run_id": 52556173706,
+    "run_attempt": 1,
+    "job_id": 162611081732,
+    "artifact_id": 18160236514,
+    "artifact_path": "/workspace/scratch/08c3b32fcc72/evidence/pr76-native/q06-native-52556173706-1-linux-x64-musl.zip",
+    "archive_sha256": "f04899a4d391f6fb04a58cdfa8740811096e731885700c1fcfec62d947441067",
+    "archive_size_bytes": 4187036,
+    "native_receipt_sha256": "e8fa5cb212c401223f63bdb8c5ec3405474207b8984f61c438658cae3feb2e74",
+    "binary_path": "/workspace/scratch/08c3b32fcc72/evidence/q07-current-client-20261229/ipkvm-pr76-linux-x64-musl",
+    "binary_sha256": "81815b342a828a0d6e88de5b7d86b80d1c6d74d71f2dd24e3cc91132ea7aeb10",
+    "binary_size_bytes": 10917368,
+    "independent_verification_receipt": "evidence/pr76-native/independent-verification-receipt.json",
+    "independent_verification_receipt_sha256": "114bddae3b784e6d347ce060cec7d34a9f5a39a677f5921e59e8d3fa5a215fb0"
+  },
+  "result": {
+    "returncode": 0,
+    "stdout_sha256": "f7e6768836e8de6f6aa762a8648f873ffcc6ed6f13f9f26c386879e4c530ffea",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_empty": true
+  },
+  "wrapper_sha256": "a4856627747da25d2a540038d155dd87ff8407d80229fd0ab601e97ab30cf391",
+  "platform": {
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "guarded_received_probe_used": true,
+  "old_receipt_modified": false,
+  "dependency_install_or_upgrade_performed": false,
+  "dependency_resolution_reproduced": false,
+  "hosted_execution": false,
+  "modern_mcp_qualified": false,
+  "operational_interoperability_qualified": false,
+  "physical_qualification": false,
+  "production_support_approved": false,
+  "publication_authorized": false,
+  "device_operations": false,
+  "scope": "Explicit empty config; CLI list; initialize, ping, two tool lists and kvm_list_devices {} only.",
+  "environment_boundary": "The unchanged probe gives the CLI an empty environment; the SDK child uses its default allowlist plus no additional overrides. No environment values or credentials were inspected."
+}

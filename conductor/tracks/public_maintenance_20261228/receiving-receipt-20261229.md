@@ -100,3 +100,25 @@ from this preview. Q03–Q10 retain their separate acceptance gates.
 
 This reconciliation document is a local candidate; its own hosted checks and
 protected receiving remain pending.
+
+## Completed consolidation branch pruning — 29 December 2026 UTC
+
+The [pruning receipt](completed-branch-pruning-20261229.json), SHA-256
+`df3f390f38b5029db5bf66d32d5a4d1fd7834200cee17f31cc7a2e3e6eebff7f`,
+records removal of four completed branches: `chore/add-codeowners`,
+`chore/ci-path-filters`, `chore/consolidate-renovate-40-43` and
+`fix/scorecard-pinned-pip-hashes`. Their exact tips were parents of consolidation
+commit `f96ea1c8d378f91866bbfb46231b9326c721c1aa`. PR #46 source
+`8797a3a30e67d730016936b37e2b88937f4eb52a` and receiving commit
+`7f242e0fcef1a894b963b8c35b499afd0dbd614f` share tree
+`f6e4e214b86ddf2107192d382a112a4ae992a571`, and receiving is an ancestor
+of the current protected branch. The original four PRs were closed unmerged;
+their closure alone was not treated as acceptance.
+
+Each ref was checked against its exact adjudicated tip with no active PR
+reference immediately before ordinary deletion. Each subsequent connector
+lookup returned 404. Final inventory at `2026-12-29T15:59:29Z` contained only
+protected main `2b52f17b0f0db37dbca79806488268fb87b97b29`. No policy, source,
+credential or active work was changed by pruning. The earlier unavailable
+preferred-browser context is preserved in the receipt; the documented cloud
+fallback used an existing authorized session and required no sign-in or handoff.

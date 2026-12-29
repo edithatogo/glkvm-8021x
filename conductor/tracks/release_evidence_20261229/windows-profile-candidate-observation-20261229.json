@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-29T15:55:44.113387+00:00",
+  "scope": "Offline receipt and PE-header inspection. No native executable, PDB, device or operational client was executed.",
+  "run_id": 52556173706,
+  "run_attempt": 1,
+  "head_sha": "5605ffc2fcb9ac78c2179b116e788074998946db",
+  "tested_checkout_commit": "90e0164bb55448794624574567358a20b14edb99",
+  "reviewed_tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+  "verification_sha256": "28e0a772f5894d9c14c073ec3bae62cea327de14bd704f1e1fd3da63ea9a3bea",
+  "analysis_script_sha256": "bde7257f661eca4dd542a3a714986913792dd873757251fb5076af89c615383b",
+  "pe_parser_origin": "windows-reproducibility-20261229/inspect_pe_pairs.py",
+  "pe_parser_origin_sha256": "054ca77a97a1c2a012248fdf4f1b57f305c03a13352ac3350969a72e60ff7986",
+  "all_eight_recorded_override_profiles_verified": true,
+  "non_windows_override_profiles_unchanged_since_pr75": true,
+  "both_windows_recorded_brepro_override": true,
+  "both_windows_repro_debug_entry_observed": true,
+  "same_source_repeated_build_observed": false,
+  "binary_repeatability_qualified": false,
+  "release_reproducibility_qualified": false,
+  "publication_authorized": false,
+  "production_support_approved": false,
+  "limits": [
+    "Recorded overrides do not establish the full effective rustc/linker invocation or inherited environment; CARGO_ENCODED_RUSTFLAGS and RUSTFLAGS can override target flags.",
+    "PE type 16 REPRO is an observed binary marker, not evidence that independent repeated builds match.",
+    "This is one build per target; a second comparable same-source hosted build and original artifact comparison remain pending.",
+    "PDB bytes and complete linker invocation were not retained.",
+    "Full runtime, minimum OS/runtime, package lifecycle, physical device, modern MCP, provenance and release/support acceptance remain unqualified."
+  ],
+  "targets": [
+    {
+      "target_id": "linux-arm64-gnu",
+      "artifact_id": 18158099323,
+      "artifact_sha256": "8aae130c60275f02d69ee5cada2b526ab822303aadaefde102d3b7b3e994015b",
+      "receipt_sha256": "6ba489658ddd2ea0534c91b07f22bf895d3e06c7e540093e7e441aa8c960e32f",
+      "build_environment_overrides": {
+        "CARGO_TARGET_DIR": "/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/target",
+        "CARGO_TERM_COLOR": "never",
+        "LC_ALL": "C"
+      },
+      "override_profile_matches_expected": true,
+      "changed_bound_source_paths_since_pr75": [
+        "scripts/native_platform_evidence.py"
+      ],
+      "source_helper_git_blob": "3849b16a0686b2033dd911532ec8f74018d978b9",
+      "binary_reproducibility_established": false,
+      "publication_authorized": false
+    },
+    {
+      "target_id": "linux-arm64-musl",
+      "artifact_id": 18159038930,
+      "artifact_sha256": "c5f616723295b0f6ec973f3ee955536608a84e92d6b2019e51875ec25ad2e557",
+      "receipt_sha256": "cffadad4da952fb57d1d9d560cf70a06aa1aece0f808e7974b8a302a898c2815",
+      "build_environment_overrides": {
+        "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER": "musl-gcc",
+        "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_RUSTFLAGS": "-C target-feature=+crt-static",
+        "CARGO_TARGET_DIR": "/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/target",
+        "CARGO_TERM_COLOR": "never",
+        "CC_aarch64_unknown_linux_musl": "musl-gcc",
+        "LC_ALL": "C"
+      },
+      "override_profile_matches_expected": true,
+      "changed_bound_source_paths_since_pr75": [
+        "scripts/native_platform_evidence.py"
+      ],
+      "source_helper_git_blob": "3849b16a0686b2033dd911532ec8f74018d978b9",
+      "binary_reproducibility_established": false,
+      "publication_authorized": false
+    },
+    {
+      "target_id": "linux-x64-gnu",
+      "artifact_id": 18160271421,
+      "artifact_sha256": "5c23ef8495f175f255a2d413a3926813ed74ce92423e242036b2c5d80ac983ad",
+      "receipt_sha256": "aaf72e1756c4211cafc4633c1b0876d7dbfb69fc90baf4d2e8fd40169de441f8",
+      "build_environment_overrides": {
+        "CARGO_TARGET_DIR": "/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/target",
+        "CARGO_TERM_COLOR": "never",
+        "LC_ALL": "C"
+      },
+      "override_profile_matches_expected": true,
+      "changed_bound_source_paths_since_pr75": [
+        "scripts/native_platform_evidence.py"
+      ],
+      "source_helper_git_blob": "3849b16a0686b2033dd911532ec8f74018d978b9",
+      "binary_reproducibility_established": false,
+      "publication_authorized": false
+    },
+    {
+      "target_id": "linux-x64-musl",
+      "artifact_id": 18160236514,
+      "artifact_sha256": "f04899a4d391f6fb04a58cdfa8740811096e731885700c1fcfec62d947441067",
+      "receipt_sha256": "e8fa5cb212c401223f63bdb8c5ec3405474207b8984f61c438658cae3feb2e74",
+      "build_environment_overrides": {
+        "CARGO_TARGET_DIR": "/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/target",
+        "CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER": "musl-gcc",
+        "CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS": "-C target-feature=+crt-static",
+        "CARGO_TERM_COLOR": "never",
+        "CC_x86_64_unknown_linux_musl": "musl-gcc",
+        "LC_ALL": "C"
+      },
+      "override_profile_matches_expected": true,
+      "changed_bound_source_paths_since_pr75": [
+        "scripts/native_platform_evidence.py"
+      ],
+      "source_helper_git_blob": "3849b16a0686b2033dd911532ec8f74018d978b9",
+      "binary_reproducibility_established": false,
+      "publication_authorized": false
+    },
+    {
+      "target_id": "macos-arm64",
+      "artifact_id": 18159857381,
+      "artifact_sha256": "ce2a86d931b9511773eb60b3f3b57fc253d6ddc5bf31ebe3907af24a24c28489",
+      "receipt_sha256": "5de36c58d7846bca58e6e973fd3bef3188622c505e2d8d4e084fad736781e472",
+      "build_environment_overrides": {
+        "CARGO_TARGET_DIR": "/Users/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/target",
+        "CARGO_TERM_COLOR": "never",
+        "LC_ALL": "C"
+      },
+      "override_profile_matches_expected": true,
+      "changed_bound_source_paths_since_pr75": [
+        "scripts/native_platform_evidence.py"
+      ],
+      "source_helper_git_blob": "3849b16a0686b2033dd911532ec8f74018d978b9",
+      "binary_reproducibility_established": false,
+      "publication_authorized": false
+    },
+    {
+      "target_id": "macos-x64",
+      "artifact_id": 18160272253,
+      "artifact_sha256": "56f1c864d852eccb7199176bde1b05762ecd647856c17bc81d52ee54f33884a8",
+      "receipt_sha256": "c14fc811ef8bda65bd20dda8c1333ba96ac8252fcc8aa85b03e985a016d8e468",
+      "build_environment_overrides": {
+        "CARGO_TARGET_DIR": "/Users/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/target",
+        "CARGO_TERM_COLOR": "never",
+        "LC_ALL": "C"
+      },
+      "override_profile_matches_expected": true,
+      "changed_bound_source_paths_since_pr75": [
+        "scripts/native_platform_evidence.py"
+      ],
+      "source_helper_git_blob": "3849b16a0686b2033dd911532ec8f74018d978b9",
+      "binary_reproducibility_established": false,
+      "publication_authorized": false
+    },
+    {
+      "target_id": "windows-arm64-msvc",
+      "artifact_id": 18159388571,
+      "artifact_sha256": "3b826f8ab7bd44905ed70bbd759351ceb20ed66a72b8e86a42488e507059414d",
+      "receipt_sha256": "1b86cdde6bfa3117194c4e27d5f86f5fe60a18816c0f778ce7f5cc43b45516f5",
+      "build_environment_overrides": {
+        "CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_RUSTFLAGS": "-C link-arg=/Brepro",
+        "CARGO_TARGET_DIR": "D:\\a\\glkvm-8021x\\glkvm-8021x\\ipkvm\\target",
+        "CARGO_TERM_COLOR": "never",
+        "CC_aarch64_pc_windows_msvc": "clang-cl",
+        "CXX_aarch64_pc_windows_msvc": "clang-cl",
+        "LC_ALL": "C"
+      },
+      "override_profile_matches_expected": true,
+      "changed_bound_source_paths_since_pr75": [
+        "scripts/native_platform_evidence.py"
+      ],
+      "source_helper_git_blob": "3849b16a0686b2033dd911532ec8f74018d978b9",
+      "binary_reproducibility_established": false,
+      "publication_authorized": false,
+      "recorded_rustflags_override": {
+        "name": "CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_RUSTFLAGS",
+        "value": "-C link-arg=/Brepro"
+      },
+      "pe": {
+        "size": 6702080,
+        "sha256": "6ff6374b48b1541992589d2eb1cc640fb0bf922cbdd4203a0b62b255a59b61e0",
+        "machine": 43620,
+        "pe_offset": 248,
+        "coff_timestamp": 3865099349,
+        "timestamp_interpretation": "Raw PE metadata values; REPRO-bearing timestamps are not treated as wall-clock build times.",
+        "linker_version": [
+          14,
+          52
+        ],
+        "checksum": 0,
+        "sections": [
+          {
+            "name": ".text",
+            "rva": 4096,
+            "virtual_size": 4787732,
+            "size": 4788224,
+            "pointer": 1024,
+            "sha256": "6763bcd67b4f18e62bc08e6753e52fb2295ff1b61fa56c9e72dc35c200ca5832"
+          },
+          {
+            "name": ".rdata",
+            "rva": 4792320,
+            "virtual_size": 1740892,
+            "size": 1741312,
+            "pointer": 4789248,
+            "sha256": "b49986c2fe7352df8abd0fbeb55a39e82c8fa0a7aa105181bc8f7dedd8bf60ef"
+          },
+          {
+            "name": ".data",
+            "rva": 6537216,
+            "virtual_size": 18888,
+            "size": 3072,
+            "pointer": 6530560,
+            "sha256": "5b892d1edb4626c6b7c9e8ae001674edcfcf388cb79bf1f061c48b7e9c99ac60"
+          },
+          {
+            "name": ".pdata",
+            "rva": 6557696,
+            "virtual_size": 137800,
+            "size": 138240,
+            "pointer": 6533632,
+            "sha256": "77a1921a905b52e1439c6928d8f3ad0cdeab87d7832e90f7941e598cdaaf9330"
+          },
+          {
+            "name": ".rodata",
+            "rva": 6696960,
+            "virtual_size": 3264,
+            "size": 3584,
+            "pointer": 6671872,
+            "sha256": "a58d21ee2cb47944f5d9240b59193d982bbb174544482f3feaa06a72c6f8e3c0"
+          },
+          {
+            "name": ".eh_fram",
+            "rva": 6701056,
+            "virtual_size": 1272,
+            "size": 1536,
+            "pointer": 6675456,
+            "sha256": "935d669856c9f77b6257f2e7c53bf38ebd5b209cd7948c61c57845a1439d8364"
+          },
+          {
+            "name": ".reloc",
+            "rva": 6705152,
+            "virtual_size": 25076,
+            "size": 25088,
+            "pointer": 6676992,
+            "sha256": "71be4601ba45a7df0dc160ec7fa61a447f88ddbee64b4524b8931372de1ab064"
+          }
+        ],
+        "debug": [
+          {
+            "entry_offset": 5882288,
+            "timestamp": 3865099349,
+            "type": 2,
+            "payload_offset": 5882652,
+            "size": 34,
+            "payload_sha256": "71412f1436731e19e1adcf01c855c6d9e94c5b297405bfb8986b699a7c999c5a",
+            "guid": "9552a46b-d53c-2265-c46d-f17dc72a214b",
+            "guid_version": null,
+            "age": 1,
+            "pdb_path_sha256": "577cdd37dc96aa17cc048eb33a9c98b47cd73aaa28c8d5fb3010e47a77d3e489"
+          },
+          {
+            "entry_offset": 5882316,
+            "timestamp": 3865099349,
+            "type": 12,
+            "payload_offset": 5882688,
+            "size": 20,
+            "payload_sha256": "6ba5716416d89b963f725a758aa084b0707902a7dc0f00007afd04b39cbde908"
+          },
+          {
+            "entry_offset": 5882344,
+            "timestamp": 3865099349,
+            "type": 13,
+            "payload_offset": 5882708,
+            "size": 844,
+            "payload_sha256": "fdd7566444d5f7162dfcd938af757cc14f9fe6ccf3e33dc4695eba76e2f23b43"
+          },
+          {
+            "entry_offset": 5882372,
+            "timestamp": 3865099349,
+            "type": 16,
+            "payload_offset": 5883552,
+            "size": 36,
+            "payload_sha256": "848f7612d682c74968cf04704c371ac9cbde0e50341df5933f50ffed31bd7eef"
+          }
+        ],
+        "repro_debug_entry_present": true
+      }
+    },
+    {
+      "target_id": "windows-x64-msvc",
+      "artifact_id": 18160216964,
+      "artifact_sha256": "ce4076adf3d0b93cd3972ab95f34d97fc1ef099d55fb1e5c3dfcc98d0dc725f1",
+      "receipt_sha256": "9402dce7f29fb98432901ea5d8b46bdd377362f37e1fdd1c799e3079daa12150",
+      "build_environment_overrides": {
+        "CARGO_TARGET_DIR": "D:\\a\\glkvm-8021x\\glkvm-8021x\\ipkvm\\target",
+        "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS": "-C link-arg=/Brepro",
+        "CARGO_TERM_COLOR": "never",
+        "CC_x86_64_pc_windows_msvc": "clang-cl",
+        "CXX_x86_64_pc_windows_msvc": "clang-cl",
+        "LC_ALL": "C"
+      },
+      "override_profile_matches_expected": true,
+      "changed_bound_source_paths_since_pr75": [
+        "scripts/native_platform_evidence.py"
+      ],
+      "source_helper_git_blob": "3849b16a0686b2033dd911532ec8f74018d978b9",
+      "binary_reproducibility_established": false,
+      "publication_authorized": false,
+      "recorded_rustflags_override": {
+        "name": "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS",
+        "value": "-C link-arg=/Brepro"
+      },
+      "pe": {
+        "size": 7670784,
+        "sha256": "5d07b7da703bbb2b45f05a585f644e4056a5181bd6947df68a642a51e7ed3be5",
+        "machine": 34404,
+        "pe_offset": 256,
+        "coff_timestamp": 3433183199,
+        "timestamp_interpretation": "Raw PE metadata values; REPRO-bearing timestamps are not treated as wall-clock build times.",
+        "linker_version": [
+          14,
+          52
+        ],
+        "checksum": 0,
+        "sections": [
+          {
+            "name": ".text",
+            "rva": 4096,
+            "virtual_size": 5564376,
+            "size": 5564416,
+            "pointer": 1024,
+            "sha256": "5300fa47de0871b452a217e2d27b8a72400e395524c81b31d0b50326e3ec5f8c"
+          },
+          {
+            "name": ".rdata",
+            "rva": 5570560,
+            "virtual_size": 1864102,
+            "size": 1864192,
+            "pointer": 5565440,
+            "sha256": "a9bb26e84d1b7fc2a43e03e9f43fbe4b1d55d016451db7cd457a69893dced666"
+          },
+          {
+            "name": ".data",
+            "rva": 7438336,
+            "virtual_size": 18744,
+            "size": 3072,
+            "pointer": 7429632,
+            "sha256": "04293d751a9f6dbb07b633d3315375b53bb434db0ab6e0c2f791b3f3c738d800"
+          },
+          {
+            "name": ".pdata",
+            "rva": 7458816,
+            "virtual_size": 212160,
+            "size": 212480,
+            "pointer": 7432704,
+            "sha256": "88e33fd6e6dccce5f40f6243961a17dd085bf3cd3d8caeb6244455f43b54f36a"
+          },
+          {
+            "name": ".reloc",
+            "rva": 7671808,
+            "virtual_size": 25188,
+            "size": 25600,
+            "pointer": 7645184,
+            "sha256": "d3cffc8a731890e2ee78168c951e4ef5d8fb792d549038feee84ac84deefe595"
+          }
+        ],
+        "debug": [
+          {
+            "entry_offset": 6713008,
+            "timestamp": 3433183199,
+            "type": 2,
+            "payload_offset": 6713396,
+            "size": 34,
+            "payload_sha256": "00c0e9f873e41bf49658a69bc1f94852415f0310ca294c153af847c279bb1064",
+            "guid": "bc5f095c-c151-7644-7a63-c5c16b06aefe",
+            "guid_version": null,
+            "age": 1,
+            "pdb_path_sha256": "577cdd37dc96aa17cc048eb33a9c98b47cd73aaa28c8d5fb3010e47a77d3e489"
+          },
+          {
+            "entry_offset": 6713036,
+            "timestamp": 3433183199,
+            "type": 12,
+            "payload_offset": 6713432,
+            "size": 20,
+            "payload_sha256": "6e6a7d9d6585cfa031ccd9b63ec210d980949b19071712ac08667d83bf4d077c"
+          },
+          {
+            "entry_offset": 6713064,
+            "timestamp": 3433183199,
+            "type": 13,
+            "payload_offset": 6713452,
+            "size": 852,
+            "payload_sha256": "a92e55d22c224b3696f265b59c731f7148df68f86c1d53081b71b878a7133cd2"
+          },
+          {
+            "entry_offset": 6713092,
+            "timestamp": 3433183199,
+            "type": 16,
+            "payload_offset": 6714304,
+            "size": 36,
+            "payload_sha256": "b0363922cb4acd1555c2528b60583f7947a5208be3fcd9b8ef560e1c642f8354"
+          }
+        ],
+        "repro_debug_entry_present": true
+      }
+    }
+  ]
+}

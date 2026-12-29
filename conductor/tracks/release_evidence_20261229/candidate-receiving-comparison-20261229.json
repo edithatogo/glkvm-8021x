@@ -1,0 +1,1720 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-29T16:08:47.886875+00:00",
+  "scope": "Read-only comparison of untouched executable bytes from the PR candidate and receiving-main native runs; no normalization, patching or execution.",
+  "candidate_run_id": 52556173706,
+  "received_run_id": 52558119822,
+  "candidate_checkout": "90e0164bb55448794624574567358a20b14edb99",
+  "received_checkout": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+  "identical_source_tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+  "all_eight_untouched_executables_equal": true,
+  "matching_target_count": 8,
+  "mismatching_targets": [],
+  "all_nine_source_inputs_equal_on_all_targets": true,
+  "all_recorded_tool_outputs_equal": true,
+  "all_recorded_environment_overrides_equal": true,
+  "all_recorded_host_metadata_equal": true,
+  "all_pairs_have_distinct_provider_runner_ids": true,
+  "source_helper_git_blob": "3849b16a0686b2033dd911532ec8f74018d978b9",
+  "analysis_script_sha256": "6476f1a1ef8f20781074c2316c686e8c3d3e7a0204b9f83975b5e8551e734675",
+  "evidence_sha256": {
+    "candidate_verification": "28e0a772f5894d9c14c073ec3bae62cea327de14bd704f1e1fd3da63ea9a3bea",
+    "received_verification": "d20a0c3c7695776652938a5257282f4d4535ced3e4f39098d8c8f1bfbda535d9",
+    "candidate_provider_and_sources": "d6adab3b920d096911b130806009d6570ec48d2f048d291c2fce8c737c89c97d",
+    "received_provider_and_sources": "333dda726e87a5c99f921d46683ef48a61a85f1b2373c4381875a3b76321ec1b",
+    "candidate_jobs_provider": "b1281af12dc591ed0dbe6c2bde9c35828d0c8e9ff2b5757b9ee25b0aacdee295",
+    "received_jobs_provider": "8afda4e69b7595a7e2faf238cbfc4e2cf321637894134f69924a1ebe2671d664"
+  },
+  "limits": [
+    "Two runs on one hosted provider and one source tree are a bounded repeat-build observation, not independent-builder or long-term reproducibility qualification.",
+    "Different provider run, job and runner identifiers do not prove different physical hardware, independent build infrastructure, cache independence or unrelated trust roots.",
+    "Equal recorded tool outputs, host metadata and overrides do not capture the full inherited environment or effective compiler/linker invocation; toolchain channel and hosted images remain moving inputs.",
+    "Complete PDB bytes, authenticated builder provenance, built-artifact inventory completeness and independently varied build conditions remain unavailable.",
+    "ZIPs contain run-specific receipt and log data; archive equality is recorded separately from executable equality.",
+    "No minimum OS/runtime, package lifecycle, physical-device, full operational MCP or production-support qualification follows from these byte comparisons."
+  ],
+  "release_reproducibility_qualified": false,
+  "independent_builder_reproduction_qualified": false,
+  "full_runtime_qualified": false,
+  "minimum_runtime_qualified": false,
+  "physical_qualification_established": false,
+  "package_lifecycle_qualified": false,
+  "modern_mcp_qualified": false,
+  "provenance_authenticated": false,
+  "built_inventory_completeness_qualified": false,
+  "publication_authorized": false,
+  "production_support_approved": false,
+  "targets": [
+    {
+      "target_id": "linux-arm64-gnu",
+      "candidate": {
+        "run_id": 52556173706,
+        "run_attempt": 1,
+        "head_sha": "5605ffc2fcb9ac78c2179b116e788074998946db",
+        "source_commit": "90e0164bb55448794624574567358a20b14edb99",
+        "tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "job_id": 162611082349,
+        "provider_runner_id": 1001269022,
+        "provider_runner_name": "GitHub Actions 1001269022",
+        "provider_runner_group_id": 0,
+        "provider_labels": [
+          "ubuntu-26.04-arm"
+        ],
+        "started_at": "2026-12-29T15:47:54Z",
+        "completed_at": "2026-12-29T15:49:44Z",
+        "declared_runner_label": "ubuntu-26.04-arm",
+        "host": {
+          "arch": "aarch64",
+          "libc_reported": "glibc",
+          "libc_version_reported": "2.43",
+          "os": "linux",
+          "python": "3.13.18",
+          "runner_image": "ubuntu26-arm64",
+          "runner_image_version": "20261213.214.1"
+        },
+        "target": {
+          "arch": "aarch64",
+          "libc": "glibc",
+          "os": "linux",
+          "target_id": "linux-arm64-gnu",
+          "triple": "aarch64-unknown-linux-gnu"
+        },
+        "artifact_id": 18158099323,
+        "archive_sha256": "8aae130c60275f02d69ee5cada2b526ab822303aadaefde102d3b7b3e994015b",
+        "archive_size_bytes": 3973313,
+        "receipt_sha256": "6ba489658ddd2ea0534c91b07f22bf895d3e06c7e540093e7e441aa8c960e32f",
+        "binary_sha256": "8d544600f8861054d086538adbb805131421e37759d6028a8b6a6973fcf5bc25",
+        "binary_size_bytes": 9883184,
+        "toolchain_channel": "stable",
+        "tool_outputs": {
+          "c_compiler": {
+            "sha256": "f6ab9d76ae8dcab3e133254944fbc77f41e0ba766287e289345c1ab77df09c45",
+            "content": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+          },
+          "cargo": {
+            "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+            "content": "cargo 1.101.0 (6b5fa4792 2026-12-16)\n"
+          },
+          "rustc": {
+            "sha256": "82b8e74361455d2ed27803dcb38d9ac1e4e5387f0c20ef442228a51ddc4b4591",
+            "content": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: aarch64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n"
+          },
+          "active_toolchain": {
+            "sha256": "68e2b0fcfe17089b82904bc37589d497cbaf5c02134a3dbfb4158a752bb1fb50",
+            "content": "stable-aarch64-unknown-linux-gnu (overridden by '/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/rust-toolchain.toml')\n"
+          }
+        },
+        "recorded_build_environment_overrides": {
+          "CARGO_TARGET_DIR": "/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/target",
+          "CARGO_TERM_COLOR": "never",
+          "LC_ALL": "C"
+        },
+        "source_input_sha256": {
+          ".github/workflows/native-platforms.yml": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "conductor/platform-targets.json": "69844bd699a5f0fdca2d336976d7eaad09c8312c09643e5541d8f8fdb0de7225",
+          "ipkvm/Cargo.lock": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "ipkvm/Cargo.toml": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "ipkvm/rust-toolchain.toml": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "ipkvm/schemas/device-list-result-v1.json": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "ipkvm/tests/device_list_contract.rs": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "ipkvm/tests/stdio_contract.rs": "ae2aaa0d83036580bda3e7bd53e4cdf426ba0803427e18652bea31e23d9c6ac2",
+          "scripts/native_platform_evidence.py": "53521e19c5274b92c29a43a79f3d726eba2e4f0f063324ab6b9e69d4210b6fc7"
+        }
+      },
+      "received": {
+        "run_id": 52558119822,
+        "run_attempt": 1,
+        "head_sha": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "source_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "job_id": 162617898208,
+        "provider_runner_id": 1001269071,
+        "provider_runner_name": "GitHub Actions 1001269071",
+        "provider_runner_group_id": 0,
+        "provider_labels": [
+          "ubuntu-26.04-arm"
+        ],
+        "started_at": "2026-12-29T15:57:59Z",
+        "completed_at": "2026-12-29T15:59:42Z",
+        "declared_runner_label": "ubuntu-26.04-arm",
+        "host": {
+          "arch": "aarch64",
+          "libc_reported": "glibc",
+          "libc_version_reported": "2.43",
+          "os": "linux",
+          "python": "3.13.18",
+          "runner_image": "ubuntu26-arm64",
+          "runner_image_version": "20261213.214.1"
+        },
+        "target": {
+          "arch": "aarch64",
+          "libc": "glibc",
+          "os": "linux",
+          "target_id": "linux-arm64-gnu",
+          "triple": "aarch64-unknown-linux-gnu"
+        },
+        "artifact_id": 18161550012,
+        "archive_sha256": "57bcb9faddafddea1414b814d58b70ad229d42c732031884d1d089a948233724",
+        "archive_size_bytes": 3973291,
+        "receipt_sha256": "ba0f90da5539f3747412af545173bc81b72c585d09c9ac3df7ca67263e2deaee",
+        "binary_sha256": "8d544600f8861054d086538adbb805131421e37759d6028a8b6a6973fcf5bc25",
+        "binary_size_bytes": 9883184,
+        "toolchain_channel": "stable",
+        "tool_outputs": {
+          "c_compiler": {
+            "sha256": "f6ab9d76ae8dcab3e133254944fbc77f41e0ba766287e289345c1ab77df09c45",
+            "content": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+          },
+          "cargo": {
+            "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+            "content": "cargo 1.101.0 (6b5fa4792 2026-12-16)\n"
+          },
+          "rustc": {
+            "sha256": "82b8e74361455d2ed27803dcb38d9ac1e4e5387f0c20ef442228a51ddc4b4591",
+            "content": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: aarch64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n"
+          },
+          "active_toolchain": {
+            "sha256": "68e2b0fcfe17089b82904bc37589d497cbaf5c02134a3dbfb4158a752bb1fb50",
+            "content": "stable-aarch64-unknown-linux-gnu (overridden by '/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/rust-toolchain.toml')\n"
+          }
+        },
+        "recorded_build_environment_overrides": {
+          "CARGO_TARGET_DIR": "/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/target",
+          "CARGO_TERM_COLOR": "never",
+          "LC_ALL": "C"
+        },
+        "source_input_sha256": {
+          ".github/workflows/native-platforms.yml": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "conductor/platform-targets.json": "69844bd699a5f0fdca2d336976d7eaad09c8312c09643e5541d8f8fdb0de7225",
+          "ipkvm/Cargo.lock": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "ipkvm/Cargo.toml": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "ipkvm/rust-toolchain.toml": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "ipkvm/schemas/device-list-result-v1.json": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "ipkvm/tests/device_list_contract.rs": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "ipkvm/tests/stdio_contract.rs": "ae2aaa0d83036580bda3e7bd53e4cdf426ba0803427e18652bea31e23d9c6ac2",
+          "scripts/native_platform_evidence.py": "53521e19c5274b92c29a43a79f3d726eba2e4f0f063324ab6b9e69d4210b6fc7"
+        }
+      },
+      "untouched_executable_bytes_equal": true,
+      "sha256_equal": true,
+      "size_equal": true,
+      "different_byte_count": 0,
+      "same_source_tree": true,
+      "all_nine_source_inputs_equal": true,
+      "toolchain_channel_equal": true,
+      "recorded_tool_outputs_equal": {
+        "active_toolchain": true,
+        "c_compiler": true,
+        "cargo": true,
+        "rustc": true
+      },
+      "recorded_build_environment_overrides_equal": true,
+      "declared_runner_label_equal": true,
+      "recorded_host_metadata_equal": true,
+      "distinct_provider_job_ids": true,
+      "distinct_provider_runner_ids": true,
+      "archives_equal": false
+    },
+    {
+      "target_id": "linux-arm64-musl",
+      "candidate": {
+        "run_id": 52556173706,
+        "run_attempt": 1,
+        "head_sha": "5605ffc2fcb9ac78c2179b116e788074998946db",
+        "source_commit": "90e0164bb55448794624574567358a20b14edb99",
+        "tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "job_id": 162611082408,
+        "provider_runner_id": 1001269021,
+        "provider_runner_name": "GitHub Actions 1001269021",
+        "provider_runner_group_id": 0,
+        "provider_labels": [
+          "ubuntu-26.04-arm"
+        ],
+        "started_at": "2026-12-29T15:47:52Z",
+        "completed_at": "2026-12-29T15:49:43Z",
+        "declared_runner_label": "ubuntu-26.04-arm",
+        "host": {
+          "arch": "aarch64",
+          "libc_reported": "glibc",
+          "libc_version_reported": "2.43",
+          "os": "linux",
+          "python": "3.13.18",
+          "runner_image": "ubuntu26-arm64",
+          "runner_image_version": "20261213.214.1"
+        },
+        "target": {
+          "arch": "aarch64",
+          "libc": "musl",
+          "os": "linux",
+          "target_id": "linux-arm64-musl",
+          "triple": "aarch64-unknown-linux-musl"
+        },
+        "artifact_id": 18159038930,
+        "archive_sha256": "c5f616723295b0f6ec973f3ee955536608a84e92d6b2019e51875ec25ad2e557",
+        "archive_size_bytes": 4042679,
+        "receipt_sha256": "cffadad4da952fb57d1d9d560cf70a06aa1aece0f808e7974b8a302a898c2815",
+        "binary_sha256": "f37362259b789e8217a7b24f191928f48a8562b4f9da0c4a196540ac41a42b71",
+        "binary_size_bytes": 9792120,
+        "toolchain_channel": "stable",
+        "tool_outputs": {
+          "musl_compiler": {
+            "sha256": "0958916a79285b07a23628cc3097ec28bdb27f93c67704e33617e97c0f96f7e3",
+            "content": "aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+          },
+          "rustc": {
+            "sha256": "82b8e74361455d2ed27803dcb38d9ac1e4e5387f0c20ef442228a51ddc4b4591",
+            "content": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: aarch64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n"
+          },
+          "cargo": {
+            "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+            "content": "cargo 1.101.0 (6b5fa4792 2026-12-16)\n"
+          },
+          "musl_packages": {
+            "sha256": "04ee9dc2c7335ef70386610e63ba04066e93f254c464a5e34836f49a8edcc7c1",
+            "content": "musl:arm64\t1.2.5-3build1\nmusl-dev:arm64\t1.2.5-3build1\nmusl-tools\t1.2.5-3build1\n"
+          },
+          "active_toolchain": {
+            "sha256": "68e2b0fcfe17089b82904bc37589d497cbaf5c02134a3dbfb4158a752bb1fb50",
+            "content": "stable-aarch64-unknown-linux-gnu (overridden by '/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/rust-toolchain.toml')\n"
+          }
+        },
+        "recorded_build_environment_overrides": {
+          "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER": "musl-gcc",
+          "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_RUSTFLAGS": "-C target-feature=+crt-static",
+          "CARGO_TARGET_DIR": "/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/target",
+          "CARGO_TERM_COLOR": "never",
+          "CC_aarch64_unknown_linux_musl": "musl-gcc",
+          "LC_ALL": "C"
+        },
+        "source_input_sha256": {
+          ".github/workflows/native-platforms.yml": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "conductor/platform-targets.json": "69844bd699a5f0fdca2d336976d7eaad09c8312c09643e5541d8f8fdb0de7225",
+          "ipkvm/Cargo.lock": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "ipkvm/Cargo.toml": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "ipkvm/rust-toolchain.toml": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "ipkvm/schemas/device-list-result-v1.json": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "ipkvm/tests/device_list_contract.rs": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "ipkvm/tests/stdio_contract.rs": "ae2aaa0d83036580bda3e7bd53e4cdf426ba0803427e18652bea31e23d9c6ac2",
+          "scripts/native_platform_evidence.py": "53521e19c5274b92c29a43a79f3d726eba2e4f0f063324ab6b9e69d4210b6fc7"
+        }
+      },
+      "received": {
+        "run_id": 52558119822,
+        "run_attempt": 1,
+        "head_sha": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "source_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "job_id": 162617898820,
+        "provider_runner_id": 1001269086,
+        "provider_runner_name": "GitHub Actions 1001269086",
+        "provider_runner_group_id": 0,
+        "provider_labels": [
+          "ubuntu-26.04-arm"
+        ],
+        "started_at": "2026-12-29T15:57:59Z",
+        "completed_at": "2026-12-29T15:59:49Z",
+        "declared_runner_label": "ubuntu-26.04-arm",
+        "host": {
+          "arch": "aarch64",
+          "libc_reported": "glibc",
+          "libc_version_reported": "2.43",
+          "os": "linux",
+          "python": "3.13.18",
+          "runner_image": "ubuntu26-arm64",
+          "runner_image_version": "20261213.214.1"
+        },
+        "target": {
+          "arch": "aarch64",
+          "libc": "musl",
+          "os": "linux",
+          "target_id": "linux-arm64-musl",
+          "triple": "aarch64-unknown-linux-musl"
+        },
+        "artifact_id": 18159559605,
+        "archive_sha256": "b32b927ced24bf4f7714aaa46bb259c11df842625e107e59feb4b80beeda9ca3",
+        "archive_size_bytes": 4042661,
+        "receipt_sha256": "3b172a40bedcbcfe55ddd030a5186622e05a635f93af361335ad2c8b994f92bf",
+        "binary_sha256": "f37362259b789e8217a7b24f191928f48a8562b4f9da0c4a196540ac41a42b71",
+        "binary_size_bytes": 9792120,
+        "toolchain_channel": "stable",
+        "tool_outputs": {
+          "musl_compiler": {
+            "sha256": "0958916a79285b07a23628cc3097ec28bdb27f93c67704e33617e97c0f96f7e3",
+            "content": "aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+          },
+          "rustc": {
+            "sha256": "82b8e74361455d2ed27803dcb38d9ac1e4e5387f0c20ef442228a51ddc4b4591",
+            "content": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: aarch64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n"
+          },
+          "cargo": {
+            "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+            "content": "cargo 1.101.0 (6b5fa4792 2026-12-16)\n"
+          },
+          "musl_packages": {
+            "sha256": "04ee9dc2c7335ef70386610e63ba04066e93f254c464a5e34836f49a8edcc7c1",
+            "content": "musl:arm64\t1.2.5-3build1\nmusl-dev:arm64\t1.2.5-3build1\nmusl-tools\t1.2.5-3build1\n"
+          },
+          "active_toolchain": {
+            "sha256": "68e2b0fcfe17089b82904bc37589d497cbaf5c02134a3dbfb4158a752bb1fb50",
+            "content": "stable-aarch64-unknown-linux-gnu (overridden by '/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/rust-toolchain.toml')\n"
+          }
+        },
+        "recorded_build_environment_overrides": {
+          "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER": "musl-gcc",
+          "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_RUSTFLAGS": "-C target-feature=+crt-static",
+          "CARGO_TARGET_DIR": "/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/target",
+          "CARGO_TERM_COLOR": "never",
+          "CC_aarch64_unknown_linux_musl": "musl-gcc",
+          "LC_ALL": "C"
+        },
+        "source_input_sha256": {
+          ".github/workflows/native-platforms.yml": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "conductor/platform-targets.json": "69844bd699a5f0fdca2d336976d7eaad09c8312c09643e5541d8f8fdb0de7225",
+          "ipkvm/Cargo.lock": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "ipkvm/Cargo.toml": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "ipkvm/rust-toolchain.toml": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "ipkvm/schemas/device-list-result-v1.json": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "ipkvm/tests/device_list_contract.rs": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "ipkvm/tests/stdio_contract.rs": "ae2aaa0d83036580bda3e7bd53e4cdf426ba0803427e18652bea31e23d9c6ac2",
+          "scripts/native_platform_evidence.py": "53521e19c5274b92c29a43a79f3d726eba2e4f0f063324ab6b9e69d4210b6fc7"
+        }
+      },
+      "untouched_executable_bytes_equal": true,
+      "sha256_equal": true,
+      "size_equal": true,
+      "different_byte_count": 0,
+      "same_source_tree": true,
+      "all_nine_source_inputs_equal": true,
+      "toolchain_channel_equal": true,
+      "recorded_tool_outputs_equal": {
+        "active_toolchain": true,
+        "cargo": true,
+        "musl_compiler": true,
+        "musl_packages": true,
+        "rustc": true
+      },
+      "recorded_build_environment_overrides_equal": true,
+      "declared_runner_label_equal": true,
+      "recorded_host_metadata_equal": true,
+      "distinct_provider_job_ids": true,
+      "distinct_provider_runner_ids": true,
+      "archives_equal": false
+    },
+    {
+      "target_id": "linux-x64-gnu",
+      "candidate": {
+        "run_id": 52556173706,
+        "run_attempt": 1,
+        "head_sha": "5605ffc2fcb9ac78c2179b116e788074998946db",
+        "source_commit": "90e0164bb55448794624574567358a20b14edb99",
+        "tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "job_id": 162611082104,
+        "provider_runner_id": 1001269005,
+        "provider_runner_name": "GitHub Actions 1001269005",
+        "provider_runner_group_id": 0,
+        "provider_labels": [
+          "ubuntu-26.04"
+        ],
+        "started_at": "2026-12-29T15:47:36Z",
+        "completed_at": "2026-12-29T15:49:58Z",
+        "declared_runner_label": "ubuntu-26.04",
+        "host": {
+          "arch": "x86_64",
+          "libc_reported": "glibc",
+          "libc_version_reported": "2.43",
+          "os": "linux",
+          "python": "3.13.18",
+          "runner_image": "ubuntu26",
+          "runner_image_version": "20261214.36.1"
+        },
+        "target": {
+          "arch": "x86_64",
+          "libc": "glibc",
+          "os": "linux",
+          "target_id": "linux-x64-gnu",
+          "triple": "x86_64-unknown-linux-gnu"
+        },
+        "artifact_id": 18160271421,
+        "archive_sha256": "5c23ef8495f175f255a2d413a3926813ed74ce92423e242036b2c5d80ac983ad",
+        "archive_size_bytes": 4027629,
+        "receipt_sha256": "aaf72e1756c4211cafc4633c1b0876d7dbfb69fc90baf4d2e8fd40169de441f8",
+        "binary_sha256": "3ebdc85ddf5d5b6a56c68d1e71c56e1ec2f6454a83a40cab47aaa3a48674231e",
+        "binary_size_bytes": 11107504,
+        "toolchain_channel": "stable",
+        "tool_outputs": {
+          "c_compiler": {
+            "sha256": "f6ab9d76ae8dcab3e133254944fbc77f41e0ba766287e289345c1ab77df09c45",
+            "content": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+          },
+          "cargo": {
+            "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+            "content": "cargo 1.101.0 (6b5fa4792 2026-12-16)\n"
+          },
+          "rustc": {
+            "sha256": "e582bc0c85af96820a08c387aa34d86f27326eb54e3679012f364798ec954770",
+            "content": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n"
+          },
+          "active_toolchain": {
+            "sha256": "becac51403409afe25b1b69c494cb1fc193581b853508f6690a73dbf9f89dda9",
+            "content": "stable-x86_64-unknown-linux-gnu (overridden by '/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/rust-toolchain.toml')\n"
+          }
+        },
+        "recorded_build_environment_overrides": {
+          "CARGO_TARGET_DIR": "/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/target",
+          "CARGO_TERM_COLOR": "never",
+          "LC_ALL": "C"
+        },
+        "source_input_sha256": {
+          ".github/workflows/native-platforms.yml": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "conductor/platform-targets.json": "69844bd699a5f0fdca2d336976d7eaad09c8312c09643e5541d8f8fdb0de7225",
+          "ipkvm/Cargo.lock": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "ipkvm/Cargo.toml": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "ipkvm/rust-toolchain.toml": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "ipkvm/schemas/device-list-result-v1.json": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "ipkvm/tests/device_list_contract.rs": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "ipkvm/tests/stdio_contract.rs": "ae2aaa0d83036580bda3e7bd53e4cdf426ba0803427e18652bea31e23d9c6ac2",
+          "scripts/native_platform_evidence.py": "53521e19c5274b92c29a43a79f3d726eba2e4f0f063324ab6b9e69d4210b6fc7"
+        }
+      },
+      "received": {
+        "run_id": 52558119822,
+        "run_attempt": 1,
+        "head_sha": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "source_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "job_id": 162617899757,
+        "provider_runner_id": 1001269093,
+        "provider_runner_name": "GitHub Actions 1001269093",
+        "provider_runner_group_id": 0,
+        "provider_labels": [
+          "ubuntu-26.04"
+        ],
+        "started_at": "2026-12-29T15:58:06Z",
+        "completed_at": "2026-12-29T15:59:51Z",
+        "declared_runner_label": "ubuntu-26.04",
+        "host": {
+          "arch": "x86_64",
+          "libc_reported": "glibc",
+          "libc_version_reported": "2.43",
+          "os": "linux",
+          "python": "3.13.18",
+          "runner_image": "ubuntu26",
+          "runner_image_version": "20261214.36.1"
+        },
+        "target": {
+          "arch": "x86_64",
+          "libc": "glibc",
+          "os": "linux",
+          "target_id": "linux-x64-gnu",
+          "triple": "x86_64-unknown-linux-gnu"
+        },
+        "artifact_id": 18158579713,
+        "archive_sha256": "d419ba37e5cb083aeebd138ec8cc65343a49dfd955aef1293a4ed791ede99290",
+        "archive_size_bytes": 4027608,
+        "receipt_sha256": "0969483ab23c6b2871ed2d1c6176ee7360918878bf3ff024b03281badfe3c91e",
+        "binary_sha256": "3ebdc85ddf5d5b6a56c68d1e71c56e1ec2f6454a83a40cab47aaa3a48674231e",
+        "binary_size_bytes": 11107504,
+        "toolchain_channel": "stable",
+        "tool_outputs": {
+          "c_compiler": {
+            "sha256": "f6ab9d76ae8dcab3e133254944fbc77f41e0ba766287e289345c1ab77df09c45",
+            "content": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+          },
+          "cargo": {
+            "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+            "content": "cargo 1.101.0 (6b5fa4792 2026-12-16)\n"
+          },
+          "rustc": {
+            "sha256": "e582bc0c85af96820a08c387aa34d86f27326eb54e3679012f364798ec954770",
+            "content": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n"
+          },
+          "active_toolchain": {
+            "sha256": "becac51403409afe25b1b69c494cb1fc193581b853508f6690a73dbf9f89dda9",
+            "content": "stable-x86_64-unknown-linux-gnu (overridden by '/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/rust-toolchain.toml')\n"
+          }
+        },
+        "recorded_build_environment_overrides": {
+          "CARGO_TARGET_DIR": "/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/target",
+          "CARGO_TERM_COLOR": "never",
+          "LC_ALL": "C"
+        },
+        "source_input_sha256": {
+          ".github/workflows/native-platforms.yml": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "conductor/platform-targets.json": "69844bd699a5f0fdca2d336976d7eaad09c8312c09643e5541d8f8fdb0de7225",
+          "ipkvm/Cargo.lock": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "ipkvm/Cargo.toml": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "ipkvm/rust-toolchain.toml": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "ipkvm/schemas/device-list-result-v1.json": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "ipkvm/tests/device_list_contract.rs": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "ipkvm/tests/stdio_contract.rs": "ae2aaa0d83036580bda3e7bd53e4cdf426ba0803427e18652bea31e23d9c6ac2",
+          "scripts/native_platform_evidence.py": "53521e19c5274b92c29a43a79f3d726eba2e4f0f063324ab6b9e69d4210b6fc7"
+        }
+      },
+      "untouched_executable_bytes_equal": true,
+      "sha256_equal": true,
+      "size_equal": true,
+      "different_byte_count": 0,
+      "same_source_tree": true,
+      "all_nine_source_inputs_equal": true,
+      "toolchain_channel_equal": true,
+      "recorded_tool_outputs_equal": {
+        "active_toolchain": true,
+        "c_compiler": true,
+        "cargo": true,
+        "rustc": true
+      },
+      "recorded_build_environment_overrides_equal": true,
+      "declared_runner_label_equal": true,
+      "recorded_host_metadata_equal": true,
+      "distinct_provider_job_ids": true,
+      "distinct_provider_runner_ids": true,
+      "archives_equal": false
+    },
+    {
+      "target_id": "linux-x64-musl",
+      "candidate": {
+        "run_id": 52556173706,
+        "run_attempt": 1,
+        "head_sha": "5605ffc2fcb9ac78c2179b116e788074998946db",
+        "source_commit": "90e0164bb55448794624574567358a20b14edb99",
+        "tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "job_id": 162611081732,
+        "provider_runner_id": 1001269004,
+        "provider_runner_name": "GitHub Actions 1001269004",
+        "provider_runner_group_id": 0,
+        "provider_labels": [
+          "ubuntu-26.04"
+        ],
+        "started_at": "2026-12-29T15:47:35Z",
+        "completed_at": "2026-12-29T15:49:40Z",
+        "declared_runner_label": "ubuntu-26.04",
+        "host": {
+          "arch": "x86_64",
+          "libc_reported": "glibc",
+          "libc_version_reported": "2.43",
+          "os": "linux",
+          "python": "3.13.18",
+          "runner_image": "ubuntu26",
+          "runner_image_version": "20261214.36.1"
+        },
+        "target": {
+          "arch": "x86_64",
+          "libc": "musl",
+          "os": "linux",
+          "target_id": "linux-x64-musl",
+          "triple": "x86_64-unknown-linux-musl"
+        },
+        "artifact_id": 18160236514,
+        "archive_sha256": "f04899a4d391f6fb04a58cdfa8740811096e731885700c1fcfec62d947441067",
+        "archive_size_bytes": 4187036,
+        "receipt_sha256": "e8fa5cb212c401223f63bdb8c5ec3405474207b8984f61c438658cae3feb2e74",
+        "binary_sha256": "81815b342a828a0d6e88de5b7d86b80d1c6d74d71f2dd24e3cc91132ea7aeb10",
+        "binary_size_bytes": 10917368,
+        "toolchain_channel": "stable",
+        "tool_outputs": {
+          "musl_compiler": {
+            "sha256": "341bf30a2fa055cd06fedb99443187da8a11a93280e036da9650c0b0cf2c3230",
+            "content": "x86_64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+          },
+          "rustc": {
+            "sha256": "e582bc0c85af96820a08c387aa34d86f27326eb54e3679012f364798ec954770",
+            "content": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n"
+          },
+          "cargo": {
+            "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+            "content": "cargo 1.101.0 (6b5fa4792 2026-12-16)\n"
+          },
+          "musl_packages": {
+            "sha256": "b2536834b3333649d297c88d29e54b350b4c7d7518afadfb8ef004b3845bca8e",
+            "content": "musl:amd64\t1.2.5-3build1\nmusl-dev:amd64\t1.2.5-3build1\nmusl-tools\t1.2.5-3build1\n"
+          },
+          "active_toolchain": {
+            "sha256": "becac51403409afe25b1b69c494cb1fc193581b853508f6690a73dbf9f89dda9",
+            "content": "stable-x86_64-unknown-linux-gnu (overridden by '/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/rust-toolchain.toml')\n"
+          }
+        },
+        "recorded_build_environment_overrides": {
+          "CARGO_TARGET_DIR": "/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/target",
+          "CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER": "musl-gcc",
+          "CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS": "-C target-feature=+crt-static",
+          "CARGO_TERM_COLOR": "never",
+          "CC_x86_64_unknown_linux_musl": "musl-gcc",
+          "LC_ALL": "C"
+        },
+        "source_input_sha256": {
+          ".github/workflows/native-platforms.yml": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "conductor/platform-targets.json": "69844bd699a5f0fdca2d336976d7eaad09c8312c09643e5541d8f8fdb0de7225",
+          "ipkvm/Cargo.lock": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "ipkvm/Cargo.toml": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "ipkvm/rust-toolchain.toml": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "ipkvm/schemas/device-list-result-v1.json": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "ipkvm/tests/device_list_contract.rs": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "ipkvm/tests/stdio_contract.rs": "ae2aaa0d83036580bda3e7bd53e4cdf426ba0803427e18652bea31e23d9c6ac2",
+          "scripts/native_platform_evidence.py": "53521e19c5274b92c29a43a79f3d726eba2e4f0f063324ab6b9e69d4210b6fc7"
+        }
+      },
+      "received": {
+        "run_id": 52558119822,
+        "run_attempt": 1,
+        "head_sha": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "source_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "job_id": 162617898793,
+        "provider_runner_id": 1001269077,
+        "provider_runner_name": "GitHub Actions 1001269077",
+        "provider_runner_group_id": 0,
+        "provider_labels": [
+          "ubuntu-26.04"
+        ],
+        "started_at": "2026-12-29T15:58:11Z",
+        "completed_at": "2026-12-29T16:00:28Z",
+        "declared_runner_label": "ubuntu-26.04",
+        "host": {
+          "arch": "x86_64",
+          "libc_reported": "glibc",
+          "libc_version_reported": "2.43",
+          "os": "linux",
+          "python": "3.13.18",
+          "runner_image": "ubuntu26",
+          "runner_image_version": "20261214.36.1"
+        },
+        "target": {
+          "arch": "x86_64",
+          "libc": "musl",
+          "os": "linux",
+          "target_id": "linux-x64-musl",
+          "triple": "x86_64-unknown-linux-musl"
+        },
+        "artifact_id": 18160607589,
+        "archive_sha256": "3d2aad8cf7d3fe7adbb9069a27ba3a0b0cab2156b9369ef9fd546355cb4f3561",
+        "archive_size_bytes": 4186999,
+        "receipt_sha256": "61fa2b4523439fd90da52f578eec9857a0bd572814a388f2d14319c59972601d",
+        "binary_sha256": "81815b342a828a0d6e88de5b7d86b80d1c6d74d71f2dd24e3cc91132ea7aeb10",
+        "binary_size_bytes": 10917368,
+        "toolchain_channel": "stable",
+        "tool_outputs": {
+          "musl_compiler": {
+            "sha256": "341bf30a2fa055cd06fedb99443187da8a11a93280e036da9650c0b0cf2c3230",
+            "content": "x86_64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+          },
+          "rustc": {
+            "sha256": "e582bc0c85af96820a08c387aa34d86f27326eb54e3679012f364798ec954770",
+            "content": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n"
+          },
+          "cargo": {
+            "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+            "content": "cargo 1.101.0 (6b5fa4792 2026-12-16)\n"
+          },
+          "musl_packages": {
+            "sha256": "b2536834b3333649d297c88d29e54b350b4c7d7518afadfb8ef004b3845bca8e",
+            "content": "musl:amd64\t1.2.5-3build1\nmusl-dev:amd64\t1.2.5-3build1\nmusl-tools\t1.2.5-3build1\n"
+          },
+          "active_toolchain": {
+            "sha256": "becac51403409afe25b1b69c494cb1fc193581b853508f6690a73dbf9f89dda9",
+            "content": "stable-x86_64-unknown-linux-gnu (overridden by '/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/rust-toolchain.toml')\n"
+          }
+        },
+        "recorded_build_environment_overrides": {
+          "CARGO_TARGET_DIR": "/home/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/target",
+          "CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER": "musl-gcc",
+          "CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS": "-C target-feature=+crt-static",
+          "CARGO_TERM_COLOR": "never",
+          "CC_x86_64_unknown_linux_musl": "musl-gcc",
+          "LC_ALL": "C"
+        },
+        "source_input_sha256": {
+          ".github/workflows/native-platforms.yml": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "conductor/platform-targets.json": "69844bd699a5f0fdca2d336976d7eaad09c8312c09643e5541d8f8fdb0de7225",
+          "ipkvm/Cargo.lock": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "ipkvm/Cargo.toml": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "ipkvm/rust-toolchain.toml": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "ipkvm/schemas/device-list-result-v1.json": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "ipkvm/tests/device_list_contract.rs": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "ipkvm/tests/stdio_contract.rs": "ae2aaa0d83036580bda3e7bd53e4cdf426ba0803427e18652bea31e23d9c6ac2",
+          "scripts/native_platform_evidence.py": "53521e19c5274b92c29a43a79f3d726eba2e4f0f063324ab6b9e69d4210b6fc7"
+        }
+      },
+      "untouched_executable_bytes_equal": true,
+      "sha256_equal": true,
+      "size_equal": true,
+      "different_byte_count": 0,
+      "same_source_tree": true,
+      "all_nine_source_inputs_equal": true,
+      "toolchain_channel_equal": true,
+      "recorded_tool_outputs_equal": {
+        "active_toolchain": true,
+        "cargo": true,
+        "musl_compiler": true,
+        "musl_packages": true,
+        "rustc": true
+      },
+      "recorded_build_environment_overrides_equal": true,
+      "declared_runner_label_equal": true,
+      "recorded_host_metadata_equal": true,
+      "distinct_provider_job_ids": true,
+      "distinct_provider_runner_ids": true,
+      "archives_equal": false
+    },
+    {
+      "target_id": "macos-arm64",
+      "candidate": {
+        "run_id": 52556173706,
+        "run_attempt": 1,
+        "head_sha": "5605ffc2fcb9ac78c2179b116e788074998946db",
+        "source_commit": "90e0164bb55448794624574567358a20b14edb99",
+        "tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "job_id": 162611082155,
+        "provider_runner_id": 1001269007,
+        "provider_runner_name": "GitHub Actions 1001269007",
+        "provider_runner_group_id": 0,
+        "provider_labels": [
+          "macos-15"
+        ],
+        "started_at": "2026-12-29T15:47:32Z",
+        "completed_at": "2026-12-29T15:50:43Z",
+        "declared_runner_label": "macos-15",
+        "host": {
+          "arch": "aarch64",
+          "libc_reported": null,
+          "libc_version_reported": null,
+          "os": "macos",
+          "python": "3.13.17",
+          "runner_image": "macos15",
+          "runner_image_version": "20261215.0602.1"
+        },
+        "target": {
+          "arch": "aarch64",
+          "libc": "libSystem",
+          "os": "macos",
+          "target_id": "macos-arm64",
+          "triple": "aarch64-apple-darwin"
+        },
+        "artifact_id": 18159857381,
+        "archive_sha256": "ce2a86d931b9511773eb60b3f3b57fc253d6ddc5bf31ebe3907af24a24c28489",
+        "archive_size_bytes": 3729817,
+        "receipt_sha256": "5de36c58d7846bca58e6e973fd3bef3188622c505e2d8d4e084fad736781e472",
+        "binary_sha256": "623428eef26fe918d6cccf5e05e2679f9f667ee5d915700f2a780e2a7dff6719",
+        "binary_size_bytes": 9056240,
+        "toolchain_channel": "stable",
+        "tool_outputs": {
+          "c_compiler": {
+            "sha256": "df12815703ce3452ab4bd51ecbea4cf8155246b94b5b15113a580ff6aec2befd",
+            "content": "Apple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: arm64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n"
+          },
+          "cargo": {
+            "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+            "content": "cargo 1.101.0 (6b5fa4792 2026-12-16)\n"
+          },
+          "rustc": {
+            "sha256": "5399cc4425d85a297eea2eb1bfdad23c35326e61b499cbe5494b295c569cd7bf",
+            "content": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: aarch64-apple-darwin\nrelease: 1.101.0\nLLVM version: 23.1.8\n"
+          },
+          "active_toolchain": {
+            "sha256": "2dfd7e2b27a205a0a2aa245f9bdbb8b5a828a880f369600ded5856fa3c5dce56",
+            "content": "stable-aarch64-apple-darwin (overridden by '/Users/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/rust-toolchain.toml')\n"
+          }
+        },
+        "recorded_build_environment_overrides": {
+          "CARGO_TARGET_DIR": "/Users/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/target",
+          "CARGO_TERM_COLOR": "never",
+          "LC_ALL": "C"
+        },
+        "source_input_sha256": {
+          ".github/workflows/native-platforms.yml": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "conductor/platform-targets.json": "69844bd699a5f0fdca2d336976d7eaad09c8312c09643e5541d8f8fdb0de7225",
+          "ipkvm/Cargo.lock": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "ipkvm/Cargo.toml": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "ipkvm/rust-toolchain.toml": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "ipkvm/schemas/device-list-result-v1.json": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "ipkvm/tests/device_list_contract.rs": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "ipkvm/tests/stdio_contract.rs": "ae2aaa0d83036580bda3e7bd53e4cdf426ba0803427e18652bea31e23d9c6ac2",
+          "scripts/native_platform_evidence.py": "53521e19c5274b92c29a43a79f3d726eba2e4f0f063324ab6b9e69d4210b6fc7"
+        }
+      },
+      "received": {
+        "run_id": 52558119822,
+        "run_attempt": 1,
+        "head_sha": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "source_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "job_id": 162617898606,
+        "provider_runner_id": 1001269082,
+        "provider_runner_name": "GitHub Actions 1001269082",
+        "provider_runner_group_id": 0,
+        "provider_labels": [
+          "macos-15"
+        ],
+        "started_at": "2026-12-29T15:58:01Z",
+        "completed_at": "2026-12-29T16:00:14Z",
+        "declared_runner_label": "macos-15",
+        "host": {
+          "arch": "aarch64",
+          "libc_reported": null,
+          "libc_version_reported": null,
+          "os": "macos",
+          "python": "3.13.17",
+          "runner_image": "macos15",
+          "runner_image_version": "20261215.0602.1"
+        },
+        "target": {
+          "arch": "aarch64",
+          "libc": "libSystem",
+          "os": "macos",
+          "target_id": "macos-arm64",
+          "triple": "aarch64-apple-darwin"
+        },
+        "artifact_id": 18160366795,
+        "archive_sha256": "f2c6bad16ea12fe410c64e61d38d5e38685ce8f814cad1997ac7ccce365f9c8c",
+        "archive_size_bytes": 3729779,
+        "receipt_sha256": "8533cbabf5044da6a18896d72a320a8474a4373c6c131fe615e72389d20c265b",
+        "binary_sha256": "623428eef26fe918d6cccf5e05e2679f9f667ee5d915700f2a780e2a7dff6719",
+        "binary_size_bytes": 9056240,
+        "toolchain_channel": "stable",
+        "tool_outputs": {
+          "c_compiler": {
+            "sha256": "df12815703ce3452ab4bd51ecbea4cf8155246b94b5b15113a580ff6aec2befd",
+            "content": "Apple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: arm64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n"
+          },
+          "cargo": {
+            "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+            "content": "cargo 1.101.0 (6b5fa4792 2026-12-16)\n"
+          },
+          "rustc": {
+            "sha256": "5399cc4425d85a297eea2eb1bfdad23c35326e61b499cbe5494b295c569cd7bf",
+            "content": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: aarch64-apple-darwin\nrelease: 1.101.0\nLLVM version: 23.1.8\n"
+          },
+          "active_toolchain": {
+            "sha256": "2dfd7e2b27a205a0a2aa245f9bdbb8b5a828a880f369600ded5856fa3c5dce56",
+            "content": "stable-aarch64-apple-darwin (overridden by '/Users/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/rust-toolchain.toml')\n"
+          }
+        },
+        "recorded_build_environment_overrides": {
+          "CARGO_TARGET_DIR": "/Users/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/target",
+          "CARGO_TERM_COLOR": "never",
+          "LC_ALL": "C"
+        },
+        "source_input_sha256": {
+          ".github/workflows/native-platforms.yml": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "conductor/platform-targets.json": "69844bd699a5f0fdca2d336976d7eaad09c8312c09643e5541d8f8fdb0de7225",
+          "ipkvm/Cargo.lock": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "ipkvm/Cargo.toml": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "ipkvm/rust-toolchain.toml": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "ipkvm/schemas/device-list-result-v1.json": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "ipkvm/tests/device_list_contract.rs": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "ipkvm/tests/stdio_contract.rs": "ae2aaa0d83036580bda3e7bd53e4cdf426ba0803427e18652bea31e23d9c6ac2",
+          "scripts/native_platform_evidence.py": "53521e19c5274b92c29a43a79f3d726eba2e4f0f063324ab6b9e69d4210b6fc7"
+        }
+      },
+      "untouched_executable_bytes_equal": true,
+      "sha256_equal": true,
+      "size_equal": true,
+      "different_byte_count": 0,
+      "same_source_tree": true,
+      "all_nine_source_inputs_equal": true,
+      "toolchain_channel_equal": true,
+      "recorded_tool_outputs_equal": {
+        "active_toolchain": true,
+        "c_compiler": true,
+        "cargo": true,
+        "rustc": true
+      },
+      "recorded_build_environment_overrides_equal": true,
+      "declared_runner_label_equal": true,
+      "recorded_host_metadata_equal": true,
+      "distinct_provider_job_ids": true,
+      "distinct_provider_runner_ids": true,
+      "archives_equal": false
+    },
+    {
+      "target_id": "macos-x64",
+      "candidate": {
+        "run_id": 52556173706,
+        "run_attempt": 1,
+        "head_sha": "5605ffc2fcb9ac78c2179b116e788074998946db",
+        "source_commit": "90e0164bb55448794624574567358a20b14edb99",
+        "tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "job_id": 162611082185,
+        "provider_runner_id": 1001269016,
+        "provider_runner_name": "GitHub Actions 1001269016",
+        "provider_runner_group_id": 0,
+        "provider_labels": [
+          "macos-15-intel"
+        ],
+        "started_at": "2026-12-29T15:47:33Z",
+        "completed_at": "2026-12-29T15:54:34Z",
+        "declared_runner_label": "macos-15-intel",
+        "host": {
+          "arch": "x86_64",
+          "libc_reported": null,
+          "libc_version_reported": null,
+          "os": "macos",
+          "python": "3.13.17",
+          "runner_image": "macos15",
+          "runner_image_version": "20261215.0925.1"
+        },
+        "target": {
+          "arch": "x86_64",
+          "libc": "libSystem",
+          "os": "macos",
+          "target_id": "macos-x64",
+          "triple": "x86_64-apple-darwin"
+        },
+        "artifact_id": 18160272253,
+        "archive_sha256": "56f1c864d852eccb7199176bde1b05762ecd647856c17bc81d52ee54f33884a8",
+        "archive_size_bytes": 3852127,
+        "receipt_sha256": "c14fc811ef8bda65bd20dda8c1333ba96ac8252fcc8aa85b03e985a016d8e468",
+        "binary_sha256": "9cb2eb89358f129afefef06934bcd00e9ed3f01a9f90e6eefc94181dba9bef8b",
+        "binary_size_bytes": 10105464,
+        "toolchain_channel": "stable",
+        "tool_outputs": {
+          "c_compiler": {
+            "sha256": "2837c5948b45916f519912ef23256ae973af42c72decd6185aec65f45b804d3f",
+            "content": "Apple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: x86_64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n"
+          },
+          "cargo": {
+            "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+            "content": "cargo 1.101.0 (6b5fa4792 2026-12-16)\n"
+          },
+          "rustc": {
+            "sha256": "07d48ab705248172ffbfbfbfafb9df9197454d36f22940158cb6ab38a0b6788b",
+            "content": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-apple-darwin\nrelease: 1.101.0\nLLVM version: 23.1.8\n"
+          },
+          "active_toolchain": {
+            "sha256": "bda36b62eb256515176fa2027ce6a15254158e89dff49af2b888e333348cf274",
+            "content": "stable-x86_64-apple-darwin (overridden by '/Users/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/rust-toolchain.toml')\n"
+          }
+        },
+        "recorded_build_environment_overrides": {
+          "CARGO_TARGET_DIR": "/Users/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/target",
+          "CARGO_TERM_COLOR": "never",
+          "LC_ALL": "C"
+        },
+        "source_input_sha256": {
+          ".github/workflows/native-platforms.yml": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "conductor/platform-targets.json": "69844bd699a5f0fdca2d336976d7eaad09c8312c09643e5541d8f8fdb0de7225",
+          "ipkvm/Cargo.lock": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "ipkvm/Cargo.toml": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "ipkvm/rust-toolchain.toml": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "ipkvm/schemas/device-list-result-v1.json": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "ipkvm/tests/device_list_contract.rs": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "ipkvm/tests/stdio_contract.rs": "ae2aaa0d83036580bda3e7bd53e4cdf426ba0803427e18652bea31e23d9c6ac2",
+          "scripts/native_platform_evidence.py": "53521e19c5274b92c29a43a79f3d726eba2e4f0f063324ab6b9e69d4210b6fc7"
+        }
+      },
+      "received": {
+        "run_id": 52558119822,
+        "run_attempt": 1,
+        "head_sha": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "source_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "job_id": 162617898815,
+        "provider_runner_id": 1001269083,
+        "provider_runner_name": "GitHub Actions 1001269083",
+        "provider_runner_group_id": 0,
+        "provider_labels": [
+          "macos-15-intel"
+        ],
+        "started_at": "2026-12-29T15:57:59Z",
+        "completed_at": "2026-12-29T16:07:23Z",
+        "declared_runner_label": "macos-15-intel",
+        "host": {
+          "arch": "x86_64",
+          "libc_reported": null,
+          "libc_version_reported": null,
+          "os": "macos",
+          "python": "3.13.17",
+          "runner_image": "macos15",
+          "runner_image_version": "20261215.0925.1"
+        },
+        "target": {
+          "arch": "x86_64",
+          "libc": "libSystem",
+          "os": "macos",
+          "target_id": "macos-x64",
+          "triple": "x86_64-apple-darwin"
+        },
+        "artifact_id": 18160083419,
+        "archive_sha256": "23397c1f3f23ff2768af09aeea11126f5b5458f47360a8f73e68a0d0911d65a7",
+        "archive_size_bytes": 3852100,
+        "receipt_sha256": "d551559f73ef0015ad960203824bf77e203f15f0c8e0eebbf4427c294a3035d7",
+        "binary_sha256": "9cb2eb89358f129afefef06934bcd00e9ed3f01a9f90e6eefc94181dba9bef8b",
+        "binary_size_bytes": 10105464,
+        "toolchain_channel": "stable",
+        "tool_outputs": {
+          "c_compiler": {
+            "sha256": "2837c5948b45916f519912ef23256ae973af42c72decd6185aec65f45b804d3f",
+            "content": "Apple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: x86_64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n"
+          },
+          "cargo": {
+            "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+            "content": "cargo 1.101.0 (6b5fa4792 2026-12-16)\n"
+          },
+          "rustc": {
+            "sha256": "07d48ab705248172ffbfbfbfafb9df9197454d36f22940158cb6ab38a0b6788b",
+            "content": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-apple-darwin\nrelease: 1.101.0\nLLVM version: 23.1.8\n"
+          },
+          "active_toolchain": {
+            "sha256": "bda36b62eb256515176fa2027ce6a15254158e89dff49af2b888e333348cf274",
+            "content": "stable-x86_64-apple-darwin (overridden by '/Users/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/rust-toolchain.toml')\n"
+          }
+        },
+        "recorded_build_environment_overrides": {
+          "CARGO_TARGET_DIR": "/Users/runner/work/glkvm-8021x/glkvm-8021x/ipkvm/target",
+          "CARGO_TERM_COLOR": "never",
+          "LC_ALL": "C"
+        },
+        "source_input_sha256": {
+          ".github/workflows/native-platforms.yml": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "conductor/platform-targets.json": "69844bd699a5f0fdca2d336976d7eaad09c8312c09643e5541d8f8fdb0de7225",
+          "ipkvm/Cargo.lock": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "ipkvm/Cargo.toml": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "ipkvm/rust-toolchain.toml": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "ipkvm/schemas/device-list-result-v1.json": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "ipkvm/tests/device_list_contract.rs": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "ipkvm/tests/stdio_contract.rs": "ae2aaa0d83036580bda3e7bd53e4cdf426ba0803427e18652bea31e23d9c6ac2",
+          "scripts/native_platform_evidence.py": "53521e19c5274b92c29a43a79f3d726eba2e4f0f063324ab6b9e69d4210b6fc7"
+        }
+      },
+      "untouched_executable_bytes_equal": true,
+      "sha256_equal": true,
+      "size_equal": true,
+      "different_byte_count": 0,
+      "same_source_tree": true,
+      "all_nine_source_inputs_equal": true,
+      "toolchain_channel_equal": true,
+      "recorded_tool_outputs_equal": {
+        "active_toolchain": true,
+        "c_compiler": true,
+        "cargo": true,
+        "rustc": true
+      },
+      "recorded_build_environment_overrides_equal": true,
+      "declared_runner_label_equal": true,
+      "recorded_host_metadata_equal": true,
+      "distinct_provider_job_ids": true,
+      "distinct_provider_runner_ids": true,
+      "archives_equal": false
+    },
+    {
+      "target_id": "windows-arm64-msvc",
+      "candidate": {
+        "run_id": 52556173706,
+        "run_attempt": 1,
+        "head_sha": "5605ffc2fcb9ac78c2179b116e788074998946db",
+        "source_commit": "90e0164bb55448794624574567358a20b14edb99",
+        "tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "job_id": 162611082195,
+        "provider_runner_id": 1001269017,
+        "provider_runner_name": "GitHub Actions 1001269017",
+        "provider_runner_group_id": 0,
+        "provider_labels": [
+          "windows-11-arm"
+        ],
+        "started_at": "2026-12-29T15:47:40Z",
+        "completed_at": "2026-12-29T15:50:03Z",
+        "declared_runner_label": "windows-11-arm",
+        "host": {
+          "arch": "aarch64",
+          "libc_reported": null,
+          "libc_version_reported": null,
+          "os": "windows",
+          "python": "3.13.17",
+          "runner_image": "win11-vs2026-arm64",
+          "runner_image_version": "20261213.244.1"
+        },
+        "target": {
+          "arch": "aarch64",
+          "libc": "msvc-runtime",
+          "os": "windows",
+          "target_id": "windows-arm64-msvc",
+          "triple": "aarch64-pc-windows-msvc"
+        },
+        "artifact_id": 18159388571,
+        "archive_sha256": "3b826f8ab7bd44905ed70bbd759351ceb20ed66a72b8e86a42488e507059414d",
+        "archive_size_bytes": 3273786,
+        "receipt_sha256": "1b86cdde6bfa3117194c4e27d5f86f5fe60a18816c0f778ce7f5cc43b45516f5",
+        "binary_sha256": "6ff6374b48b1541992589d2eb1cc640fb0bf922cbdd4203a0b62b255a59b61e0",
+        "binary_size_bytes": 6702080,
+        "toolchain_channel": "stable",
+        "tool_outputs": {
+          "c_compiler": {
+            "sha256": "6c03afdeddf3f72ce10b7cd5e76bbb5d3d55d6b4d1471f81e4141639d530cb6f",
+            "content": "clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)\nTarget: aarch64-pc-windows-msvc\nThread model: posix\nInstalledDir: C:\\Program Files\\LLVM\\bin\n"
+          },
+          "cargo": {
+            "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+            "content": "cargo 1.101.0 (6b5fa4792 2026-12-16)\n"
+          },
+          "rustc": {
+            "sha256": "a3f9bef6d403fb93854c500edbcdc8b8eee72dc277d8da4aed6ff75fa9f60614",
+            "content": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: aarch64-pc-windows-msvc\nrelease: 1.101.0\nLLVM version: 23.1.8\n"
+          },
+          "active_toolchain": {
+            "sha256": "9680f206032ba3f0851878e2e90473e48d5d7765d474c12f6e83ca0d62902f50",
+            "content": "stable-aarch64-pc-windows-msvc (overridden by 'D:\\a\\glkvm-8021x\\glkvm-8021x\\ipkvm\\rust-toolchain.toml')\n"
+          }
+        },
+        "recorded_build_environment_overrides": {
+          "CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_RUSTFLAGS": "-C link-arg=/Brepro",
+          "CARGO_TARGET_DIR": "D:\\a\\glkvm-8021x\\glkvm-8021x\\ipkvm\\target",
+          "CARGO_TERM_COLOR": "never",
+          "CC_aarch64_pc_windows_msvc": "clang-cl",
+          "CXX_aarch64_pc_windows_msvc": "clang-cl",
+          "LC_ALL": "C"
+        },
+        "source_input_sha256": {
+          ".github/workflows/native-platforms.yml": "8e676ab28ba22836189fc7d13168835e3751010449583d7b0dadf2243531ba5b",
+          "conductor/platform-targets.json": "e659164efaee1dcb109ff56bfcb007dd1c2293899ba799bd699e28e4ba8bbaad",
+          "ipkvm/Cargo.lock": "20c8c0bf3c06d8015458a9975d0be48ade78f8075c8602c3c6f08ebc99d8d965",
+          "ipkvm/Cargo.toml": "230e3065cff879a1073a71f4d89b2df6e3f314330fd846b9ada07be94d0a72ad",
+          "ipkvm/rust-toolchain.toml": "f0a004de26f26e598768d9d4b580eaef6d6500bcd008424c4cd959d846eda277",
+          "ipkvm/schemas/device-list-result-v1.json": "d2c6fb76b6d8f83be3a1bd8fb1a60d1e285f94e64e46bda67760f40ba0e4e3fb",
+          "ipkvm/tests/device_list_contract.rs": "5b9ae861218b81f94abf13f97bf20b956765a0e88e1f6af7929563a56bec67e0",
+          "ipkvm/tests/stdio_contract.rs": "5827a4c28f89f8cc79f2aa5ad40c3abb1bdf3ca1449db693b28608e3c5a78bfb",
+          "scripts/native_platform_evidence.py": "1890de3edf83728ea9b848934fa60e124505d0b67a7b482236e80806dc630899"
+        }
+      },
+      "received": {
+        "run_id": 52558119822,
+        "run_attempt": 1,
+        "head_sha": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "source_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "job_id": 162617899058,
+        "provider_runner_id": 1001269085,
+        "provider_runner_name": "GitHub Actions 1001269085",
+        "provider_runner_group_id": 0,
+        "provider_labels": [
+          "windows-11-arm"
+        ],
+        "started_at": "2026-12-29T15:57:57Z",
+        "completed_at": "2026-12-29T16:00:10Z",
+        "declared_runner_label": "windows-11-arm",
+        "host": {
+          "arch": "aarch64",
+          "libc_reported": null,
+          "libc_version_reported": null,
+          "os": "windows",
+          "python": "3.13.17",
+          "runner_image": "win11-vs2026-arm64",
+          "runner_image_version": "20261213.244.1"
+        },
+        "target": {
+          "arch": "aarch64",
+          "libc": "msvc-runtime",
+          "os": "windows",
+          "target_id": "windows-arm64-msvc",
+          "triple": "aarch64-pc-windows-msvc"
+        },
+        "artifact_id": 18159338274,
+        "archive_sha256": "34f8d7a263b49c976ae7d93ae86462e4c088b2465760c962b29fc0d5d331fc97",
+        "archive_size_bytes": 3273751,
+        "receipt_sha256": "5625bc7a3686b7b38ebe2c6dcc83a33f20212544bb7c58399e9e9c88698fbaca",
+        "binary_sha256": "6ff6374b48b1541992589d2eb1cc640fb0bf922cbdd4203a0b62b255a59b61e0",
+        "binary_size_bytes": 6702080,
+        "toolchain_channel": "stable",
+        "tool_outputs": {
+          "c_compiler": {
+            "sha256": "6c03afdeddf3f72ce10b7cd5e76bbb5d3d55d6b4d1471f81e4141639d530cb6f",
+            "content": "clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)\nTarget: aarch64-pc-windows-msvc\nThread model: posix\nInstalledDir: C:\\Program Files\\LLVM\\bin\n"
+          },
+          "cargo": {
+            "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+            "content": "cargo 1.101.0 (6b5fa4792 2026-12-16)\n"
+          },
+          "rustc": {
+            "sha256": "a3f9bef6d403fb93854c500edbcdc8b8eee72dc277d8da4aed6ff75fa9f60614",
+            "content": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: aarch64-pc-windows-msvc\nrelease: 1.101.0\nLLVM version: 23.1.8\n"
+          },
+          "active_toolchain": {
+            "sha256": "9680f206032ba3f0851878e2e90473e48d5d7765d474c12f6e83ca0d62902f50",
+            "content": "stable-aarch64-pc-windows-msvc (overridden by 'D:\\a\\glkvm-8021x\\glkvm-8021x\\ipkvm\\rust-toolchain.toml')\n"
+          }
+        },
+        "recorded_build_environment_overrides": {
+          "CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_RUSTFLAGS": "-C link-arg=/Brepro",
+          "CARGO_TARGET_DIR": "D:\\a\\glkvm-8021x\\glkvm-8021x\\ipkvm\\target",
+          "CARGO_TERM_COLOR": "never",
+          "CC_aarch64_pc_windows_msvc": "clang-cl",
+          "CXX_aarch64_pc_windows_msvc": "clang-cl",
+          "LC_ALL": "C"
+        },
+        "source_input_sha256": {
+          ".github/workflows/native-platforms.yml": "8e676ab28ba22836189fc7d13168835e3751010449583d7b0dadf2243531ba5b",
+          "conductor/platform-targets.json": "e659164efaee1dcb109ff56bfcb007dd1c2293899ba799bd699e28e4ba8bbaad",
+          "ipkvm/Cargo.lock": "20c8c0bf3c06d8015458a9975d0be48ade78f8075c8602c3c6f08ebc99d8d965",
+          "ipkvm/Cargo.toml": "230e3065cff879a1073a71f4d89b2df6e3f314330fd846b9ada07be94d0a72ad",
+          "ipkvm/rust-toolchain.toml": "f0a004de26f26e598768d9d4b580eaef6d6500bcd008424c4cd959d846eda277",
+          "ipkvm/schemas/device-list-result-v1.json": "d2c6fb76b6d8f83be3a1bd8fb1a60d1e285f94e64e46bda67760f40ba0e4e3fb",
+          "ipkvm/tests/device_list_contract.rs": "5b9ae861218b81f94abf13f97bf20b956765a0e88e1f6af7929563a56bec67e0",
+          "ipkvm/tests/stdio_contract.rs": "5827a4c28f89f8cc79f2aa5ad40c3abb1bdf3ca1449db693b28608e3c5a78bfb",
+          "scripts/native_platform_evidence.py": "1890de3edf83728ea9b848934fa60e124505d0b67a7b482236e80806dc630899"
+        }
+      },
+      "untouched_executable_bytes_equal": true,
+      "sha256_equal": true,
+      "size_equal": true,
+      "different_byte_count": 0,
+      "same_source_tree": true,
+      "all_nine_source_inputs_equal": true,
+      "toolchain_channel_equal": true,
+      "recorded_tool_outputs_equal": {
+        "active_toolchain": true,
+        "c_compiler": true,
+        "cargo": true,
+        "rustc": true
+      },
+      "recorded_build_environment_overrides_equal": true,
+      "declared_runner_label_equal": true,
+      "recorded_host_metadata_equal": true,
+      "distinct_provider_job_ids": true,
+      "distinct_provider_runner_ids": true,
+      "archives_equal": false,
+      "both_binaries_have_repro_entry": true,
+      "windows_metadata_equal": true,
+      "windows_sections": [
+        {
+          "index": 0,
+          "candidate": {
+            "name": ".text",
+            "rva": 4096,
+            "virtual_size": 4787732,
+            "size": 4788224,
+            "pointer": 1024,
+            "sha256": "6763bcd67b4f18e62bc08e6753e52fb2295ff1b61fa56c9e72dc35c200ca5832"
+          },
+          "received": {
+            "name": ".text",
+            "rva": 4096,
+            "virtual_size": 4787732,
+            "size": 4788224,
+            "pointer": 1024,
+            "sha256": "6763bcd67b4f18e62bc08e6753e52fb2295ff1b61fa56c9e72dc35c200ca5832"
+          },
+          "section_metadata_equal": true,
+          "sha256_equal": true
+        },
+        {
+          "index": 1,
+          "candidate": {
+            "name": ".rdata",
+            "rva": 4792320,
+            "virtual_size": 1740892,
+            "size": 1741312,
+            "pointer": 4789248,
+            "sha256": "b49986c2fe7352df8abd0fbeb55a39e82c8fa0a7aa105181bc8f7dedd8bf60ef"
+          },
+          "received": {
+            "name": ".rdata",
+            "rva": 4792320,
+            "virtual_size": 1740892,
+            "size": 1741312,
+            "pointer": 4789248,
+            "sha256": "b49986c2fe7352df8abd0fbeb55a39e82c8fa0a7aa105181bc8f7dedd8bf60ef"
+          },
+          "section_metadata_equal": true,
+          "sha256_equal": true
+        },
+        {
+          "index": 2,
+          "candidate": {
+            "name": ".data",
+            "rva": 6537216,
+            "virtual_size": 18888,
+            "size": 3072,
+            "pointer": 6530560,
+            "sha256": "5b892d1edb4626c6b7c9e8ae001674edcfcf388cb79bf1f061c48b7e9c99ac60"
+          },
+          "received": {
+            "name": ".data",
+            "rva": 6537216,
+            "virtual_size": 18888,
+            "size": 3072,
+            "pointer": 6530560,
+            "sha256": "5b892d1edb4626c6b7c9e8ae001674edcfcf388cb79bf1f061c48b7e9c99ac60"
+          },
+          "section_metadata_equal": true,
+          "sha256_equal": true
+        },
+        {
+          "index": 3,
+          "candidate": {
+            "name": ".pdata",
+            "rva": 6557696,
+            "virtual_size": 137800,
+            "size": 138240,
+            "pointer": 6533632,
+            "sha256": "77a1921a905b52e1439c6928d8f3ad0cdeab87d7832e90f7941e598cdaaf9330"
+          },
+          "received": {
+            "name": ".pdata",
+            "rva": 6557696,
+            "virtual_size": 137800,
+            "size": 138240,
+            "pointer": 6533632,
+            "sha256": "77a1921a905b52e1439c6928d8f3ad0cdeab87d7832e90f7941e598cdaaf9330"
+          },
+          "section_metadata_equal": true,
+          "sha256_equal": true
+        },
+        {
+          "index": 4,
+          "candidate": {
+            "name": ".rodata",
+            "rva": 6696960,
+            "virtual_size": 3264,
+            "size": 3584,
+            "pointer": 6671872,
+            "sha256": "a58d21ee2cb47944f5d9240b59193d982bbb174544482f3feaa06a72c6f8e3c0"
+          },
+          "received": {
+            "name": ".rodata",
+            "rva": 6696960,
+            "virtual_size": 3264,
+            "size": 3584,
+            "pointer": 6671872,
+            "sha256": "a58d21ee2cb47944f5d9240b59193d982bbb174544482f3feaa06a72c6f8e3c0"
+          },
+          "section_metadata_equal": true,
+          "sha256_equal": true
+        },
+        {
+          "index": 5,
+          "candidate": {
+            "name": ".eh_fram",
+            "rva": 6701056,
+            "virtual_size": 1272,
+            "size": 1536,
+            "pointer": 6675456,
+            "sha256": "935d669856c9f77b6257f2e7c53bf38ebd5b209cd7948c61c57845a1439d8364"
+          },
+          "received": {
+            "name": ".eh_fram",
+            "rva": 6701056,
+            "virtual_size": 1272,
+            "size": 1536,
+            "pointer": 6675456,
+            "sha256": "935d669856c9f77b6257f2e7c53bf38ebd5b209cd7948c61c57845a1439d8364"
+          },
+          "section_metadata_equal": true,
+          "sha256_equal": true
+        },
+        {
+          "index": 6,
+          "candidate": {
+            "name": ".reloc",
+            "rva": 6705152,
+            "virtual_size": 25076,
+            "size": 25088,
+            "pointer": 6676992,
+            "sha256": "71be4601ba45a7df0dc160ec7fa61a447f88ddbee64b4524b8931372de1ab064"
+          },
+          "received": {
+            "name": ".reloc",
+            "rva": 6705152,
+            "virtual_size": 25076,
+            "size": 25088,
+            "pointer": 6676992,
+            "sha256": "71be4601ba45a7df0dc160ec7fa61a447f88ddbee64b4524b8931372de1ab064"
+          },
+          "section_metadata_equal": true,
+          "sha256_equal": true
+        }
+      ]
+    },
+    {
+      "target_id": "windows-x64-msvc",
+      "candidate": {
+        "run_id": 52556173706,
+        "run_attempt": 1,
+        "head_sha": "5605ffc2fcb9ac78c2179b116e788074998946db",
+        "source_commit": "90e0164bb55448794624574567358a20b14edb99",
+        "tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "job_id": 162611082169,
+        "provider_runner_id": 1001269018,
+        "provider_runner_name": "GitHub Actions 1001269018",
+        "provider_runner_group_id": 0,
+        "provider_labels": [
+          "windows-2025"
+        ],
+        "started_at": "2026-12-29T15:47:41Z",
+        "completed_at": "2026-12-29T15:51:08Z",
+        "declared_runner_label": "windows-2025",
+        "host": {
+          "arch": "x86_64",
+          "libc_reported": null,
+          "libc_version_reported": null,
+          "os": "windows",
+          "python": "3.13.17",
+          "runner_image": "win25-vs2026",
+          "runner_image_version": "20261213.340.1"
+        },
+        "target": {
+          "arch": "x86_64",
+          "libc": "msvc-runtime",
+          "os": "windows",
+          "target_id": "windows-x64-msvc",
+          "triple": "x86_64-pc-windows-msvc"
+        },
+        "artifact_id": 18160216964,
+        "archive_sha256": "ce4076adf3d0b93cd3972ab95f34d97fc1ef099d55fb1e5c3dfcc98d0dc725f1",
+        "archive_size_bytes": 3330618,
+        "receipt_sha256": "9402dce7f29fb98432901ea5d8b46bdd377362f37e1fdd1c799e3079daa12150",
+        "binary_sha256": "5d07b7da703bbb2b45f05a585f644e4056a5181bd6947df68a642a51e7ed3be5",
+        "binary_size_bytes": 7670784,
+        "toolchain_channel": "stable",
+        "tool_outputs": {
+          "rustc": {
+            "sha256": "9a1a8488b81b29316084dfcf525f2d8fb3a6209932be6fb183a0c57a5d818f7b",
+            "content": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-pc-windows-msvc\nrelease: 1.101.0\nLLVM version: 23.1.8\n"
+          },
+          "cargo": {
+            "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+            "content": "cargo 1.101.0 (6b5fa4792 2026-12-16)\n"
+          },
+          "assembler": {
+            "sha256": "e4d1bff5b57be8d34e428b955be53332a73a0d600c2c77cb193925203a99b637",
+            "content": "NASM version 3.01 compiled on Oct 10 2025\r\n"
+          },
+          "c_compiler": {
+            "sha256": "661974250fc5ed291000a9000c99466582a67ef96304a893526f7e46b7db492e",
+            "content": "clang version 20.1.8\nTarget: x86_64-pc-windows-msvc\nThread model: posix\nInstalledDir: C:\\Program Files\\LLVM\\bin\n"
+          },
+          "active_toolchain": {
+            "sha256": "12e0ba644789ef80a8b5143cd688ee40b02d28c552e4f47789355e0d2b81af7f",
+            "content": "stable-x86_64-pc-windows-msvc (overridden by 'D:\\a\\glkvm-8021x\\glkvm-8021x\\ipkvm\\rust-toolchain.toml')\n"
+          }
+        },
+        "recorded_build_environment_overrides": {
+          "CARGO_TARGET_DIR": "D:\\a\\glkvm-8021x\\glkvm-8021x\\ipkvm\\target",
+          "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS": "-C link-arg=/Brepro",
+          "CARGO_TERM_COLOR": "never",
+          "CC_x86_64_pc_windows_msvc": "clang-cl",
+          "CXX_x86_64_pc_windows_msvc": "clang-cl",
+          "LC_ALL": "C"
+        },
+        "source_input_sha256": {
+          ".github/workflows/native-platforms.yml": "8e676ab28ba22836189fc7d13168835e3751010449583d7b0dadf2243531ba5b",
+          "conductor/platform-targets.json": "e659164efaee1dcb109ff56bfcb007dd1c2293899ba799bd699e28e4ba8bbaad",
+          "ipkvm/Cargo.lock": "20c8c0bf3c06d8015458a9975d0be48ade78f8075c8602c3c6f08ebc99d8d965",
+          "ipkvm/Cargo.toml": "230e3065cff879a1073a71f4d89b2df6e3f314330fd846b9ada07be94d0a72ad",
+          "ipkvm/rust-toolchain.toml": "f0a004de26f26e598768d9d4b580eaef6d6500bcd008424c4cd959d846eda277",
+          "ipkvm/schemas/device-list-result-v1.json": "d2c6fb76b6d8f83be3a1bd8fb1a60d1e285f94e64e46bda67760f40ba0e4e3fb",
+          "ipkvm/tests/device_list_contract.rs": "5b9ae861218b81f94abf13f97bf20b956765a0e88e1f6af7929563a56bec67e0",
+          "ipkvm/tests/stdio_contract.rs": "5827a4c28f89f8cc79f2aa5ad40c3abb1bdf3ca1449db693b28608e3c5a78bfb",
+          "scripts/native_platform_evidence.py": "1890de3edf83728ea9b848934fa60e124505d0b67a7b482236e80806dc630899"
+        }
+      },
+      "received": {
+        "run_id": 52558119822,
+        "run_attempt": 1,
+        "head_sha": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "source_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+        "tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+        "job_id": 162617898858,
+        "provider_runner_id": 1001269084,
+        "provider_runner_name": "GitHub Actions 1001269084",
+        "provider_runner_group_id": 0,
+        "provider_labels": [
+          "windows-2025"
+        ],
+        "started_at": "2026-12-29T15:57:57Z",
+        "completed_at": "2026-12-29T16:00:53Z",
+        "declared_runner_label": "windows-2025",
+        "host": {
+          "arch": "x86_64",
+          "libc_reported": null,
+          "libc_version_reported": null,
+          "os": "windows",
+          "python": "3.13.17",
+          "runner_image": "win25-vs2026",
+          "runner_image_version": "20261213.340.1"
+        },
+        "target": {
+          "arch": "x86_64",
+          "libc": "msvc-runtime",
+          "os": "windows",
+          "target_id": "windows-x64-msvc",
+          "triple": "x86_64-pc-windows-msvc"
+        },
+        "artifact_id": 18160911067,
+        "archive_sha256": "64c76a2ca0cafc39eb1e7db2ddcc0856fab3a7912b1a2b06ee3d74eb6c88b388",
+        "archive_size_bytes": 3330592,
+        "receipt_sha256": "92570fe5d2c322467e2b3afdb20935e552d787e829f63ac266f0c5f33ec5b4a5",
+        "binary_sha256": "5d07b7da703bbb2b45f05a585f644e4056a5181bd6947df68a642a51e7ed3be5",
+        "binary_size_bytes": 7670784,
+        "toolchain_channel": "stable",
+        "tool_outputs": {
+          "rustc": {
+            "sha256": "9a1a8488b81b29316084dfcf525f2d8fb3a6209932be6fb183a0c57a5d818f7b",
+            "content": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-pc-windows-msvc\nrelease: 1.101.0\nLLVM version: 23.1.8\n"
+          },
+          "cargo": {
+            "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+            "content": "cargo 1.101.0 (6b5fa4792 2026-12-16)\n"
+          },
+          "assembler": {
+            "sha256": "e4d1bff5b57be8d34e428b955be53332a73a0d600c2c77cb193925203a99b637",
+            "content": "NASM version 3.01 compiled on Oct 10 2025\r\n"
+          },
+          "c_compiler": {
+            "sha256": "661974250fc5ed291000a9000c99466582a67ef96304a893526f7e46b7db492e",
+            "content": "clang version 20.1.8\nTarget: x86_64-pc-windows-msvc\nThread model: posix\nInstalledDir: C:\\Program Files\\LLVM\\bin\n"
+          },
+          "active_toolchain": {
+            "sha256": "12e0ba644789ef80a8b5143cd688ee40b02d28c552e4f47789355e0d2b81af7f",
+            "content": "stable-x86_64-pc-windows-msvc (overridden by 'D:\\a\\glkvm-8021x\\glkvm-8021x\\ipkvm\\rust-toolchain.toml')\n"
+          }
+        },
+        "recorded_build_environment_overrides": {
+          "CARGO_TARGET_DIR": "D:\\a\\glkvm-8021x\\glkvm-8021x\\ipkvm\\target",
+          "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS": "-C link-arg=/Brepro",
+          "CARGO_TERM_COLOR": "never",
+          "CC_x86_64_pc_windows_msvc": "clang-cl",
+          "CXX_x86_64_pc_windows_msvc": "clang-cl",
+          "LC_ALL": "C"
+        },
+        "source_input_sha256": {
+          ".github/workflows/native-platforms.yml": "8e676ab28ba22836189fc7d13168835e3751010449583d7b0dadf2243531ba5b",
+          "conductor/platform-targets.json": "e659164efaee1dcb109ff56bfcb007dd1c2293899ba799bd699e28e4ba8bbaad",
+          "ipkvm/Cargo.lock": "20c8c0bf3c06d8015458a9975d0be48ade78f8075c8602c3c6f08ebc99d8d965",
+          "ipkvm/Cargo.toml": "230e3065cff879a1073a71f4d89b2df6e3f314330fd846b9ada07be94d0a72ad",
+          "ipkvm/rust-toolchain.toml": "f0a004de26f26e598768d9d4b580eaef6d6500bcd008424c4cd959d846eda277",
+          "ipkvm/schemas/device-list-result-v1.json": "d2c6fb76b6d8f83be3a1bd8fb1a60d1e285f94e64e46bda67760f40ba0e4e3fb",
+          "ipkvm/tests/device_list_contract.rs": "5b9ae861218b81f94abf13f97bf20b956765a0e88e1f6af7929563a56bec67e0",
+          "ipkvm/tests/stdio_contract.rs": "5827a4c28f89f8cc79f2aa5ad40c3abb1bdf3ca1449db693b28608e3c5a78bfb",
+          "scripts/native_platform_evidence.py": "1890de3edf83728ea9b848934fa60e124505d0b67a7b482236e80806dc630899"
+        }
+      },
+      "untouched_executable_bytes_equal": true,
+      "sha256_equal": true,
+      "size_equal": true,
+      "different_byte_count": 0,
+      "same_source_tree": true,
+      "all_nine_source_inputs_equal": true,
+      "toolchain_channel_equal": true,
+      "recorded_tool_outputs_equal": {
+        "active_toolchain": true,
+        "assembler": true,
+        "c_compiler": true,
+        "cargo": true,
+        "rustc": true
+      },
+      "recorded_build_environment_overrides_equal": true,
+      "declared_runner_label_equal": true,
+      "recorded_host_metadata_equal": true,
+      "distinct_provider_job_ids": true,
+      "distinct_provider_runner_ids": true,
+      "archives_equal": false,
+      "both_binaries_have_repro_entry": true,
+      "windows_metadata_equal": true,
+      "windows_sections": [
+        {
+          "index": 0,
+          "candidate": {
+            "name": ".text",
+            "rva": 4096,
+            "virtual_size": 5564376,
+            "size": 5564416,
+            "pointer": 1024,
+            "sha256": "5300fa47de0871b452a217e2d27b8a72400e395524c81b31d0b50326e3ec5f8c"
+          },
+          "received": {
+            "name": ".text",
+            "rva": 4096,
+            "virtual_size": 5564376,
+            "size": 5564416,
+            "pointer": 1024,
+            "sha256": "5300fa47de0871b452a217e2d27b8a72400e395524c81b31d0b50326e3ec5f8c"
+          },
+          "section_metadata_equal": true,
+          "sha256_equal": true
+        },
+        {
+          "index": 1,
+          "candidate": {
+            "name": ".rdata",
+            "rva": 5570560,
+            "virtual_size": 1864102,
+            "size": 1864192,
+            "pointer": 5565440,
+            "sha256": "a9bb26e84d1b7fc2a43e03e9f43fbe4b1d55d016451db7cd457a69893dced666"
+          },
+          "received": {
+            "name": ".rdata",
+            "rva": 5570560,
+            "virtual_size": 1864102,
+            "size": 1864192,
+            "pointer": 5565440,
+            "sha256": "a9bb26e84d1b7fc2a43e03e9f43fbe4b1d55d016451db7cd457a69893dced666"
+          },
+          "section_metadata_equal": true,
+          "sha256_equal": true
+        },
+        {
+          "index": 2,
+          "candidate": {
+            "name": ".data",
+            "rva": 7438336,
+            "virtual_size": 18744,
+            "size": 3072,
+            "pointer": 7429632,
+            "sha256": "04293d751a9f6dbb07b633d3315375b53bb434db0ab6e0c2f791b3f3c738d800"
+          },
+          "received": {
+            "name": ".data",
+            "rva": 7438336,
+            "virtual_size": 18744,
+            "size": 3072,
+            "pointer": 7429632,
+            "sha256": "04293d751a9f6dbb07b633d3315375b53bb434db0ab6e0c2f791b3f3c738d800"
+          },
+          "section_metadata_equal": true,
+          "sha256_equal": true
+        },
+        {
+          "index": 3,
+          "candidate": {
+            "name": ".pdata",
+            "rva": 7458816,
+            "virtual_size": 212160,
+            "size": 212480,
+            "pointer": 7432704,
+            "sha256": "88e33fd6e6dccce5f40f6243961a17dd085bf3cd3d8caeb6244455f43b54f36a"
+          },
+          "received": {
+            "name": ".pdata",
+            "rva": 7458816,
+            "virtual_size": 212160,
+            "size": 212480,
+            "pointer": 7432704,
+            "sha256": "88e33fd6e6dccce5f40f6243961a17dd085bf3cd3d8caeb6244455f43b54f36a"
+          },
+          "section_metadata_equal": true,
+          "sha256_equal": true
+        },
+        {
+          "index": 4,
+          "candidate": {
+            "name": ".reloc",
+            "rva": 7671808,
+            "virtual_size": 25188,
+            "size": 25600,
+            "pointer": 7645184,
+            "sha256": "d3cffc8a731890e2ee78168c951e4ef5d8fb792d549038feee84ac84deefe595"
+          },
+          "received": {
+            "name": ".reloc",
+            "rva": 7671808,
+            "virtual_size": 25188,
+            "size": 25600,
+            "pointer": 7645184,
+            "sha256": "d3cffc8a731890e2ee78168c951e4ef5d8fb792d549038feee84ac84deefe595"
+          },
+          "section_metadata_equal": true,
+          "sha256_equal": true
+        }
+      ]
+    }
+  ]
+}

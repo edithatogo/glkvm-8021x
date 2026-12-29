@@ -1,7 +1,9 @@
 # Q08 consumer native-profile adapter
 
-Status: implemented, locally tested and independently reviewed. Exact-candidate
-hosted qualification and protected receiving remain pending.
+Status: implemented, locally and hosted-tested, independently reviewed and
+received in PR #76 at `2b52f17b0f0db37dbca79806488268fb87b97b29`.
+The [receiving record](native-profile-receiving-20261229.md) binds the exact
+candidate, original artifacts, coverage and protected receiving evidence.
 This increment does not qualify a release, device, minimum runtime or support.
 
 ## Ownership and baseline
