@@ -76,6 +76,14 @@ Qualification remains scoped to the observed host, features and tests. Other
 compiler/platform combinations, minimum operating-system runtimes and modern
 MCP retain separate gates. See the [source-bound decision and acceptance](tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md).
 
+The first 1.99 candidate passed the exact compiler check and tests but exposed
+newly applicable Clippy diagnostics and the existing fuzz image's older nightly.
+Preserve those failures. Apply only the semantics-preserving lint suggestions
+and the [dated builder decision](tech-stack.md#existing-fuzz-builder-compiler-maintenance),
+then qualify the final source again. The builder override retains the immutable
+image and existing bounded test configuration; it is not a supported-release
+toolchain or a broader testing requirement.
+
 ## D3. Qualify exact release bytes before publication
 
 Build once per target, retain immutable artifacts, test those artifacts and

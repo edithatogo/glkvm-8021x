@@ -116,3 +116,21 @@ configuration. Legacy negotiation, ping, stable discovery, schema checks and
 empty device-list equivalence passed. This is neither an `rmcp` execution nor
 modern/operational interoperability qualification. See the
 [probe evidence](tracks/cli_mcp_contract_20261229/official-client-metadata.md).
+
+### Existing fuzz-builder compiler maintenance
+
+Decision recorded before the builder edit: retain the immutable base image and
+select `nightly-2026-12-28` explicitly for the existing ClusterFuzzLite job.
+Its previous 1.91 nightly cannot build the declared 1.99 package. The inspected
+current upstream image still selects the old nightly, so an image refresh alone
+does not resolve the failure. The dated official distribution manifest has
+SHA-256 `f68231bd0f8ea92e39d76885e460ec6a056c1f446e8be17bf5268def5aa3f679`
+and declares Rust 1.103.0-nightly with the required host components and
+`rust-src` available. Install that toolchain without self-updating Rustup and
+record actual manager/compiler/Cargo versions. Manifest availability is not a
+successful container build.
+
+This maintenance keeps the existing targets, sanitizer, flags, time limits,
+permissions and action pins. It does not change the stable support floor or
+activate an additional test campaign. Hosted build compatibility and the
+existing bounded checks must pass before this candidate can be received.

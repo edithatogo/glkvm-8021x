@@ -1,5 +1,8 @@
 #!/bin/bash -eu
 export RUSTUP_TOOLCHAIN="${RUSTUP_TOOLCHAIN:-$(rustup default | awk '{print $1}')}"
+rustup --version
+rustc --version --verbose
+cargo --version --verbose
 export RUSTFLAGS="${RUSTFLAGS:-} -C debug-assertions=on -C overflow-checks=on"
 cd "$SRC/glkvm-8021x/ipkvm"
 cargo fuzz build -O

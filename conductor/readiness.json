@@ -130,7 +130,7 @@
       },
       "rust_runtime_policy_followthrough": {
         "owner": "cli_mcp_contract_20261229",
-        "state": "existing_policy_adoption_candidate_awaiting_qualification_and_receiving",
+        "state": "first_exact_job_passed_existing_lint_builder_correction_pending",
         "receipt": "tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md",
         "next_maintenance_trigger": "each Rust stable release; current observation does not establish automatic drift control"
       }
@@ -761,7 +761,7 @@
         "production_support_approved": false
       },
       "exact_msrv_qualification": {
-        "state": "exact_1_85_failed_policy_floor_1_99_awaiting_qualification",
+        "state": "first_1_99_exact_job_passed_source_builder_correction_awaiting_qualification",
         "source_baseline": "e6d5419eee0f78ad9a5a6302630fdfee7c970ebb",
         "declared_rust_version": "1.99",
         "candidate_exact_toolchain": "1.99.0",
@@ -827,7 +827,18 @@
         },
         "rolling_policy_observed_stable": "1.101.0",
         "rolling_policy_observed_on": "2026-12-29",
-        "rolling_policy_exception": false
+        "rolling_policy_exception": false,
+        "first_1_99_attempt": {
+          "head": "3ce512744fb74926052d3ef1d2966be2c6a6adae",
+          "tested_checkout": "820d053c9956c6f0d19dd8a4a8be58dc460d95ca",
+          "tree": "a090edd6dfaf627ec9ccf0f1c44e6bcce1ab8c33",
+          "exact_job": 162664884911,
+          "exact_check_and_57_tests": "passed",
+          "all_applicable_checks": "failed_clippy_and_existing_builder",
+          "received": false,
+          "ci_observation_sha256": "5eb6777be9ce3d586b23fe8474da6e4712308490f826cf8a9cb927ec5d78b221"
+        },
+        "source_builder_correction": "Seven Rust files receive lint-only refactors; existing immutable fuzz image selects dated nightly without self-updating Rustup. Final source requires new hosted receipts."
       }
     },
     {
@@ -1225,7 +1236,7 @@
         "https://github.com/edithatogo/glkvm-8021x/pull/76"
       ],
       "received_scope": "Central held metadata/context contracts and supplied-byte offline native profile received, followed by the consumer offline adapter in PR76; full native production qualification, actual consumer release adoption, vendor acceptance and distribution qualification remain pending",
-      "rust_runtime_policy_followthrough": "Q07 exact_msrv_qualification applies existing N-2 policy; dated 1.99 candidate pending hosted qualification and receiving, no exception or full standards adoption."
+      "rust_runtime_policy_followthrough": "Q07 applies existing N-2 policy. First exact 1.99 job passed, but candidate failed Clippy and existing builder; corrected-source qualification and receiving pending. No exception or full standards adoption."
     }
   ],
   "dependency_semantics": "Dependencies gate milestone acceptance; independent preparation may run in parallel. Per-proposal upstream dependencies remain in the strategy.",

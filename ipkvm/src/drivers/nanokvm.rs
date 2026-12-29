@@ -130,8 +130,7 @@ impl KvmBackend for NanoKvmDriver {
                 .device
                 .hosts
                 .first()
-                .map(|h| h.host_str().to_string())
-                .unwrap_or_default(),
+                .map_or_default(|h| h.host_str().to_string()),
             online: data
                 .get("online")
                 .and_then(serde_json::Value::as_bool)

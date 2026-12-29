@@ -201,5 +201,107 @@
     "exception_recorded": false,
     "assessment_sha256": "419420b42522cac3a35532a0cec83f1254e47ba31656a58c39553abd742655ec",
     "full_standards_compliance_claimed": false
+  },
+  "first_1_99_attempt": {
+    "candidate_head": "3ce512744fb74926052d3ef1d2966be2c6a6adae",
+    "tested_checkout": "820d053c9956c6f0d19dd8a4a8be58dc460d95ca",
+    "candidate_and_tested_tree": "a090edd6dfaf627ec9ccf0f1c44e6bcce1ab8c33",
+    "received": false,
+    "workflow_counts": {
+      "total": 11,
+      "success": 9,
+      "failure": 2,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "check_counts": {
+      "total": 36,
+      "success": 34,
+      "failure": 2,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "job_counts": {
+      "total": 33,
+      "success": 31,
+      "failure": 2,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "all_attempts_one": true,
+    "exact_msrv": {
+      "run": 52571574827,
+      "job": 162664884911,
+      "actual_rustc": "1.99.0 (b940084d7 2026-09-28)",
+      "actual_cargo": "1.99.0 (5f94df478 2026-08-27)",
+      "locked_check": "passed",
+      "tests": {
+        "passed": 57,
+        "failed": 0,
+        "ignored": 0,
+        "filtered": 0
+      },
+      "before_and_after_lock_sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+      "step_containing_final_clean_diff": "success",
+      "log_sha256": "e7061bb63e5395d7e46e13651a6b2720a773ce0db4eab98a73bf3a0bf0211e8e"
+    },
+    "failures": [
+      {
+        "run": 52571574827,
+        "job": 162664778314,
+        "cause": "nine denied Clippy diagnostics",
+        "diagnostics": {
+          "collapsible_if": 3,
+          "map_unwrap_or": 4,
+          "chunks_exact_to_as_chunks": 2
+        },
+        "skipped_steps": [
+          "nextest installation",
+          "stable nextest and doctests",
+          "unsafe-code invariant"
+        ],
+        "log_sha256": "356175b2ef6f06edb2f21903d4258ad97dc58aac0b1767f189f06a1a247532a3"
+      },
+      {
+        "run": 52571574377,
+        "job": 162664777664,
+        "cause": "existing builder rustc 1.91.0-nightly is below package floor 1.99",
+        "skipped_steps": [
+          "Run fuzzers"
+        ],
+        "log_sha256": "098d85d165e372f71458b3d207d8f8bfdec551cb69c363d0a061a696ebe73f6a"
+      }
+    ],
+    "native": {
+      "run": 52571574171,
+      "provider_jobs_passed": 8,
+      "provider_artifacts_listed": 8,
+      "archives_downloaded_for_qualification": false,
+      "scope": "Superseded source provider outcomes only; full byte qualification assigned to corrected candidate."
+    },
+    "ci_observation_sha256": "5eb6777be9ce3d586b23fe8474da6e4712308490f826cf8a9cb927ec5d78b221",
+    "provider_responses_sha256": "5fcf66ddb0140d160fce3ecbff0183a95a2d795c45cf2e9ed6704633b605d2c6",
+    "evidence_manifest_sha256": "69c63be0eb39c94b5f44bae79081e347b3e9c1bdc776cf477c33fe16fe4fdf85",
+    "later_changed_source_qualified": false
+  },
+  "source_and_builder_correction": {
+    "parent": "3ce512744fb74926052d3ef1d2966be2c6a6adae",
+    "scope": "Nine lint diagnostics corrected across seven existing Rust files; dated compiler selection for existing builder. Operation behavior and test limits retained.",
+    "lint_review_sha256": "22b0cea4a3032cc1b4f5972f3209f7fb9648f5f66fbdb26c038b19fcb7f869d9",
+    "diagnostic_review_sha256": "9d8062653603b0f38a97abb9a9401278489ef404d2be3d34d3321094211f7519",
+    "builder_review_sha256": "dd07f3b6fe4a8e3b8f58a709ada0022ca759bee029f802d77df44225f6592051",
+    "builder_decision_before_implementation_sha256": "023493d41a1e0a1bad72e0a29ae15ee9e65531f7b51153803696dac999b6a48b",
+    "base_image_manifest": "sha256:d00c92d66544aff1f020219c68ea9c5fabfd1dce786b4a7fefe1a3672d14ebff",
+    "dated_toolchain": "nightly-2026-12-28",
+    "dated_manifest_sha256": "f68231bd0f8ea92e39d76885e460ec6a056c1f446e8be17bf5268def5aa3f679",
+    "rustup_self_update": false,
+    "dockerfile_sha256": "b4e0dd225836dd7d828e2f9ad014be054401c93d0dd089dc600f0f378d8c2fbe",
+    "build_script_sha256": "f1c6096894cb6f169140795e67eed892122ca8f54dc0e084b37b780eb345968a",
+    "local_rust_execution": false,
+    "hosted_qualified": false,
+    "received": false,
+    "transitive_action_image": "Existing action retains mutable clusterfuzzlite-build-fuzzers:v1 reference; this repair does not establish a fully immutable or hermetic build chain.",
+    "builder_additional_review_sha256": "91d048b8ba72a7360ae7d090034d1495b722523ae1c0bb74c9359786f165612f",
+    "archived_manifest_checksum_enforced_by_install": false
   }
 }

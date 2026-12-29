@@ -174,6 +174,13 @@ an unsupported compiler-floor claim; it does not adopt an SDK.
   the red-to-green workflow-only trigger regression.
 - [ ] Obtain independent actual-diff review and exact 1.99.0 hosted compiler,
   lock and test receipts, plus all applicable repository/native checks.
+- [x] Preserve the first 1.99 candidate's successful exact compiler and test
+  receipt, failed Clippy and old-builder gates, downstream skipped steps and
+  eight native provider outcomes. This candidate was not received.
+- [x] Apply independently reviewed semantics-preserving lint corrections and
+  the dated builder decision while retaining existing test limits and guards.
+- [ ] Verify corrected-source formatting, Clippy, exact locked tests, native
+  artifacts and the existing builder checks; earlier passes do not transfer.
 - [ ] Receive through ordinary protections and record the bounded outcome,
   retaining other-platform, modern-protocol and support qualification holds.
 - [x] Reconcile the applicable Repository Standards Rust N-2 policy against

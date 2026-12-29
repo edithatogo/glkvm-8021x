@@ -18,12 +18,11 @@ pub fn resolve_password(dev: &DeviceConfig) -> Result<Zeroizing<String>> {
         }
     }
 
-    if let Some(service) = &dev.keychain_service {
-        if cfg!(target_os = "macos") {
-            if let Ok(pw) = read_macos_keychain(&dev.user, service) {
-                return Ok(pw);
-            }
-        }
+    if let Some(service) = &dev.keychain_service
+        && cfg!(target_os = "macos")
+        && let Ok(pw) = read_macos_keychain(&dev.user, service)
+    {
+        return Ok(pw);
     }
 
     if let Some(file) = &dev.password_file {
