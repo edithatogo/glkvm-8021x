@@ -40,6 +40,38 @@ if HAS_HYPOTHESIS:
             self.assertTrue(-32768 <= hy <= 32767)
 
         @FAST
+        @given(
+            st.integers(1, 12),
+            st.integers(1, 12),
+            st.data(),
+            st.integers(0, 40),
+        )
+        def test_diff_matches_per_pixel_reference(
+            self, w: int, h: int, data: st.DataObject, thr: int
+        ) -> None:
+            n = w * h
+            a = data.draw(st.lists(st.integers(0, 255), min_size=n, max_size=n))
+            b = data.draw(st.lists(st.integers(0, 255), min_size=n, max_size=n))
+            changed = 0
+            xs, ys = [], []
+            for i in range(n):
+                if abs(a[i] - b[i]) > thr:
+                    changed += 1
+                    y, x = divmod(i, w)
+                    xs.append(x)
+                    ys.append(y)
+            pct, rect = mod.compute_diff_and_rect_from_luma(a, b, w, h, thr)
+            self.assertAlmostEqual(pct, changed / n * 100.0)
+            if not changed:
+                self.assertIsNone(rect)
+            else:
+                assert rect is not None
+                self.assertEqual(rect["rx"], round(min(xs) / w, 4))
+                self.assertEqual(rect["ry"], round(min(ys) / h, 4))
+                self.assertEqual(rect["rw"], round((max(xs) - min(xs) + 1) / w, 4))
+                self.assertEqual(rect["rh"], round((max(ys) - min(ys) + 1) / h, 4))
+
+        @FAST
         @given(luma)
         def test_diff_identity_and_bounds(self, buf: list[int]) -> None:
             self.assertEqual(

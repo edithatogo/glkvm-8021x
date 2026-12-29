@@ -338,3 +338,118 @@ pub fn expand_tilde(path: &str) -> PathBuf {
     }
     PathBuf::from(path)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn fleet(extra: &str) -> FleetConfig {
+        let raw = format!(
+            "schema_version = 1\n[[devices]]\nid = \"nas\"\naliases = [\"nas-alias\"]\n\
+             driver = \"glkvm\"\nhosts = [\"192.0.2.10\"]\n{extra}\n\
+             [[devices]]\nid = \"other\"\ndriver = \"pikvm\"\nhosts = [\"192.0.2.11\"]\n"
+        );
+        toml::from_str(&raw).unwrap()
+    }
+
+    #[test]
+    fn secure_defaults_are_pinned() {
+        let d = Defaults::default();
+        assert_eq!(d.output_dir, "~/.local/share/ipkvm/screenshots");
+        assert_eq!(d.audit_log, "~/.local/share/ipkvm/audit.jsonl");
+        assert_eq!(d.keep_screenshots, 200);
+        assert_eq!(d.max_paste_chars, 4096);
+        assert_eq!(d.max_inputs_per_minute, 120);
+        assert_eq!(d.capabilities, vec![Capability::Read, Capability::Input]);
+        let cfg = fleet("");
+        assert_eq!(cfg.schema_version, 1);
+        assert_eq!(cfg.devices[0].user, "admin");
+        // Power-class actions are never granted by default.
+        assert!(
+            !cfg.devices[0]
+                .effective_capabilities(&cfg.defaults)
+                .contains(&Capability::Power)
+        );
+    }
+
+    #[test]
+    fn omitted_schema_version_defaults_to_one() {
+        let cfg: FleetConfig = toml::from_str("").unwrap();
+        assert_eq!(cfg.schema_version, 1);
+        assert!(cfg.validate().is_ok());
+    }
+
+    #[test]
+    fn schema_version_is_enforced() {
+        let mut cfg = fleet("");
+        assert!(cfg.validate().is_ok());
+        cfg.schema_version = 2;
+        assert!(cfg.validate().is_err());
+    }
+
+    #[test]
+    fn tls_pin_must_be_64_hex_chars() {
+        let good = "a".repeat(64);
+        assert!(
+            fleet(&format!("tls_pin_sha256 = \"{good}\""))
+                .validate()
+                .is_ok()
+        );
+        let colons = good
+            .as_bytes()
+            .chunks(2)
+            .map(|c| std::str::from_utf8(c).unwrap())
+            .collect::<Vec<_>>()
+            .join(":");
+        assert!(
+            fleet(&format!("tls_pin_sha256 = \"{colons}\""))
+                .validate()
+                .is_ok()
+        );
+        // Right length but non-hex must fail (kills || -> && mutant).
+        let non_hex = "g".repeat(64);
+        assert!(
+            fleet(&format!("tls_pin_sha256 = \"{non_hex}\""))
+                .validate()
+                .is_err()
+        );
+        // Hex but wrong length must fail.
+        let short = "a".repeat(63);
+        assert!(
+            fleet(&format!("tls_pin_sha256 = \"{short}\""))
+                .validate()
+                .is_err()
+        );
+    }
+
+    #[test]
+    fn device_lookup_by_id_and_alias_is_exact() {
+        let cfg = fleet("");
+        assert_eq!(cfg.find_by_id_or_alias("nas").unwrap().id, "nas");
+        assert_eq!(cfg.find_by_id_or_alias("nas-alias").unwrap().id, "nas");
+        assert_eq!(cfg.find_by_id_or_alias("other").unwrap().id, "other");
+        assert!(cfg.find_by_id_or_alias("missing").is_none());
+        assert_eq!(cfg.resolve_device(Some("other"), None).unwrap().id, "other");
+        assert!(cfg.resolve_device(Some("missing"), None).is_err());
+        assert_eq!(
+            cfg.resolve_device(None, Some("/usr/bin/nas-alias"))
+                .unwrap()
+                .id,
+            "nas"
+        );
+        assert_eq!(cfg.resolve_device(None, Some("unknown")).unwrap().id, "nas");
+    }
+
+    #[test]
+    fn output_dir_and_config_path_are_nonempty_and_expanded() {
+        let mut cfg = FleetConfig::default();
+        cfg.defaults.output_dir = "/var/tmp/ipkvm-shots".to_string();
+        assert_eq!(cfg.output_dir(), PathBuf::from("/var/tmp/ipkvm-shots"));
+        cfg.defaults.audit_log = "/var/tmp/ipkvm-audit.jsonl".to_string();
+        assert_eq!(
+            cfg.audit_log_path(),
+            PathBuf::from("/var/tmp/ipkvm-audit.jsonl")
+        );
+        assert!(!FleetConfig::default_config_path().as_os_str().is_empty());
+    }
+}

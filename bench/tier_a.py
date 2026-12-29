@@ -182,12 +182,30 @@ def _run_live_captures(
             return len(text.encode("utf-8")), metrics.estimate_text_tokens(text)
 
         def run_agent_screen() -> tuple[int, int]:
-            out = _ssh_run(ssh_alias, "agent-kvm screen --wake --diff-only --json", timeout=20)
-            payload = out.strip()
-            parsed = json.loads(payload)
-            if not parsed.get("ok", True):
-                raise RuntimeError(str(parsed.get("error") or "agent-kvm screen returned ok=false"))
-            return len(payload.encode("utf-8")), metrics.estimate_text_tokens(payload)
+            # Warm path first (encoder already woken above); pay the --wake round-trip only
+            # as a fallback when the streamer reports idle/unavailable.
+            last_err: Exception | None = None
+            for wake_flag in ("", " --wake"):
+                try:
+                    out = _ssh_run(
+                        ssh_alias, f"agent-kvm screen{wake_flag} --diff-only --json", timeout=20
+                    )
+                    payload = out.strip()
+                    parsed = json.loads(payload)
+                    if not parsed.get("ok", True):
+                        raise RuntimeError(
+                            str(parsed.get("error") or "agent-kvm screen returned ok=false")
+                        )
+                except (
+                    subprocess.CalledProcessError,
+                    subprocess.TimeoutExpired,
+                    ValueError,
+                    RuntimeError,
+                ) as exc:
+                    last_err = exc
+                    continue
+                return len(payload.encode("utf-8")), metrics.estimate_text_tokens(payload)
+            raise RuntimeError(f"agent-kvm screen failed even with --wake: {last_err}")
 
         for method, fn in (
             ("ipkvm_snapshot", lambda: run_snapshot(snap_path, False)),

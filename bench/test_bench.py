@@ -515,10 +515,11 @@ class TestBeyondFrontier(unittest.TestCase):
         from unittest import mock as umock
 
         seen_cmds: list[str] = []
+        always_fail = False
 
         def fake_ssh(_alias: str, cmd: str, timeout: int = 20) -> str:
             seen_cmds.append(cmd)
-            if len(seen_cmds) == 1:
+            if always_fail or "--wake" not in cmd:
                 return json.dumps({"ok": False, "error": "streamer_idle_or_unavailable"})
             return json.dumps({"ok": True, "diff_pct": 0.0})
 
@@ -530,10 +531,16 @@ class TestBeyondFrontier(unittest.TestCase):
                 return_value=umock.Mock(returncode=1, stdout=""),
             ),
         ):
-            fail_entries = tier_a._run_live_captures("nas", "ssh-nas", "agent", 1, 0, True)
             ok_entries = tier_a._run_live_captures("nas", "ssh-nas", "agent", 1, 0, True)
+            warm_then_wake = list(seen_cmds)
+            always_fail = True
+            fail_entries = tier_a._run_live_captures("nas", "ssh-nas", "agent", 1, 0, True)
 
-        self.assertTrue(all("--wake" in c for c in seen_cmds))
+        # Warm call first (no --wake), --wake only as the fallback retry.
+        screen_cmds = [c for c in warm_then_wake if c.startswith("agent-kvm screen")]
+        self.assertEqual(len(screen_cmds), 2)
+        self.assertNotIn("--wake", screen_cmds[0])
+        self.assertIn("--wake", screen_cmds[1])
         fail_agent = next(e for e in fail_entries if e["method"] == "agent_kvm_screen_diff_only")
         ok_agent = next(e for e in ok_entries if e["method"] == "agent_kvm_screen_diff_only")
         self.assertEqual(fail_agent["status"], "unavailable")
