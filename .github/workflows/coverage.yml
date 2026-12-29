@@ -85,6 +85,7 @@ jobs:
               --hash=sha256:27d352937b4b1de611490c8f40576798ca006c8838a7e322d6dd3c03519f6139
           EOF
           python3 -m pip install --quiet --require-hashes --no-deps -r "$req"
+          python3 -m pip install --quiet --require-hashes --no-deps -r agent-plane/requirements-property.txt
           coverage run --source=agent-plane,bench,scripts,testbed -m unittest discover -s agent-plane
           coverage run --append --source=agent-plane,bench,scripts,testbed -m unittest discover -s bench
           coverage run --append --source=agent-plane,bench,scripts,testbed -m unittest discover -s scripts
