@@ -148,6 +148,24 @@ ty 0.0.108 passed with Python 3.12. Exact commands and outputs accompany the
 reviewable change manifest. Native application execution of this revision
 remains a separate hosted gate.
 
+## Windows fixture cleanup correction
+
+The expanded run at head `fab4fd8d7c320c990172e90ab4269a9f73abe228`
+failed in [Windows x64 helper job 162470008055](https://github.com/edithatogo/glkvm-8021x/actions/runs/52514984027/job/162470008055)
+before the application build. The timeout regression reached temporary-directory
+cleanup and reported Windows errors 32 and 5: the child had signalled closed
+log handles but could still retain the evidence directory as its working
+directory until process exit.
+
+The fixture now starts the command from the evidence directory's parent;
+all signal and evidence paths remain absolute. This removes the child working-
+directory handle from the directory being deleted. Timeout, late-output,
+provisional-hash and strict cleanup assertions remain unchanged. No extra
+sleep, skipped test or ignored cleanup failure is introduced. The focused
+23-test suite passes locally; corrected native Windows execution remains a
+hosted receiving requirement. The original failed run remains historical
+failure evidence, separate from the successful initial eight-target run.
+
 ## Historical hosted receipt
 
 [Run 52512290063](https://github.com/edithatogo/glkvm-8021x/actions/runs/52512290063)

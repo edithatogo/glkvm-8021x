@@ -300,7 +300,7 @@ class CommandReceiptTests(unittest.TestCase):
                     receipt,
                     "timeout_child",
                     [sys.executable, "-c", parent, str(ready), str(release), str(done)],
-                    out,
+                    out.parent,
                     out,
                     {},
                     2,
