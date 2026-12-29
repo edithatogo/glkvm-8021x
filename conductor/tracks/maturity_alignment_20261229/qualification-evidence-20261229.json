@@ -243,7 +243,26 @@
       "chaos"
     ],
     "independent_cross_vendor_replication": false,
-    "physical_performance_acceptance": "held"
+    "physical_performance_acceptance": "held",
+    "reporting_receipt": {
+      "source_commit": "79488670091a575474937dd125e1b6f6f4344d77",
+      "run_id": 52478722933,
+      "job_id": 162347700456,
+      "benchmark_tests_passed": 50,
+      "failed": 0,
+      "scope": "offline reporting and existing benchmark fixtures; not new physical observations",
+      "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52478722933/job/162347700456"
+    },
+    "raw_evidence_discovery": {
+      "observed_on": "2026-12-29",
+      "repository_artifact_pages_inspected": 5,
+      "listed_artifact_count": 406,
+      "benchmark_labelled_raw_archive_identified": false,
+      "scope": "provider artifact metadata and tracked baseline files; artifact contents and private/local records not searched",
+      "status": "not_located"
+    },
+    "intake_template": "q05-benchmark-intake-v1.json",
+    "methodology": "q05-benchmark-methodology.md"
   },
   "promotion": {
     "Q06_B": "held",

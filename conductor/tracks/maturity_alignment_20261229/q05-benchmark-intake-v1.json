@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "record_type": "q05_benchmark_evidence_intake",
+  "state": "not_executed",
+  "evidence_class": "unknown",
+  "study_identity": {
+    "study_id": null,
+    "protocol_revision": null,
+    "reviewed_protocol_digest": null,
+    "source_commit": null,
+    "tested_artifact_digest": null,
+    "analysis_revision": null
+  },
+  "environment": {
+    "model": null,
+    "firmware_version": null,
+    "firmware_digest": null,
+    "condition_definition": null,
+    "resolution_declared": null,
+    "resolution_observed": null,
+    "units": null,
+    "clock_calibration_receipt": null
+  },
+  "analysis_plan": {
+    "estimand": null,
+    "observation_unit": null,
+    "independence_unit": null,
+    "paired_or_clustered_design": null,
+    "planned_sample_size": null,
+    "sample_size_rationale": null,
+    "order_and_warmup_policy": null,
+    "missing_data_policy": null,
+    "uncertainty_method": null,
+    "tail_quantile_justification": null
+  },
+  "raw_observations": {
+    "status": "not_available",
+    "retained_evidence_sha256": null,
+    "restricted_access_receipt": null,
+    "reported_observation_count": null,
+    "observed_count": null,
+    "missing_count": null,
+    "independent_unit_count": null,
+    "missing_reason_counts": null
+  },
+  "validation": {
+    "identity_verified": null,
+    "raw_bytes_verified": null,
+    "counts_reconciled": null,
+    "resolution_consistent": null,
+    "units_consistent": null,
+    "uncertainty_reproduced": null,
+    "independent_review": null
+  },
+  "acceptance": {
+    "physical_performance_qualified": false,
+    "independent_replication_established": false,
+    "publication_claims_authorized": false,
+    "disposition": "held"
+  }
+}

@@ -54,3 +54,7 @@ missing/skipped/unavailable and incomplete summaries, displays reported counts,
 and does not infer raw observations or qualified comparative rankings. CSV keeps
 its existing column layout with blank numeric fields for missing measurements.
 The Q04 recovery hold remains separate. No new physical measurement is claimed.
+
+## Versioned evidence intake (Q05)
+
+See [the scientific acceptance specification](../conductor/tracks/maturity_alignment_20261229/q05-benchmark-methodology.md). The hosted reporting suite passed 50 tests on the reviewed candidate. A legacy summary or simulator fixture is not a raw physical dataset. The blank receipt remains held until actual observations and independent review exist.

@@ -27,3 +27,10 @@ Hosted renderer regression and full repository checks remain pending. This is
 reporting correction only: no new capture, raw observation, hardware run,
 performance qualification, or support promotion. The prior Q04 reporting head
 `384a057e179393d09ddab61e6aa6102df077d7e3` passed all seven hosted workflows before this follow-up.
+
+## Q05 evidence-intake increment — 29 December 2026
+
+- [x] Retrieve hosted reporting receipt: 50 benchmark tests passed at the prior exact head.
+- [x] Inspect the tracked baselines and all five pages of repository artifact metadata; no benchmark-labelled raw archive located.
+- [x] Prepare [methodology and v1 intake receipt](../maturity_alignment_20261229/q05-benchmark-methodology.md), with explicit missingness and claim boundaries.
+- [ ] Receive actual raw observations, verify identities and reproduce uncertainty analysis; obtain independent scientific review and protected receiving.

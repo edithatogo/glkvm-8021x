@@ -127,3 +127,10 @@ later isolated simulator/container results. This supersedes the earlier
 source-only execution-unknown classification for the historical revision.
 The checker bytes differ from the reviewed main source. Vendor runtime and
 physical acceptance remain unestablished; no new support claim.
+
+## Q05 evidence intake follow-through
+
+The [methodology and intake specification](q05-benchmark-methodology.md) records
+the original 50-test hosted reporting result, bounded raw-artifact discovery,
+and versioned acceptance requirements. No raw observations were recovered;
+physical performance and independent replication remain held.
