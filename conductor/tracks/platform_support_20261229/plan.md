@@ -88,3 +88,7 @@ the current source and v1.1.0 release metadata. Two primary assets were observed
 their provider-reported digests were not independently downloaded or rehashed.
 The documentation and initial registry are prepared for review. No native,
 emulated, guest, appliance or hardware execution is claimed by this receipt.
+
+## Promotion and lifecycle hold — 29 December 2026
+
+See [Q04 recovery adjudication and downstream holds](../maturity_alignment_20261229/qualification-adjudication-20261229.md). Historical RM1V2 restoration failed. Q06-A package evidence, Q07/Q08 acceptance and independent human-access/lifecycle receipts remain open. No Q06-B support promotion or Q09 second-adapter implementation is established.

@@ -40,3 +40,7 @@ Follows `conductor/workflow.md` strictly: Red→Green TDD before implementation,
   - [x] Confirm `gl_pion`, `janus`, and `kvmd_media` are `true` after sweep
   - [x] Confirm exported baseline passes privacy/PII grep (`CLEAN`)
 - [x] Task: Run full local gates (`ruff`, `unittest`, `./test.sh`, `cargo test`, secrets/PII scan) and Phase 4 Verification & Checkpoint (Refer to workflow.md)
+
+## Historical acceptance correction — 29 December 2026
+
+The checked Phase 4 restoration claim is contradicted by the retained RM1V2 baseline, which records failed human restoration and two failed expected services. Keep the earlier checklist as history; [the adjudication](../maturity_alignment_20261229/qualification-adjudication-20261229.md) controls current acceptance. Q04 remains failed for that run, current device condition unknown, and no repeat is established. Q05 remains held for missing raw samples and insufficient comparative evidence.

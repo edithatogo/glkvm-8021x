@@ -7,6 +7,9 @@ import json
 import re
 from typing import TYPE_CHECKING, Any
 
+from bench.measurement_evidence import capture_view
+from bench.recovery_evidence import classify_recovery
+
 if TYPE_CHECKING:
     from pathlib import Path
 
@@ -78,28 +81,24 @@ def render_markdown(data: dict[str, Any]) -> str:
     tier_a = data.get("tier_a")
     if tier_a:
         lines.extend(["## Tier A — Mode & Capture Micro-Benchmark", ""])
-        delta = tier_a.get("soc_delta_agent_vs_human") or {}
-        agent_caps = [c for c in tier_a.get("captures", []) if c.get("mode") == "agent"]
-        ok_caps = [c for c in agent_caps if c.get("status") == "ok"]
-        if ok_caps:
-            fastest = min(ok_caps, key=lambda c: float(c.get("latency", {}).get("p50_ms", 0.0)))
-            flat = fastest.get("latency", {})
-            src = data.get("source", "mock" if data.get("mock") else "hardware")
-            p50 = _fmt_num(flat.get("p50_ms"))
-            p95 = _fmt_num(flat.get("p95_ms"))
-            bmean = _fmt_num(fastest.get("bytes_mean"))
-            tmean = _fmt_num(fastest.get("tokens_mean"))
+        recovery = classify_recovery(tier_a)
+        lines.extend(
+            [
+                f"**Recovery observation:** `{recovery}`.",
+                "**Physical recovery qualification:** not established by this report.",
+                "",
+            ]
+        )
+        if tier_a.get("captures"):
+            src = data.get("source", "mock" if data.get("mock") else "unverified")
             lines.extend(
                 [
                     "### Pareto Summary (No Composite Weighting)",
                     "",
-                    f"- **Source:** `{src}`",
-                    f"- **Fastest `agent` method:** `{fastest.get('method')}` — "
-                    f"p50 `{p50} ms`, p95 `{p95} ms`, `{bmean} B`, `{tmean} tok`",
-                    f"- **Headroom reclaimed (`agent` vs `human`):** "
-                    f"CPU `{_fmt_num(delta.get('cpu_pct_saved'))}%`, "
-                    f"RAM `{_fmt_num(delta.get('mem_mib_reclaimed'))} MiB`",
-                    f"- **Zero-lockout restore:** `restored_human={tier_a.get('restored_human')}`",
+                    f"- **Declared source:** `{src}`",
+                    "- Legacy summaries do not establish a qualified comparative ranking.",
+                    "- Sample counts are reported counts, not independent replications.",
+                    "- Raw observations and inferential uncertainty are not established.",
                     "",
                 ]
             )
@@ -131,18 +130,20 @@ def render_markdown(data: dict[str, Any]) -> str:
         if captures:
             lines.extend(
                 [
-                    "| Method | Mode | Status | p50 (ms) | p95 (ms) | Mean (ms)"
+                    "| Method | Mode | Status | Evidence | n | p50 (ms) | p95 (ms) | Mean (ms)"
                     " | Bytes/call | Est. Tokens |",
-                    "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |",
+                    "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
                 ]
             )
             for cap in captures:
-                lat = cap.get("latency", {})
+                view = capture_view(cap)
+                lat = view["latency"]
                 lines.append(
                     f"| `{cap.get('method')}` | `{cap.get('mode')}` | {cap.get('status')} | "
+                    f"{view['measurement_status']} | {_fmt_num(view['sample_count'])} | "
                     f"{_fmt_num(lat.get('p50_ms'))} | {_fmt_num(lat.get('p95_ms'))} | "
-                    f"{_fmt_num(lat.get('mean_ms'))} | {_fmt_num(cap.get('bytes_mean'))} | "
-                    f"{_fmt_num(cap.get('tokens_mean'))} |"
+                    f"{_fmt_num(lat.get('mean_ms'))} | {_fmt_num(view['bytes_mean'])} | "
+                    f"{_fmt_num(view['tokens_mean'])} |"
                 )
             lines.append("")
 
@@ -310,17 +311,18 @@ def write_reports(data: dict[str, Any], out_dir: Path) -> None:
         writer.writerow(["tier", "name", "mode", "status", "p50_ms", "p95_ms", "bytes", "tokens"])
         tier_a = data.get("tier_a") or {}
         for cap in tier_a.get("captures", []):
-            lat = cap.get("latency", {})
+            view = capture_view(cap)
+            lat = view["latency"]
             writer.writerow(
                 [
                     "tier_a",
                     cap.get("method", ""),
                     cap.get("mode", ""),
                     cap.get("status", ""),
-                    lat.get("p50_ms", ""),
-                    lat.get("p95_ms", ""),
-                    cap.get("bytes_mean", ""),
-                    cap.get("tokens_mean", ""),
+                    lat["p50_ms"],
+                    lat["p95_ms"],
+                    view["bytes_mean"],
+                    view["tokens_mean"],
                 ]
             )
         tier_b = data.get("tier_b") or {}

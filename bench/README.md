@@ -42,3 +42,19 @@ python3 bench/run_bench.py --tier a --device <device-id> --ssh-alias <ssh-alias>
 ## Safety (`#17`)
 - Tier A and chaos runners always revert to `human` mode via `try/finally` and `SIGINT`/`SIGTERM` handlers.
 - Live Tier B requires explicit `--allow-hid`; live chaos requires explicit `--allow-chaos`.
+
+## Historical baseline interpretation — 29 December 2026
+
+See the [qualification adjudication](../conductor/tracks/maturity_alignment_20261229/qualification-adjudication-20261229.md). The RM1V2 restoration result failed; zero-valued summaries for skipped/unavailable rows are placeholders. PiKVM and NanoKVM reports are identical synthetic fixtures, with inconsistent resolution metadata. Retain original bytes but do not use these records as independent physical comparisons.
+
+## Missing-measurement display (Q05 candidate)
+
+Legacy JSON remains the original reported observation. Markdown distinguishes
+missing/skipped/unavailable and incomplete summaries, displays reported counts,
+and does not infer raw observations or qualified comparative rankings. CSV keeps
+its existing column layout with blank numeric fields for missing measurements.
+The Q04 recovery hold remains separate. No new physical measurement is claimed.
+
+## Versioned evidence intake (Q05)
+
+See [the scientific acceptance specification](../conductor/tracks/maturity_alignment_20261229/q05-benchmark-methodology.md). The hosted reporting suite passed 50 tests on the reviewed candidate. A legacy summary or simulator fixture is not a raw physical dataset. The blank receipt remains held until actual observations and independent review exist.

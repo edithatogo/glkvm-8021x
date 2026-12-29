@@ -11,6 +11,7 @@
 - [x] Complete independent planning review and structural validation; see
   [review receipt](review.md). Acceptance covers documents, not runtime.
 - [x] Observe normal protected receiving: PR #64, `2f240f0a5632e7ff84ad66d0aae8486571e841dd`, tree `266484b188fd4a167c4c64bc4ca3a99192d1e3f4`; five PR workflows passed.
+  Receiving-main Rust CI subsequently passed 49 tests.
 
 ## Recommendation ownership
 
@@ -34,9 +35,10 @@
 - [ ] Q03: register six vendors with exact model/firmware/API/ABI, capabilities,
   evidence classes and unsupported/unknown fields. Finish ordinary upstream
   runtime conformance under the existing maximal-testing owner.
-- [ ] Q04: adjudicate the historical failed-restoration receipt without changing
-  it or inferring current device failure. Define an owned-lab procedure with an
-  independent recovery route and exact supported firmware profile.
+- [x] Q04: adjudicate the historical failed-restoration receipt without changing
+  it or inferring current device failure.
+- [ ] Q04: establish the actual owned-lab model/firmware identity and approved
+  independent human-access/recovery arrangements before a physical repeat.
 - [ ] Q04: obtain independent observations of human access and service recovery
   across lease expiry, restart, installation/upgrade/removal and approved recovery.
   Retain unsuccessful attempts.
@@ -80,3 +82,26 @@ evidence to Q07/Q08. Q06-B promotes supported releases only after Q07/Q08 pass;
 it is not a prerequisite for those tracks to test candidate artifacts.
 Q08 closes only when both its release owner and this track's non-release control
 workstream have accepted evidence.
+
+## Evidence adjudication increment — 29 December 2026
+
+- [x] Record the failed historical physical recovery and contradictory prior checklist in [adjudication](qualification-adjudication-20261229.md).
+- [x] Record six vendor evidence scopes, exact available source pins, observed simulator CI and unknown runtime/physical evidence in [register](qualification-evidence-20261229.json).
+- [x] Adjudicate historical missing values, sample counts, synthetic duplication and resolution inconsistency; preserve original baselines.
+- [ ] Independent repeat physical acceptance, actual upstream runtime qualification and new benchmark evidence remain open.
+- [ ] Q06-B/Q09/Q10 remain held; no package promotion, second adapter, external vendor submission or distribution expansion established.
+
+This increment leaves the shared readiness record to the active Q07 writer until normal integration reconciliation.
+
+## Q04 follow-through — 29 December 2026
+
+- [x] Add a fail-closed legacy report disposition that remains visible without
+  successful capture rows; an all-true report remains unverified.
+- [x] Run eight isolated standard-library classifier tests (test-first import
+  failure, then eight passes). Renderer integration tests are added for hosted
+  CI; the full suite and exact candidate receiving remain pending.
+- [x] Prepare an unexecuted [physical recovery receipt](q04-physical-recovery-template.json)
+  and [acceptance instructions](q04-physical-recovery.md).
+- [ ] Obtain current human-interface and service observations, exact firmware
+  and source identities, independently witnessed physical lifecycle evidence,
+  and owner review. No physical action is taken by this reporting increment.
