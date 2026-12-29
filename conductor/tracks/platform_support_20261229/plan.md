@@ -1,8 +1,9 @@
 # Plan: platform support and deployment lifecycle
 
-Track status: **in progress**. This initial change is planning and reconciliation
-only. It does not add a workflow, build a new target, install an adapter or
-qualify a physical device.
+Track status: **in progress**. Planning and the inert host/archive fixture
+increment are received. Actual application/runtime, distribution, adapter and
+physical qualification remain separate open requirements. The dated snapshot
+below records the received scope without promoting platform support.
 
 ## Phase 1 — accept scope and evidence rules
 
@@ -97,5 +98,59 @@ See [Q04 recovery adjudication and downstream holds](../maturity_alignment_20261
 
 - [x] Re-observe the existing two release archives and all eight primary target records without promoting support.
 - [x] Prepare the separate eight-row non-executable fixture workflow, including both musl rows, and six passing isolated regression tests.
-- [ ] Observe actual hosted fixture outcomes and normal receiving; see [candidate receipt](q06-fixture-evidence.md).
+- [x] Record the historical eight-row hosted fixture outcomes and received [PR #69](https://github.com/edithatogo/glkvm-8021x/pull/69) at `f00c3e0d1ab9dbd1b5e183dba610adbb7c3ee65f`; see [fixture receipts](q06-fixture-evidence.md).
 - [ ] Retain separate actual application/native-runtime and lifecycle qualification gates. The fixture is not Q06-A acceptance and cannot close Q06-B.
+
+## Received fixture snapshot — as observed 29 December 2026
+
+Received main `ab31508bffe2914f4b84950fbeff9e2a9739c151` contains #69, tested
+head `6eea9c08dbc8e38d62b8c79142d08222e0997123`, received at
+`f00c3e0d1ab9dbd1b5e183dba610adbb7c3ee65f`. The retained
+[earlier eight-row run](https://github.com/edithatogo/glkvm-8021x/actions/runs/52496246379)
+has its own source `93f2913f3336cd99599f43d24d1ad2579ba72d29`; receiving does
+not change that run's identity or scope. Prior failed lint, quality and
+coverage observations remain historical evidence, with their follow-up
+tracked in [programme readiness](../../readiness.json).
+
+This increment verifies host identities and non-executable text archives.
+The musl-labelled rows establish neither a musl environment nor application
+execution. Minimum runtime, DNS/trust stores, complete CLI/MCP and simulator
+coverage, package lifecycle, experimental RISC-V/ARMv7 routes, the second
+Linux adapter and physical recovery remain open. No Q06-A package acceptance,
+Q06-B supported-release promotion or Q09 qualification follows from #69.
+
+## Received bounded native increment — 29 December 2026
+
+- [x] Receive [PR #71](https://github.com/edithatogo/glkvm-8021x/pull/71) at
+  `6f7f4a05c502717c0b7c523d900e4347d7b9ec8b`, reviewed head `96a0e60479ff27fa174cccc3a9d2130fb96d9bc8`,
+  tested checkout `2ccfa972dee6ea892ef55024a4d1d1a7e6e5794c` and matching tree
+  `2a2ad5c5f4c364bdbd77ad20927bd5d9bf91db4c`. All 37 checks terminated with 35 successes,
+  two skips and no failures, neutral or pending results; Codecov passed 97.31%/90%.
+- [x] Observe [native run 52516287502](https://github.com/edithatogo/glkvm-8021x/actions/runs/52516287502),
+  attempt 1: actual locked native builds, staged version/help, one legacy stdio
+  test and five matched-list metadata tests on all eight primary targets.
+- [x] Retain the [new final verification receipt](native-platform-final-receipt-20261229.json) verbatim,
+  SHA-256 `e32a209f4a67d7ff101d35acaa2a7af61a11e5c4784a5b2e1f5295e786573d93`.
+  Independent review verified eight ZIP hashes, eight executable hashes,
+  72 source bindings and 75 final log digests; both musl binaries are static ELF.
+  No downloaded executable was run locally by the reviewer.
+
+The [historical native receipt](native-platform-receipt-20261229.json) remains
+unchanged: initial run `52512290063` at `ef9aaa23d1a80344641d0319856d67cc46cb9601`
+passed eight targets for the original legacy-only scope. Windows x64 run
+`52514984027`, job `162470008055`, at `fab4fd8d7c320c990172e90ab4269a9f73abe228`
+failed during fixture cleanup before the build. The working-directory fix at
+`f292a5e109ae85038215a59cdc9d22fcb26ded3f` produced run `52515505899` with seven
+passes and one cancelled macOS x64 job (`162471790246`). The final receiving
+receipt does not convert either incomplete or failed historical run into a pass.
+
+The new receipt accepts a bounded part of PS-10 through PS-14 and supplies
+candidate artifacts for the separate handoff. Those broad phase tasks remain
+open for their complete scope. Deliberate minimum-runtime environments, musl
+DNS/trust stores, all operation/simulator fixtures, package lifecycle, exact
+release-byte qualification, modern MCP, reproducibility, release publication,
+Q06-B support promotion and Q09 adapters/physical lifecycle are still held.
+Compiler versions are recorded from the existing stable channel; this is not
+an immutable compiler or reproducible-build claim. Registry support dispositions
+are unchanged. This section records an already received event and creates no
+self-receiving task for the ledger snapshot.

@@ -1,7 +1,9 @@
 # Plan: Q08 release evidence qualification
 
-Status: first release-evidence candidate prepared; hosted execution, producer acceptance and protected receiving remain pending. Current
-programme state is recorded in [readiness](../../readiness.json).
+Status: the first held release-staging increment is received. Native tag
+execution, producer/profile acceptance, full consumer qualification and release
+publication remain open. Current programme state is recorded in
+[readiness](../../readiness.json).
 
 ## Phase 0 — reconciled planning
 
@@ -73,17 +75,38 @@ programme state is recorded in [readiness](../../readiness.json).
 
 ## Evidence boundaries
 
-No runtime tests, new builds, signatures, published artifacts or receiving
-receipts were produced by this planning package. The old completed release
-wiring remains historical. Implementation, execution, acceptance and receiving
-require different evidence and remain pending here.
+The initial planning package itself produced no runtime tests, new builds,
+signatures or published artifacts. The received staging increment below has
+its own bounded evidence. The old completed release wiring remains historical;
+full implementation, execution and release acceptance retain the open gates
+above.
 
 ## First consumer increment — 29 December 2026
 
 - [x] Add stdlib archive-member inventory and a deterministic aggregate candidate, with distinct source-lock inventory and explicit held status.
 - [x] Run eight synthetic fixture tests locally (test-first import failure, then eight passes; exact source and test Git blob identities recorded in [receipt](candidate-receipt.md)).
-- [x] Propose removal of parallel release writes and shared filenames. Tag workflow stages the existing two targets, checks exact subject attestations with source and signing workflow constraints, retains verifier outputs and reaches a single held publication boundary.
+- [x] Receive removal of parallel release writes and shared filenames in [PR #66](https://github.com/edithatogo/glkvm-8021x/pull/66). The tag workflow stages the existing two targets, configures subject/source/signing-workflow verification and retained verifier outputs, and reaches a single held publication boundary. Actual tag execution and provenance qualification remain open.
 - [ ] Qualify hosted tag candidate and the central immutable artifact-ID transport. Pattern download and local rehash are not SEC-21 acceptance.
 - [ ] Adopt received central F05 native profile, actual per-target built-package SBOM/audit, complete target set, verified provenance and independent rebuilds before activating publisher.
 
-No existing release or tag is modified. If received as written, the proposed tag workflow deliberately holds publication instead of continuing the historical publisher. The actual publisher remains unimplemented pending the acceptance gates. Shared readiness record is left to its existing Q07 candidate owner until receiving reconciliation.
+No existing release or tag was modified by this increment. The received tag
+workflow deliberately holds publication. The actual publisher remains
+unimplemented pending the acceptance gates; the coordinator owns programme
+readiness reconciliation.
+
+## Received staging snapshot — as observed 29 December 2026
+
+Received main `ab31508bffe2914f4b84950fbeff9e2a9739c151` contains #66, tested
+head `8bdfef7de8438763abe72eb1f625937772624201`, received at
+`4666aa83258e18f0a5b8bd39e7b575c453ef44a4`, with identical tested/received tree
+`f5241a472a14d9407b74b8fde955deeb8898a752`. The corrected patch coverage was
+96.75% against the unchanged 90% gate; retain the earlier 83.41% failure in
+the [programme evidence](../../readiness.json).
+
+Acceptance covers archive/member/source-lock records and held aggregation.
+It does not establish native F05 acceptance, immutable artifact-ID transport,
+built-package inventory/audit, actual provenance, independent reproducibility
+or a published release. The central native profile and applicable Q06/Q07
+receipts remain prerequisites. Broad implementation and qualification phases
+remain open; this snapshot records prior receiving and requires no later
+self-edit to insert its own eventual commit identity.

@@ -47,21 +47,28 @@ status:
 - [x] Observe #68 receiving at `0c64726701e7c44a4fd85f479a4d7debc0e1d1ca`
   and passing read-only audits on candidate, receiving main and reconciliation
   audited source `4666aa83258e18f0a5b8bd39e7b575c453ef44a4`; earlier audits remain in the receipt.
-  The documentation base is now `ab31508bffe2914f4b84950fbeff9e2a9739c151`; no fresh audit of that source is claimed.
+  At that observation the documentation base was `ab31508bffe2914f4b84950fbeff9e2a9739c151`;
+  no fresh audit of that source was claimed. The later #72 audit is recorded below.
 - [x] Reconcile bounded Q02 acceptance in the programme register; keep later
   publication, native/runtime and physical qualifications separate.
 
-Hosted validation and protected receiving of the new #72 reconciliation
-remain pending under the active
-[maturity/Q08 plan](../maturity_alignment_20261229/plan.md).
-That programme owns the new document candidate; the completed Q02
-implementation/preview receipts above remain independently valid. This
-track does not claim its reconciliation document has received itself.
+The programme's #72 reconciliation received at
+`d7e3fe3de2293889570282b065ae8c5cf271abc9` from tested head
+`832ab97e7ff67e8c41b226da31ea1359ce8c60be`; both have tree
+`185bec4cf3526300517d87688a6dccdf65348a27`. Its actual read-only audit run
+`52515323727`, job `162470966881`, passed all six tracks with the unchanged
+pinned central checker. The [coverage receipt](../maturity_alignment_20261229/coverage-boundary-20261229.md)
+records the successful publishers, 97.50% patch result, final checks and retained
+first audit failure. The [maturity/Q08 plan](../maturity_alignment_20261229/plan.md)
+records this completed receiving event. Q02's bounded implementation/preview
+scope and unexecuted, unqualified publication boundary remain unchanged.
 
 This increment dispatches no task and publishes no candidate branch or PR.
 
 The later #66 receiving adds held release staging only. #70 subsequently
 received at `ab31508bffe2914f4b84950fbeff9e2a9739c151` for the first shared
-device-list operation; full modern MCP and other operations stay open. #71
-remains a Q06 candidate. These later receipts do not expand Q02 acceptance or
+device-list operation; full modern MCP and other operations stay open. #71 subsequently received its bounded
+native build/startup and legacy/list-contract scope at `6f7f4a05c502717c0b7c523d900e4347d7b9ec8b`;
+its [final native receipt](../platform_support_20261229/native-platform-final-receipt-20261229.json)
+keeps full runtime, lifecycle and release qualification open. These later receipts do not expand Q02 acceptance or
 qualify publication.

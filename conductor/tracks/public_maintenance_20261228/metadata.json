@@ -13,10 +13,22 @@
   "preview_run_id": 52468710225,
   "preview_artifact_id": 18122782799,
   "coherence_received_commit": "0c64726701e7c44a4fd85f479a4d7debc0e1d1ca",
-  "coherence_reconciliation_source": "4666aa83258e18f0a5b8bd39e7b575c453ef44a4",
-  "coherence_run_id": 52512420794,
+  "coherence_reconciliation_source": "832ab97e7ff67e8c41b226da31ea1359ce8c60be",
+  "coherence_run_id": 52515323727,
   "publication_executed": false,
   "publication_qualified": false,
-  "reconciliation_document_receiving": "pending",
-  "reconciliation_document_base": "ab31508bffe2914f4b84950fbeff9e2a9739c151"
+  "reconciliation_document_receiving": "received",
+  "reconciliation_document_base": "ab31508bffe2914f4b84950fbeff9e2a9739c151",
+  "previous_coherence_reconciliation": {
+    "source_commit": "4666aa83258e18f0a5b8bd39e7b575c453ef44a4",
+    "run_id": 52512420794
+  },
+  "coherence_job_id": 162470966881,
+  "reconciliation_document_pull_request": 72,
+  "reconciliation_document_tested_head": "832ab97e7ff67e8c41b226da31ea1359ce8c60be",
+  "reconciliation_document_received_commit": "d7e3fe3de2293889570282b065ae8c5cf271abc9",
+  "reconciliation_document_tested_and_received_tree": "185bec4cf3526300517d87688a6dccdf65348a27",
+  "reconciliation_receipt": "../maturity_alignment_20261229/coverage-boundary-20261229.md",
+  "ledger_observed_source": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b",
+  "ledger_scope_note": "Subsequent PR71 native receiving belongs to the platform owner and does not expand Q02 preview/coherence or publication acceptance"
 }
