@@ -36,3 +36,9 @@ in the receipt. Repository-wide lint/type checks, actual hosted runner
 availability, all eight fixture executions, independent review and protected
 receiving are pending. The Q09 lifecycle work and Q06-B promotion remain
 separate and unqualified.
+
+## Hosted fixture result and lint correction
+
+At `bf47be28606c0c0c85ef10f20a4bf7c0720444fb`, [all eight inert fixture jobs passed](https://github.com/edithatogo/glkvm-8021x/actions/runs/52495985736). Eight retained artifacts were listed with provider-reported digests and are not expired. The exact job and artifact IDs are in the receipt; archive bytes were not independently downloaded or rehashed. Both musl-labelled rows ran on the architecture-matched host, not a musl runtime.
+
+[Lint and Smoke](https://github.com/edithatogo/glkvm-8021x/actions/runs/52495985486/job/162405660462) failed on two SIM112 warnings for GitHub's case-sensitive `ImageOS` and `ImageVersion` variables. Preserve their correct spelling with narrowly scoped comments explaining the exception; do not disable the rule globally. The corrected helper passed all six focused local tests. Hosted full lint and receiving on the corrected candidate remain pending. No application binaries or publication qualification are established.

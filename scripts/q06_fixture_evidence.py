@@ -87,6 +87,7 @@ def stage_fixture(registry: pathlib.Path, target_id: str, out: pathlib.Path) -> 
     machine = platform.machine().lower()
     machine = {"amd64": "x86_64", "arm64": "aarch64"}.get(machine, machine)
     libc, libc_version = platform.libc_ver()
+    # GitHub-hosted runner image metadata uses case-sensitive mixed-case names.
     record = {
         "schema_version": 1,
         "evidence_class": "inert_archive_fixture_only",
@@ -100,8 +101,8 @@ def stage_fixture(registry: pathlib.Path, target_id: str, out: pathlib.Path) -> 
             "python": platform.python_version(),
             "libc_reported": libc or None,
             "libc_version_reported": libc_version or None,
-            "runner_image": os.environ.get("ImageOS"),
-            "runner_image_version": os.environ.get("ImageVersion"),
+            "runner_image": os.environ.get("ImageOS"),  # noqa: SIM112
+            "runner_image_version": os.environ.get("ImageVersion"),  # noqa: SIM112
         },
         "host_identity_matches": system == row["os"] and machine == row["arch"],
         "source_commit": os.environ.get("GITHUB_SHA"),

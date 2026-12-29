@@ -112,5 +112,128 @@
   "new_application_builds": 0,
   "new_application_runtime_receipts": 0,
   "publication_authorized": false,
-  "disposition": "held"
+  "disposition": "held",
+  "historical_host_fixture_execution": {
+    "source_commit": "bf47be28606c0c0c85ef10f20a4bf7c0720444fb",
+    "run_id": 52495985736,
+    "attempt": 1,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 162405661220,
+        "name": "Inert archive (macos-arm64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162405661521,
+        "name": "Inert archive (linux-arm64-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162405661537,
+        "name": "Inert archive (windows-x64-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162405661654,
+        "name": "Inert archive (macos-x64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162405661686,
+        "name": "Inert archive (linux-arm64-musl)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162405661723,
+        "name": "Inert archive (linux-x64-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162405661767,
+        "name": "Inert archive (windows-arm64-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 162405661940,
+        "name": "Inert archive (linux-x64-musl)",
+        "conclusion": "success"
+      }
+    ],
+    "provider_reported_artifacts": [
+      {
+        "id": 18134650256,
+        "name": "q06-inert-52495985736-1-linux-arm64-musl",
+        "digest": "sha256:14790b5e2be57f04040e5c408e8eb391d81fe571ffde5f773cfce52d1cd859a5",
+        "size_bytes": 1034,
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18134495781,
+        "name": "q06-inert-52495985736-1-linux-x64-musl",
+        "digest": "sha256:24801df64c2df85892df69a7a68cf3cf90e541ac4cdb749a0b105f0f217d9e65",
+        "size_bytes": 1023,
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18134151529,
+        "name": "q06-inert-52495985736-1-macos-arm64",
+        "digest": "sha256:4ba0cd551f0fd3516325667c5b485063b35bf175f856e321ed5d9c6766475983",
+        "size_bytes": 1005,
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18133952665,
+        "name": "q06-inert-52495985736-1-linux-x64-gnu",
+        "digest": "sha256:3a2906b3d4f33dacf0e53233c707b9b31f24d89401bf9a2fa221782fd5de551e",
+        "size_bytes": 1021,
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18133277758,
+        "name": "q06-inert-52495985736-1-macos-x64",
+        "digest": "sha256:7c6d1da43985c9f3114ea587a1375a5112a2d25fb573fc965301fc72adbc78cd",
+        "size_bytes": 1003,
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18133018667,
+        "name": "q06-inert-52495985736-1-linux-arm64-gnu",
+        "digest": "sha256:137050371d935869b0c7026a9f4a8b2cbd8f8da1b4baa97181df9c9a9fe8ad4c",
+        "size_bytes": 1031,
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18132684284,
+        "name": "q06-inert-52495985736-1-windows-arm64-msvc",
+        "digest": "sha256:ff765b04c78896ef89eff6e91e194703940ed42c39c5757a48b91754a4e10eb4",
+        "size_bytes": 997,
+        "expired": false,
+        "independently_rehashed": false
+      },
+      {
+        "id": 18132669462,
+        "name": "q06-inert-52495985736-1-windows-x64-msvc",
+        "digest": "sha256:1b4a2b52d033097a0eed592b430e760689e3816169de1b79be769568d5781c02",
+        "size_bytes": 989,
+        "expired": false,
+        "independently_rehashed": false
+      }
+    ],
+    "scope": "inert archive and host identity only"
+  },
+  "lint_correction": {
+    "observed_failed_run": 52495985486,
+    "job": 162405660462,
+    "diagnostics": "SIM112 for actual case-sensitive GitHub runner variables ImageOS and ImageVersion",
+    "corrected_source_blob": "f0d2663f98e20775528816479ec0709a931a30f2",
+    "focused_local_retest_passed": 6,
+    "hosted_correction_status": "pending"
+  }
 }
