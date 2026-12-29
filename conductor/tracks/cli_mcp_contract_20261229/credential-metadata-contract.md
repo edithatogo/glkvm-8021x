@@ -56,7 +56,8 @@ coverage exclusion or mutation exemption. Existing thresholds and limits remain.
 The three code files were frozen at review object
 `5de6e85d9d4163c0684e8bb8235b8e261adc105b`, tree
 `258a228ddde8e54d80c333442b1cad5dcd58240b`, with sole parent `e51b1cbc`.
-Documentation added afterward does not change these reviewed code bindings.
+These bindings describe the first candidate before the layout-only correction
+below. The modifier and child-fixture bindings remain unchanged.
 
 | File | Git blob | SHA-256 |
 | --- | --- | --- |
@@ -105,3 +106,25 @@ Modern protocol, strict per-tool semantic schemas, SDK/resource comparison,
 two maintained official clients, operational interoperability, minimum runtimes,
 real Keychain integration, physical lifecycle and full release evidence remain
 open. Publication and production support remain held.
+
+## Initial hosted attempt and layout correction
+
+First head `94e83112be6f11516a94b9cebdcf960895f21ddd` ran at
+`dade21f3c435c54132b99db42359adaf867298f7`; both share tree
+`2f1a8e6893005d55bee0d56bd8f6843b27bb6ee1`.
+[Formatting job 162700535002](https://github.com/edithatogo/glkvm-8021x/actions/runs/52581857226/job/162700535002)
+failed `cargo fmt --check` with exit 1. Its sole diagnostic expands the three-case
+array in `keychain_guard_does_not_invoke_unavailable_lookup` across lines.
+Clippy, nextest installation, nextest/doctests and the unsafe-invariant step
+were skipped. Original 33,160-byte log SHA-256:
+`15f67e4315f0139183a96d2c6118d891429892ddca7d11a36c014eb5a12fe269`.
+
+The correction follows that exact diagnostic, including the optional trailing
+array comma. Expressions, values, cases and assertions are unchanged. The new
+credential source blob is `d2af1d5773d8939237ac6690ca37d21820cd1a7f`, SHA-256
+`f8159119da0a8a98495047d77431b56fb6e3a1d34ef94bef79713b925b641632`.
+Independent actual-diff review matched the original formatter output; receipt
+SHA-256 `c52655faf19d0ec92e2c193e29e1dcb233ade82a53e045fcf66675ec465dc851`.
+This static comparison does not claim a local rustfmt execution. The corrected
+candidate must pass all applicable hosted gates before receiving; this draft
+retains the first failed source and all original execution results.

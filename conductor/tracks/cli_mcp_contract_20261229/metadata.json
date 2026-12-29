@@ -46,5 +46,6 @@
       "description": "Received bounded legacy contracts; exact 1.99 job passed on an unreceived candidate with Clippy and builder failures. Corrected source awaits hosted qualification; modern and operational acceptance remain open.",
       "scope": "Pre-fd4 execution/receiving observation; preserved before credential fixture correction."
     }
-  ]
+  ],
+  "credential_fixture_followthrough": "First PR79 formatter failure retained; exact diagnostic applied, all corrected-candidate hosted gates pending."
 }

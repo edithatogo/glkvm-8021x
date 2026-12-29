@@ -858,7 +858,7 @@
         ]
       },
       "credential_modifier_fixture_increment": {
-        "state": "implemented_local_coherence_passed_independent_static_review_awaiting_hosted",
+        "state": "initial_hosted_format_failure_layout_correction_awaiting_hosted",
         "source_baseline": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152",
         "code_review_object": "5de6e85d9d4163c0684e8bb8235b8e261adc105b",
         "code_review_tree": "258a228ddde8e54d80c333442b1cad5dcd58240b",
@@ -880,6 +880,30 @@
           "changed_json_parsed": 3,
           "reviewed_code_bindings_match": true,
           "anchor_validation": false
+        },
+        "initial_hosted_attempt": {
+          "head": "94e83112be6f11516a94b9cebdcf960895f21ddd",
+          "tested_checkout": "dade21f3c435c54132b99db42359adaf867298f7",
+          "tree": "2f1a8e6893005d55bee0d56bd8f6843b27bb6ee1",
+          "run": 52581857226,
+          "failed_job": 162700535002,
+          "failed_gate": "cargo fmt --check",
+          "exit_code": 1,
+          "skipped_steps": [
+            "Clippy",
+            "nextest installation",
+            "nextest/doctests",
+            "unsafe-invariant verification"
+          ],
+          "log_sha256": "15f67e4315f0139183a96d2c6118d891429892ddca7d11a36c014eb5a12fe269",
+          "received": false
+        },
+        "layout_correction": {
+          "scope": "Exact formatter-requested array layout and optional trailing comma; no behavioral change",
+          "credential_blob": "d2af1d5773d8939237ac6690ca37d21820cd1a7f",
+          "credential_sha256": "f8159119da0a8a98495047d77431b56fb6e3a1d34ef94bef79713b925b641632",
+          "independent_review_sha256": "c52655faf19d0ec92e2c193e29e1dcb233ade82a53e045fcf66675ec465dc851",
+          "local_rustfmt_execution": false
         }
       }
     },

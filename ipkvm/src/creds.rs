@@ -145,7 +145,11 @@ mod tests {
 
     #[test]
     fn keychain_guard_does_not_invoke_unavailable_lookup() {
-        for (service, enabled) in [(None, true), (None, false), (Some("fixture-service"), false)] {
+        for (service, enabled) in [
+            (None, true),
+            (None, false),
+            (Some("fixture-service"), false),
+        ] {
             let result = keychain_password(&fixture_device(service), enabled, |_, _| {
                 panic!("unavailable fixture lookup must not run")
             });

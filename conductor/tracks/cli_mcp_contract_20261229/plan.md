@@ -210,3 +210,7 @@ See [bounded scope, source and review](credential-metadata-contract.md).
   receipt inputs/logs without executing downloaded binaries.
 - [ ] Receive normally with expected head, verify the receiving tree/results
   and prune the completed branch; leave broader Q07 and publication held.
+
+- [x] Preserve the first PR #79 formatter failure and downstream skipped steps;
+  apply only its independently reviewed array-layout correction. The draft
+  remains held for successful exact-candidate hosted acceptance above.
