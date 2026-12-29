@@ -65,6 +65,8 @@ start_daemon() {
   EXTRA=""
   [ -n "\${WOL_CMD:-}" ] && EXTRA="\$EXTRA --wol-cmd \$WOL_CMD"
   [ -n "\${BIND:-}" ] && EXTRA="\$EXTRA --bind \$BIND"
+  AUDIT_FILE="\${AUDIT_FILE:-\$DIR/audit.jsonl}"
+  EXTRA="\$EXTRA --audit-file \$AUDIT_FILE"
   # shellcheck disable=SC2086
   nohup /usr/bin/python3 "\$DIR/agent-kvmd.py" \$EXTRA >/tmp/agent-kvmd.log 2>&1 &
   echo \$! > "\$PIDFILE"
