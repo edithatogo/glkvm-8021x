@@ -513,9 +513,32 @@ def _create_app(args: argparse.Namespace) -> Any:
         return hdrs
 
     def _capture_jpeg() -> bytes:
-        # 1. Try lock-free ustreamer shared memory sink via ustreamer-dump (fast when active).
+        # 1. Try kvmd Unix socket first (sub-100ms on GL-RM1V2; avoids ustreamer-dump hang).
+        kvmd_err: str | None = None
+        try:
+            code, data = unix_http_request(
+                args.kvmd_sock,
+                "GET",
+                "/streamer/snapshot?allow_offline=1",
+                headers=_kvmd_headers(),
+                timeout=10.0,
+            )
+            if code == 200 and data.startswith(b"\xff\xd8"):
+                return data
+            kvmd_err = f"kvmd HTTP {code}"
+        except OSError as exc:
+            kvmd_err = str(exc)
+        # 2. Fall back to ustreamer Unix socket (no auth required locally).
+        try:
+            code, data = unix_http_request(args.ustreamer_sock, "GET", "/snapshot", timeout=5.0)
+            if code == 200 and data.startswith(b"\xff\xd8"):
+                return data
+        except OSError:
+            pass
+        # 3. Opt-in shared memory sink dump (disabled by default: hangs >3s on GL-RM1V2).
         if (
-            Path("/usr/bin/ustreamer-dump").exists()
+            os.environ.get("AGENT_KVMD_USE_SHM_DUMP") == "1"
+            and Path("/usr/bin/ustreamer-dump").exists()
             and Path("/dev/shm/kvmd::ustreamer::jpeg").exists()  # noqa: S108
         ):
             try:
@@ -539,27 +562,7 @@ def _create_app(args: argparse.Namespace) -> Any:
                     return proc.stdout
             except (subprocess.TimeoutExpired, OSError):
                 pass
-        # 2. Fall back to ustreamer Unix socket (no auth required locally).
-        try:
-            code, data = unix_http_request(args.ustreamer_sock, "GET", "/snapshot", timeout=5.0)
-            if code == 200 and data.startswith(b"\xff\xd8"):
-                return data
-        except OSError:
-            pass
-        # 3. Fall back to kvmd Unix socket.
-        try:
-            code, data = unix_http_request(
-                args.kvmd_sock,
-                "GET",
-                "/streamer/snapshot?allow_offline=1",
-                headers=_kvmd_headers(),
-                timeout=10.0,
-            )
-            if code == 200 and data.startswith(b"\xff\xd8"):
-                return data
-            raise RuntimeError(f"streamer_idle_or_unavailable (kvmd HTTP {code})")
-        except OSError as exc:
-            raise RuntimeError(f"streamer_idle_or_unavailable ({exc})") from exc
+        raise RuntimeError(f"streamer_idle_or_unavailable ({kvmd_err})")
 
     def _analyze_frame(
         raw: bytes, crop: tuple[float, float, float, float] | None
