@@ -1,15 +1,78 @@
 # Tech Stack — `glkvm-8021x`
 
-- **Runtime:** POSIX `#!/bin/sh` (BusyBox `ash` on Buildroot `2024.02`, Linux `6.1.x` `aarch64`)
-- **System tools:** `wpa_supplicant`, `wpa_cli`, `udhcpc`, `iw`, `ip`, `iptables`/`ip6tables`, optional `jq`
-- **Testing & CI:** `sh -n`, `shellcheck -s sh`, `shfmt`, `ruff` (incl. `S` Bandit rules), `./test.sh` smoke test, GitHub Actions (`.github/workflows/lint.yml`, pinned `actions/checkout` SHA, SHA256-verified `shfmt`/`ruff`, `contents: read`)
-- **Spec-driven tooling:** Conductor (`conductor-v0.4.1`, `.repo-tools/conductor`)
-- **Public checks (26 December 2026)** Shared privacy and conflict observation
-  use pinned workflows on standard Ubuntu runners. Privacy scans full Git
-  history on each change and weekly on Saturday at 13:13 UTC. The observer
-  follows Lint & Smoke Test completion, pushes to main, manual requests and
-  a daily sweep. Neither workflow changes device dependencies.
-- **Agentic CLI/MCP (`ipkvm/`):** Rust (2021 edition), `clap`, `reqwest` blocking (`rustls` + `aws_lc_rs`), `tungstenite` (WebSocket encoder wake), `image`, optional local `tesseract` OCR, hand-rolled stdio JSON-RPC 2.0 MCP; dual-licensed `MIT OR Apache-2.0`. CI runs via `.github/workflows/rust.yml` (`cargo fmt`, `clippy`, `cargo test` incl. `cli_e2e` & `fuzz_smoke`, `rust-audit.yml`, and `rust-dependency-policy.yml` with `ipkvm/deny.toml`).
-- **Fuzzing & Security CI:** Standalone `ipkvm/fuzz/` (`libfuzzer-sys`) + `.clusterfuzzlite/` (`.github/workflows/cflite.yml`), CodeQL (`.github/workflows/codeql.yml`), OpenSSF Scorecard (`.github/workflows/scorecard.yml`), zizmor (`.github/workflows/zizmor.yml`), and `actions/dependency-review-action` on PRs.
-- **On-device dual-mode plane (`agent-plane/`):** POSIX `sh` (`kvm-mode-ctl` + Nginx regex HID write-lock + cron dead-man's switch) and stock Buildroot Python 3.12 (`PIL`, `aiohttp`, `ustreamer-dump` shared memory sink) with Unix-socket E2E tests.
-- **Efficiency benchmark (`bench/`):** Standalone stdlib-only Python 3.12+ suite comparing non-agentic vs agentic IP-KVM setups (Tier A mode/SoC/capture micro-benchmarks + Tier B controlled 5-step UI task with `--mock` CI mode and fail-closed privacy-sanitized baselines).
+Reconciled on 29 December 2026 against implementation
+[`367599d04a475047661376ee071dc552837526e6`](https://github.com/edithatogo/glkvm-8021x/tree/367599d04a475047661376ee071dc552837526e6).
+The observed stack below is distinct from the proposed portability and protocol
+work. Read [readiness](./readiness.json) before claiming a proposal is implemented.
+
+## Observed component stack
+
+| Component | Runtime and dependencies | Current scope |
+| --- | --- | --- |
+| Root 802.1X toolkit | POSIX `#!/bin/sh`; BusyBox `ash`; `wpa_supplicant`, `wpa_cli`, `udhcpc`, `iw`, `ip`, `iptables`/`ip6tables`, optional `jq` | Comet Buildroot 2024.02, Linux 6.1.x baseline; zero added runtime dependencies applies here |
+| `ipkvm/` | Rust **edition 2024**, declared **MSRV 1.85**; `clap`, blocking `reqwest` with `rustls`/`aws_lc_rs`, `tungstenite`, `image`, `serde`, `toml`, `zeroize`; optional local Tesseract | Version 1.1.0; library/CLI and bespoke stdio JSON-RPC MCP; `MIT OR Apache-2.0` |
+| `agent-plane/` | POSIX service/install/controller scripts and Python 3.12; `aiohttp`, Pillow, Unix sockets and `ustreamer-dump` shared-memory capture | Comet-specific SysV/cron, `/userdata` and service integration; human/hybrid/agent modes |
+| `bench/` | Python 3.12+ measurement and report code, existing Tier A/B and layered suites | Mock, simulator and recorded device measurements; optional external tools have separate capability states |
+| `testbed/` | Python simulators, Docker Compose, SHA-pinned upstream source snapshots, Lima/QEMU and Linux virtual hardware tools | Protocol/source-contract/guest layers, with physical qualification separate |
+
+`scripts/` implements deterministic packaging, Cargo.lock inventory, local
+release manifest generation, regression checks and supporting tooling. The
+existing local manifest is not yet the complete central F05 schema, and the
+source-lock SBOM is not verified target-specific built inventory. See the
+[standards assessment](../docs/REPOSITORY_STANDARDS_GAP.md).
+
+## Actual protocol and platform baseline
+
+The bespoke MCP implementation advertises **2024-11-05** and accepts newline
+JSON plus a separate auto-detected `Content-Length` framing path. The
+[matched CLI/MCP target contract](../docs/CLI_MCP_CONTRACT.md) instead selects
+stable **2026-07-28**, using a pinned specification snapshot and a separately
+versioned shared operation/CLI contract. Changing an advertised date cannot
+establish conformance.
+
+The proposed official Rust SDK route requires an explicit dependency and MSRV
+decision: the reviewed `rmcp` release declares Rust 1.88, while this project
+currently declares 1.85. No dependency or MSRV changes are made by this planning
+update. Retaining the bespoke implementation remains conditional on owning and
+qualifying all applicable protocol behavior.
+
+Version 1.1.0 publishes x86-64 Linux GNU and ARM64 macOS artifacts. The broader
+Linux GNU/musl, Windows, macOS, RISC-V and conditional target coverage is proposed
+in [platform support](../docs/PLATFORM_SUPPORT.md) and
+[platform-targets.json](./platform-targets.json). Rust compiler target support
+does not establish this dependency graph's or appliance firmware's support.
+
+## Existing validation and automation
+
+- Shell: `sh -n`, `shellcheck -s sh`, `shfmt` and `./test.sh`.
+- Rust: format, Clippy, nextest/doctests, MSRV check and selected Miri checks;
+  shared Cargo audit and deny policy; unsafe code forbidden in this crate.
+- Python: Ruff, type checks and unit/property suites using existing fixtures;
+  runtime dependencies and optional capabilities differ between components.
+- Coverage: Rust has an enforced **50% line floor**; Python reports coverage
+  without a numeric floor in the inspected workflow. Component-aware improvement
+  targets must be declared and measured, not inferred from a generic 80% goal.
+- Existing specialist workflows include CodeQL, Scorecard, zizmor,
+  privacy/secrets, configuration scanning, fuzzing and mutation jobs. Their
+  existence is inventory, not evidence that every workflow ran on every commit.
+  This planning update does not dispatch or broaden them.
+- GitHub Actions references are full-SHA pinned, with top-level `contents: read`.
+  Release builds currently select floating Rust `stable`; immutable release
+  toolchain qualification and build/publication separation remain planned work.
+- Conductor uses the official submodule at
+  `6e8f9a860bcdd6a2c423473c12e745200688c633`. Release/lock/loaded-file coherence
+  and update qualification remain explicit maintenance work.
+
+## Proposed architecture changes
+
+The [design](./design.md) introduces shared typed operation semantics behind
+CLI/MCP adapters, appliance backend/OS/service adapters, and complete release
+artifact handoff. It keeps the three OS boundaries separate. No general desktop
+control agent, mobile daemon or firmware-independent installer is implemented
+by this document.
+
+Use [MoSCoW requirements](./requirements.md) to select the next bounded work
+package, [workflow](./workflow.md) for validation and receiving, and the
+[maturity rubric](../docs/MATURITY.md) for the exact evidence required before
+promoting a capability. Consumer adoption of a central standards producer is
+separate from that producer's own completed checks.

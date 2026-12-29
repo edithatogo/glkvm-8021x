@@ -10,3 +10,11 @@ archive tests, the shell smoke tests, syntax and ShellCheck, Python compilation,
 16 mocked device helper tests and 12 script tests. Rust formatting, locked
 Clippy and all 42 locked tests passed. No physical hardware or separate fuzz
 target was exercised. Hosted checks and a preview remain separate evidence.
+
+## Reconciliation — 29 December 2026
+
+The hosted preview/receiving task remains open; the maturity assessment did not
+execute it. This track retains Q02 ownership in the
+[maturity programme](../maturity_alignment_20261229/plan.md). The programme's
+Conductor lock/coherence and thin verification-receipt follow-ups must be
+qualified against this consumer without claiming the existing preview passed.

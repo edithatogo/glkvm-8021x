@@ -12,6 +12,29 @@ Originally created to make **GL.iNet Comet IP-KVMs** (Buildroot firmware, e.g. `
 | **Efficiency & Fault Benchmarks** | [`bench/`](bench/) | Tier A/B + beyond-frontier glass-to-glass latency, `tc`/netem & 802.1X fault matrices, `p50`–`p99.9` soak tests, 6-scene corpus, chaos/MTTR, and sanitized cross-device baselines |
 | **Multi-Layer Testbeds** | [`testbed/`](testbed/) | Layer 1A 6-KVM simulator + 802.1X EAP-TLS netns lab, Layer 1B SHA256-verified pinned upstream contract containers, and Layer 2 Lima/QEMU virtual hardware VM |
 
+## Qualification status — 29 December 2026
+
+The repository contains implemented tooling and an expanded qualification plan.
+The plan preserves the distinction between published artifacts, executed tests
+and physical-device acceptance.
+
+| Area | Current state and next qualification |
+| --- | --- |
+| Host distribution | v1.1.0 publishes Linux x86-64 GNU and macOS ARM64 archives. Eight primary targets are planned, including Linux musl and native Windows/ARM64 coverage; the additional targets are not yet released. |
+| CLI/MCP contract | The current runtime advertises legacy MCP `2024-11-05`. The target is stable MCP `2026-07-28` with a matched, versioned CLI/application contract; migration and interoperability qualification remain pending. |
+| Release evidence | The existing `.f05.json` is a legacy local release manifest. Full Repository Standards F05 qualification, complete target/artifact binding and independently verified builder/provenance evidence remain open. |
+| Reproducibility | Deterministic archive packaging is implemented. Independent binary reproducibility and an assurance-level claim require their own evidence. |
+| Appliance support | The optional on-device plane currently targets Comet/Buildroot. Other Linux adapters, firmware-bound recovery and host-platform acceptance have separate requirements. |
+
+Planning authority: [requirements](conductor/requirements.md),
+[Mermaid design](conductor/design.md), [readiness](conductor/readiness.json),
+[platform registry](conductor/platform-targets.json) and
+[Conductor tracks](conductor/tracks.md).
+Detailed assessments: [maturity](docs/MATURITY.md),
+[platform support](docs/PLATFORM_SUPPORT.md),
+[matched CLI/MCP contract](docs/CLI_MCP_CONTRACT.md) and
+[Repository Standards gaps](docs/REPOSITORY_STANDARDS_GAP.md).
+
 ---
 
 ## 1. Rust CLI & MCP Server (`ipkvm/`)
@@ -20,7 +43,7 @@ Single Rust binary (**edition 2024**, `unsafe_code = "forbid"`, dual-licensed **
 
 ### Install (Prebuilt `v1.1.0` or Source)
 
-Prebuilt tarballs for **macOS (`aarch64-apple-darwin`)** and **Linux (`x86_64-unknown-linux-gnu`)** are published on [Releases](https://github.com/edithatogo/glkvm-8021x/releases/tag/v1.1.0) alongside `.sha256` checksums, CycloneDX 1.5 SBOM (`ipkvm-v1.1.0.cdx.json`), F05 contract (`ipkvm-v1.1.0.f05.json`), and Sigstore attestations — see [docs/RELEASE_VERIFICATION.md](docs/RELEASE_VERIFICATION.md).
+Prebuilt tarballs for **macOS (`aarch64-apple-darwin`)** and **Linux (`x86_64-unknown-linux-gnu`)** are published on [Releases](https://github.com/edithatogo/glkvm-8021x/releases/tag/v1.1.0) alongside `.sha256` checksums, a CycloneDX 1.5 source-lock inventory (`ipkvm-v1.1.0.cdx.json`) and the legacy local release manifest (`ipkvm-v1.1.0.f05.json`). The release workflow emits build-provenance attestations; verification and qualification boundaries are described in [docs/RELEASE_VERIFICATION.md](docs/RELEASE_VERIFICATION.md).
 
 ```sh
 cd ipkvm && cargo build --release
@@ -42,6 +65,7 @@ ipkvm mcp   # stdio JSON-RPC 2.0 MCP server
 ```
 
 ### Security Invariants
+
 - Credentials resolved via `$KVM_PASSWORD` → macOS Keychain → `0600` `password_file` (refuses symlinks via `O_NOFOLLOW`/`fstat`), wiped in memory with `Zeroizing<String>`.
 - HTTP redirect refusal (`Policy::none()`), pure-Rust FIPS 180-4 SHA-256 certificate pinning (`tls_pin_sha256`), capability tiers (`read` / `input` / `power`), explicit `confirm=true` on destructive ops, redacted `0600` JSONL audit log, `4 MiB` MCP frame cap, and paste/rate limits.
 - Full reference: [ipkvm/README.md](ipkvm/README.md) and [ipkvm/SECURITY.md](ipkvm/SECURITY.md).
@@ -68,6 +92,7 @@ This toolkit isolates a standalone `wpa_supplicant` + persistent `udhcpc -b` + `
 > **OS compatibility:** Unlike `ipkvm/` (which supports 6 IP-KVM backends), this root 802.1X toolkit targets **GL.iNet Comet / Buildroot only** — it assumes GL.iNet `/etc/init.d/S*` scripts (`S45connman`, `S80repeater`, `S99gl_kvm_monitor`), `connman`, and `udhcpc`. PiKVM (Arch ARM), TinyPilot, and BliKVM (Debian/Raspbian) use `systemd` (`NetworkManager` / `systemd-networkd` / `wpa_supplicant@`), and base JetKVM/NanoKVM units are typically Ethernet-only. The `wpa_supplicant-8021x.conf` generation, `domain_suffix_match` pinning, and dead-man's-switch / watchdog patterns are portable if you adapt the init hooks.
 
 ### Guardrails
+
 - **Secrets hygiene:** `setup.sh` uses `stty -echo`, never echoes secrets or writes them to shell history, and enforces `chmod 600` on `wpa_supplicant-8021x.conf`.
 - **Reversible:** `apply.sh` creates a one-time baseline backup (`backups/.baseline_complete`); `rollback.sh` restores stock daemons.
 - **Dead-man's switch:** Auto-reverts after 120s when no wired `eth0` IPv4 address is present unless `/tmp/glkvm-8021x-confirm` is created.
@@ -135,11 +160,11 @@ rm -f /etc/kvmd/user/scripts/S99glkvm-8021x
 - **Local suites:** `./test.sh`, `cargo test` in `ipkvm/` (`integration.rs`, `cli_e2e.rs`, `conformance.rs`, `fuzz_smoke.rs`, `proptest_invariants.rs`), `python3 -m unittest discover` across `agent-plane/`, `bench/`, `scripts/`, `testbed/kvm-sim/`, `testbed/upstream/`, and `testbed/vm/`.
 - **Supply-chain & release tooling (`scripts/`):** `deterministic_tar.py`, `generate_sbom.py` (CycloneDX 1.5), `generate_f05_contract.py`, and `py_mutants.py`.
 - **Fuzzing (`.clusterfuzzlite/`, `ipkvm/fuzz/`):** Standalone `cargo-fuzz` targets with seed corpora running under ASan + LSan with debug/overflow assertions.
-- **GitHub Actions (`.github/workflows/`, 17 workflows):**
+- **GitHub Actions ([`.github/workflows/`](.github/workflows/)):**
   - *Required & fast:* `lint.yml` (`shfmt`, `shellcheck`, `ruff`, Astral `ty`, `dependency-review`), `rust.yml` (`fmt`, `clippy`, `test`, `cargo-audit`, `cargo-deny`, path-gated `MSRV 1.85` & `Miri`), `privacy-secrets.yml`, `codeql.yml`, `zizmor.yml`.
   - *Coverage, mutation & SAST:* `coverage.yml` (path-scoped `cargo-llvm-cov` + `coverage==7.18.1` + Codecov), `mutants.yml` (`cargo-mutants` + `py_mutants.py`), `cflite.yml`, `opengrep.yml`, `container-scan.yml` (Trivy), `supply-chain-rust.yml` (`cargo-geiger`), `scorecard.yml`.
   - *Testbeds, release & repo hygiene:* `testbed-containers.yml`, `testbed-upstream.yml`, `testbed-vm.yml`, `release.yml`, `merge-conflict-reconcile.yml`.
-- **Repo config & governance:** `AGENTS.md`, `CONTRIBUTING.md`, `SECURITY.md`, `security-insights.yml`, `renovate.json`, `ruff.toml`, `codecov.yml`, `.pre-commit-config.yaml`, `.editorconfig`, `.github/CODEOWNERS`, and `conductor/` (18 tracks cross-referencing issues and upstream work).
+- **Repo config & governance:** `AGENTS.md`, `CONTRIBUTING.md`, `SECURITY.md`, `security-insights.yml`, `renovate.json`, `ruff.toml`, `codecov.yml`, `.pre-commit-config.yaml`, `.editorconfig`, `.github/CODEOWNERS`, and the [Conductor track registry](conductor/tracks.md) cross-referencing requirements, evidence, issues and upstream work.
 
 ---
 

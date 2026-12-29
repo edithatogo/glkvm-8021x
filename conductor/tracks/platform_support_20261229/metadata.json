@@ -1,0 +1,24 @@
+{
+  "track_id": "platform_support_20261229",
+  "type": "feature",
+  "status": "in_progress",
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29",
+  "description": "Qualify mainstream CLI/MCP distribution, experimental Linux architectures and Linux appliance adapters with explicit lifecycle evidence.",
+  "recommendation_ids": [
+    "Q06",
+    "Q09"
+  ],
+  "baseline_sha": "367599d04a475047661376ee071dc552837526e6",
+  "reviewed_on": "2026-12-29",
+  "recorded_stage": "planning_candidate",
+  "target_registry": "../../platform-targets.json",
+  "design": "../../../docs/PLATFORM_SUPPORT.md",
+  "primary_targets_desired": 8,
+  "published_targets_observed": 2,
+  "new_runtime_receipts": 0,
+  "new_device_receipts": 0,
+  "planning_received": false,
+  "native_qualification_complete": false,
+  "device_qualification_complete": false
+}

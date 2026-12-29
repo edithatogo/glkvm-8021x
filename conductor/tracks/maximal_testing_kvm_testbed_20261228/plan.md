@@ -25,3 +25,19 @@
 ## Phase 5 — Deep Assurance, Multi-Sanitizer, Miri & Soak
 - [x] Check in minimal sanitized seed corpora under `ipkvm/fuzz/corpus/`, package them in `.clusterfuzzlite/build.sh`, enable `[address, undefined]` sanitizer matrix in `cflite.yml`, add `agent-plane/test_fuzz_parsers.py`, and add MSRV `1.85` + Miri jobs in `rust.yml`.
 - [ ] Add Hypothesis/Atheris coverage-guided fuzzing for `agent-kvmd.py` request/frame parsing and nightly Layer 2 soak job tracking RSS, FD count, and p99.9 latency (`#15`, `#16`).
+
+## Reconciliation — 29 December 2026
+
+The checked items above record implemented infrastructure. The five upstream
+source-contract containers inspect pinned source; they do not run full vendor
+firmware. Phase 4 runtime conformance therefore remains open. Existing property
+test modules do not by themselves complete the combined historical Phase 5 task.
+
+This track owns Q03 in the
+[maturity programme](../maturity_alignment_20261229/plan.md): a versioned
+compatibility register and ordinary functional runtime conformance. Record
+vendor/model/firmware/API/ABI, operations, unsupported capabilities and the exact
+evidence class. Physical Q04 receipts and benchmark Q05 qualification are separate.
+The new host-target matrix belongs to
+[platform support](../platform_support_20261229/index.md), avoiding a duplicate
+owner for the same CI paths.

@@ -1,5 +1,47 @@
 # Tracks Registry
 
+## Qualification reconciliation — 29 December 2026
+
+Planning authority: [MoSCoW requirements](requirements.md),
+[Mermaid design](design.md), [readiness](readiness.json) and
+[platform targets](platform-targets.json).
+Supporting assessments: [maturity](../docs/MATURITY.md),
+[platforms](../docs/PLATFORM_SUPPORT.md),
+[CLI/MCP contract](../docs/CLI_MCP_CONTRACT.md) and
+[Repository Standards](../docs/REPOSITORY_STANDARDS_GAP.md).
+
+The following tracks hold the new assessment and qualification work. Their
+in-progress status includes planning; it does not imply completed runtime
+implementation or accepted evidence.
+
+- [~] **Track: Maturity alignment, evidence reconciliation and completion criteria**
+  *Link: [maturity_alignment_20261229](./tracks/maturity_alignment_20261229/index.md)*
+
+- [~] **Track: Cross-platform CLI/MCP distribution, Linux agent adapters and enterprise lifecycle (Q06/Q09)**
+  *Link: [platform_support_20261229](./tracks/platform_support_20261229/index.md)*
+
+- [~] **Track: Stable MCP 2026-07-28 migration and matched versioned CLI/application contract**
+  *Link: [cli_mcp_contract_20261229](./tracks/cli_mcp_contract_20261229/index.md)*
+
+- [~] **Track: Release evidence, Repository Standards F05 reconciliation and binary reproducibility**
+  *Link: [release_evidence_20261229](./tracks/release_evidence_20261229/index.md)*
+
+### Historical qualification clarification
+
+The existing records below preserve completed implementation history. At the
+reviewed source `367599d04a475047661376ee071dc552837526e6`, published binary
+packages cover Linux x86-64 GNU and macOS ARM64; the MCP runtime advertises
+`2024-11-05`. The modern MCP target and other primary packages remain pending.
+
+The historical release track's title and completed tasks record local manifest,
+attestation and deterministic-packaging work. The `.f05.json` file does not yet
+establish the central F05 contract, and deterministic archive metadata does not
+establish independently reproducible binaries or SLSA Level 3. The release
+evidence successor owns those open qualification requirements without deleting
+or reinterpreting the prior receipts.
+
+## Existing implementation and maintenance tracks
+
 ---
 
 - [x] **Track: Reversible 802.1X / eduroam toolkit, watchdog, hardening, and upstream submission**

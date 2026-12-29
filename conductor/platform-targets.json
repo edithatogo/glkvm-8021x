@@ -1,0 +1,1438 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/glkvm-8021x",
+  "baseline_sha": "367599d04a475047661376ee071dc552837526e6",
+  "reviewed_on": "2026-12-29",
+  "owner_track": "platform_support_20261229",
+  "status": "planning_candidate",
+  "specification": "../docs/PLATFORM_SUPPORT.md",
+  "semantics": {
+    "execution_class": "Proposed qualification route, not observed execution. Only evidence records establish completed actions.",
+    "artifact_published_unqualified": "Release asset presence observed; application minimum-runtime/native/distribution qualification remains open.",
+    "minimum_runtime": "Null values mean not yet qualified, not unrestricted support.",
+    "conditional": "A named consumer and maintenance owner must select and qualify this target before activation.",
+    "evidence": "Provider-reported asset metadata is not a local rehash or a native runtime receipt."
+  },
+  "sources": [
+    {
+      "id": "github-hosted",
+      "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+      "reviewed_on": "2026-12-29"
+    },
+    {
+      "id": "github-self-hosted",
+      "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners",
+      "reviewed_on": "2026-12-29"
+    },
+    {
+      "id": "rust-targets",
+      "url": "https://doc.rust-lang.org/rustc/platform-support.html",
+      "reviewed_on": "2026-12-29"
+    },
+    {
+      "id": "aws-lc-platforms",
+      "url": "https://aws.github.io/aws-lc-rs/platform_support.html",
+      "reviewed_on": "2026-12-29"
+    },
+    {
+      "id": "nanokvm-system",
+      "url": "https://wiki.sipeed.com/hardware/en/kvm/NanoKVM/system/introduction.html",
+      "reviewed_on": "2026-12-29"
+    },
+    {
+      "id": "release-v1.1.0",
+      "url": "https://github.com/edithatogo/glkvm-8021x/releases/tag/v1.1.0",
+      "api_url": "https://api.github.com/repos/edithatogo/glkvm-8021x/releases/tags/v1.1.0",
+      "reviewed_on": "2026-12-29"
+    },
+    {
+      "id": "release-workflow",
+      "url": "https://github.com/edithatogo/glkvm-8021x/blob/367599d04a475047661376ee071dc552837526e6/.github/workflows/release.yml",
+      "reviewed_on": "2026-12-29"
+    },
+    {
+      "id": "agent-plane-source",
+      "url": "https://github.com/edithatogo/glkvm-8021x/tree/367599d04a475047661376ee071dc552837526e6/agent-plane",
+      "reviewed_on": "2026-12-29"
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "linux-x64-gnu",
+      "scope": "host_cli_mcp",
+      "triple": "x86_64-unknown-linux-gnu",
+      "os": "linux",
+      "arch": "x86_64",
+      "libc": "glibc",
+      "moscow": "Must",
+      "tier": "primary",
+      "runner": {
+        "label": "ubuntu-26.04",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Use the declared minimum-runtime environment in addition to the runner image."
+      },
+      "execution_class": "native_host",
+      "state": "artifact_published_unqualified",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "github-hosted",
+        "rust-targets",
+        "release-workflow"
+      ],
+      "evidence": [
+        {
+          "kind": "provider_reported_release_asset",
+          "source_ref": "release-v1.1.0",
+          "observed_on": "2026-12-29",
+          "tag": "v1.1.0",
+          "asset_id": 957990950,
+          "asset_name": "ipkvm-v1.1.0-x86_64-unknown-linux-gnu.tar.gz",
+          "provider_reported_sha256": "74060b4adc9ff1403abec70cf3a5dd844753b6817fca80fc1920084397180fcb",
+          "locally_rehashed": false,
+          "runtime_receipt": null,
+          "qualification_effect": "Publication observed; native runtime and distribution qualification remain open."
+        }
+      ],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "linux-arm64-gnu",
+      "scope": "host_cli_mcp",
+      "triple": "aarch64-unknown-linux-gnu",
+      "os": "linux",
+      "arch": "aarch64",
+      "libc": "glibc",
+      "moscow": "Must",
+      "tier": "primary",
+      "runner": {
+        "label": "ubuntu-26.04-arm",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Use the declared minimum-runtime environment in addition to the runner image."
+      },
+      "execution_class": "native_host",
+      "state": "planned",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "github-hosted",
+        "rust-targets",
+        "release-workflow"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "linux-x64-musl",
+      "scope": "host_cli_mcp",
+      "triple": "x86_64-unknown-linux-musl",
+      "os": "linux",
+      "arch": "x86_64",
+      "libc": "musl",
+      "moscow": "Must",
+      "tier": "primary",
+      "runner": {
+        "label": "ubuntu-26.04",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Pinned musl toolchain and architecture-matched container; execute the packaged artifact and verify linkage and trust-store behaviour."
+      },
+      "execution_class": "native_architecture_container",
+      "state": "planned",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "github-hosted",
+        "rust-targets",
+        "release-workflow"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "linux-arm64-musl",
+      "scope": "host_cli_mcp",
+      "triple": "aarch64-unknown-linux-musl",
+      "os": "linux",
+      "arch": "aarch64",
+      "libc": "musl",
+      "moscow": "Must",
+      "tier": "primary",
+      "runner": {
+        "label": "ubuntu-26.04-arm",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Pinned musl toolchain and architecture-matched container; execute the packaged artifact and verify linkage and trust-store behaviour."
+      },
+      "execution_class": "native_architecture_container",
+      "state": "planned",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "github-hosted",
+        "rust-targets",
+        "release-workflow"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "macos-x64",
+      "scope": "host_cli_mcp",
+      "triple": "x86_64-apple-darwin",
+      "os": "macos",
+      "arch": "x86_64",
+      "libc": "libSystem",
+      "moscow": "Must",
+      "tier": "primary",
+      "runner": {
+        "label": "macos-15-intel",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Use the declared minimum-runtime environment in addition to the runner image."
+      },
+      "execution_class": "native_host",
+      "state": "planned",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "github-hosted",
+        "rust-targets",
+        "release-workflow"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "macos-arm64",
+      "scope": "host_cli_mcp",
+      "triple": "aarch64-apple-darwin",
+      "os": "macos",
+      "arch": "aarch64",
+      "libc": "libSystem",
+      "moscow": "Must",
+      "tier": "primary",
+      "runner": {
+        "label": "macos-15",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Use the declared minimum-runtime environment in addition to the runner image."
+      },
+      "execution_class": "native_host",
+      "state": "artifact_published_unqualified",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "github-hosted",
+        "rust-targets",
+        "release-workflow"
+      ],
+      "evidence": [
+        {
+          "kind": "provider_reported_release_asset",
+          "source_ref": "release-v1.1.0",
+          "observed_on": "2026-12-29",
+          "tag": "v1.1.0",
+          "asset_id": 957977287,
+          "asset_name": "ipkvm-v1.1.0-aarch64-apple-darwin.tar.gz",
+          "provider_reported_sha256": "b83c6de269c560886827b064c4caae447dd2bfa9dc096ced44a0acf8ba35166a",
+          "locally_rehashed": false,
+          "runtime_receipt": null,
+          "qualification_effect": "Publication observed; native runtime and distribution qualification remain open."
+        }
+      ],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "windows-x64-msvc",
+      "scope": "host_cli_mcp",
+      "triple": "x86_64-pc-windows-msvc",
+      "os": "windows",
+      "arch": "x86_64",
+      "libc": "msvc-runtime",
+      "moscow": "Must",
+      "tier": "primary",
+      "runner": {
+        "label": "windows-2025",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Use the declared minimum-runtime environment in addition to the runner image."
+      },
+      "execution_class": "native_host",
+      "state": "planned",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "github-hosted",
+        "rust-targets",
+        "release-workflow"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "windows-arm64-msvc",
+      "scope": "host_cli_mcp",
+      "triple": "aarch64-pc-windows-msvc",
+      "os": "windows",
+      "arch": "aarch64",
+      "libc": "msvc-runtime",
+      "moscow": "Must",
+      "tier": "primary",
+      "runner": {
+        "label": "windows-11-arm",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Use the declared minimum-runtime environment in addition to the runner image."
+      },
+      "execution_class": "native_host",
+      "state": "planned",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "github-hosted",
+        "rust-targets",
+        "release-workflow"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "linux-riscv64-gnu",
+      "scope": "host_cli_mcp",
+      "triple": "riscv64gc-unknown-linux-gnu",
+      "os": "linux",
+      "arch": "riscv64gc",
+      "libc": "glibc",
+      "moscow": "Should",
+      "tier": "experimental",
+      "runner": {
+        "label": "ubuntu-26.04",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Planned cross-build/emulated functional route. A supported controller must drive any later native lab target; no native runner or device receipt exists."
+      },
+      "execution_class": "cross_build_and_qemu",
+      "state": "planned",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-self-hosted",
+        "aws-lc-platforms",
+        "nanokvm-system"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "linux-riscv64-musl",
+      "scope": "host_cli_mcp",
+      "triple": "riscv64gc-unknown-linux-musl",
+      "os": "linux",
+      "arch": "riscv64gc",
+      "libc": "musl",
+      "moscow": "Should",
+      "tier": "experimental",
+      "runner": {
+        "label": "ubuntu-26.04",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Planned cross-build/emulated functional route. A supported controller must drive any later native lab target; no native runner or device receipt exists."
+      },
+      "execution_class": "cross_build_and_qemu",
+      "state": "planned",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-self-hosted",
+        "aws-lc-platforms",
+        "nanokvm-system"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "linux-armv7-gnu",
+      "scope": "host_cli_mcp",
+      "triple": "armv7-unknown-linux-gnueabihf",
+      "os": "linux",
+      "arch": "armv7",
+      "libc": "glibc-hardfloat",
+      "moscow": "Should",
+      "tier": "experimental",
+      "runner": {
+        "label": "ubuntu-26.04",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Planned cross-build/emulated functional route. A supported controller must drive any later native lab target; no native runner or device receipt exists."
+      },
+      "execution_class": "cross_build_and_qemu",
+      "state": "planned",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-self-hosted",
+        "aws-lc-platforms",
+        "nanokvm-system"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "linux-armv7-musl",
+      "scope": "host_cli_mcp",
+      "triple": "armv7-unknown-linux-musleabihf",
+      "os": "linux",
+      "arch": "armv7",
+      "libc": "musl-hardfloat",
+      "moscow": "Should",
+      "tier": "experimental",
+      "runner": {
+        "label": "ubuntu-26.04",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Planned cross-build/emulated functional route. A supported controller must drive any later native lab target; no native runner or device receipt exists."
+      },
+      "execution_class": "cross_build_and_qemu",
+      "state": "planned",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-self-hosted",
+        "aws-lc-platforms",
+        "nanokvm-system"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "linux-armv6-family",
+      "scope": "host_cli_mcp",
+      "triple": null,
+      "os": "linux",
+      "arch": "armv6",
+      "libc": "selected-per-device",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": "ubuntu-26.04",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Named older-board consumer and ABI needed."
+      },
+      "execution_class": "cross_build_and_qemu",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-hosted",
+        "github-self-hosted"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "linux-x86-32-gnu",
+      "scope": "host_cli_mcp",
+      "triple": "i686-unknown-linux-gnu",
+      "os": "linux",
+      "arch": "i686",
+      "libc": "glibc",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": "ubuntu-26.04",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Named legacy deployment and lifecycle owner needed."
+      },
+      "execution_class": "cross_build_and_compatible_runtime",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-hosted",
+        "github-self-hosted"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "linux-x86-32-musl",
+      "scope": "host_cli_mcp",
+      "triple": "i686-unknown-linux-musl",
+      "os": "linux",
+      "arch": "i686",
+      "libc": "musl",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": "ubuntu-26.04",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Named legacy deployment and lifecycle owner needed."
+      },
+      "execution_class": "cross_build_and_compatible_runtime",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-hosted",
+        "github-self-hosted"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "freebsd-x64",
+      "scope": "host_cli_mcp",
+      "triple": "x86_64-unknown-freebsd",
+      "os": "freebsd",
+      "arch": "x86_64",
+      "libc": "freebsd-libc",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": "ubuntu-26.04",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "No native GitHub-hosted FreeBSD runner claimed."
+      },
+      "execution_class": "controlled_guest_vm",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-hosted",
+        "github-self-hosted"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "freebsd-arm64",
+      "scope": "host_cli_mcp",
+      "triple": "aarch64-unknown-freebsd",
+      "os": "freebsd",
+      "arch": "aarch64",
+      "libc": "freebsd-libc",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": "ubuntu-26.04-arm",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Controller runs Actions; guest does not need the runner application."
+      },
+      "execution_class": "controlled_guest_vm",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-hosted",
+        "github-self-hosted"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "netbsd-family",
+      "scope": "host_cli_mcp",
+      "triple": null,
+      "os": "netbsd",
+      "arch": "selected-per-consumer",
+      "libc": "netbsd-libc",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": null,
+        "status": "proposed_not_executed",
+        "controller": "not_selected",
+        "note": "Select exact target and dependency support before activation."
+      },
+      "execution_class": "controlled_guest_or_lab",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-hosted",
+        "github-self-hosted"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "openbsd-family",
+      "scope": "host_cli_mcp",
+      "triple": null,
+      "os": "openbsd",
+      "arch": "selected-per-consumer",
+      "libc": "openbsd-libc",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": null,
+        "status": "proposed_not_executed",
+        "controller": "not_selected",
+        "note": "Select exact target and dependency support before activation."
+      },
+      "execution_class": "controlled_guest_or_lab",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-hosted",
+        "github-self-hosted"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "android-arm64",
+      "scope": "future_client_library",
+      "triple": "aarch64-linux-android",
+      "os": "android",
+      "arch": "aarch64",
+      "libc": "bionic",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": "ubuntu-26.04",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Does not qualify a mobile appliance daemon or every device/terminal environment."
+      },
+      "execution_class": "ndk_build_and_emulator",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-hosted",
+        "github-self-hosted"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "android-x64",
+      "scope": "future_client_library",
+      "triple": "x86_64-linux-android",
+      "os": "android",
+      "arch": "x86_64",
+      "libc": "bionic",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": "ubuntu-26.04",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Physical Android remains a distinct later receipt."
+      },
+      "execution_class": "ndk_build_and_emulator",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-hosted",
+        "github-self-hosted"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "ios-arm64",
+      "scope": "future_client_library",
+      "triple": "aarch64-apple-ios",
+      "os": "ios",
+      "arch": "aarch64",
+      "libc": "libSystem",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": "macos-15",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Separate application/library scope; current CLI/stdio daemon is not supported."
+      },
+      "execution_class": "sdk_build_then_physical_device",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-hosted",
+        "github-self-hosted"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "ios-arm64-simulator",
+      "scope": "future_client_library",
+      "triple": "aarch64-apple-ios-sim",
+      "os": "ios-simulator",
+      "arch": "aarch64",
+      "libc": "libSystem",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": "macos-15",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Simulator evidence cannot close physical iOS qualification."
+      },
+      "execution_class": "sdk_simulator",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-hosted",
+        "github-self-hosted"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "browser-wasm",
+      "scope": "future_client_library",
+      "triple": "wasm32-unknown-unknown",
+      "os": "browser",
+      "arch": "wasm32",
+      "libc": null,
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": "ubuntu-26.04",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Requires a separate transport/credential adapter; no raw-TCP/subprocess/stdio parity assumed."
+      },
+      "execution_class": "library_build_and_browser",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-hosted",
+        "github-self-hosted"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "wasi-library",
+      "scope": "future_client_library",
+      "triple": "wasm32-wasip2",
+      "os": "wasi",
+      "arch": "wasm32",
+      "libc": "wasi-libc",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": "ubuntu-26.04",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Selected subset only; current full application is not claimed portable."
+      },
+      "execution_class": "library_build_and_wasi_runtime",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-hosted",
+        "github-self-hosted"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "linux-powerpc64le",
+      "scope": "host_cli_mcp",
+      "triple": "powerpc64le-unknown-linux-gnu",
+      "os": "linux",
+      "arch": "powerpc64le",
+      "libc": "glibc",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": "ubuntu-26.04",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Requires a named consumer and qualification owner."
+      },
+      "execution_class": "cross_build_and_qemu",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-hosted",
+        "github-self-hosted"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "linux-s390x",
+      "scope": "host_cli_mcp",
+      "triple": "s390x-unknown-linux-gnu",
+      "os": "linux",
+      "arch": "s390x",
+      "libc": "glibc",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": "ubuntu-26.04",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Requires a named consumer and qualification owner."
+      },
+      "execution_class": "cross_build_and_qemu",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-hosted",
+        "github-self-hosted"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "linux-loongarch64",
+      "scope": "host_cli_mcp",
+      "triple": "loongarch64-unknown-linux-gnu",
+      "os": "linux",
+      "arch": "loongarch64",
+      "libc": "glibc",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": "ubuntu-26.04",
+        "status": "proposed_not_executed",
+        "controller": "github_hosted",
+        "note": "Requires a named consumer and qualification owner."
+      },
+      "execution_class": "cross_build_and_qemu",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-hosted",
+        "github-self-hosted"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "illumos-x64",
+      "scope": "host_cli_mcp",
+      "triple": "x86_64-unknown-illumos",
+      "os": "illumos",
+      "arch": "x86_64",
+      "libc": "illumos-libc",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": null,
+        "status": "proposed_not_executed",
+        "controller": "not_selected",
+        "note": "Requires a named consumer, exact toolchain and qualification owner."
+      },
+      "execution_class": "controlled_guest_or_lab",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-hosted",
+        "github-self-hosted"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "solaris-x64",
+      "scope": "host_cli_mcp",
+      "triple": "x86_64-pc-solaris",
+      "os": "solaris",
+      "arch": "x86_64",
+      "libc": "solaris-libc",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": null,
+        "status": "proposed_not_executed",
+        "controller": "not_selected",
+        "note": "Requires a named consumer, exact toolchain and qualification owner."
+      },
+      "execution_class": "controlled_guest_or_lab",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "rust-targets",
+        "github-hosted",
+        "github-self-hosted"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "agent-comet-buildroot",
+      "scope": "appliance_agent",
+      "triple": null,
+      "os": "linux-buildroot",
+      "arch": "firmware-specific",
+      "libc": "firmware-specific",
+      "moscow": "Must",
+      "tier": "current_appliance",
+      "runner": {
+        "label": null,
+        "status": "proposed_not_executed",
+        "controller": "not_selected",
+        "note": "Current Comet/SysV implementation; physical recovery qualification remains distinct from source evidence."
+      },
+      "execution_class": "appliance_hardware",
+      "state": "implemented_unqualified",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "agent-plane-source"
+      ],
+      "evidence": [
+        {
+          "kind": "source_implementation",
+          "source_ref": "agent-plane-source",
+          "observed_on": "2026-12-29",
+          "runtime_receipt": null,
+          "qualification_effect": "Implementation present; no new physical qualification inferred."
+        }
+      ],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "agent-linux-systemd",
+      "scope": "appliance_agent",
+      "triple": null,
+      "os": "linux-systemd",
+      "arch": "profile-specific",
+      "libc": "profile-specific",
+      "moscow": "Should",
+      "tier": "appliance_extension",
+      "runner": {
+        "label": null,
+        "status": "proposed_not_executed",
+        "controller": "not_selected",
+        "note": "Second Linux provider/service adapter, respecting vendor firmware and persistence conventions."
+      },
+      "execution_class": "appliance_hardware",
+      "state": "planned",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "agent-plane-source"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "agent-linux-openrc",
+      "scope": "appliance_agent",
+      "triple": null,
+      "os": "linux-openrc",
+      "arch": "profile-specific",
+      "libc": "profile-specific",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": null,
+        "status": "proposed_not_executed",
+        "controller": "not_selected",
+        "note": "Activate for a named appliance profile and owner."
+      },
+      "execution_class": "appliance_hardware",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "agent-plane-source"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "gateway-windows",
+      "scope": "future_gateway",
+      "triple": null,
+      "os": "windows",
+      "arch": "x86_64-or-aarch64",
+      "libc": "msvc-runtime",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": null,
+        "status": "proposed_not_executed",
+        "controller": "not_selected",
+        "note": "Future gateway for remote KVM providers; not a Comet service port or native desktop-control agent."
+      },
+      "execution_class": "native_host",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "agent-plane-source"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "gateway-macos",
+      "scope": "future_gateway",
+      "triple": null,
+      "os": "macos",
+      "arch": "x86_64-or-aarch64",
+      "libc": "libSystem",
+      "moscow": "Could",
+      "tier": "conditional",
+      "runner": {
+        "label": null,
+        "status": "proposed_not_executed",
+        "controller": "not_selected",
+        "note": "Future gateway for remote KVM providers; not a Comet service port or native desktop-control agent."
+      },
+      "execution_class": "native_host",
+      "state": "conditional_not_scheduled",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [
+        "agent-plane-source"
+      ],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "bare-metal-rtos-uefi",
+      "scope": "full_application",
+      "triple": null,
+      "os": "bare-metal-or-rtos-or-uefi",
+      "arch": "not-selected",
+      "libc": null,
+      "moscow": "Won't",
+      "tier": "deferred",
+      "runner": {
+        "label": null,
+        "status": "proposed_not_executed",
+        "controller": "not_selected",
+        "note": "Current application requires operating-system networking, filesystem and process facilities."
+      },
+      "execution_class": "not_scheduled",
+      "state": "deferred_out_of_scope",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "mobile-appliance-daemon",
+      "scope": "appliance_agent",
+      "triple": null,
+      "os": "android-or-ios",
+      "arch": "not-selected",
+      "libc": null,
+      "moscow": "Won't",
+      "tier": "deferred",
+      "runner": {
+        "label": null,
+        "status": "proposed_not_executed",
+        "controller": "not_selected",
+        "note": "Mobile client/library possibilities do not include the current appliance daemon."
+      },
+      "execution_class": "not_scheduled",
+      "state": "deferred_out_of_scope",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "desktop-control-agent",
+      "scope": "native_desktop_agent",
+      "triple": null,
+      "os": "windows-or-macos",
+      "arch": "not-selected",
+      "libc": null,
+      "moscow": "Won't",
+      "tier": "deferred",
+      "runner": {
+        "label": null,
+        "status": "proposed_not_executed",
+        "controller": "not_selected",
+        "note": "Separate product decision, OS permissions and lifecycle; outside the current out-of-band guarantee."
+      },
+      "execution_class": "not_scheduled",
+      "state": "deferred_out_of_scope",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    },
+    {
+      "target_id": "browser-full-cli",
+      "scope": "full_application",
+      "triple": null,
+      "os": "browser",
+      "arch": "not-selected",
+      "libc": null,
+      "moscow": "Won't",
+      "tier": "deferred",
+      "runner": {
+        "label": null,
+        "status": "proposed_not_executed",
+        "controller": "not_selected",
+        "note": "A future library/client adapter does not imply full native CLI parity."
+      },
+      "execution_class": "not_scheduled",
+      "state": "deferred_out_of_scope",
+      "minimum_runtime": {
+        "status": "unqualified",
+        "os_version": null,
+        "kernel_version": null,
+        "libc_version": null,
+        "cpu_features": null,
+        "note": "Application minimums must be qualified; compiler target minimums alone are insufficient."
+      },
+      "owner_track": "platform_support_20261229",
+      "source_refs": [],
+      "evidence": [],
+      "native_runtime_qualified": false,
+      "device_qualified": false
+    }
+  ]
+}

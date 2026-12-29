@@ -1,0 +1,70 @@
+# Plan: Matched CLI and MCP contracts (`cli_mcp_contract_20261229`)
+
+Owner: Q07. Status: planning prepared; implementation and qualification pending.
+Follow [master requirements](../../requirements.md),
+[master design](../../design.md), [readiness register](../../readiness.json)
+and the [detailed contract](../../../docs/CLI_MCP_CONTRACT.md).
+
+## Phase 0: Evidence-bound planning
+
+- [x] Review current MCP and CLI source at `367599d04a475047661376ee071dc552837526e6`.
+- [x] Verify latest stable MCP 2026-07-28 and record release/schema snapshots.
+- [x] Prepare MoSCoW requirements, complete operation mapping and Mermaid design.
+- [ ] Independently review and receive this planning package, recording its actual commit.
+
+These completed planning tasks do not establish runtime protocol support.
+
+## Phase 1: SDK, MSRV and application-contract decisions
+
+- [ ] Reconfirm the then-current stable specification and SDK, preserving this review's source identities.
+- [ ] Compare a minimal official `rmcp` stdio adapter with the maintained bespoke route against agreed startup, memory, binary-size and platform budgets.
+- [ ] Decide the MSRV explicitly; the reviewed SDK requires 1.88 versus this repository's 1.85. Update `tech-stack.md` before implementation.
+- [ ] Pin the selected SDK/toolchain and review the resolved dependency lock and target compatibility.
+- [ ] Specify versioned request/result schemas for every operation and all intentional CLI-only exclusions.
+- [ ] Specify input defaults/bounds, capability and confirmation policy, timeout/cancellation, artifact access and retry semantics.
+- [ ] Specify opt-in CLI JSON format, parser/application error distinctions, stable outcome categories and compatibility policy.
+
+## Phase 2: Shared operations and ordinary functional fixtures
+
+- [ ] Write deterministic fixture tests that expose the current CLI/MCP semantic differences before changing production dispatch.
+- [ ] Add the shared typed operation layer and route both adapters through it.
+- [ ] Add versioned CLI JSON output and MCP structured results/output schemas while preserving documented human-output compatibility.
+- [ ] Reconcile wait-for-text and wait-for-change timeout semantics and other documented result differences.
+- [ ] Validate the complete catalogue, schemas and aliases against CLI help and MCP tool definitions.
+- [ ] Verify all paired operations using inert simulated backends, including ordinary invalid arguments, missing capabilities and unsupported backend features.
+- [ ] Review policy/audit equivalence and ensure diagnostic/output fixtures contain fictional, redacted data.
+
+## Phase 3: Modern protocol and explicit legacy compatibility
+
+- [ ] Implement modern per-request version/capability validation and `server/discover`.
+- [ ] Implement required result types, deterministic tool lists and discovery/list caching fields.
+- [ ] Implement protocol-versus-operation error mapping and accurate tool annotations.
+- [ ] Qualify standard newline stdio, UTF-8, stdout/stderr separation and selected protocol/schema requirements.
+- [ ] Implement bounded request handling that can observe cancellation and EOF during waits.
+- [ ] Test each advertised legacy version separately, including era selection and fallback.
+- [ ] Document any retained Content-Length compatibility mode separately from standard modern stdio.
+- [ ] Confirm optional transports/extensions remain unadvertised unless their separate requirements have passed.
+
+## Phase 4: Native lifecycle and external-client interoperability
+
+- [ ] Coordinate with Q06 and run actual subprocess tests on native Linux, Windows and macOS for startup, cancellation, EOF and shutdown.
+- [ ] Record GNU/musl and each architecture's build/run scope, separating native, emulated and cross-compiled evidence.
+- [ ] Pin and run two maintained official SDK clients against the actual stdio binary with inert fixtures.
+- [ ] Map applicable frozen official conformance requirements to the selected stdio profile; preserve omissions and transport limitations.
+- [ ] Do not treat an HTTP wrapper or SDK-wide claim as qualification of this stdio process.
+- [ ] Record source/schema/SDK/harness/platform identities and preserve every failed or skipped case.
+
+## Phase 5: Review, protected receiving and release evidence
+
+- [ ] Independently review the exact source, schemas, compatibility decisions and evidence.
+- [ ] Pass existing required hosted checks on the exact candidate or prove tested/reviewed tree equality after reconciliation.
+- [ ] Complete ordinary protected receiving without bypassing branch rules or weakening checks.
+- [ ] Bind protocol/application receipts to released platform binaries in cooperation with the release owner.
+- [ ] Update README, contract version, supported MCP revisions and readiness records using observed evidence.
+- [ ] Mark Q07 complete only after all applicable Must requirements and receiving criteria pass; document deferred Should/Could scope explicitly.
+
+## Evidence boundaries
+
+This planning package changes documentation only. It does not upgrade the
+runtime protocol, alter MSRV/dependencies, operate a device, execute a protocol
+test campaign or confer release acceptance. All runtime checkboxes remain open.

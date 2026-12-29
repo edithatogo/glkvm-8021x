@@ -1,0 +1,23 @@
+{
+  "track_id": "cli_mcp_contract_20261229",
+  "type": "feature",
+  "status": "in_progress",
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29",
+  "description": "Q07 planning package for stable MCP 2026-07-28 and a matched typed CLI operation contract; runtime implementation, qualification and protected receiving remain pending.",
+  "recommendations": [
+    "Q07"
+  ],
+  "recorded_stage": "planning_prepared",
+  "audit_source_sha": "367599d04a475047661376ee071dc552837526e6",
+  "target_mcp_revision": "2026-07-28",
+  "mcp_release_source_sha": "5f5440bb26a62e2cf3440b92da5a667efa03b267",
+  "mcp_schema_snapshot_sha": "b01915d4bbce59b39f65a36a89282f40e72921a4",
+  "contract": "../../../docs/CLI_MCP_CONTRACT.md",
+  "requirements": "../../requirements.md",
+  "design": "../../design.md",
+  "readiness": "../../readiness.json",
+  "runtime_implementation_complete": false,
+  "runtime_qualification_complete": false,
+  "protected_receiving_complete": false
+}

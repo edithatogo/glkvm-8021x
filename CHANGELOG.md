@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Planning and qualification documents dated 2026-12-29: MoSCoW requirements,
+  Mermaid design, readiness and platform registries, maturity criteria,
+  Repository Standards applicability review, and a matched CLI/MCP target
+  specification.
+- Conductor tracks for maturity alignment, platform support and deployment
+  lifecycle, CLI/MCP contract migration, and release-evidence qualification.
+
+### Clarified
+
+- The two published v1.1.0 binary targets are Linux x86-64 GNU and macOS ARM64.
+  Additional host platforms, Linux musl, RISC-V qualification and Linux agent
+  adapters are planned; this documentation update adds no runtime support.
+- The current MCP implementation advertises `2024-11-05`; stable `2026-07-28`
+  is the target for a separately qualified migration and matched CLI contract.
+- Historical references to F05 and reproducibility below describe the shipped
+  local manifest and deterministic packaging. They do not establish complete
+  Repository Standards F05 acceptance, independent binary reproducibility or
+  SLSA Level 3. Those qualification gaps remain open in the new tracks.
+
+This Unreleased entry records planning and documentation reconciliation only.
+It makes no new build, runtime, interoperability or physical-device claim.
+
 ## [1.1.0] - 2026-12-28
 
 ### Added

@@ -1,0 +1,14 @@
+{
+  "track_id": "maturity_alignment_20261229",
+  "type": "maintenance",
+  "status": "in_progress",
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29",
+  "description": "Reconcile product, standards and Q01-Q10 recommendations with owned qualification gates.",
+  "source_sha": "367599d04a475047661376ee071dc552837526e6",
+  "standards_sha": "2507ec6f847e2bcc9f5dc44159b15a47c08c90c5",
+  "recorded_stage": "planning_reviewed_receiving_pending",
+  "readiness_record": "../../readiness.json",
+  "planning_received": false,
+  "runtime_qualification_complete": false
+}
