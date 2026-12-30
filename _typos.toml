@@ -11,6 +11,9 @@ eh_fram = "eh_fram"
 d73d2caf9 = "d73d2caf9"
 # Exact Python distribution name in the official-client dependency inventory.
 certifi = "certifi"
+# Exact Cargo package names in the checksum-bound source inventory.
+flate2 = "flate2"
+writeable = "writeable"
 
 [files]
 extend-exclude = ["bench/baselines/*", "conductor/archive/*"]
