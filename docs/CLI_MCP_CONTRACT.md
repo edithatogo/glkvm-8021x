@@ -7,6 +7,12 @@ authority for existing behaviour until the acceptance gates below pass.
 Track ownership and delivery order are recorded in
 [Conductor](../conductor/tracks.md).
 
+The [30 December legacy follow-through](../conductor/tracks/maturity_alignment_20261229/metadata-benchmark-increment-20261230.md)
+starts from received PR #81, corrects unknown-tool error reporting before
+device resolution, and records exact Rust 1.99 test-helper maintenance.
+Its source-bound test/review/receiving record does not change the protocol
+version or qualify the modern target described below.
+
 ## Decision and version baseline
 
 Target the latest stable MCP revision, **2026-07-28**, and maintain a separate,

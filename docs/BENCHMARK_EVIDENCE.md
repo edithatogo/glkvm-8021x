@@ -6,6 +6,12 @@ and reports sampling uncertainty for one explicit estimand. It performs no
 device operation. Its output never grants physical performance acceptance,
 independent replication, a vendor comparison or production support.
 
+The [30 December reporting follow-through](../conductor/tracks/maturity_alignment_20261229/metadata-benchmark-increment-20261230.md)
+also labels standalone legacy summaries and withholds soak latency estimates
+without a valid positive reported sample count. This preserves the analyzer's
+estimand and historical raw files. Its exact local, review and receiving
+state is recorded separately from physical benchmark qualification.
+
 ## Assessment of the retained evidence
 
 Source inspected: `398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a`. The original

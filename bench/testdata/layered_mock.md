@@ -1,5 +1,14 @@
 # IP-KVM Efficiency Benchmark (golden-kvm)
 
+## Legacy evidence scope
+
+- Declared evidence class: `synthetic data present; unverified`.
+- **Declared source:** `unverified`
+- Physical performance qualification: not established by legacy summaries.
+- Legacy summaries do not establish a qualified comparative ranking.
+- Sample counts are reported counts, not independent replications.
+- Raw observations and inferential uncertainty are not established.
+
 ## Layered SOTA Agentic-KVM Profile (L1–L5, No Composite Weighting)
 
 - **Source:** `mock`

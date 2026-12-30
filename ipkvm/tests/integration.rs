@@ -1,3 +1,4 @@
+use anyhow::{Context, Result};
 use image::{DynamicImage, ImageFormat, Rgb, RgbImage};
 use ipkvm_rs::config::{BackendKind, Capability, DeviceConfig, FleetConfig, HostEntry};
 use ipkvm_rs::coords::{normalized_to_hid, pixel_to_hid};
@@ -21,20 +22,23 @@ use std::thread;
 #[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
 
-fn make_jpeg(color: Rgb<u8>) -> Vec<u8> {
+fn make_jpeg(color: Rgb<u8>) -> Result<Vec<u8>> {
     let img = RgbImage::from_pixel(32, 24, color);
     let mut out = Vec::new();
     DynamicImage::ImageRgb8(img)
         .write_to(&mut std::io::Cursor::new(&mut out), ImageFormat::Jpeg)
-        .unwrap();
-    out
+        .context("encode integration fixture JPEG")?;
+    Ok(out)
 }
 
-fn spawn_mock_kvmd(wake_on_first_snapshot: bool, nullable_hid: bool) -> String {
-    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-    let addr = listener.local_addr().unwrap();
+fn spawn_mock_kvmd(wake_on_first_snapshot: bool, nullable_hid: bool) -> Result<String> {
+    let listener =
+        TcpListener::bind("127.0.0.1:0").context("bind loopback integration fixture server")?;
+    let addr = listener
+        .local_addr()
+        .context("read integration fixture server address")?;
     let snap_count = Arc::new(AtomicUsize::new(0));
-    let jpg = make_jpeg(Rgb([20, 120, 220]));
+    let jpg = make_jpeg(Rgb([20, 120, 220]))?;
 
     thread::spawn(move || {
         for stream in listener.incoming().flatten() {
@@ -84,7 +88,7 @@ fn spawn_mock_kvmd(wake_on_first_snapshot: bool, nullable_hid: bool) -> String {
         }
     });
 
-    format!("http://{addr}")
+    Ok(format!("http://{addr}"))
 }
 
 #[test]
@@ -192,9 +196,9 @@ fn policy_and_audit_redaction() {
 }
 
 #[test]
-fn vision_diff_crop_and_prune() {
-    let a = make_jpeg(Rgb([10, 10, 10]));
-    let b = make_jpeg(Rgb([200, 200, 200]));
+fn vision_diff_crop_and_prune() -> Result<()> {
+    let a = make_jpeg(Rgb([10, 10, 10]))?;
+    let b = make_jpeg(Rgb([200, 200, 200]))?;
     assert!(frame_diff_pct(&a, &a).unwrap() < 0.01);
     assert!(frame_diff_pct(&a, &b).unwrap() > 90.0);
 
@@ -211,17 +215,18 @@ fn vision_diff_crop_and_prune() {
     let left = std::fs::read_dir(dir.join("d1")).unwrap().count();
     assert_eq!(left, 2);
     let _ = std::fs::remove_dir_all(&dir);
+    Ok(())
 }
 
-fn mock_pass() -> String {
+fn mock_pass() -> Result<String> {
     std::env::current_dir()
         .map(|p| p.display().to_string())
-        .unwrap()
+        .context("read current directory for integration fixture password")
 }
 
 #[test]
-fn kvmd_failover_wake_and_nullable_pikvm_hid() {
-    let mock_glkvm = spawn_mock_kvmd(true, false);
+fn kvmd_failover_wake_and_nullable_pikvm_hid() -> Result<()> {
+    let mock_glkvm = spawn_mock_kvmd(true, false)?;
     let dev = DeviceConfig {
         id: "g1".into(),
         aliases: vec![],
@@ -240,7 +245,7 @@ fn kvmd_failover_wake_and_nullable_pikvm_hid() {
         capabilities: Some(vec![Capability::Read, Capability::Input]),
     };
     let backend: Box<dyn KvmBackend> =
-        build_backend(&dev, zeroize::Zeroizing::new(mock_pass())).unwrap();
+        build_backend(&dev, zeroize::Zeroizing::new(mock_pass()?)).unwrap();
     let status = backend.status().unwrap();
     assert!(status.online);
     assert_eq!(status.hdmi_signal, Some(true));
@@ -250,19 +255,20 @@ fn kvmd_failover_wake_and_nullable_pikvm_hid() {
     let shot = backend.snapshot().unwrap();
     assert!(shot.starts_with(&[0xFF, 0xD8]));
 
-    let mock_pikvm = spawn_mock_kvmd(false, true);
+    let mock_pikvm = spawn_mock_kvmd(false, true)?;
     let pdev = DeviceConfig {
         id: "p1".into(),
         driver: BackendKind::Pikvm,
         hosts: vec![HostEntry::Simple(mock_pikvm)],
         ..dev
     };
-    let pstatus = build_backend(&pdev, zeroize::Zeroizing::new(mock_pass()))
+    let pstatus = build_backend(&pdev, zeroize::Zeroizing::new(mock_pass()?))
         .unwrap()
         .status()
         .unwrap();
     assert_eq!(pstatus.hid_online, None);
     assert_eq!(pstatus.mouse_absolute, None);
+    Ok(())
 }
 
 #[test]
@@ -323,8 +329,8 @@ fn policy_paste_limit_rate_limit_and_exit_codes() {
 }
 
 #[test]
-fn mcp_stdio_roundtrip_and_capability_denial() {
-    let mock = spawn_mock_kvmd(false, false);
+fn mcp_stdio_roundtrip_and_capability_denial() -> Result<()> {
+    let mock = spawn_mock_kvmd(false, false)?;
     let cfg: FleetConfig = toml::from_str(&format!(
         r#"
 [defaults]
@@ -363,6 +369,7 @@ capabilities = ["read"]
     assert_eq!(lines[3]["result"]["isError"], true);
     let _ = std::fs::remove_dir_all("/tmp/ipkvm-mcp-test-shots");
     let _ = std::fs::remove_file("/tmp/ipkvm-mcp-test-audit.jsonl");
+    Ok(())
 }
 
 #[test]
@@ -385,20 +392,21 @@ fn tsv_find_text_single_and_multiword() {
 }
 
 #[test]
-fn grid_overlay_and_inline_jpeg() {
-    let base = make_jpeg(Rgb([30, 30, 30]));
+fn grid_overlay_and_inline_jpeg() -> Result<()> {
+    let base = make_jpeg(Rgb([30, 30, 30]))?;
     let gridded = render_grid_overlay(&base).unwrap();
     assert!(gridded.starts_with(&[0xFF, 0xD8]));
     assert!(frame_diff_pct(&base, &gridded).unwrap() > 1.0);
 
     let b64 = encode_inline_jpeg(&base, 16).unwrap();
     assert_ne!(b64, "");
+    Ok(())
 }
 
 #[test]
-fn wait_for_change_detects_transition_and_settle() {
-    let a = make_jpeg(Rgb([10, 10, 10]));
-    let b = make_jpeg(Rgb([220, 220, 220]));
+fn wait_for_change_detects_transition_and_settle() -> Result<()> {
+    let a = make_jpeg(Rgb([10, 10, 10]))?;
+    let b = make_jpeg(Rgb([220, 220, 220]))?;
     let frames = [b.clone(), b.clone(), b.clone()];
     let mut idx = 0usize;
     let res = wait_for_change(
@@ -418,11 +426,12 @@ fn wait_for_change_detects_transition_and_settle() {
     assert!(res.changed);
     assert!(res.settled);
     assert!(res.max_diff_pct > 90.0);
+    Ok(())
 }
 
 #[test]
-fn mcp_inline_image_and_new_tools() {
-    let mock = spawn_mock_kvmd(false, false);
+fn mcp_inline_image_and_new_tools() -> Result<()> {
+    let mock = spawn_mock_kvmd(false, false)?;
     let tmp = std::env::temp_dir().join(format!("ipkvm-mcp-v03-{}", now_epoch_ms()));
     std::fs::create_dir_all(&tmp).unwrap();
     let pw_path = tmp.join("pw");
@@ -476,10 +485,11 @@ capabilities = ["read", "input"]
     assert_eq!(content[1]["type"], "image");
     assert_eq!(content[1]["mimeType"], "image/jpeg");
     let _ = std::fs::remove_dir_all(&tmp);
+    Ok(())
 }
 
 #[test]
-fn status_wake_retries_null_streamer() {
+fn status_wake_retries_null_streamer() -> Result<()> {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let addr = listener.local_addr().unwrap();
     let count = Arc::new(AtomicUsize::new(0));
@@ -529,12 +539,13 @@ fn status_wake_retries_null_streamer() {
         tls_pin_sha256: None,
         capabilities: Some(vec![Capability::Read]),
     };
-    let st = build_backend(&dev, zeroize::Zeroizing::new(mock_pass()))
+    let st = build_backend(&dev, zeroize::Zeroizing::new(mock_pass()?))
         .unwrap()
         .status_with_wake(true)
         .unwrap();
     assert_eq!(st.hdmi_signal, Some(true));
     assert_eq!(st.resolution.as_deref(), Some("1920x1080"));
+    Ok(())
 }
 
 #[test]

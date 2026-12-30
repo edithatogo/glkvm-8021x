@@ -1,3 +1,4 @@
+use anyhow::{Context, Result};
 use ipkvm_rs::config::{BackendKind, DeviceConfig, FleetConfig, HostEntry};
 use ipkvm_rs::drivers::{MouseButton, build_backend};
 use std::collections::HashMap;
@@ -26,9 +27,12 @@ fn minimal_jpeg() -> Vec<u8> {
     ]
 }
 
-fn spawn_sim_server(driver: BackendKind) -> (String, thread::JoinHandle<()>) {
-    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-    let addr = listener.local_addr().unwrap();
+fn spawn_sim_server(driver: BackendKind) -> Result<(String, thread::JoinHandle<()>)> {
+    let listener =
+        TcpListener::bind("127.0.0.1:0").context("bind loopback conformance fixture server")?;
+    let addr = listener
+        .local_addr()
+        .context("read conformance fixture server address")?;
     let handle = thread::spawn(move || {
         let jpg = minimal_jpeg();
         // Serve enough requests for a full conformance sequence per backend.
@@ -83,7 +87,7 @@ fn spawn_sim_server(driver: BackendKind) -> (String, thread::JoinHandle<()>) {
             let _ = stream.write_all(&body);
         }
     });
-    (format!("http://{addr}"), handle)
+    Ok((format!("http://{addr}"), handle))
 }
 
 fn live_urls() -> HashMap<String, String> {
@@ -99,7 +103,7 @@ fn live_urls() -> HashMap<String, String> {
 }
 
 #[test]
-fn conformance_all_six_backends() {
+fn conformance_all_six_backends() -> Result<()> {
     let env_urls = live_urls();
     let pass = std::env::var("IPKVM_CONFORMANCE_PASS").unwrap_or_else(|_| {
         if env_urls.is_empty() {
@@ -120,7 +124,7 @@ fn conformance_all_six_backends() {
         let (url, handle) = if let Some(u) = env_urls.get(kind.as_str()) {
             (u.clone(), None)
         } else {
-            let (u, h) = spawn_sim_server(kind);
+            let (u, h) = spawn_sim_server(kind)?;
             (u, Some(h))
         };
 
@@ -156,6 +160,7 @@ fn conformance_all_six_backends() {
 
         drop(handle);
     }
+    Ok(())
 }
 
 #[test]

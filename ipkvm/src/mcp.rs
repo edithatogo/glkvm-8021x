@@ -136,6 +136,16 @@ pub fn serve_io<R: BufRead, W: Write>(
                             "message": "invalid tools/call parameters"
                         }
                     })
+                } else if !tool_definitions().as_array().is_some_and(|tools| {
+                    tools
+                        .iter()
+                        .any(|tool| tool.get("name") == params.get("name"))
+                }) {
+                    json!({
+                        "jsonrpc": "2.0",
+                        "id": req_id,
+                        "error": { "code": -32602, "message": "unknown tool" }
+                    })
                 } else {
                     let tool = params.get("name").and_then(Value::as_str).unwrap_or("");
                     let args = params

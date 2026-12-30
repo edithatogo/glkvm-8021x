@@ -130,6 +130,39 @@ def render_markdown(data: dict[str, Any]) -> str:
     ]
     if "benchmark_observations" in data:
         lines.extend(_observation_markdown(data["benchmark_observations"]))
+    legacy_sections = [
+        data.get(key)
+        for key in (
+            "tier_a",
+            "tier_b",
+            "glass_to_glass",
+            "fault_matrix",
+            "soak",
+            "chaos",
+            "layered",
+            "sota_eval",
+        )
+    ]
+    if any(legacy_sections):
+        synthetic = any(
+            isinstance(section, dict)
+            and (section.get("mock") is True or section.get("source") in ("mock", "synthetic"))
+            for section in [data, *legacy_sections]
+        )
+        evidence = "synthetic data present; unverified" if synthetic else "unverified"
+        lines.extend(
+            [
+                "## Legacy evidence scope",
+                "",
+                f"- Declared evidence class: `{evidence}`.",
+                f"- **Declared source:** `{data.get('source', 'unverified')}`",
+                "- Physical performance qualification: not established by legacy summaries.",
+                "- Legacy summaries do not establish a qualified comparative ranking.",
+                "- Sample counts are reported counts, not independent replications.",
+                "- Raw observations and inferential uncertainty are not established.",
+                "",
+            ]
+        )
     tier_a = data.get("tier_a")
     if tier_a:
         lines.extend(["## Tier A — Mode & Capture Micro-Benchmark", ""])
@@ -142,18 +175,7 @@ def render_markdown(data: dict[str, Any]) -> str:
             ]
         )
         if tier_a.get("captures"):
-            src = data.get("source", "mock" if data.get("mock") else "unverified")
-            lines.extend(
-                [
-                    "### Pareto Summary (No Composite Weighting)",
-                    "",
-                    f"- **Declared source:** `{src}`",
-                    "- Legacy summaries do not establish a qualified comparative ranking.",
-                    "- Sample counts are reported counts, not independent replications.",
-                    "- Raw observations and inferential uncertainty are not established.",
-                    "",
-                ]
-            )
+            lines.extend(["### Pareto Summary (No Composite Weighting)", ""])
         modes = tier_a.get("modes", {})
         if modes:
             lines.extend(
@@ -272,15 +294,23 @@ def render_markdown(data: dict[str, Any]) -> str:
     soak = data.get("soak")
     if soak:
         lat = soak.get("latency", {})
+        count = lat.get("count")
+        count = count if type(count) is int and count >= 0 else None
+        if not count:
+            lat = {}
         drift = soak.get("drift", {})
         lines.extend(
             [
                 "## Tail-Latency & Thermal Soak",
                 "",
-                "| p50 (ms) | p95 (ms) | p99 (ms) | p99.9 (ms) | Max Jitter (ms) "
+                "Legacy quantiles are descriptive summaries of the reported samples. "
+                "Tail inference is not established by a sample count or these quantiles.",
+                "",
+                "| n | p50 (ms) | p95 (ms) | p99 (ms) | p99.9 (ms) | Max Jitter (ms) "
                 "| RSS Growth (MiB) | FD Growth | Peak Temp (°C) | Drift |",
-                "| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
-                f"| {_fmt_num(lat.get('p50_ms'))} | {_fmt_num(lat.get('p95_ms'))} | "
+                "| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+                f"| {_fmt_num(count)} | {_fmt_num(lat.get('p50_ms'))} | "
+                f"{_fmt_num(lat.get('p95_ms'))} | "
                 f"{_fmt_num(lat.get('p99_ms'))} | {_fmt_num(lat.get('p999_ms'))} | "
                 f"{_fmt_num(soak.get('max_jitter_spike_ms'))} | "
                 f"{_fmt_num(drift.get('rss_growth_mib'))} | {_fmt_num(drift.get('fd_growth'))} | "

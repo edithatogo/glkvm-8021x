@@ -2321,5 +2321,23 @@
       "reconciliation_receipt": "tracks/cli_mcp_contract_20261229/credential-receiving-20261230.md"
     }
   ],
-  "reconciliation_document_scope": "These identifiers describe received PR80 and its bounded client/transport/retrieval scope. This later documentation snapshot does not claim its new records existed in PR80; its own receiving is external, with no recursive self-receiving task."
+  "reconciliation_document_scope": "These identifiers describe received PR80 and its bounded client/transport/retrieval scope. This later documentation snapshot does not claim its new records existed in PR80; its own receiving is external, with no recursive self-receiving task.",
+  "current_work_package": {
+    "owner": "maturity_alignment_20261229",
+    "branch": "assurance/offline-contracts-20261230",
+    "source_baseline": "3196964cffa6fecac987d6c285ae18979da92903",
+    "scope": [
+      "Q02 bounded fixture-helper maintenance",
+      "Q05 legacy report evidence",
+      "Q07 legacy unknown-tool metadata"
+    ],
+    "state": "implemented_locally_tested_independently_reviewed",
+    "hosted_state": "pending_exact_candidate",
+    "receiving_state": "pending",
+    "receipt": "tracks/maturity_alignment_20261229/metadata-benchmark-increment-20261230.json",
+    "assessment": "tracks/maturity_alignment_20261229/metadata-benchmark-increment-20261230.md",
+    "physical_qualification_performed": false,
+    "publication_authorized": false,
+    "production_support_approved": false
+  }
 }
