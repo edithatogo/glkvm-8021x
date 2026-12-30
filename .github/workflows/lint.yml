@@ -85,8 +85,8 @@ jobs:
             sh -n "$f"
             shellcheck -s sh "$f"
           done
-          ruff check agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py agent-plane/test_fuzz_parsers.py agent-plane/test_property.py bench/ scripts/ testbed/
-          ruff format --check agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py agent-plane/test_fuzz_parsers.py agent-plane/test_property.py bench/ scripts/ testbed/
+          ruff check agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py agent-plane/test_fuzz_parsers.py agent-plane/test_property.py bench/ scripts/ testbed/ conductor/tracks/cli_mcp_contract_20261229/official-clients/
+          ruff format --check agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py agent-plane/test_fuzz_parsers.py agent-plane/test_property.py bench/ scripts/ testbed/ conductor/tracks/cli_mcp_contract_20261229/official-clients/
           ty check --python-version 3.12 --extra-search-path .standards-native-profile/scripts --extra-search-path .standards-native-profile/tests agent-plane/agent-kvmd.py agent-plane/agent-kvm agent-plane/test_agent_plane.py agent-plane/test_fuzz_parsers.py agent-plane/test_property.py bench/ scripts/ testbed/
           python3 -m py_compile agent-plane/agent-kvmd.py agent-plane/agent-kvm bench/*.py scripts/*.py testbed/kvm-sim/*.py testbed/vm/*.py
           python3 -m unittest discover -s agent-plane -v

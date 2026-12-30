@@ -145,7 +145,11 @@ correction passed local formatting, strict Clippy, the exact library modifier
 test and the isolated credential integration test on 30 December 2026 in
 Brisbane. A first local command selected zero modifier tests; that result is
 preserved and superseded by the explicitly checked library-test selection.
-All applicable hosted gates, fresh final-diff review and protected receiving
-remain pending for the latest changed bytes. Local success does not replace
-them. The existing maturity bands remain unchanged while this observed
-assurance gap and the broader gates are open.
+All applicable final PR79 hosted gates, fresh independent final-diff review and
+protected receiving subsequently passed; the [receiving record](../conductor/tracks/cli_mcp_contract_20261229/credential-receiving-20261230.md)
+binds the exact source and eight original native archives. The earlier failures
+remain historical. Two maintained official-client probes are locally tested
+and independently reviewed, while their final integrated hosted qualification
+is separate. The [inert native transport consumer](../conductor/tracks/release_evidence_20261229/native-transport-consumer.md)
+reuses a received upstream contract and retains all release holds. These bounded
+improvements do not alter the maturity bands or close broader acceptance gates.

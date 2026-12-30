@@ -95,6 +95,39 @@ patch-coverage checks failed. The
 addresses the observed assertions and coverage gaps without changing credential
 precedence, the public interface or device-control capabilities.
 
+### D2b. Qualify maintained clients using a bounded metadata fixture
+
+For CM-M06/CM-M08, use the official Python SDK **1.30.0** and TypeScript
+client **2.6.0** as test dependencies only. Keep the application Rust lock and
+legacy protocol unchanged. The Linux x64 qualification environment selects
+Python **3.14.11** and Node **24.24.0**; this does not extend the product's
+runtime or platform support. Hash-lock Python wheels and npm packages, retain
+licence declarations and explicitly inventory observed bundled source-map
+labels. Neither inventory is a complete built-artifact SBOM.
+
+Both probes require an explicit binary digest and empty configuration. Their
+only protocol requests are legacy initialization, ping, two uncached complete
+tool lists and `kvm_list_devices` with empty arguments. Child environments
+contain no inherited user configuration or credential values. Bound request
+time and process cleanup through the official clients, preserve diagnostics
+only as fixed failure categories, and verify the binary digest again after
+execution. Python checks advertised schemas against Draft 2020-12; the
+TypeScript SDK's validator compiles schemas and validates results but disables
+schema meta-validation upstream. These are distinct evidence scopes.
+
+Use an inert local executable to test ordinary contract failures, timeout and
+cleanup before qualifying the real binary. Reuse the existing Rust workflow,
+lint gate and upstream audit action; preserve every existing gate and its
+threshold. Test dependencies and audit tools have separate inventories: the
+pinned audit action resolves its own `pip-audit` 2.x environment, whose actual
+version and report must be retained without claiming a fully locked auditor.
+
+The earlier unpublished maintained-client files were unavailable after the
+workspace interruption. This increment has newly written fixtures, new
+dependency observations and new test receipts; it does not reconstruct those
+missing original bytes. Modern MCP, operational calls, other-host client
+lifecycle, SDK adoption and release support remain separate requirements.
+
 ## D3. Qualify exact release bytes before publication
 
 Build once per target, retain immutable artifacts, test those artifacts and

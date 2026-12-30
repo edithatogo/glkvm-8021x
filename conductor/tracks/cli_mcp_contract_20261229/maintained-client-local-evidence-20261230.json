@@ -1,0 +1,253 @@
+{
+  "application": {
+    "binary_bytes": 116078152,
+    "binary_sha256": "sha256:40c3a9cd668504b3754317e807045ff11b2ef226d56a6bfe568fbf50dd5deb11",
+    "build_exit_code": 0,
+    "compiler": "1.101.0",
+    "profile": "debug; not a release archive or native-platform workflow artifact",
+    "published_source_head": "3dd13872e0723b1464d26e496e47b661ee22cca2",
+    "reviewed_worktree_tree": "22195f0c1f3bd5d0b07e443994de35e11e88a190",
+    "source_and_lock_unchanged_during_build": true,
+    "worktree_manifest_sha256": "sha256:76b915528a86e2d9cc29aa3fca27c991bd3b0997e6df2e8e17cb24ada7ead99d"
+  },
+  "clients": [
+    {
+      "catalogue_requests": 2,
+      "cli_mcp_data_equal": true,
+      "device_operations": false,
+      "language": "python",
+      "modern_mcp_qualified": false,
+      "negotiated_protocol": "2024-11-05",
+      "operational_interoperability_qualified": false,
+      "preferred_protocol": "2025-11-25",
+      "probe_sha256": "sha256:5aa1ff06b971da65db188505e5c113231d2e115b77a3cedab79a5b4653ae3184",
+      "request_timeout_seconds": 3,
+      "runtime": "3.14.11",
+      "schema_scope": "Draft 2020-12 advertised schema checks and empty result validation",
+      "schema_sha256": "sha256:910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+      "sdk": "mcp",
+      "sdk_selected_source_files_sha256": {
+        "mcp/client/session.py": "sha256:7606a75a9b65cfa21df57901df600a80fdf4bab10ef0bb92abe6aa1cc0db35c9",
+        "mcp/client/stdio/__init__.py": "sha256:a23227cfe1e3456f16ab41311486a399cf547fcc6b645399bf9bf3a6dc6cf654",
+        "mcp/types.py": "sha256:6824109cd1eabaf43c5dab829a83015b1b88ec9ae149765e6814afaf23f9bde5"
+      },
+      "sdk_version": "1.30.0",
+      "sequence_deadline_seconds": 15,
+      "stderr_empty": true,
+      "tool_count": 14
+    },
+    {
+      "catalogue_requests": 2,
+      "cli_mcp_data_equal": true,
+      "device_operations": false,
+      "language": "typescript",
+      "modern_mcp_qualified": false,
+      "negotiated_protocol": "2024-11-05",
+      "operational_interoperability_qualified": false,
+      "preferred_protocol": "2025-11-25",
+      "probe_sha256": "sha256:566a1d36b0582c72461c2f24b991459ee5aaafa9d271a71e2b276ca04684b6c0",
+      "request_timeout_seconds": 3,
+      "runtime": "v24.24.0",
+      "schema_scope": "SDK schema compilation and empty result validation; schema meta-validation disabled upstream",
+      "schema_sha256": "sha256:910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+      "sdk": "@modelcontextprotocol/client",
+      "sdk_selected_source_files_sha256": {
+        "@modelcontextprotocol/client": "sha256:7a4841c6d1a8295d82a12b26442e41fa1e03dcfc5a4d5e35ef9358865f4505f7",
+        "@modelcontextprotocol/client/stdio": "sha256:d5394b3f26ee7c0ae7c14415b17f297a5fbabe7164dadc48392eb7cdb3d749fe",
+        "@modelcontextprotocol/client/validators/ajv": "sha256:da0b3ba21beb50d88b8673ef2bb3a6732b1beb60fb7ed59ac54d636a9d45a80c"
+      },
+      "sdk_version": "2.6.0",
+      "sequence_deadline_seconds": 15,
+      "stderr_empty": true,
+      "tool_count": 14
+    }
+  ],
+  "created_utc": "2026-12-29T23:09:56.240399+00:00",
+  "dependency_evidence": {
+    "bundled_code_audit_coverage_established": false,
+    "complete_built_artifact_sbom": false,
+    "installed_npm": "11.21.3",
+    "inventory_sha256": "sha256:f426a71dd21c0911ee2bf46990d59d10f2a214fb95456ab60c51870f653bd1b6",
+    "npm_external_packages": 14,
+    "npm_invalid_signatures": 0,
+    "npm_lock_sha256": "sha256:89af844bd98ffe462d8981af3286c08337921fd197c557888a031af81c6b55b5",
+    "npm_missing_signatures": 0,
+    "npm_reported_vulnerabilities": 0,
+    "observed_bundled_labels": 9,
+    "python_audit_skips": 0,
+    "python_auditor": "pip_audit 2.10.1; resolved under the pinned action requirement, not a hash-locked auditor environment",
+    "python_lock_sha256": "sha256:fe55b5dd918a68153f50f183b56f2b3fffd701f94c4d8a1ad78e480ec4bbcd9f",
+    "python_packages_audited": 29,
+    "python_reported_vulnerabilities": 0,
+    "python_wheels": 29,
+    "sdk_source_maps": 76
+  },
+  "device_operations": false,
+  "execution_class": "local_development_and_inert_fixtures",
+  "hosted_execution": {
+    "run_id": null,
+    "status": "pending"
+  },
+  "limitations": [
+    "New fixture implementation and receipts; earlier unpublished maintained-client sources and original local receipts were unavailable and were not reconstructed.",
+    "Local development binary observations do not establish hosted execution or packaged release qualification.",
+    "The final receiving base and Conductor metadata/readiness integration require separate review.",
+    "Python Draft2020-12 schema checking differs from TypeScript SDK compilation/result validation, whose upstream meta-validation is disabled.",
+    "No device operations, modern protocol, other-host lifecycle, physical recovery, complete SBOM, publication or production support is qualified."
+  ],
+  "modern_mcp_qualified": false,
+  "observed_on": "2026-12-30",
+  "operational_interoperability_qualified": false,
+  "owning_track": "cli_mcp_contract_20261229",
+  "preserved_original_local_records": [
+    {
+      "bytes": 467,
+      "file": "self-test-red.json",
+      "sha256": "sha256:189498664dcf02f701828c70a99b1dc6026fc49f25b3e4f9f2ef16342dd583a6"
+    },
+    {
+      "bytes": 24196,
+      "file": "self-test-red.log",
+      "sha256": "sha256:157d7ece04618d1f5567f7c8ab8b2cfee0480276bc03dedb03ee833d34737d40"
+    },
+    {
+      "bytes": 1035,
+      "file": "self-test-first-implementation.json",
+      "sha256": "sha256:88bae8e98617b333f9cdac3a75a4427e68801109e2b78267d5e1f3c18aa613d8"
+    },
+    {
+      "bytes": 1443,
+      "file": "self-test-first-implementation.log",
+      "sha256": "sha256:18a4553cd32b41c5d4bd53f6fcfcd33fffa2efe659a26989dcf5d5d584796481"
+    },
+    {
+      "bytes": 1035,
+      "file": "self-test-formatted.json",
+      "sha256": "sha256:e423c81f5e933c8e007d6d14e5610fd95697c1d92d94da23bb15e56cfdccdff1"
+    },
+    {
+      "bytes": 1443,
+      "file": "self-test-formatted.log",
+      "sha256": "sha256:1c18809e24904e0ae2fcb7ed51fda9543b8f3e2e4775a44d2df9fc5d54e17dbe"
+    },
+    {
+      "bytes": 4437,
+      "file": "local-application-build.json",
+      "sha256": "sha256:fed18284f35dc06aac6d79d2beea2088a9b6c4cdb5bfe3d6289c5b3d5049c08a"
+    },
+    {
+      "bytes": 319,
+      "file": "local-application-build.log",
+      "sha256": "sha256:46c137fe240b7099d5ed79b94a395f6e273709d4345676eb1abb14071863cbb4"
+    },
+    {
+      "bytes": 1292,
+      "file": "local-application-python.stdout",
+      "sha256": "sha256:983a79f58fb6eaf191123cc9433f9180d81c86f938acfdd4e16b33050f722143"
+    },
+    {
+      "bytes": 0,
+      "file": "local-application-python.stderr",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1073,
+      "file": "local-application-python-execution.json",
+      "sha256": "sha256:2388cc623a6808aa33359e3075333d08680030e4d141d1fc24a65c613d527513"
+    },
+    {
+      "bytes": 1382,
+      "file": "local-application-typescript.stdout",
+      "sha256": "sha256:410821552a508c8c158d05731cc2b46bb2dd9d27770c53464957bb60e5f16dd7"
+    },
+    {
+      "bytes": 0,
+      "file": "local-application-typescript.stderr",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1041,
+      "file": "local-application-typescript-execution.json",
+      "sha256": "sha256:72e95825268ccc7aff9ef3f441038a9c0cbe872c2e80e6ffe21c87e1d3bc5135"
+    },
+    {
+      "bytes": 748,
+      "file": "python-audit-execution.json",
+      "sha256": "sha256:617279b9bdd3f9675cee3f22b87a34b13ead53ed00280efca5ac84f89b79e9ce"
+    },
+    {
+      "bytes": 1703,
+      "file": "python-audit.stdout",
+      "sha256": "sha256:783229a3336ede124a5b15c59e2e991500d8977083b1c767bd88918211374ec8"
+    },
+    {
+      "bytes": 352,
+      "file": "python-audit.stderr",
+      "sha256": "sha256:53f3d56d544990bd4f86117c0cea86ba5a606814ce92178522ff508c3cdaaee4"
+    },
+    {
+      "bytes": 1259,
+      "file": "audit-tool-inventory.stdout",
+      "sha256": "sha256:5980c3dc39b82eb27ec231db9224eb152669574821c0b7097d937f9b828b0199"
+    },
+    {
+      "bytes": 429,
+      "file": "npm-audit-execution.json",
+      "sha256": "sha256:33a82157296873ebe8f856eef394e2ae0521581c10aeef8ba38d38182956df8b"
+    },
+    {
+      "bytes": 360,
+      "file": "npm-audit.json",
+      "sha256": "sha256:68e485284e92feb986cdaf0693155b4d377a6139f759b760ff92af6c8d693c20"
+    },
+    {
+      "bytes": 422,
+      "file": "npm-signatures-execution.json",
+      "sha256": "sha256:7af8c13d18b2afe9503fd81d131eae2b16a865a5f286f36fe4d46ae84d58dd96"
+    },
+    {
+      "bytes": 37,
+      "file": "npm-signatures.json",
+      "sha256": "sha256:539ea4684b22e24869bace50b48bda695776477f892861b08d51d219f0d08faf"
+    },
+    {
+      "bytes": 814,
+      "file": "ruff-initial.log",
+      "sha256": "sha256:e48685d982dab32814ce0c48071f0dd7975506a479225c351bc2be4058ab74b2"
+    }
+  ],
+  "production_support_approved": false,
+  "protected_receiving": {
+    "commit": null,
+    "status": "pending"
+  },
+  "schema_version": 1,
+  "self_tests": {
+    "client_invocations": 17,
+    "first_implementation": {
+      "errors": 0,
+      "failures": 0,
+      "passed_methods": 9,
+      "skips": 0
+    },
+    "formatted_source": {
+      "errors": 0,
+      "failures": 0,
+      "passed_methods": 9,
+      "skips": 0
+    },
+    "initial_red": {
+      "errors": 0,
+      "expected_failures": 17,
+      "reason": "probe entrypoints absent before implementation",
+      "skips": 0
+    },
+    "initial_ruff": {
+      "line_length_findings": 7,
+      "resolved_by": "standard repository Ruff formatter; unchanged rule selection"
+    },
+    "methods": 9
+  },
+  "status": "local_pass_independent_partial_review_final_base_hosted_and_receiving_pending",
+  "timezone": "Australia/Brisbane"
+}

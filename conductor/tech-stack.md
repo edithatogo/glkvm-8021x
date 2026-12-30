@@ -123,6 +123,17 @@ empty device-list equivalence passed. This is neither an `rmcp` execution nor
 modern/operational interoperability qualification. See the
 [probe evidence](tracks/cli_mcp_contract_20261229/official-client-metadata.md).
 
+### Maintained official-client metadata qualification
+
+The separate [maintained-client metadata fixture](tracks/cli_mcp_contract_20261229/official-clients/README.md)
+selects official `mcp==1.30.0` and `@modelcontextprotocol/client==2.6.0` as
+test-only dependencies on Linux x64, Python 3.14.11 and Node 24.24.0. It does
+not add an SDK or runtime dependency to `ipkvm`. Its wheel/npm hash locks,
+declared licences and observed bundle labels are recorded separately from
+the application graph. The current official-client scope remains legacy
+metadata and an empty device list; full Q07 acceptance is unchanged. See
+[D2b](design.md#d2b-qualify-maintained-clients-using-a-bounded-metadata-fixture).
+
 ### Existing fuzz-builder compiler maintenance
 
 Decision recorded before the builder edit: retain the immutable base image and

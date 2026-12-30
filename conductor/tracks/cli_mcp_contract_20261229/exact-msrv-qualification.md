@@ -296,3 +296,22 @@ remain valid only for their recorded sources and tools.
 The compiler correction does not adopt `rmcp` 3.17.1 or qualify modern MCP.
 Measured SDK comparison, two-client metadata acceptance, operational
 interoperability, publication and full Q07 acceptance retain separate gates.
+
+## Subsequent bounded acceptance — 30 December 2026
+
+The earlier PR78 failures above retain their original scope. The final
+credential/modifier correction in PR79 subsequently passed strict Clippy,
+formatting, 62 ordinary Rust tests, exact locked Rust 1.99.0 checking and 62
+selected tests, PR-diff mutation and the unchanged patch-coverage gate.
+Independent review and verification of eight original native archives preceded
+ordinary protected receiving at `375078f73b76c0c49707aec463b60b5c8948c7b7`.
+The [receiving record](credential-receiving-20261230.md) binds candidate, tested
+and received identities and separate receiving observations. These results
+close the bounded corrective acceptance, without rewriting earlier failures.
+
+The exact compiler-floor claim remains Linux x64 with the recorded feature and
+lock selection. Other compiler/platform and minimum-runtime combinations,
+modern/operational MCP, real credential stores, package lifecycle, release and
+production support remain open. The next release must disclose the compiler
+compatibility change; historical v1.1.0 is not reissued. Maintained-client and
+inert transport consumer qualification keep their own subsequent gates.
