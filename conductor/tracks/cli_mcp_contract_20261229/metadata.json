@@ -4,11 +4,11 @@
   "status": "in_progress",
   "created_at": "2026-12-29",
   "updated_at": "2026-12-30",
-  "description": "Received PR78 exact 1.99 with failed additional acceptance; PR79 correction and received upstream privacy revision prepared for final consumer qualification; modern and operational acceptance remain open.",
+  "description": "PR79 correction received with successful applicable gates and native byte verification; two maintained official clients locally qualified; final client integration hosted/receiving and modern/operational acceptance remain open.",
   "recommendations": [
     "Q07"
   ],
-  "recorded_stage": "received_upstream_adopted_final_consumer_qualification_pending",
+  "recorded_stage": "credential_correction_received_maintained_client_hosted_qualification_pending",
   "audit_source_sha": "367599d04a475047661376ee071dc552837526e6",
   "target_mcp_revision": "2026-07-28",
   "mcp_release_source_sha": "5f5440bb26a62e2cf3440b92da5a667efa03b267",
@@ -28,7 +28,8 @@
     "ab31508bffe2914f4b84950fbeff9e2a9739c151",
     "07e3b630781e3b1614da69cd917bd5c110457888",
     "e6d5419eee0f78ad9a5a6302630fdfee7c970ebb",
-    "e51b1cbc32897c55e0cef298d4f29d6c1a28c152"
+    "e51b1cbc32897c55e0cef298d4f29d6c1a28c152",
+    "375078f73b76c0c49707aec463b60b5c8948c7b7"
   ],
   "recorded_stage_history": [
     {
@@ -55,7 +56,15 @@
       "stage": "second_hosted_failures_preserved_reconstructed_correction_awaiting_upstream_and_hosted",
       "description": "Received PR78 exact 1.99 with failed additional acceptance; PR79 second Clippy/privacy failures preserved, reconstructed correction locally verified, upstream adoption and final hosted/review/receiving pending.",
       "scope": "Prior reconstructed-correction checkpoint before the verified upstream PR794 receiving."
+    },
+    {
+      "stage": "received_upstream_adopted_final_consumer_qualification_pending",
+      "description": "Received PR78 exact 1.99 with failed additional acceptance; PR79 correction and received upstream privacy revision prepared for final consumer qualification; modern and operational acceptance remain open.",
+      "scope": "Final PR79 preparation before successful exact-candidate qualification and receiving."
     }
   ],
-  "credential_fixture_followthrough": "Prior original failures and reconstructed local checks retained. Upstream PR794 received at dc1e1c1a673b05ea7fbf5dfb07c62a309b0553e0; this candidate adopts that exact privacy action revision. Final consumer hosted, native byte verification and protected receiving remain pending."
+  "credential_fixture_followthrough": "Final reviewed/tested tree received at 375078f73b76c0c49707aec463b60b5c8948c7b7; original failed attempts preserved in credential-metadata-contract.md. See credential-receiving-20261230.json.",
+  "credential_receiving": "credential-receiving-20261230.json",
+  "maintained_client_assessment": "maintained-client-metadata.md",
+  "current_reconciliation_source": "375078f73b76c0c49707aec463b60b5c8948c7b7"
 }

@@ -267,3 +267,15 @@ and [native-profile receiving record](../release_evidence_20261229/native-profil
 describe already received evidence. New documentation bytes are not attributed
 to those historical implementation trees. No new device, upstream-runtime,
 benchmark, archive or publication qualification is performed by this update.
+## Q02 artifact retrieval follow-through — 30 December 2026
+
+The bounded [caller-input correction](artifact-retrieval-20261230.md) retains
+the original successful job and its five failed authentication observations.
+
+- [x] Inspect original diagnostics and both exact pinned upstream input contracts.
+- [x] Supply the existing ephemeral read-only token through the two missing
+  inputs; independently verify all other configuration values are unchanged.
+- [ ] Inspect ordinary hosted execution for actual authenticated artifact access
+  and retain absent artifacts, retrieval failures and other conditional outcomes.
+- [ ] Receive normally with the final reviewed source and reconcile the actual
+  receiving outcome; keep broader Q02, release and support limits explicit.

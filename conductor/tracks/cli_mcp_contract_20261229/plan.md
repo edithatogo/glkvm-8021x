@@ -172,7 +172,7 @@ an unsupported compiler-floor claim; it does not adopt an SDK.
 - [x] Bind explicit compiler/Cargo selection, locked checking and tests, before/
   after lock identity and clean-diff assertion in the existing job; preserve
   the red-to-green workflow-only trigger regression.
-- [ ] Obtain independent actual-diff review and exact 1.99.0 hosted compiler,
+- [x] Obtain independent actual-diff review and exact 1.99.0 hosted compiler,
   lock and test receipts, plus all applicable repository/native checks.
 - [x] Preserve the first 1.99 candidate's successful exact compiler and test
   receipt, failed Clippy and old-builder gates, downstream skipped steps and
@@ -203,12 +203,12 @@ See [bounded scope, source and review](credential-metadata-contract.md).
   evidence review with fixture authorship separated from review.
 - [x] Verify local documentation/coherence checks: 23 track audits, changed-file
   links/JSON, reviewed code hashes, whitespace and typos passed.
-- [ ] Obtain independent final-diff evidence and Conductor review.
-- [ ] Keep the corrective PR draft until all applicable exact-candidate hosted
+- [x] Obtain independent final-diff evidence and Conductor review.
+- [x] Keep the corrective PR draft until all applicable exact-candidate hosted
   gates, including mutation and patch coverage, pass.
-- [ ] Independently verify the final eight native artifacts and selected
+- [x] Independently verify the final eight native artifacts and selected
   receipt inputs/logs without executing downloaded binaries.
-- [ ] Receive normally with expected head, verify the receiving tree/results
+- [x] Receive normally with expected head, verify the receiving tree/results
   and prune the completed branch; leave broader Q07 and publication held.
 
 - [x] Preserve the first PR #79 formatter failure and downstream skipped steps;
@@ -226,7 +226,7 @@ See [bounded scope, source and review](credential-metadata-contract.md).
 - [x] Run fresh local formatting, strict locked Clippy, the exact library
   modifier test and isolated credential integration test. Preserve the first
   zero-test binary selection and its corrected, explicitly checked library run.
-- [ ] Adopt the normally received upstream exact-identity review, obtain fresh
+- [x] Adopt the normally received upstream exact-identity review, obtain fresh
   independent final-diff review and complete the existing hosted/receiving tasks
   above. Local success and historical passes do not satisfy those tasks.
 
@@ -239,7 +239,30 @@ remaining limits. The current privacy pin is unchanged during this preparation.
 
 - [x] Verify upstream PR #794 ordinary protected receiving at `dc1e1c1a673b05ea7fbf5dfb07c62a309b0553e0`, with reviewed/tested/received tree `f37759c54c883b6fbb63ec7bf971d1c3796b0bc8`.
 - [x] Adopt that immutable privacy action revision in the existing PR #79 candidate and preserve the six-file correction plus independently reviewed historical documentation reconciliation.
-- [ ] Complete final consumer diff review, applicable hosted gates and original eight-target archive verification, then ordinary protected receiving.
+- [x] Complete final consumer diff review, applicable hosted gates and original eight-target archive verification, then ordinary protected receiving.
 
 The prior failed consumer attempts and upstream startup failures remain history.
 This step grants no modern MCP, device, minimum-runtime, publication or support qualification.
+
+## Received correction and maintained-client follow-through — 30 December 2026
+
+The completed correction tasks above are bound to the [PR79 receiving record](credential-receiving-20261230.md).
+All earlier preparation narratives and failures retain their historical scope.
+This closes bounded exact-compiler/credential-fixture acceptance, with the
+remaining modern, operational, platform and release requirements still open.
+
+- [x] Preserve original PR79 provider records and independent eight-archive,
+  eight-executable, 72-source-binding and 75-log-hash verification.
+- [x] Implement two maintained official SDK clients with hash-locked fixture
+  dependencies, isolated empty configuration and bounded metadata requests.
+- [x] Preserve test-first failures, nine passing local methods, both actual
+  local binary probes, dependency/licence inventory and two source reviews.
+- [x] Integrate the unchanged reviewed client paths onto received PR79 source.
+- [ ] Obtain independent review of this combined final-base integration.
+- [ ] Obtain exact-candidate hosted official-client, dependency and applicable
+  repository gate receipts; retain failures, skips and audit observations.
+- [ ] Receive normally, verify the actual tree and retain receiving evidence.
+
+See [maintained-client assessment](maintained-client-metadata.md). Nine fixture
+methods and seventeen invocations are contract tests, not independent physical
+or statistical reliability measurements. No device operation is added.

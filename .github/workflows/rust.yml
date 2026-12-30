@@ -36,7 +36,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          if grep -Eq '^(ipkvm/|\.github/workflows/rust\.yml$)' <<<"$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"; then
+          if grep -Eq '^(ipkvm/|\.github/workflows/rust\.yml$|conductor/tracks/cli_mcp_contract_20261229/official-clients/)' <<<"$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"; then
             echo "ipkvm=true" >> "$GITHUB_OUTPUT"
           else
             echo "ipkvm=false" >> "$GITHUB_OUTPUT"
@@ -70,6 +70,145 @@ jobs:
             echo "ERROR: unsafe keyword found in ipkvm/src/" >&2
             exit 1
           fi
+
+  official-client-metadata:
+    name: Maintained official clients (legacy metadata only)
+    needs: changes
+    if: always() && (github.event_name != 'pull_request' || needs.changes.outputs.ipkvm == 'true')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    env:
+      Q07_FIXTURES: conductor/tracks/cli_mcp_contract_20261229/official-clients
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Bind source and qualification inputs before installation
+        working-directory: .
+        env:
+          CANDIDATE_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          CANDIDATE_BASE: ${{ github.event.pull_request.base.sha || '' }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/q07-evidence"
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          paths = subprocess.check_output(["git", "ls-files", os.environ["Q07_FIXTURES"],
+              "ipkvm/Cargo.toml", "ipkvm/Cargo.lock", "ipkvm/schemas/device-list-result-v1.json",
+              ".github/workflows/rust.yml", ".github/workflows/lint.yml"], text=True).splitlines()
+          receipt = {"schema_version": 1, "execution_class": "github_hosted",
+              "source_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "source_tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
+              "candidate_head": os.environ["CANDIDATE_HEAD"], "candidate_base": os.environ["CANDIDATE_BASE"],
+              "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "event": os.environ["GITHUB_EVENT_NAME"],
+              "inputs": [{"path": p, "sha256": hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()}
+                         for p in paths], "device_operations": False, "production_support": False}
+          pathlib.Path(os.environ["RUNNER_TEMP"], "q07-evidence/source.json").write_text(
+              json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+          PY
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.11'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - name: Install isolated hash-locked client dependencies
+        id: dependencies
+        working-directory: .
+        run: |
+          python -m venv "$RUNNER_TEMP/q07-client-python"
+          python -m venv "$RUNNER_TEMP/q07-auditor"
+          "$RUNNER_TEMP/q07-client-python/bin/python" -m pip install --isolated \
+            --index-url https://pypi.org/simple --require-hashes --no-deps --only-binary=:all: \
+            -r "$Q07_FIXTURES/requirements-linux-py314.txt" \
+            > "$RUNNER_TEMP/q07-evidence/python-install.txt" 2>&1
+          "$RUNNER_TEMP/q07-client-python/bin/python" -m pip check \
+            > "$RUNNER_TEMP/q07-evidence/python-pip-check.txt" 2>&1
+          "$RUNNER_TEMP/q07-client-python/bin/python" -m pip list --format=json \
+            > "$RUNNER_TEMP/q07-evidence/python-installed.json"
+          npm --prefix "$Q07_FIXTURES" ci --ignore-scripts --no-audit --no-fund \
+            --registry=https://registry.npmjs.org > "$RUNNER_TEMP/q07-evidence/npm-install.txt" 2>&1
+          python -VV > "$RUNNER_TEMP/q07-evidence/python-version.txt"
+          node --version > "$RUNNER_TEMP/q07-evidence/node-version.txt"
+          npm --version > "$RUNNER_TEMP/q07-evidence/npm-version.txt"
+          rustc --version --verbose > "$RUNNER_TEMP/q07-evidence/rustc-version.txt"
+          cargo --version --verbose > "$RUNNER_TEMP/q07-evidence/cargo-version.txt"
+      - name: Audit the exact Python client dependency lock
+        id: python_audit
+        uses: pypa/gh-action-pip-audit@1220774d901786e6f652ae159f7b6bc8fea6d266 # v1.1.0
+        with:
+          inputs: ${{ github.workspace }}/conductor/tracks/cli_mcp_contract_20261229/official-clients/requirements-linux-py314.txt
+          virtual-environment: ${{ runner.temp }}/q07-auditor
+          no-deps: true
+          require-hashes: true
+          internal-be-careful-extra-flags: --strict --disable-pip
+      - name: Audit npm dependencies and registry signatures
+        id: npm_audit
+        working-directory: conductor/tracks/cli_mcp_contract_20261229/official-clients
+        run: |
+          npm audit --json --audit-level=low --registry=https://registry.npmjs.org \
+            > "$RUNNER_TEMP/q07-evidence/npm-audit.json" 2> "$RUNNER_TEMP/q07-evidence/npm-audit-stderr.txt"
+          npm audit signatures --json --registry=https://registry.npmjs.org \
+            > "$RUNNER_TEMP/q07-evidence/npm-signatures.json" 2> "$RUNNER_TEMP/q07-evidence/npm-signatures-stderr.txt"
+      - name: Qualify both probes against inert contract fixtures
+        id: fixture_tests
+        working-directory: .
+        run: |
+          "$RUNNER_TEMP/q07-client-python/bin/python" -I "$Q07_FIXTURES/self_test.py" \
+            > "$RUNNER_TEMP/q07-evidence/self-test.txt" 2>&1
+      - name: Build the exact locked application and probe empty metadata
+        id: application
+        run: |
+          cargo build --locked --bin ipkvm > "$RUNNER_TEMP/q07-evidence/build.txt" 2>&1
+          binary="$GITHUB_WORKSPACE/ipkvm/target/debug/ipkvm"
+          binary_sha="$(sha256sum "$binary" | cut -d ' ' -f 1)"
+          schema="$GITHUB_WORKSPACE/ipkvm/schemas/device-list-result-v1.json"
+          "$RUNNER_TEMP/q07-client-python/bin/python" -I \
+            "$GITHUB_WORKSPACE/$Q07_FIXTURES/probe_python.py" "$binary" "$binary_sha" "$schema" \
+            > "$RUNNER_TEMP/q07-evidence/python-client.json" 2> "$RUNNER_TEMP/q07-evidence/python-client-stderr.txt"
+          node "$GITHUB_WORKSPACE/$Q07_FIXTURES/probe_typescript.mjs" "$binary" "$binary_sha" "$schema" \
+            > "$RUNNER_TEMP/q07-evidence/typescript-client.json" 2> "$RUNNER_TEMP/q07-evidence/typescript-client-stderr.txt"
+          test "$binary_sha" = "$(sha256sum "$binary" | cut -d ' ' -f 1)"
+          git diff --exit-code -- Cargo.lock Cargo.toml src/ schemas/
+          git -C "$GITHUB_WORKSPACE" diff --exit-code -- "$Q07_FIXTURES"
+      - name: Preserve actual audit tool and step outcomes
+        if: always()
+        working-directory: .
+        env:
+          DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
+          PYTHON_AUDIT_OUTCOME: ${{ steps.python_audit.outcome }}
+          NPM_AUDIT_OUTCOME: ${{ steps.npm_audit.outcome }}
+          FIXTURE_TESTS_OUTCOME: ${{ steps.fixture_tests.outcome }}
+          APPLICATION_OUTCOME: ${{ steps.application.outcome }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/q07-evidence"
+          if [[ -f /tmp/pip-audit-output.txt ]]; then
+            cp /tmp/pip-audit-output.txt "$RUNNER_TEMP/q07-evidence/python-audit-report.txt"
+          fi
+          if [[ -x "$RUNNER_TEMP/q07-auditor/bin/python" ]]; then
+            "$RUNNER_TEMP/q07-auditor/bin/python" -m pip list --format=json \
+              > "$RUNNER_TEMP/q07-evidence/auditor-installed.json"
+          fi
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          root = pathlib.Path(os.environ["RUNNER_TEMP"], "q07-evidence")
+          keys = ["DEPENDENCIES", "PYTHON_AUDIT", "NPM_AUDIT", "FIXTURE_TESTS", "APPLICATION"]
+          receipt = {"schema_version": 1,
+              "outcomes": {k.lower(): os.environ.get(k + "_OUTCOME", "unknown") for k in keys},
+              "audit_action": "pypa/gh-action-pip-audit@1220774d901786e6f652ae159f7b6bc8fea6d266",
+              "audit_tool_install_fully_hash_locked": False, "residual_risk_accepted": False,
+              "files": [{"file": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+                        for p in sorted(root.iterdir()) if p.is_file()]}
+          (root / "execution.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: q07-maintained-clients-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q07-evidence/
+          retention-days: 30
+          if-no-files-found: error
 
   msrv:
     name: MSRV check (1.99.0)

@@ -141,3 +141,23 @@ This is an offline adapter and bounded build-profile increment. It does not
 replace the two-target tag staging format with fabricated native F05 fields,
 activate a publisher, establish complete built inventory, authenticate native
 provenance, qualify minimum runtimes/lifecycle, or approve production support.
+
+## Immutable native transport consumer — 30 December 2026
+
+Owner: Q08 / existing upstream F05 and SEC-21. This bounded increment qualifies
+the central opaque archive transport using one inert payload; it does not
+complete the actual-release phases above.
+
+- [x] Verify normally received upstream PR799 and its original held transport
+  receipts, provider identities, archive/member digests and independent review.
+- [x] Pin the actual received producer `4350153a8f0fb264da1c17a428c4b3610b6d1ec4`
+  in a thin consumer workflow with separate read-only producer and verifier jobs.
+- [ ] Independently review and locally validate the final consumer integration.
+- [ ] Verify original hosted consumer run/attempt/head, unique numeric artifact
+  ID, archive digest, independent payload digest/size and held transport receipt.
+- [ ] Receive normally and verify the received tree and applicable results.
+- [ ] Qualify actual release artifacts, complete built inventories/licences,
+  exact supported target set, authenticated provenance and independent builds.
+
+The [consumer contract](native-transport-consumer.md) distinguishes this fixture
+from actual release staging. The publication hold and all support gates remain.

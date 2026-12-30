@@ -1,0 +1,1351 @@
+{
+  "bundled_label_metadata": [
+    {
+      "declared_license": "MIT",
+      "metadata_bytes": 2542,
+      "metadata_sha256": "ae474e5b08b09be3c2d8388583eb0b7807c9d80805b7a1172f3eb4f119148d75",
+      "metadata_url": "https://registry.npmjs.org/%40cfworker%2Fjson-schema/4.1.1",
+      "name": "@cfworker/json-schema",
+      "scope": "Licence declaration for observed source-map version label; does not prove embedded-byte completeness or npm audit coverage.",
+      "source_map_label": "@cfworker+json-schema@4.1.1",
+      "upstream_tarball_integrity": "sha512-gAmrUZSGtKc3AiBL71iNWxDsyUC5uMaKKGdvzYsBoTW/xi42JQHl7eKV2OYzCUqvc+D2RCcf7EXY2iCyFIk6og==",
+      "version": "4.1.1"
+    },
+    {
+      "declared_license": "MIT",
+      "metadata_bytes": 2525,
+      "metadata_sha256": "4285e5c887c98572f0aef6736cc2908e68c0f7a4656292b3004d3ddb6b8420d1",
+      "metadata_url": "https://registry.npmjs.org/ajv-formats/3.0.1",
+      "name": "ajv-formats",
+      "scope": "Licence declaration for observed source-map version label; does not prove embedded-byte completeness or npm audit coverage.",
+      "source_map_label": "ajv-formats@3.0.1_ajv@8.18.0",
+      "upstream_tarball_integrity": "sha512-8iUql50EUR+uUcdRQ3HDqa6EVyo3docL8g5WJ3FNcWmu62IbkGUue/pEyLBW8VGKKucTPgqeks4fIU1DA4yowQ==",
+      "version": "3.0.1"
+    },
+    {
+      "declared_license": "MIT",
+      "metadata_bytes": 4752,
+      "metadata_sha256": "54ee50821150fdbf2531e8381539e6146967b78e0224ff2dcae64b90851e3995",
+      "metadata_url": "https://registry.npmjs.org/ajv/8.18.0",
+      "name": "ajv",
+      "scope": "Licence declaration for observed source-map version label; does not prove embedded-byte completeness or npm audit coverage.",
+      "source_map_label": "ajv@8.18.0",
+      "upstream_tarball_integrity": "sha512-PlXPeEWMXMZ7sPYOHqmDyCJzcfNrUr3fGNKtezX14ykXOEIvyK81d+qydx89KY5O71FKMPaQ2vBfBFI5NHR63A==",
+      "version": "8.18.0"
+    },
+    {
+      "declared_license": "MIT",
+      "metadata_bytes": 2879,
+      "metadata_sha256": "8cbf5cfeb1dc6e26ef548dc465a457da693b51657e5a5709c5024d41af142d7f",
+      "metadata_url": "https://registry.npmjs.org/content-type/1.0.5",
+      "name": "content-type",
+      "scope": "Licence declaration for observed source-map version label; does not prove embedded-byte completeness or npm audit coverage.",
+      "source_map_label": "content-type@1.0.5",
+      "upstream_tarball_integrity": "sha512-nTjqfcBFEipKdXCv4YDQWCfmcLZKm81ldF0pAopTvyrFGVbcR6P/VAAd5G7N+0tTr8QqiU0tFadD6FK4NtJwOA==",
+      "version": "1.0.5"
+    },
+    {
+      "declared_license": "MIT",
+      "metadata_bytes": 2944,
+      "metadata_sha256": "8f54f986d646ded6b0b47752afa4cb0a4ddeaeb91a4d556d97d1c268bfa4a7fc",
+      "metadata_url": "https://registry.npmjs.org/fast-deep-equal/3.1.3",
+      "name": "fast-deep-equal",
+      "scope": "Licence declaration for observed source-map version label; does not prove embedded-byte completeness or npm audit coverage.",
+      "source_map_label": "fast-deep-equal@3.1.3",
+      "upstream_tarball_integrity": "sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==",
+      "version": "3.1.3"
+    },
+    {
+      "declared_license": "BSD-3-Clause",
+      "metadata_bytes": 3257,
+      "metadata_sha256": "8bc07d844b6831d56d8a2edc35f9a1794982afb1fa58e44df67c3e20535efe7e",
+      "metadata_url": "https://registry.npmjs.org/fast-uri/3.1.9",
+      "name": "fast-uri",
+      "scope": "Licence declaration for observed source-map version label; does not prove embedded-byte completeness or npm audit coverage.",
+      "source_map_label": "fast-uri@3.1.9",
+      "upstream_tarball_integrity": "sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==",
+      "version": "3.1.9"
+    },
+    {
+      "declared_license": "MIT",
+      "metadata_bytes": 5520,
+      "metadata_sha256": "72029e1e28ad04e386e1a0c70be2a746b8871a94dec09901c27b627751872302",
+      "metadata_url": "https://registry.npmjs.org/jose/6.2.2",
+      "name": "jose",
+      "scope": "Licence declaration for observed source-map version label; does not prove embedded-byte completeness or npm audit coverage.",
+      "source_map_label": "jose@6.2.2",
+      "upstream_tarball_integrity": "sha512-d7kPDd34KO/YnzaDOlikGpOurfF0ByC2sEV4cANCtdqLlTfBlw2p14O/5d/zv40gJPbIQxfES3nSx1/oYNyuZQ==",
+      "version": "6.2.2"
+    },
+    {
+      "declared_license": "MIT",
+      "metadata_bytes": 2638,
+      "metadata_sha256": "65238e563132d4ad32747c221c3ea002be080feb748978e334ea088db794d4bc",
+      "metadata_url": "https://registry.npmjs.org/json-schema-traverse/1.0.0",
+      "name": "json-schema-traverse",
+      "scope": "Licence declaration for observed source-map version label; does not prove embedded-byte completeness or npm audit coverage.",
+      "source_map_label": "json-schema-traverse@1.0.0",
+      "upstream_tarball_integrity": "sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==",
+      "version": "1.0.0"
+    },
+    {
+      "declared_license": "BSD-2-Clause",
+      "metadata_bytes": 1909,
+      "metadata_sha256": "3546569ff7723b3279c065a6be038f0a2077ead7b87feb9f90c266d02fb648ea",
+      "metadata_url": "https://registry.npmjs.org/json-schema-typed/8.0.2",
+      "name": "json-schema-typed",
+      "scope": "Licence declaration for observed source-map version label; does not prove embedded-byte completeness or npm audit coverage.",
+      "source_map_label": "json-schema-typed@8.0.2",
+      "upstream_tarball_integrity": "sha512-fQhoXdcvc3V28x7C7BMs4P5+kNlgUURe2jmUT1T//oBRMDrqy1QPelJimwZGo7Hg9VPV3EQV5Bnq4hbFy2vetA==",
+      "version": "8.0.2"
+    }
+  ],
+  "bundled_version_labels": [
+    "@cfworker+json-schema@4.1.1",
+    "ajv-formats@3.0.1_ajv@8.18.0",
+    "ajv@8.18.0",
+    "content-type@1.0.5",
+    "fast-deep-equal@3.1.3",
+    "fast-uri@3.1.9",
+    "jose@6.2.2",
+    "json-schema-traverse@1.0.0",
+    "json-schema-typed@8.0.2"
+  ],
+  "limits": [
+    "Package and observed source-map inventories are not a complete built-artifact SBOM.",
+    "Python native wheels may embed additional components; source-map labels are not an exhaustive bundle inventory.",
+    "Declared licences and retained licence-member digests are not a legal compliance opinion.",
+    "External npm audit coverage does not establish coverage of bundled components."
+  ],
+  "metadata_refreshed_utc": "2026-12-29T22:50:21.140506+00:00",
+  "npm_packages": [
+    {
+      "bytes": 1983833,
+      "declared_license": "Apache-2.0",
+      "download_url": "https://registry.npmjs.org/@modelcontextprotocol/client/-/client-2.6.0.tgz",
+      "integrity": "sha512-I7lOxh0EitQQ8NkzuA7uQ5iF2adnJerxi0TVoLm5ARl7SnlrzpxeO6oH5QjedITWgndGT/j1gJJeUDLbqPOY3A==",
+      "license_members": [
+        {
+          "bytes": 12227,
+          "path": "package/LICENSE",
+          "sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a"
+        }
+      ],
+      "name": "@modelcontextprotocol/client",
+      "sha256": "24e4d41792695f03b5546863ac8116ace3facec0b2b224190919d38df762e45e",
+      "version": "2.6.0"
+    },
+    {
+      "bytes": 197597,
+      "declared_license": "Apache-2.0",
+      "download_url": "https://registry.npmjs.org/@modelcontextprotocol/core/-/core-2.6.0.tgz",
+      "integrity": "sha512-FQ6rdYfD52Nn+wQCUYi+QpHNvFfiBobEcWyUYsWCo4gbmwHoaDwaTTjRQccRW7d4MtfQgdG1JlNlkGh5OzR5bA==",
+      "license_members": [
+        {
+          "bytes": 12227,
+          "path": "package/LICENSE",
+          "sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a"
+        }
+      ],
+      "name": "@modelcontextprotocol/core",
+      "sha256": "5246b08edcfb86f8958e9cfc653f2454a03d908ec22198365dc05a1ee2f774d8",
+      "version": "2.6.0"
+    },
+    {
+      "bytes": 116186,
+      "declared_license": "Apache-2.0",
+      "download_url": "https://registry.npmjs.org/@opentelemetry/api/-/api-1.9.1.tgz",
+      "integrity": "sha512-gLyJlPHPZYdAk1JENA9LeHejZe1Ti77/pTeFm/nMXmQH/HFZlcS/O2XJB+L8fkbrNSqhdtlvjBVjxwUYanNH5Q==",
+      "license_members": [
+        {
+          "bytes": 11357,
+          "path": "package/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "name": "@opentelemetry/api",
+      "sha256": "11e2afae4775acd23e73cf4a131a395d2198eae3bddded177220fbdab9673cd2",
+      "version": "1.9.1"
+    },
+    {
+      "bytes": 8790,
+      "declared_license": "MIT",
+      "download_url": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
+      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+      "license_members": [
+        {
+          "bytes": 1105,
+          "path": "package/LICENSE",
+          "sha256": "aaa78451b6fecd1b9c4594c796c133c0e90cad100372ff8bc6de615e9ef9adf1"
+        }
+      ],
+      "name": "cross-spawn",
+      "sha256": "0410553aef3843250cad63603c4d808217ac1ed9f16381879b8617696f64c101",
+      "version": "7.1.2"
+    },
+    {
+      "bytes": 24507,
+      "declared_license": "MIT",
+      "download_url": "https://registry.npmjs.org/eventsource/-/eventsource-3.0.7.tgz",
+      "integrity": "sha512-CRT1WTyuQoD771GW56XEZFQ/ZoSfWid1alKGDYMmkt2yl8UXrVR4pspqWNEcqKvVIzg6PAltWjxcSSPrboA4iA==",
+      "license_members": [
+        {
+          "bytes": 1087,
+          "path": "package/LICENSE",
+          "sha256": "f683a72ffe6a9675b5507af22fe0f448d8c8de3da1e14f139d370a7e6a54a23e"
+        }
+      ],
+      "name": "eventsource",
+      "sha256": "7c62d4bb196e59b39c5af79e550d6fe4261649a74d9f5e605b071e1da6081c92",
+      "version": "3.0.7"
+    },
+    {
+      "bytes": 24199,
+      "declared_license": "MIT",
+      "download_url": "https://registry.npmjs.org/eventsource-parser/-/eventsource-parser-3.1.2.tgz",
+      "integrity": "sha512-/5t4SYyW9BKNYLq0xUpyZlEILwcKHo60oz4fQWIUuLiWuP1rCOfEj+yKX2Yby2dgwFW+Uz3mGPN+VUKIXq+FYA==",
+      "license_members": [
+        {
+          "bytes": 1098,
+          "path": "package/LICENSE",
+          "sha256": "835eb611a23301b27115ca1be9f754c876e643ceb7fe63049c6b50609a1cafeb"
+        }
+      ],
+      "name": "eventsource-parser",
+      "sha256": "66366665a0bd4fd1227acd5004acdedbbda77026227e4073cc9ee543b0fa7dcd",
+      "version": "3.1.2"
+    },
+    {
+      "bytes": 3756,
+      "declared_license": "ISC",
+      "download_url": "https://registry.npmjs.org/isexe/-/isexe-2.0.0.tgz",
+      "integrity": "sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==",
+      "license_members": [
+        {
+          "bytes": 765,
+          "path": "package/LICENSE",
+          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+        }
+      ],
+      "name": "isexe",
+      "sha256": "47cfe872e088e28c53b736fef305324b57cc1cfc9f72a9b0f769f92731cb8359",
+      "version": "2.0.0"
+    },
+    {
+      "bytes": 51097,
+      "declared_license": "MIT",
+      "download_url": "https://registry.npmjs.org/jose/-/jose-6.3.1.tgz",
+      "integrity": "sha512-mk93iX+xGxYGLrE4ClUZQ7ejfBIr6BO8ZZJ0/sFHlMAA1lJJRkVTN1eOOf+OWHvX6d0yEAixxyPOE7P6oZhOEg==",
+      "license_members": [
+        {
+          "bytes": 1079,
+          "path": "package/LICENSE.md",
+          "sha256": "8078b0829d6c3e9ecde2f003e1966e4cad3efc6e7a640efbab0313cc166b1af1"
+        }
+      ],
+      "name": "jose",
+      "sha256": "02f2a6868ce73e86add2805a1dc0d2e427499ae7fdb9578fe57d723c1842effb",
+      "version": "6.3.1"
+    },
+    {
+      "bytes": 2258,
+      "declared_license": "MIT",
+      "download_url": "https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz",
+      "integrity": "sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==",
+      "license_members": [
+        {
+          "bytes": 1109,
+          "path": "package/license",
+          "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+        }
+      ],
+      "name": "path-key",
+      "sha256": "4b8999acb914830edcd3c5b8fec632b32c6bc759ac3edc86336f5a9e08ba7b92",
+      "version": "3.1.1"
+    },
+    {
+      "bytes": 3298,
+      "declared_license": "MIT",
+      "download_url": "https://registry.npmjs.org/pkce-challenge/-/pkce-challenge-5.0.2.tgz",
+      "integrity": "sha512-vCc54+qyIfKC5e2UN28AZKElwqjLINgiIV3RKI8pDu93TjaAJoB3QrgMzEBouy8yOKsXVXdAinO1QArJf9x5WA==",
+      "license_members": [
+        {
+          "bytes": 1057,
+          "path": "package/LICENSE",
+          "sha256": "feb87a2e0c305de3464cc44077da5393c52d8ca6362d37427157d04ec6f4510d"
+        }
+      ],
+      "name": "pkce-challenge",
+      "sha256": "c3d70bf3941d9e6f27af645197330d7b820ed2ae2730cb9f1df5c1e26a709dc6",
+      "version": "5.0.2"
+    },
+    {
+      "bytes": 1506,
+      "declared_license": "MIT",
+      "download_url": "https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz",
+      "integrity": "sha512-kHxr2zZpYtdmrN1qDjrrX/Z1rR1kG8Dx+gkpK1G4eXmvXswmcE1hTWBWYUzlraYw1/yZp6YuDY77YtvbN0dmDA==",
+      "license_members": [
+        {
+          "bytes": 1116,
+          "path": "package/license",
+          "sha256": "69dee148a2cc470554dfa7142e830662062394d0fe67cddd379aba90dc60d6b3"
+        }
+      ],
+      "name": "shebang-command",
+      "sha256": "9acba5bd18a51e9cdf5898380e4df63f803e1844def64ae1a46f88cff86d556e",
+      "version": "2.0.0"
+    },
+    {
+      "bytes": 1503,
+      "declared_license": "MIT",
+      "download_url": "https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz",
+      "integrity": "sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==",
+      "license_members": [
+        {
+          "bytes": 1109,
+          "path": "package/license",
+          "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+        }
+      ],
+      "name": "shebang-regex",
+      "sha256": "fedbabaa6db26c6be0183f82777dfa852d59a62f8885de93bd32ebc28758958f",
+      "version": "3.0.0"
+    },
+    {
+      "bytes": 4496,
+      "declared_license": "ISC",
+      "download_url": "https://registry.npmjs.org/which/-/which-2.0.2.tgz",
+      "integrity": "sha512-BLI3Tl1TW3Pvl70l3yq3Y64i+awpwXqsGBYWkkqMtnbXgrMD+yj7rhW0kuEDxzJaYXGjEW5ogapKNMEKNMjibA==",
+      "license_members": [
+        {
+          "bytes": 765,
+          "path": "package/LICENSE",
+          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+        }
+      ],
+      "name": "which",
+      "sha256": "a13adf5fddeb769655edce551e81fbb11904b9c9be76d95e41da8c4c499d4edc",
+      "version": "2.0.2"
+    },
+    {
+      "bytes": 1141941,
+      "declared_license": "MIT",
+      "download_url": "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz",
+      "integrity": "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==",
+      "license_members": [
+        {
+          "bytes": 1072,
+          "path": "package/LICENSE",
+          "sha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+        }
+      ],
+      "name": "zod",
+      "sha256": "84efd155bed93270286e793fc951be270b536cbd5b0eeb111f0fa3967201d698",
+      "version": "4.6.7"
+    }
+  ],
+  "observed_sdk_source_maps": [
+    {
+      "bytes": 103974,
+      "path": "node_modules/@modelcontextprotocol/client/dist/ajvProvider-BFcoa9RW.d.mts.map",
+      "sha256": "ff23ceb39834d386455e00e672be1ad9f93c57dde9be6a5ee374c44384579eb8"
+    },
+    {
+      "bytes": 491102,
+      "path": "node_modules/@modelcontextprotocol/client/dist/ajvProvider-Chgm6ROL.cjs.map",
+      "sha256": "855011f9038f69c41acf7988c66f40100e197848e9cb0ace586f887c4b485d60"
+    },
+    {
+      "bytes": 491083,
+      "path": "node_modules/@modelcontextprotocol/client/dist/ajvProvider-Cj5zZS5h.mjs.map",
+      "sha256": "c73def7772e035bfa0c0d907ffdd5f32fbb79ba78d8596f8cb777e65ac7fa28e"
+    },
+    {
+      "bytes": 103983,
+      "path": "node_modules/@modelcontextprotocol/client/dist/ajvProvider-D5sgyYgA.d.cts.map",
+      "sha256": "368d5dfd99f2eed4f3debc2dcd98598939ffa1a5117d52a4b6c24e75e9fb6670"
+    },
+    {
+      "bytes": 290,
+      "path": "node_modules/@modelcontextprotocol/client/dist/cfWorkerProvider-B8sqRO7a.d.cts.map",
+      "sha256": "c93afaf10449df1d0adddf369699ff22ff42763bac4c450be7db015f07455df7"
+    },
+    {
+      "bytes": 290,
+      "path": "node_modules/@modelcontextprotocol/client/dist/cfWorkerProvider-Bq-7Vp7f.d.mts.map",
+      "sha256": "990848cfdd0360c42b4336e6c66a752ef6a4cf61f1cb68c04ed985d6eea730b2"
+    },
+    {
+      "bytes": 77333,
+      "path": "node_modules/@modelcontextprotocol/client/dist/cfWorkerProvider-C4zuKsen.cjs.map",
+      "sha256": "60385b50ded115225fd542e5267acb1091b45ce9881e9269494341f63c939c9a"
+    },
+    {
+      "bytes": 77314,
+      "path": "node_modules/@modelcontextprotocol/client/dist/cfWorkerProvider-C9qkmmhr.mjs.map",
+      "sha256": "89d3b067637da014c2e14b29c51e46b3009e0921980d5ac1954575cee5f5506e"
+    },
+    {
+      "bytes": 3673,
+      "path": "node_modules/@modelcontextprotocol/client/dist/dialects-BGO_ZrYF.cjs.map",
+      "sha256": "fed7400c3561ebfb45dce29df19234cde4f3d558642ef59cd7e5e0cfd3a809bf"
+    },
+    {
+      "bytes": 3672,
+      "path": "node_modules/@modelcontextprotocol/client/dist/dialects-DoMkEqmR.mjs.map",
+      "sha256": "76babc066ec2b833a844c4c4b409c056d6156815d3c1bab84b2ca2cdb11468b5"
+    },
+    {
+      "bytes": 162985,
+      "path": "node_modules/@modelcontextprotocol/client/dist/ext/events/index.cjs.map",
+      "sha256": "26be51dcf3c9d3ee0e453499d71d7e808e787a3ea261b9e8550675e72b1044c1"
+    },
+    {
+      "bytes": 2850,
+      "path": "node_modules/@modelcontextprotocol/client/dist/ext/events/index.d.cts.map",
+      "sha256": "de8fea4dcce9875e33f0a26acaa047c09f769e6d5e6e8e989cad348317ca8662"
+    },
+    {
+      "bytes": 2850,
+      "path": "node_modules/@modelcontextprotocol/client/dist/ext/events/index.d.mts.map",
+      "sha256": "ef928245f9d1d045a66189e957d3ab9f6555cfbe6eb1e7bbaac68eb5ce07cea2"
+    },
+    {
+      "bytes": 161872,
+      "path": "node_modules/@modelcontextprotocol/client/dist/ext/events/index.mjs.map",
+      "sha256": "d11d9200d91973e86038a4ebd39ccdf9416cb8ffe6bece44f3e15f5adfbb8839"
+    },
+    {
+      "bytes": 87247,
+      "path": "node_modules/@modelcontextprotocol/client/dist/ext/skills/index.cjs.map",
+      "sha256": "bcf2b9553538493112adda0ba6842bf038a09d8bf611c91fc394b1021056d0a6"
+    },
+    {
+      "bytes": 1103,
+      "path": "node_modules/@modelcontextprotocol/client/dist/ext/skills/index.d.cts.map",
+      "sha256": "981c3e2ffe223a8e112adbc41580ca62f2b46fbec7bac1bd73cc7bdefcd41bd4"
+    },
+    {
+      "bytes": 1103,
+      "path": "node_modules/@modelcontextprotocol/client/dist/ext/skills/index.d.mts.map",
+      "sha256": "5098dfdb35e686377d2516420550ac233fa4904c19581a90ac42ac45fc239b70"
+    },
+    {
+      "bytes": 87056,
+      "path": "node_modules/@modelcontextprotocol/client/dist/ext/skills/index.mjs.map",
+      "sha256": "1e24519df8f55bc7ffce408decb4132102ca79a36d29182a0373ea3db8581f47"
+    },
+    {
+      "bytes": 11679,
+      "path": "node_modules/@modelcontextprotocol/client/dist/ext/tasks/index.cjs.map",
+      "sha256": "76a71a03277572a54fac59f323168ad0f15118948d86e327419c51a43e4a474c"
+    },
+    {
+      "bytes": 421,
+      "path": "node_modules/@modelcontextprotocol/client/dist/ext/tasks/index.d.cts.map",
+      "sha256": "6bb7aa2b971dcf6a7027a4e09c4f671e506761bc50c7f67257e4433840be249a"
+    },
+    {
+      "bytes": 421,
+      "path": "node_modules/@modelcontextprotocol/client/dist/ext/tasks/index.d.mts.map",
+      "sha256": "a149f0395c5e4dec7a7e31b814a172813025384bee045329b2b51164ac2f6868"
+    },
+    {
+      "bytes": 11543,
+      "path": "node_modules/@modelcontextprotocol/client/dist/ext/tasks/index.mjs.map",
+      "sha256": "d50398b56f5c2e6f1faebe48e1d6c7a8b2c56ba548b0af147b19338a4d11d4a5"
+    },
+    {
+      "bytes": 5760,
+      "path": "node_modules/@modelcontextprotocol/client/dist/extension-5PuVK59J.d.mts.map",
+      "sha256": "1f3f76b55a5e46d921b22d9dc25a78f7a0d50253a2b8334f634d259e55988ff7"
+    },
+    {
+      "bytes": 5760,
+      "path": "node_modules/@modelcontextprotocol/client/dist/extension-BHirZrx4.d.cts.map",
+      "sha256": "10a2953961f803501ed5935684cb57096030f6ee04e1e3d2f1ce6ff637dc5049"
+    },
+    {
+      "bytes": 29194,
+      "path": "node_modules/@modelcontextprotocol/client/dist/index-BTSpavJf.d.cts.map",
+      "sha256": "3e4d494c73d834db06c55f11565e8ce38a7a538b37c986522b33390d1507087c"
+    },
+    {
+      "bytes": 33091,
+      "path": "node_modules/@modelcontextprotocol/client/dist/index-KEpuwovo.d.mts.map",
+      "sha256": "7b12d935db0944a027a5568fe6554018e712e5c0b0938e6add2db02d8da13858"
+    },
+    {
+      "bytes": 191079,
+      "path": "node_modules/@modelcontextprotocol/client/dist/index.cjs.map",
+      "sha256": "6f50b8d417ab19a57218f6d1710fc680372e3060e504fe51b9bea879e493328b"
+    },
+    {
+      "bytes": 53078,
+      "path": "node_modules/@modelcontextprotocol/client/dist/index.d.cts.map",
+      "sha256": "fc440f9bff00c741936856b6c7f77030c55497268eb2eadd5eb9df9b46e4ea6f"
+    },
+    {
+      "bytes": 53078,
+      "path": "node_modules/@modelcontextprotocol/client/dist/index.d.mts.map",
+      "sha256": "94b3f78b85b4c4eb5cbff7a25d7322e29f2221c1071515e9346ecf2e69ea4f7e"
+    },
+    {
+      "bytes": 189593,
+      "path": "node_modules/@modelcontextprotocol/client/dist/index.mjs.map",
+      "sha256": "23c8e62c21257ad2319474ca03dc0e05e752379976a993f6a3bb55dfca663035"
+    },
+    {
+      "bytes": 440844,
+      "path": "node_modules/@modelcontextprotocol/client/dist/public-CN4qhfnu.mjs.map",
+      "sha256": "289280241d954d0efc4b31f25398b2873e04be9822df232077897aaa954b1a88"
+    },
+    {
+      "bytes": 442642,
+      "path": "node_modules/@modelcontextprotocol/client/dist/public-VL0tXOJd.cjs.map",
+      "sha256": "cdf6ba32dd63043887a0c44ff50715b5396a95248ae5ea7dc974f20260ace58d"
+    },
+    {
+      "bytes": 725,
+      "path": "node_modules/@modelcontextprotocol/client/dist/shimsBrowser.cjs.map",
+      "sha256": "58ac7382289ce482624dd66518c61d8bfc095233a65784ce12e228721fe42485"
+    },
+    {
+      "bytes": 142,
+      "path": "node_modules/@modelcontextprotocol/client/dist/shimsBrowser.d.cts.map",
+      "sha256": "4aedeb3e61818cabe151c31c0b4987d74725ed4173b0005b6022ef59d56f5bd1"
+    },
+    {
+      "bytes": 142,
+      "path": "node_modules/@modelcontextprotocol/client/dist/shimsBrowser.d.mts.map",
+      "sha256": "3ee388bc56761215405a3d31fc834d6247b99009e9385595217c24dca01f7a3f"
+    },
+    {
+      "bytes": 725,
+      "path": "node_modules/@modelcontextprotocol/client/dist/shimsBrowser.mjs.map",
+      "sha256": "22f990cd5e8b032e4e6416a89659e177d30f4ff2153d154203b7438eea28a34a"
+    },
+    {
+      "bytes": 717,
+      "path": "node_modules/@modelcontextprotocol/client/dist/shimsNode.cjs.map",
+      "sha256": "56e27e9ff13252a2f1a8f753f1f8304d44015e045bf2781d4e8243d918b967e6"
+    },
+    {
+      "bytes": 136,
+      "path": "node_modules/@modelcontextprotocol/client/dist/shimsNode.d.cts.map",
+      "sha256": "d0755d862b89c11a4ef4c4cc95b4ae72ec36ccd7c4c9f109aa258e63901f3c02"
+    },
+    {
+      "bytes": 136,
+      "path": "node_modules/@modelcontextprotocol/client/dist/shimsNode.d.mts.map",
+      "sha256": "398620c507e9fbccbf47b15cbc56e5a26557384ca2fe1e574a4a53065dbf6834"
+    },
+    {
+      "bytes": 717,
+      "path": "node_modules/@modelcontextprotocol/client/dist/shimsNode.mjs.map",
+      "sha256": "89983a4181b8805660346278d1f48f1af3cfca7569f2ea738013c7a91d40f767"
+    },
+    {
+      "bytes": 1213,
+      "path": "node_modules/@modelcontextprotocol/client/dist/shimsWorkerd.cjs.map",
+      "sha256": "ae2712d5cc755e5066ddd2a8e0db2bdb0e7728343c994c4176a3a52da416dc15"
+    },
+    {
+      "bytes": 147,
+      "path": "node_modules/@modelcontextprotocol/client/dist/shimsWorkerd.d.cts.map",
+      "sha256": "e3235f962e0badd00bd8ce079db201a39207a8cf6ea94ada8f8b98572e9450cb"
+    },
+    {
+      "bytes": 147,
+      "path": "node_modules/@modelcontextprotocol/client/dist/shimsWorkerd.d.mts.map",
+      "sha256": "962795598f1483774386d5c07f69d2105df696b9eb03a2f5c1de8154b0c70367"
+    },
+    {
+      "bytes": 1196,
+      "path": "node_modules/@modelcontextprotocol/client/dist/shimsWorkerd.mjs.map",
+      "sha256": "2f3c72a524dcbb4a7581f8a47e5934d4a2c9b1278727f51c0d36ef7fd55f835e"
+    },
+    {
+      "bytes": 767734,
+      "path": "node_modules/@modelcontextprotocol/client/dist/src-Bk_IesNm.cjs.map",
+      "sha256": "ba647efc9050934f9a20304a9a7ec468c459317cca698a66529b170830f454ee"
+    },
+    {
+      "bytes": 761917,
+      "path": "node_modules/@modelcontextprotocol/client/dist/src-CwK0oHtt.mjs.map",
+      "sha256": "7c3c44bf6848d484ef3ab84de827c29aaf24e1bc3b5adb701febfd12555b639a"
+    },
+    {
+      "bytes": 14749,
+      "path": "node_modules/@modelcontextprotocol/client/dist/stdio.cjs.map",
+      "sha256": "b140679634acd6019e16473528a37bcb2f30c72fee71e98afaacfc631f853359"
+    },
+    {
+      "bytes": 444,
+      "path": "node_modules/@modelcontextprotocol/client/dist/stdio.d.cts.map",
+      "sha256": "5a71ecda88066d214de24632cb1bce505512a003e6fad28efe603fdfebcfd078"
+    },
+    {
+      "bytes": 444,
+      "path": "node_modules/@modelcontextprotocol/client/dist/stdio.d.mts.map",
+      "sha256": "fe616c4aa9342dc8e8af2b137af4d447ce6906105fb69f02487b289a65469bfe"
+    },
+    {
+      "bytes": 14650,
+      "path": "node_modules/@modelcontextprotocol/client/dist/stdio.mjs.map",
+      "sha256": "0d5efa842faaa9b0847d2772e31f01c7a45f882a6502cc7bb3fa99c264705282"
+    },
+    {
+      "bytes": 63565,
+      "path": "node_modules/@modelcontextprotocol/client/dist/types-DiczFWe2.d.mts.map",
+      "sha256": "d3055055511b6a9fa7e0b523460dda87c2605eb605fbb71361f83c5ce615be55"
+    },
+    {
+      "bytes": 63565,
+      "path": "node_modules/@modelcontextprotocol/client/dist/types-Drpxv9AQ.d.cts.map",
+      "sha256": "52dfff70d74a682320183598aa848d91ae9f042e5e9ff489f856e4b62921dafb"
+    },
+    {
+      "bytes": 18672,
+      "path": "node_modules/@modelcontextprotocol/core/dist/auth-BAmDOPGT.mjs.map",
+      "sha256": "e31a0eba8ec039f43cbeb0b43b4ea214bb66ce528f66c62365ca29d272289a65"
+    },
+    {
+      "bytes": 1607,
+      "path": "node_modules/@modelcontextprotocol/core/dist/auth-BKoqUjty.d.mts.map",
+      "sha256": "558eb9730e8da539979089c4919ccf14379e0d362f7c3c7812b1492dbb3345ad"
+    },
+    {
+      "bytes": 18831,
+      "path": "node_modules/@modelcontextprotocol/core/dist/auth-Db9tdUZ4.cjs.map",
+      "sha256": "aab2cf3c62fbc43d165f39ab6601cd3bbd18a029273ff355bb20dae039638967"
+    },
+    {
+      "bytes": 1607,
+      "path": "node_modules/@modelcontextprotocol/core/dist/auth-ZrBKQgt5.d.cts.map",
+      "sha256": "b4e5877a47fa1f584237d4b5b6399911983f0c7d1205b8c0ffc8d9f776b35ac3"
+    },
+    {
+      "bytes": 2076,
+      "path": "node_modules/@modelcontextprotocol/core/dist/capability-CNqunKp8.d.mts.map",
+      "sha256": "11eb2ab5ed45c146f56fbd16761a4c89c5b0f6286530c485171d50e6901c78a4"
+    },
+    {
+      "bytes": 2076,
+      "path": "node_modules/@modelcontextprotocol/core/dist/capability-CzCySSSM.d.cts.map",
+      "sha256": "15d6fbed592543ebd9e4bc5d5fadf382a6e0de7b76ba2d97b4b121f94863bda1"
+    },
+    {
+      "bytes": 20988,
+      "path": "node_modules/@modelcontextprotocol/core/dist/ext/events/index.cjs.map",
+      "sha256": "8e2594affde2e5314d89b13fa3fd1fac3ecefb8c8446645bf89011c3bad378a1"
+    },
+    {
+      "bytes": 4522,
+      "path": "node_modules/@modelcontextprotocol/core/dist/ext/events/index.d.cts.map",
+      "sha256": "4d166cf07921e3f6b6ca9a1bd899a7446490b85ba4d52bf414e11e2052ee3579"
+    },
+    {
+      "bytes": 4539,
+      "path": "node_modules/@modelcontextprotocol/core/dist/ext/events/index.d.mts.map",
+      "sha256": "5570ed3f03d99c7b78f6166e4e802e3135cddfc679631fcb3dfc3f7095752e16"
+    },
+    {
+      "bytes": 20804,
+      "path": "node_modules/@modelcontextprotocol/core/dist/ext/events/index.mjs.map",
+      "sha256": "9f6610b6d0a6a5625c3d895139b3d6be1b1c7a0ed9077c27df7d55750c3f47b1"
+    },
+    {
+      "bytes": 7427,
+      "path": "node_modules/@modelcontextprotocol/core/dist/ext/skills/index.cjs.map",
+      "sha256": "87231c08d3970486d32073c4d2213544696c54a50c25e6bffec33ee0b49e7d85"
+    },
+    {
+      "bytes": 298,
+      "path": "node_modules/@modelcontextprotocol/core/dist/ext/skills/index.d.cts.map",
+      "sha256": "30b04c54d15403ef0fbcf402775e676fceef796d2d28385db155027aaa6af2dc"
+    },
+    {
+      "bytes": 298,
+      "path": "node_modules/@modelcontextprotocol/core/dist/ext/skills/index.d.mts.map",
+      "sha256": "6af4f03ca605bb39b2ee78c26afdf76523478006af50894c14fa1e2278aebf22"
+    },
+    {
+      "bytes": 7273,
+      "path": "node_modules/@modelcontextprotocol/core/dist/ext/skills/index.mjs.map",
+      "sha256": "4da678332042409cc319da3d14af269bf3a88302d19d079c654278501617e3bb"
+    },
+    {
+      "bytes": 11580,
+      "path": "node_modules/@modelcontextprotocol/core/dist/ext/tasks/index.cjs.map",
+      "sha256": "c8348488744b93c7f3d09490a39b57800c8eb95ff960962a8114f47e8d6b6017"
+    },
+    {
+      "bytes": 3499,
+      "path": "node_modules/@modelcontextprotocol/core/dist/ext/tasks/index.d.cts.map",
+      "sha256": "da9955309e3f9963afee4685e626668329fe0a6091546db76bcb292e59947f22"
+    },
+    {
+      "bytes": 3499,
+      "path": "node_modules/@modelcontextprotocol/core/dist/ext/tasks/index.d.mts.map",
+      "sha256": "3f337fba4414a9d048e9af3ec7c107fe030d5f37be4cf149139a1ca0925d74ab"
+    },
+    {
+      "bytes": 11509,
+      "path": "node_modules/@modelcontextprotocol/core/dist/ext/tasks/index.mjs.map",
+      "sha256": "84d0f45452a9865154d862fe0e66d7578a1d42f110db620b6005d9a12b9fb83b"
+    },
+    {
+      "bytes": 514,
+      "path": "node_modules/@modelcontextprotocol/core/dist/internal.d.cts.map",
+      "sha256": "3c2bce367c150ecef9ac1574c8d32e95c340148b26fdd1cecf76c09dc47cf533"
+    },
+    {
+      "bytes": 514,
+      "path": "node_modules/@modelcontextprotocol/core/dist/internal.d.mts.map",
+      "sha256": "2ce6eff8a4600e33c5fec7af4a00100d8090dd1c4908adbdd5c8996e50bcf6f2"
+    },
+    {
+      "bytes": 23057,
+      "path": "node_modules/@modelcontextprotocol/core/dist/schemas-BH_QzZbf.d.mts.map",
+      "sha256": "4631186dac69c4325e04ef440af5f033ec00bfa896ba4d3dbad2cc0f584a655b"
+    },
+    {
+      "bytes": 117092,
+      "path": "node_modules/@modelcontextprotocol/core/dist/schemas-BYQFHtSy.mjs.map",
+      "sha256": "0a75f8acf731e749177de8ac89413eb79c2affe9ce85e0715a1890c854219350"
+    },
+    {
+      "bytes": 23057,
+      "path": "node_modules/@modelcontextprotocol/core/dist/schemas-BmQMKRrN.d.cts.map",
+      "sha256": "4af16524dfc6c43f844b76e75d081ef657801e32d3cd3b139083fd5b4dd5a800"
+    },
+    {
+      "bytes": 117531,
+      "path": "node_modules/@modelcontextprotocol/core/dist/schemas-CF5FoF-4.cjs.map",
+      "sha256": "db316e0e93af94966f4a64ce8897f6d565d27cfe1055f0b83234e761a6deaf4d"
+    }
+  ],
+  "observed_utc": "2026-12-29T22:44:19.058988+00:00",
+  "python_wheels": [
+    {
+      "bytes": 13501,
+      "declared_license": "MIT",
+      "download_url": "https://files.pythonhosted.org/packages/55/0d/2169574afa94e34f477ceba1e739ae508ddc920b8a54c9e8fa6427054fda/annotated_types-0.9.0-py3-none-any.whl",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_members": [
+        {
+          "bytes": 1083,
+          "path": "annotated_types-0.9.0.dist-info/licenses/LICENSE",
+          "sha256": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d"
+        }
+      ],
+      "metadata_sha256": "5381f34040249dfdcdc7c0a94e24cd8c8a48bf23e69387692aaead9b048efe9e",
+      "metadata_url": "https://pypi.org/pypi/annotated-types/0.9.0/json",
+      "name": "annotated-types",
+      "requires_python": ">=3.11",
+      "sha256": "aaec44242fa1ca64010f6ee8b9f5c19108ad9d0ffed1bdf51a6676c639261ed0",
+      "version": "0.9.0",
+      "wheel": "annotated_types-0.9.0-py3-none-any.whl"
+    },
+    {
+      "bytes": 134670,
+      "declared_license": "MIT",
+      "download_url": "https://files.pythonhosted.org/packages/7f/91/e3093099b1b5fc519da2d0a3c08068408f0e9693481ae7bce5ccfd444280/anyio-4.17.0-py3-none-any.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1081,
+          "path": "anyio-4.17.0.dist-info/licenses/LICENSE",
+          "sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0"
+        }
+      ],
+      "metadata_sha256": "3bdc9f5866730cc4995e4973d651a4bf7aa59354713b13433e52d88780de7471",
+      "metadata_url": "https://pypi.org/pypi/anyio/4.17.0/json",
+      "name": "anyio",
+      "requires_python": ">=3.11",
+      "sha256": "211f4001d0faeb9c51acbb0555f063aa074a1b19f93ae577af258c1a4b6db765",
+      "version": "4.17.0",
+      "wheel": "anyio-4.17.0-py3-none-any.whl"
+    },
+    {
+      "bytes": 67548,
+      "declared_license": "MIT",
+      "download_url": "https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1109,
+          "path": "attrs-26.1.0.dist-info/licenses/LICENSE",
+          "sha256": "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f"
+        }
+      ],
+      "metadata_sha256": "a882bf941fb4a0bb748d0194df544121cc130f5fb15a710ab6b804c17d2899b7",
+      "metadata_url": "https://pypi.org/pypi/attrs/26.1.0/json",
+      "name": "attrs",
+      "requires_python": ">=3.9",
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "version": "26.1.0",
+      "wheel": "attrs-26.1.0-py3-none-any.whl"
+    },
+    {
+      "bytes": 127913,
+      "declared_license": "MPL-2.0",
+      "download_url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+      "license_classifiers": [
+        "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+      ],
+      "license_members": [
+        {
+          "bytes": 989,
+          "path": "certifi-2026.11.20.dist-info/licenses/LICENSE",
+          "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
+        }
+      ],
+      "metadata_sha256": "6959a4fa5a31855d093cdd90f5724ea5403dbdcec1402b4b4f00a6825dfdd5f7",
+      "metadata_url": "https://pypi.org/pypi/certifi/2026.11.20/json",
+      "name": "certifi",
+      "requires_python": ">=3.7",
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "version": "2026.11.20",
+      "wheel": "certifi-2026.11.20-py3-none-any.whl"
+    },
+    {
+      "bytes": 221525,
+      "declared_license": "MIT-0",
+      "download_url": "https://files.pythonhosted.org/packages/e9/02/4e7d553a7ac4b4238b38b3c1b80d486e9d4436f8d2acbf87a0997fe3f402/cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1123,
+          "path": "cffi-2.1.1.dist-info/licenses/LICENSE",
+          "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63"
+        }
+      ],
+      "metadata_sha256": "2255e530e3f80593a354e3d84a29966924d0e10309d1e3a6d50f845ab7d8df66",
+      "metadata_url": "https://pypi.org/pypi/cffi/2.1.1/json",
+      "name": "cffi",
+      "requires_python": ">=3.10",
+      "sha256": "b0431303acaea1089ad4b3e9ce4e6518193def1118d4073ca848635ee4ea2e96",
+      "version": "2.1.1",
+      "wheel": "cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    {
+      "bytes": 126163,
+      "declared_license": "BSD-3-Clause",
+      "download_url": "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1475,
+          "path": "click-8.5.1.dist-info/licenses/LICENSE.txt",
+          "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+        }
+      ],
+      "metadata_sha256": "d6ec5ff9b41fc09d046eb431973dae2eec594dba3a853d03f369c4e3b2fde9b6",
+      "metadata_url": "https://pypi.org/pypi/click/8.5.1/json",
+      "name": "click",
+      "requires_python": ">=3.10",
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+      "version": "8.5.1",
+      "wheel": "click-8.5.1-py3-none-any.whl"
+    },
+    {
+      "bytes": 4922676,
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "download_url": "https://files.pythonhosted.org/packages/fa/c2/26ca25185c0c1c42b6fbb1ec514c6fdf139be1d791c9071fd36d88987503/cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 197,
+          "path": "cryptography-51.0.1.dist-info/licenses/LICENSE",
+          "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb"
+        },
+        {
+          "bytes": 11360,
+          "path": "cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE",
+          "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+        },
+        {
+          "bytes": 1532,
+          "path": "cryptography-51.0.1.dist-info/licenses/LICENSE.BSD",
+          "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb"
+        }
+      ],
+      "metadata_sha256": "53f651e6247078b4b1588591b02e090fb6c1155ddbfd29e8c128228af9cec30b",
+      "metadata_url": "https://pypi.org/pypi/cryptography/51.0.1/json",
+      "name": "cryptography",
+      "requires_python": ">=3.9, !=3.9.0, !=3.9.1",
+      "sha256": "17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54",
+      "version": "51.0.1",
+      "wheel": "cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl"
+    },
+    {
+      "bytes": 37515,
+      "declared_license": "MIT",
+      "download_url": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_members": [
+        {
+          "bytes": 1124,
+          "path": "h11-0.16.0.dist-info/licenses/LICENSE.txt",
+          "sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361"
+        }
+      ],
+      "metadata_sha256": "97f4efb9cc00826f0408076983adc1a1e48e8f2cabf403aaf250f724e081440d",
+      "metadata_url": "https://pypi.org/pypi/h11/0.16.0/json",
+      "name": "h11",
+      "requires_python": ">=3.8",
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "version": "0.16.0",
+      "wheel": "h11-0.16.0-py3-none-any.whl"
+    },
+    {
+      "bytes": 78784,
+      "declared_license": "BSD-3-Clause",
+      "download_url": "https://files.pythonhosted.org/packages/7e/f5/f66802a942d491edb555dd61e3a9961140fd64c90bce1eafd741609d334d/httpcore-1.0.9-py3-none-any.whl",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_members": [
+        {
+          "bytes": 1518,
+          "path": "httpcore-1.0.9.dist-info/licenses/LICENSE.md",
+          "sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5"
+        }
+      ],
+      "metadata_sha256": "e26eca5c3d288fe9e6446af9bcbca1038ba688629d5c8a2886c47d74718d87a2",
+      "metadata_url": "https://pypi.org/pypi/httpcore/1.0.9/json",
+      "name": "httpcore",
+      "requires_python": ">=3.8",
+      "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+      "version": "1.0.9",
+      "wheel": "httpcore-1.0.9-py3-none-any.whl"
+    },
+    {
+      "bytes": 73532,
+      "declared_license": "BSD-3-Clause",
+      "download_url": "https://files.pythonhosted.org/packages/82/c6/dddba524648da23345e446e6413530474e19e44122dba752d34ae7c4ae57/httpx-0.29.0-py3-none-any.whl",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_members": [
+        {
+          "bytes": 1508,
+          "path": "httpx-0.29.0.dist-info/licenses/LICENSE.md",
+          "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d"
+        }
+      ],
+      "metadata_sha256": "46de13fee15f4b35077382828b8a1f4eda038946f703ee0b4615679f3ce197ef",
+      "metadata_url": "https://pypi.org/pypi/httpx/0.29.0/json",
+      "name": "httpx",
+      "requires_python": ">=3.10",
+      "sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+      "version": "0.29.0",
+      "wheel": "httpx-0.29.0-py3-none-any.whl"
+    },
+    {
+      "bytes": 8960,
+      "declared_license": "MIT",
+      "download_url": "https://files.pythonhosted.org/packages/d2/fd/6668e5aec43ab844de6fc74927e155a3b37bf40d7c3790e49fc0406b6578/httpx_sse-0.4.3-py3-none-any.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1072,
+          "path": "httpx_sse-0.4.3.dist-info/licenses/LICENSE",
+          "sha256": "beec67e4ee83a7af26f242bed9987aa863d6d2dfb776106aa2360c4187f31901"
+        }
+      ],
+      "metadata_sha256": "10290174877d76e44ac10aaa9ee06a591b140b99943bfde6c9ccf031527f1f59",
+      "metadata_url": "https://pypi.org/pypi/httpx-sse/0.4.3/json",
+      "name": "httpx-sse",
+      "requires_python": ">=3.9",
+      "sha256": "0ac1c9fe3c0afad2e0ebb25a934a59f4c7823b60792691f779fad2c5568830fc",
+      "version": "0.4.3",
+      "wheel": "httpx_sse-0.4.3-py3-none-any.whl"
+    },
+    {
+      "bytes": 70668,
+      "declared_license": "BSD-3-Clause",
+      "download_url": "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1541,
+          "path": "idna-3.22.dist-info/licenses/LICENSE.md",
+          "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04"
+        }
+      ],
+      "metadata_sha256": "5531931c1b9ebfab9d48de08f225f47eb5a6140aebb6d5858536b352a9e4c0cf",
+      "metadata_url": "https://pypi.org/pypi/idna/3.22/json",
+      "name": "idna",
+      "requires_python": ">=3.10",
+      "sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+      "version": "3.22",
+      "wheel": "idna-3.22-py3-none-any.whl"
+    },
+    {
+      "bytes": 90630,
+      "declared_license": "MIT",
+      "download_url": "https://files.pythonhosted.org/packages/69/90/f63fb5873511e014207a475e2bb4e8b2e570d655b00ac19a9a0ca0a385ee/jsonschema-4.26.0-py3-none-any.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1057,
+          "path": "jsonschema-4.26.0.dist-info/licenses/COPYING",
+          "sha256": "4f92a015a13c4d1a040bef018aa13430b4f1bc73b41b16bb846c346766de7439"
+        }
+      ],
+      "metadata_sha256": "d0c9ccdfa30c3cdc57b048c2be21123dfb0c2f4d6bef2e8324dcb4eac985cfcf",
+      "metadata_url": "https://pypi.org/pypi/jsonschema/4.26.0/json",
+      "name": "jsonschema",
+      "requires_python": ">=3.10",
+      "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+      "version": "4.26.0",
+      "wheel": "jsonschema-4.26.0-py3-none-any.whl"
+    },
+    {
+      "bytes": 18437,
+      "declared_license": "MIT",
+      "download_url": "https://files.pythonhosted.org/packages/41/45/1a4ed80516f02155c51f51e8cedb3c1902296743db0bbc66608a0db2814f/jsonschema_specifications-2025.9.1-py3-none-any.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1057,
+          "path": "jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING",
+          "sha256": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c"
+        }
+      ],
+      "metadata_sha256": "91810d8f79384375ad0c0cf631e06903e2790b030d3fad2f1ad657b20ddd839e",
+      "metadata_url": "https://pypi.org/pypi/jsonschema-specifications/2025.9.1/json",
+      "name": "jsonschema-specifications",
+      "requires_python": ">=3.9",
+      "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+      "version": "2025.9.1",
+      "wheel": "jsonschema_specifications-2025.9.1-py3-none-any.whl"
+    },
+    {
+      "bytes": 234581,
+      "declared_license": "MIT",
+      "download_url": "https://files.pythonhosted.org/packages/f5/f4/e58bc33317c92a0203664daaf00bf6f41166cc0149e5d6870a03f7cd004a/mcp-1.30.0-py3-none-any.whl",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_members": [
+        {
+          "bytes": 1071,
+          "path": "mcp-1.30.0.dist-info/licenses/LICENSE",
+          "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d"
+        }
+      ],
+      "metadata_sha256": "2e1d69ab39de89caa6ca94436d0316232de20691f9e538b237f8b5fc5558621b",
+      "metadata_url": "https://pypi.org/pypi/mcp/1.30.0/json",
+      "name": "mcp",
+      "requires_python": ">=3.10",
+      "sha256": "666edb5009503e1047c9d60346a756f94b261f05cc2625f23d41c728ffc484d0",
+      "version": "1.30.0",
+      "wheel": "mcp-1.30.0-py3-none-any.whl"
+    },
+    {
+      "bytes": 62600,
+      "declared_license": "BSD-3-Clause",
+      "download_url": "https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1543,
+          "path": "pycparser-3.12.dist-info/licenses/LICENSE",
+          "sha256": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90"
+        }
+      ],
+      "metadata_sha256": "e919b291615d54a2328a0da6128cd9d95601ad04d27cec48eeb75e0d57c3b6ad",
+      "metadata_url": "https://pypi.org/pypi/pycparser/3.12/json",
+      "name": "pycparser",
+      "requires_python": ">=3.11",
+      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+      "version": "3.12",
+      "wheel": "pycparser-3.12-py3-none-any.whl"
+    },
+    {
+      "bytes": 494865,
+      "declared_license": "MIT",
+      "download_url": "https://files.pythonhosted.org/packages/8a/8c/824a686c4ba815ddb0722f9e66272088bccd4e1ae1d2f7015375e4a4fc7f/pydantic-2.14.4-py3-none-any.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1129,
+          "path": "pydantic-2.14.4.dist-info/licenses/LICENSE",
+          "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3"
+        }
+      ],
+      "metadata_sha256": "5d722dd4d4d25910be858c847dc61d0ca53d641ed016db61da937c8af49e35a9",
+      "metadata_url": "https://pypi.org/pypi/pydantic/2.14.4/json",
+      "name": "pydantic",
+      "requires_python": ">=3.10",
+      "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+      "version": "2.14.4",
+      "wheel": "pydantic-2.14.4-py3-none-any.whl"
+    },
+    {
+      "bytes": 2269323,
+      "declared_license": "MIT",
+      "download_url": "https://files.pythonhosted.org/packages/79/e3/df03dc4e10c460d37dad8921ec9c6f177bc33d4f2da808d5ae4d8f11acfe/pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1080,
+          "path": "pydantic_core-2.50.5.dist-info/licenses/LICENSE",
+          "sha256": "2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a"
+        }
+      ],
+      "metadata_sha256": "680b0b965140b7d57c09767852ad8cb1687367b17c0c2c9ca96a02a393174d87",
+      "metadata_url": "https://pypi.org/pypi/pydantic-core/2.50.5/json",
+      "name": "pydantic-core",
+      "requires_python": ">=3.10",
+      "sha256": "88b543705849d0c59343f97c38296dbf59eb7b3c9565bd4fe1ed638ba38da5ed",
+      "version": "2.50.5",
+      "wheel": "pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    {
+      "bytes": 85055,
+      "declared_license": "MIT",
+      "download_url": "https://files.pythonhosted.org/packages/d3/35/b4540541f66c9bd9508e44e1147af2032a43bed1f279a696c22dfa4e0e4e/pydantic_settings-2.16.4-py3-none-any.whl",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_members": [
+        {
+          "bytes": 1103,
+          "path": "pydantic_settings-2.16.4.dist-info/licenses/LICENSE",
+          "sha256": "eb355a753e020346d33d83bf9769135b89fc610568ac531a01c295bcee7fd998"
+        }
+      ],
+      "metadata_sha256": "b86699cd12a7549c01769ae24ba36fb85ae6933d059d0f715f875bb62915ce5b",
+      "metadata_url": "https://pypi.org/pypi/pydantic-settings/2.16.4/json",
+      "name": "pydantic-settings",
+      "requires_python": ">=3.11",
+      "sha256": "4847e7bee4579e8cc3c74beb22e462807270811e6aaadb4d07271a481e9daa75",
+      "version": "2.16.4",
+      "wheel": "pydantic_settings-2.16.4-py3-none-any.whl"
+    },
+    {
+      "bytes": 33860,
+      "declared_license": "MIT",
+      "download_url": "https://files.pythonhosted.org/packages/50/ca/44de4e75f8aadc457f0634be3b542815078ded46dca30efb960edeecad6e/pyjwt-2.15.1-py3-none-any.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1085,
+          "path": "pyjwt-2.15.1.dist-info/licenses/LICENSE",
+          "sha256": "797a7a20231d4c433e9f1911db1731d06b5828b98f499819a034f7c0f56f5ce5"
+        }
+      ],
+      "metadata_sha256": "f13089db8caff0efbdec85ab5c3fa281a3cc76d5b708c74fab427c98e1f29a0d",
+      "metadata_url": "https://pypi.org/pypi/pyjwt/2.15.1/json",
+      "name": "pyjwt",
+      "requires_python": ">=3.9",
+      "sha256": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193",
+      "version": "2.15.1",
+      "wheel": "pyjwt-2.15.1-py3-none-any.whl"
+    },
+    {
+      "bytes": 25450,
+      "declared_license": "BSD-3-Clause",
+      "download_url": "https://files.pythonhosted.org/packages/d8/a4/fcf237989bf55cbec89815d0520bc804748ff216537b905b8bc1efa902b6/python_dotenv-1.2.5-py3-none-any.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1556,
+          "path": "python_dotenv-1.2.5.dist-info/licenses/LICENSE",
+          "sha256": "80619b7049f08c81683ad0e01f08f257a840652dd71ee83146d36658c7d2c2b9"
+        }
+      ],
+      "metadata_sha256": "780e6da30588a416aa5c84903e3dfa68721238226bbdce6d8d549fc18886f515",
+      "metadata_url": "https://pypi.org/pypi/python-dotenv/1.2.5/json",
+      "name": "python-dotenv",
+      "requires_python": ">=3.10",
+      "sha256": "073c49d7fb901a4825ab4a42bb8c4b18e1a13b7b920344888a6f40dc1f9ae300",
+      "version": "1.2.5",
+      "wheel": "python_dotenv-1.2.5-py3-none-any.whl"
+    },
+    {
+      "bytes": 33830,
+      "declared_license": "Apache-2.0",
+      "download_url": "https://files.pythonhosted.org/packages/ba/0c/7cac656d268ae5b1c7626759d5481e1235656c6dfd21db32d0c8cdd9f066/python_multipart-0.0.37-py3-none-any.whl",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_members": [
+        {
+          "bytes": 11358,
+          "path": "python_multipart-0.0.37.dist-info/licenses/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "metadata_sha256": "6c85ce86a47f14d04a73c788d3371d68227f8d44ba74bd31d46990771abe5e9d",
+      "metadata_url": "https://pypi.org/pypi/python-multipart/0.0.37/json",
+      "name": "python-multipart",
+      "requires_python": ">=3.11",
+      "sha256": "d5b93904aa435d764f9fe8136daf870671aeaba51655be8c1112131bfe8369cd",
+      "version": "0.0.37",
+      "wheel": "python_multipart-0.0.37-py3-none-any.whl"
+    },
+    {
+      "bytes": 26766,
+      "declared_license": "MIT",
+      "download_url": "https://files.pythonhosted.org/packages/2c/58/ca301544e1fa93ed4f80d724bf5b194f6e4b945841c5bfd555878eea9fcb/referencing-0.37.0-py3-none-any.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1057,
+          "path": "referencing-0.37.0.dist-info/licenses/COPYING",
+          "sha256": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c"
+        }
+      ],
+      "metadata_sha256": "a67968d8e03aa45e650fc2ff0d07796676db1a7841ce8e810bf2dba5af689464",
+      "metadata_url": "https://pypi.org/pypi/referencing/0.37.0/json",
+      "name": "referencing",
+      "requires_python": ">=3.10",
+      "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+      "version": "0.37.0",
+      "wheel": "referencing-0.37.0-py3-none-any.whl"
+    },
+    {
+      "bytes": 371393,
+      "declared_license": "MIT",
+      "download_url": "https://files.pythonhosted.org/packages/14/fa/0177b6c48fad9d8b067f96697ffb4e50443eefd2d4ddffc3809f36ca0596/rpds_py-2026.12.2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1057,
+          "path": "rpds_py-2026.12.2.dist-info/licenses/LICENSE",
+          "sha256": "314e4e91be3baa93c0fb4bccc9e4e97cd643eb839b065af921782c2175fe9909"
+        }
+      ],
+      "metadata_sha256": "e83064518f7f11f5cb5183e4ea15a06df244fdc9946ac0a4ca7f683d1c7713a1",
+      "metadata_url": "https://pypi.org/pypi/rpds-py/2026.12.2/json",
+      "name": "rpds-py",
+      "requires_python": ">=3.12",
+      "sha256": "94f02e36e78c3da7d0b2121d5ceb98602c459f3ff73da535482ebf8d1579b60b",
+      "version": "2026.12.2",
+      "wheel": "rpds_py-2026.12.2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    {
+      "bytes": 26965,
+      "declared_license": "BSD-3-Clause",
+      "download_url": "https://files.pythonhosted.org/packages/19/85/a2172fa76f52ed61a6d81b7a9e4762f4d0de4fc1bbcb01d3950d0dacea99/sse_starlette-5.0.0-py3-none-any.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1511,
+          "path": "sse_starlette-5.0.0.dist-info/licenses/LICENSE",
+          "sha256": "80af6bfccbebd2c14d4aab96695cab9950e177190cc80f5ef819e99996883e8e"
+        }
+      ],
+      "metadata_sha256": "47aa2348b10c1517a9282eb236c3e0f92d3987cabbc8e4c144665101f084e6b7",
+      "metadata_url": "https://pypi.org/pypi/sse-starlette/5.0.0/json",
+      "name": "sse-starlette",
+      "requires_python": ">=3.11",
+      "sha256": "b661fdea3bca44a2f5e3c0bfdcdab74437ae2562351e65dd14322acbe27608fd",
+      "version": "5.0.0",
+      "wheel": "sse_starlette-5.0.0-py3-none-any.whl"
+    },
+    {
+      "bytes": 81601,
+      "declared_license": "BSD-3-Clause",
+      "download_url": "https://files.pythonhosted.org/packages/4f/c5/fe416a5a1e7666ad242bfe3fc875a3e0bc41636d0dbe55392ea6cabdda36/starlette-1.11.2-py3-none-any.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1518,
+          "path": "starlette-1.11.2.dist-info/licenses/LICENSE.md",
+          "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf"
+        }
+      ],
+      "metadata_sha256": "776eaaea250da65499445048ac20ed28ba5766abba0cc3b69724f1ae9d5ee171",
+      "metadata_url": "https://pypi.org/pypi/starlette/1.11.2/json",
+      "name": "starlette",
+      "requires_python": ">=3.11",
+      "sha256": "90b90d0111f9dee1411d613b4a57efb31e6cd8c3f506efddd5f7b15dd32e1aa1",
+      "version": "1.11.2",
+      "wheel": "starlette-1.11.2-py3-none-any.whl"
+    },
+    {
+      "bytes": 45571,
+      "declared_license": "PSF-2.0",
+      "download_url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 13936,
+          "path": "typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+        }
+      ],
+      "metadata_sha256": "2140da00d62dde967f52d0be0ae28444f1d6a3fe603f52c83c23988c32122d5a",
+      "metadata_url": "https://pypi.org/pypi/typing-extensions/4.16.0/json",
+      "name": "typing-extensions",
+      "requires_python": ">=3.9",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "version": "4.16.0",
+      "wheel": "typing_extensions-4.16.0-py3-none-any.whl"
+    },
+    {
+      "bytes": 14874,
+      "declared_license": "MIT",
+      "download_url": "https://files.pythonhosted.org/packages/de/0c/ea2544850a7c135e15033a5c7a8e7211136184b7ae63e2239d557c2b3019/typing_inspection-0.4.5-py3-none-any.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1090,
+          "path": "typing_inspection-0.4.5.dist-info/licenses/LICENSE",
+          "sha256": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3"
+        }
+      ],
+      "metadata_sha256": "5143a2b62f3dcf4202e44c2b48d661a1251059f65fc4a996040278adc4a8c5eb",
+      "metadata_url": "https://pypi.org/pypi/typing-inspection/0.4.5/json",
+      "name": "typing-inspection",
+      "requires_python": ">=3.10",
+      "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+      "version": "0.4.5",
+      "wheel": "typing_inspection-0.4.5-py3-none-any.whl"
+    },
+    {
+      "bytes": 89603,
+      "declared_license": "BSD-3-Clause",
+      "download_url": "https://files.pythonhosted.org/packages/0c/91/6f86d2781c752382f77f9b7f1dbbbaafd5172e9cc7b36a9804f99a0d9007/uvicorn-0.58.0-py3-none-any.whl",
+      "license_classifiers": [],
+      "license_members": [
+        {
+          "bytes": 1526,
+          "path": "uvicorn-0.58.0.dist-info/licenses/LICENSE.md",
+          "sha256": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371"
+        }
+      ],
+      "metadata_sha256": "bfdd1b07b5d595514ce81042cb720d9511ad540031de71d4628bf186432f7b2d",
+      "metadata_url": "https://pypi.org/pypi/uvicorn/0.58.0/json",
+      "name": "uvicorn",
+      "requires_python": ">=3.11",
+      "sha256": "438461e63406d4d7688c70cfe5b83ac9bbb3dae0554e653fe4d154c64665603e",
+      "version": "0.58.0",
+      "wheel": "uvicorn-0.58.0-py3-none-any.whl"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Test-only Linux x64 Python 3.14.11 / Node 24.24.0 dependencies; not shipped in ipkvm",
+  "source_identity": {
+    "python_sdk": "8c2fa6eabacde869d75568e33b9d466b58c2f512",
+    "typescript_sdk": "fae78de4b96fac9a5999e8dbbaf089750e60461f"
+  },
+  "verification": {
+    "npm_ci_ignore_scripts_passed": true,
+    "npm_tarballs_match_lock_sha512": true,
+    "offline_hash_locked_python_install": true,
+    "pip_check_passed": true,
+    "wheel_hashes_match_versioned_pypi": true
+  }
+}

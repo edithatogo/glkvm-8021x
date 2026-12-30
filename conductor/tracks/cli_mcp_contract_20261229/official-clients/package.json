@@ -1,0 +1,9 @@
+{
+  "name": "glkvm-official-client-metadata-fixtures",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": "24.24.x" },
+  "dependencies": { "@modelcontextprotocol/client": "2.6.0" }
+}

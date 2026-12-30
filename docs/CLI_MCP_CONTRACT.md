@@ -271,3 +271,18 @@ snapshot identities above are separate from moving documentation URLs.
 - [Rust SDK source and declared MSRV](https://github.com/modelcontextprotocol/rust-sdk/blob/07b4ea9142046aa33d202ec3bc5a86ab64b606ce/Cargo.toml)
 - [Rust SDK profile and features](https://github.com/modelcontextprotocol/rust-sdk/blob/07b4ea9142046aa33d202ec3bc5a86ab64b606ce/crates/rmcp/Cargo.toml)
 - [Conformance framework snapshot](https://github.com/modelcontextprotocol/conformance/blob/540e9bdcc76e402f5a6a7dea575f851ab6cfd287/README.md)
+
+## Dated bounded qualification — 30 December 2026
+
+The [PR79 correction](../conductor/tracks/cli_mcp_contract_20261229/credential-receiving-20261230.md)
+has been independently reviewed, hosted-tested and received. It qualifies
+isolated credential/modifier fixtures, exact locked Rust 1.99.0 on Linux x64
+and the existing eight native build/startup/metadata contracts. Real credential
+store behavior and the full target specification above remain open.
+
+The [maintained official-client assessment](../conductor/tracks/cli_mcp_contract_20261229/maintained-client-metadata.md)
+records Python SDK 1.30.0 and TypeScript client 2.6.0. Both actual local binary
+probes negotiated the implemented legacy `2024-11-05` revision, observed two
+stable fourteen-tool catalogues and matched an empty CLI/MCP device list.
+The final-base combined candidate needs its own hosted and receiving evidence.
+This is not modern MCP, operational-tool or all-host client qualification.

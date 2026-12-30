@@ -4,11 +4,11 @@
   "status": "in_progress",
   "created_at": "2026-12-29",
   "updated_at": "2026-12-30",
-  "description": "Received held staging and offline native-profile adapter; actual native production, immutable transport, built inventory, provenance, independent rebuild, lifecycle and support gates remain open.",
+  "description": "Received held staging/offline adapter and central native transport prerequisite; inert consumer contract awaits hosted qualification; actual release, inventory, provenance, independent rebuild, lifecycle and support gates remain open.",
   "recommendation_ids": [
     "Q08"
   ],
-  "recorded_stage": "held_staging_and_offline_native_adapter_received_full_release_qualification_pending",
+  "recorded_stage": "upstream_native_transport_received_consumer_contract_hosted_pending",
   "audit_source_sha": "367599d04a475047661376ee071dc552837526e6",
   "standards_source_sha": "2507ec6f847e2bcc9f5dc44159b15a47c08c90c5",
   "readiness": "../../readiness.json",
@@ -21,14 +21,18 @@
       "repository": "edithatogo/repository-standards",
       "owner": "existing F05 / SEC-21",
       "capability": "received native-binary archive schema/profile and qualified artifact transport",
-      "status": "offline_profile_received_actual_native_transport_and_release_qualification_pending",
+      "status": "opaque_native_transport_received_full_release_qualification_open",
       "external_issue_or_pr_opened": true,
       "issue": "https://github.com/edithatogo/repository-standards/issues/761",
       "coordination_pr": "https://github.com/edithatogo/repository-standards/pull/758",
       "historical_status": "request_open_producer_acceptance_pending",
       "offline_profile_received_commit": "598ee311a32e246cb1b0c467cfc9e1a3276ba7a4",
       "receiving_documentation_commit": "ed5f3c1f7e612459cc15657830ff67771b065320",
-      "observation_scope": "Received records available at the consumer reconciliation source; no fresh issue-state or producer qualification is inferred."
+      "observation_scope": "Original central inert archive transport and provider identity/digest validation passed on an identical reviewed/tested/received tree. Consumer integration, full native profile, built inventory and publication acceptance remain separate.",
+      "status_before_transport_receiving": "offline_profile_received_actual_native_transport_and_release_qualification_pending",
+      "transport_received_commit": "4350153a8f0fb264da1c17a428c4b3610b6d1ec4",
+      "transport_pull_request": 799,
+      "transport_run": 52644509772
     }
   ],
   "planning_received": true,
@@ -48,6 +52,10 @@
     {
       "recorded_stage": "held_consumer_staging_received_native_profile_pending",
       "scope": "Historical held-staging state before received PR76 offline adapter and build-profile follow-through."
+    },
+    {
+      "recorded_stage": "held_staging_and_offline_native_adapter_received_full_release_qualification_pending",
+      "scope": "Prior consumer snapshot before central opaque native transport PR799 receiving."
     }
   ],
   "offline_native_adapter_receiving": {
@@ -59,5 +67,6 @@
     "receipt": "native-profile-receiving-20261229.md",
     "scope": "Offline adapter, existing-job fixture integration and bounded Windows build-profile correction; held tag staging and full release gates remain separate."
   },
-  "documentation_reconciliation_source": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152"
+  "documentation_reconciliation_source": "375078f73b76c0c49707aec463b60b5c8948c7b7",
+  "native_transport_consumer": "native-transport-consumer.md"
 }

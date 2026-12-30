@@ -23,8 +23,8 @@
   "device_qualification_complete": false,
   "fixture_receipt": "q06-fixture-receipt-20261229.json",
   "historical_recorded_stage": "inert_package_fixture_candidate",
-  "native_receipt_scope": "Historical native build/startup and three stdio plus five device-list tests per target at PR75/76; full runtime, minimum runtime, package lifecycle and production support remain unqualified.",
-  "native_received_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+  "native_receipt_scope": "Original PR79 native build/startup and three stdio plus five device-list tests per target, independently verified at its identical receiving tree. Full runtime, minimum runtime, package lifecycle and support remain unqualified.",
+  "native_received_commit": "375078f73b76c0c49707aec463b60b5c8948c7b7",
   "native_receiving_history": [
     {
       "pull_request": 71,
@@ -40,11 +40,29 @@
       "stdio_tests_per_target": 3,
       "device_list_tests_per_target": 5,
       "receipt": "native-request-shape-receipt-20261229.json"
+    },
+    {
+      "pull_request": 76,
+      "received_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+      "receipt": "../release_evidence_20261229/native-profile-receiving-20261229.md",
+      "scope": "Historical native build/startup and three stdio plus five device-list tests per target at PR75/76; full runtime, minimum runtime, package lifecycle and production support remain unqualified."
     }
   ],
-  "native_receiving_record": "../release_evidence_20261229/native-profile-receiving-20261229.md",
-  "native_candidate_receipt": "../release_evidence_20261229/native-profile-candidate-receipt-20261229.json",
-  "native_receiving_tree_receipt": "../release_evidence_20261229/native-profile-received-receipt-20261229.json",
-  "documentation_reconciliation_source": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152",
-  "readiness": "../../readiness.json"
+  "native_receiving_record": "../cli_mcp_contract_20261229/credential-receiving-20261230.md",
+  "native_candidate_receipt": "native-credential-receipt-20261230.json",
+  "native_receiving_tree_receipt": "../cli_mcp_contract_20261229/credential-receiving-20261230.json",
+  "documentation_reconciliation_source": "375078f73b76c0c49707aec463b60b5c8948c7b7",
+  "readiness": "../../readiness.json",
+  "latest_native_byte_receipt": "native-credential-receipt-20261230.json",
+  "historical_native_receipt_pointers": [
+    {
+      "received_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+      "values": {
+        "native_receiving_record": "../release_evidence_20261229/native-profile-receiving-20261229.md",
+        "native_candidate_receipt": "../release_evidence_20261229/native-profile-candidate-receipt-20261229.json",
+        "native_receiving_tree_receipt": "../release_evidence_20261229/native-profile-received-receipt-20261229.json"
+      }
+    }
+  ],
+  "native_receiving_tree_receipt_scope": "Original provider metadata and source-tree applicability; current receiving native archives were not downloaded or independently hashed. Original PR79 candidate archives were independently verified twice."
 }

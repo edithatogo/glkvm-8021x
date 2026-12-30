@@ -248,3 +248,13 @@ lock and native receipt producer retain their reviewed bytes. Consumer privacy,
 Rust, coverage, mutation, native archive verification and protected receiving
 still require fresh results on this candidate. No upstream result substitutes
 for that consumer evidence.
+
+## Subsequent protected receiving — 30 December 2026
+
+The preceding candidate statements are historical. All applicable final
+candidate gates, independent final-diff review and original eight-platform byte
+verification subsequently passed. PR79 was received at
+`375078f73b76c0c49707aec463b60b5c8948c7b7`; see the separate
+[receiving record](credential-receiving-20261230.md). Earlier failures and
+missing evidence retain their original dispositions. Broader Q07, release and
+support gates remain open.
