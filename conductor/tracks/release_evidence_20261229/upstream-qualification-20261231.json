@@ -1,0 +1,592 @@
+{
+  "schema_version": 1,
+  "record_kind": "bounded_upstream_tooling_qualification_and_dependency_snapshot",
+  "prepared_on": "2026-12-31",
+  "date_timezone": "Australia/Brisbane",
+  "owner": "release_evidence_20261229",
+  "requirements": [
+    "R-M01",
+    "R-M02",
+    "R-M12",
+    "R-M13",
+    "R-M14",
+    "R-M17"
+  ],
+  "scope": "Documentation and readiness follow-through for actual hosted F05 tooling evidence and unresolved receiving dependencies; no application, workflow or platform-registry changes.",
+  "consumer_baseline": {
+    "public_commit_sha": "daec04a1f37630da0934b3419c8b30fb9a3d162c",
+    "tree_sha": "e7517695c4cdc6552171592a106abb7d999a8450",
+    "open_pull_requests_at_preparation": 0,
+    "branches_at_preparation": [
+      "main"
+    ],
+    "proposed_branch_collision": false
+  },
+  "consumer_pr83_receiving": {
+    "pull_request": 83,
+    "url": "https://github.com/edithatogo/glkvm-8021x/pull/83",
+    "candidate": {
+      "public_commit_sha": "9e266828cbac90fc781173e0c3692b0a50027f43",
+      "tree_sha": "e7517695c4cdc6552171592a106abb7d999a8450"
+    },
+    "tested_pull_request": {
+      "public_commit_sha": "5089909b0c647ac403f58352e621e5a87621a768",
+      "tree_sha": "e7517695c4cdc6552171592a106abb7d999a8450"
+    },
+    "received": {
+      "public_commit_sha": "daec04a1f37630da0934b3419c8b30fb9a3d162c",
+      "tree_sha": "e7517695c4cdc6552171592a106abb7d999a8450",
+      "merged_at_utc": "2026-12-30T14:10:47Z",
+      "branch_pruned": true
+    },
+    "scope": "39 documentation/evidence and spelling-configuration files; no application, workflow, dependency or platform-registry change.",
+    "pull_request_checks": {
+      "success": 17,
+      "skipped": 3,
+      "failure": 0,
+      "required_success": 9
+    },
+    "pull_request_workflows": {
+      "success": 6
+    },
+    "workflow_references": [
+      {
+        "id": 52764709915,
+        "attempt": 1,
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52764709915"
+      },
+      {
+        "id": 52764709827,
+        "attempt": 1,
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52764709827"
+      },
+      {
+        "id": 52764709848,
+        "attempt": 1,
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52764709848"
+      },
+      {
+        "id": 52764709767,
+        "attempt": 1,
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52764709767"
+      },
+      {
+        "id": 52764710420,
+        "attempt": 1,
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52764710420"
+      },
+      {
+        "id": 52764709797,
+        "attempt": 1,
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52764709797"
+      }
+    ],
+    "natural_received_main": {
+      "observed_at_utc": "2026-12-30T14:23:27.483Z",
+      "check_counts": {
+        "success": 24,
+        "skipped": 2
+      },
+      "workflow_counts": {
+        "success": 10,
+        "cancelled": 1
+      },
+      "cancelled_observer": {
+        "run_id": 52767014207,
+        "event": "push",
+        "conclusion": "cancelled",
+        "job_count": 0,
+        "cause": "Not adjudicated from the retained provider metadata.",
+        "separate_natural_successor_run_id": 52767277603,
+        "successor_event": "workflow_run",
+        "successor_conclusion": "success"
+      },
+      "no_new_native_matrix": true
+    },
+    "functional_receiving": {
+      "public_commit_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "requirements": [
+        "Q06",
+        "Q07"
+      ],
+      "scope": "Existing PR82 native and CLI/MCP functional receiving scope remains unchanged; PR83 does not create new native binary evidence."
+    },
+    "hosted_conductor_coherence": {
+      "schema_version": 1,
+      "repository": "edithatogo/glkvm-8021x",
+      "pull_request": 83,
+      "run_id": 52764709827,
+      "job_id": 163314066667,
+      "public_commit_sha": "9e266828cbac90fc781173e0c3692b0a50027f43",
+      "tested_public_commit_sha": "5089909b0c647ac403f58352e621e5a87621a768",
+      "received_public_commit_sha": "daec04a1f37630da0934b3419c8b30fb9a3d162c",
+      "tree_sha": "e7517695c4cdc6552171592a106abb7d999a8450",
+      "checker_commit": "2507ec6f847e2bcc9f5dc44159b15a47c08c90c5",
+      "checker_blob": "39cb523e1cd14288620fa763e70d6b70266a72c9",
+      "tracks_passed": 6,
+      "agent_execution": false,
+      "original_log_sha256": "31adb6421879952e14332fc7e73ad7c4432e551644091cb61873d6915ba3bfdc",
+      "original_log_bytes": 35473,
+      "url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52764709827/job/163314066667",
+      "scope": "Original hosted six-track structural audit of the received PR83 documentation candidate; distinct from local 23-track checks and PR82 functional scope.",
+      "receipt": "tracks/release_evidence_20261229/upstream-qualification-20261231.json"
+    }
+  },
+  "upstream_pr808": {
+    "repository": "edithatogo/repository-standards",
+    "pull_request": 808,
+    "url": "https://github.com/edithatogo/repository-standards/pull/808",
+    "published": {
+      "public_commit_sha": "bb1fe0e5d8c57c8804460224d7212fec59ff0b12",
+      "tree_sha": "c50c960299a89a333571edbe6fdc692044d09e1d",
+      "integration_base_public_commit_sha": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3"
+    },
+    "actual_tested_merge": {
+      "public_commit_sha": "0681125dbe8db348f0a3573f75babaa58ccb1fa5",
+      "tree_sha": "b5b3dd0f6e2d30b57072c79af52bba8464187753",
+      "received_base_public_commit_sha": "36c80ae67d0059676274df8da80c2b3fb6596903"
+    },
+    "codeql_source": "Published candidate head/tree directly, distinct from the merge checkout used by policy, F05, privacy and enrolled jobs.",
+    "source_applicability": {
+      "reviewed_paths": 9,
+      "all_nine_reviewed_blobs_unchanged": true,
+      "incoming_disjoint_paths": 7,
+      "outside_nine_paths_matches_received_test_base": true
+    },
+    "checks_observed_at_utc": "2026-12-30T14:59:15Z",
+    "check_counts": {
+      "skipped": 7,
+      "queued": 2,
+      "pending": 1,
+      "success": 23,
+      "failure": 2
+    },
+    "all_jobs_terminal": false,
+    "required_checks": [
+      {
+        "id": 163339337195,
+        "name": "policy-gate",
+        "status": "completed",
+        "conclusion": "success",
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52772128276/job/163339337195"
+      },
+      {
+        "id": 163339320099,
+        "name": "Analyze (actions)",
+        "status": "completed",
+        "conclusion": "success",
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52772124830/job/163339320099"
+      },
+      {
+        "id": 163339319938,
+        "name": "Analyze (python)",
+        "status": "completed",
+        "conclusion": "success",
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52772124830/job/163339319938"
+      }
+    ],
+    "failed_applicable_jobs": [
+      {
+        "id": 163339337580,
+        "name": "Enrolled Python security",
+        "status": "completed",
+        "conclusion": "failure",
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52772128504/job/163339337580"
+      },
+      {
+        "id": 163339336251,
+        "name": "privacy-and-secrets",
+        "status": "completed",
+        "conclusion": "failure",
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52772128350/job/163339336251"
+      }
+    ],
+    "pending_checks": [
+      {
+        "id": 163347336613,
+        "name": "policy-coverage",
+        "status": "queued",
+        "conclusion": null,
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52772128276/job/163347336613"
+      },
+      {
+        "id": 163347140410,
+        "name": "verify-inventory / Verify F05 release supply-chain contract",
+        "status": "pending",
+        "conclusion": null,
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52772128244/job/163347140410"
+      },
+      {
+        "id": 163345898585,
+        "name": "verify-native-transport / Verify F05 release supply-chain contract",
+        "status": "queued",
+        "conclusion": null,
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52772128244/job/163345898585"
+      }
+    ],
+    "protected_received": false
+  },
+  "hosted_f05_qualification": {
+    "status": "passed_for_complete_lock_install_import_and_inert_contract_scope",
+    "run_id": 52772128389,
+    "attempt": 1,
+    "job_id": 163339325600,
+    "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772128389/job/163339325600",
+    "completed_at_utc": "2026-12-30T14:50:46Z",
+    "python": "3.15.1",
+    "private_copied_interpreter": true,
+    "binary_only": true,
+    "require_hashes": true,
+    "requirements_path": "tooling/release-evidence-requirements.txt",
+    "installed": [
+      "fastjsonschema==2.22.3",
+      "PyYAML==6.0.5"
+    ],
+    "actual_imports": [
+      "release_supply_chain",
+      "native_release_profile"
+    ],
+    "unit_tests": {
+      "count": 43,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "duration_seconds": 4.303,
+      "strict_warnings": true
+    },
+    "inert_cases": {
+      "total": 8,
+      "positive_fixture_cases_remain_held": 2,
+      "negative_cases_rejected_as_expected": 6,
+      "actual_release_qualified": false
+    },
+    "source_bindings": {
+      ".github/workflows/f05-supply-chain-canary.yml": {
+        "bytes": 15876,
+        "sha256": "fbe21b4d172501aeb0aad523ce65959612b34f3639112fe4979d50f3663d2b60",
+        "git_blob": "f67284cf3c3c9631e0d68e28a32afa8026b521fb"
+      },
+      "tooling/release-evidence-requirements.txt": {
+        "bytes": 6648,
+        "sha256": "6689b212d1ade7bff561cb6dd3187ec69e498d6cb7c604ab30483049df7a8d3f",
+        "git_blob": "9f53077da05882fb742d6360eafc98a016dd3fcc"
+      },
+      "tooling/estate-evidence-requirements.txt": {
+        "bytes": 236,
+        "sha256": "3e66e34227e918ef76e97f9b3494b526e11abb049a9d884c6e85146bbd9f70b4",
+        "git_blob": "f71301855d28740ba44ca6fb0c6bf814e5ca1d36"
+      },
+      "scripts/release_supply_chain.py": {
+        "bytes": 43556,
+        "sha256": "bdc8a0d623a8cd383bc81862e209349653b3cfb28d09c95cf644c4f4d17330a8",
+        "git_blob": "0977aae8cd0c389851d2a1518e349e2defea7a1a"
+      },
+      "scripts/native_release_profile.py": {
+        "bytes": 19388,
+        "sha256": "1113589713d4b9b6d8bcf0a097a55f6296fabdc0ba86dfd86d9085f97752826c",
+        "git_blob": "7e98f80f162e2d300250c925a621e8e964dcab96"
+      },
+      "scripts/action_dependency_update.py": {
+        "bytes": 7844,
+        "sha256": "b1d64c72def32450c23c6989fde7dc0236b52fcbe391d861e77f3d005b3bd2f4",
+        "git_blob": "3e5347c84c23fbc11b4915c15e099f2ad879d968"
+      },
+      "scripts/prepare_ci_python.py": {
+        "bytes": 7074,
+        "sha256": "677c1afc8177e0ed55dc66d53b5610ea54b145ce6391bbe4f502a9cfabd14b81",
+        "git_blob": "d591d142e04133b41eb5b4e2487adffb2d70cc53"
+      },
+      "tests/test_release_supply_chain.py": {
+        "bytes": 106266,
+        "sha256": "877d8cd6e1911e4d84c0b3f31779683c525ce587b5b65d1218490febaed1e1c6",
+        "git_blob": "b97bb5a10bf565bfb9baf0f2780a03a03544843b"
+      },
+      "tests/fixtures/release-supply-chain-v1.json": {
+        "bytes": 3733,
+        "sha256": "41e93a5d096bd2264350a17b5ae164ac0d977e425cc1031eb5338c6c8b1ab486",
+        "git_blob": "2edeb558100b7aeb48270581c4997bbca290f06d"
+      }
+    },
+    "original_archive": {
+      "artifact_id": 18250671843,
+      "sha256": "768abd9d290aa147996105fa0b026ad71ec11a219ef2866aca927e496363f066",
+      "bytes": 858,
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772128389/artifacts/18250671843"
+    },
+    "report_sha256": "058a2b98967a6676b342995ec6608dcac03c6405d6efcc2f6c82bb31a2a611bd",
+    "original_log_sha256": "b32ea734c86d5a48e2f9517ec98d1875e23adcfd35cf3e432163bcd9b91c62f3",
+    "scope_limit": "Actual hosted dependency and nonpublishing fixture machinery only; no complete built-artifact inventory, native runtime, physical, provenance, independent reproducibility or support acceptance."
+  },
+  "hosted_policy_qualification": {
+    "run_id": 52772128276,
+    "job_id": 163339337195,
+    "attempt": 1,
+    "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772128276/job/163339337195",
+    "completed_at_utc": "2026-12-30T14:53:00Z",
+    "tests": 5161,
+    "modules": 390,
+    "skipped": 154,
+    "failures": 0,
+    "errors": 0,
+    "crashes": 0,
+    "timeouts": 0,
+    "relevant_subset_tests": 152,
+    "relevant_subset_failures_errors_skips": 0,
+    "socket_tests": 6,
+    "socket_failures_errors_skips": 0,
+    "counts_overlap": true,
+    "original_archive": {
+      "artifact_id": 18249808304,
+      "sha256": "cca50002b61f10727e8f6c78d3c761e1b9540bf4e3291298ed47ad17abde5382",
+      "bytes": 7230,
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772128276/artifacts/18249808304"
+    },
+    "result_sha256": "43b9678cb5d8ea6a1e3d0eb39cfcc44031e14ab8a2e61123fde1666a80649401"
+  },
+  "current_dependency_boundary": {
+    "observed_at_utc": "2026-12-30T15:02:05.446512+00:00",
+    "received_main": {
+      "public_commit_sha": "f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+      "tree_sha": "502790a0bcd9cd50a124d8319c745bc86008fa17",
+      "pull_request": 816,
+      "merged_at_utc": "2026-12-30T14:55:38Z"
+    },
+    "source_renewal_owner": 822,
+    "source_bindings_requiring_renewal": 6,
+    "caller_pin_owners": [
+      821,
+      826
+    ],
+    "privacy_disposition_owner": 826,
+    "overlapping_privacy_owners": [
+      805,
+      819
+    ],
+    "owners_at_check_snapshot": [
+      {
+        "pull_request": 821,
+        "public_commit_sha": "9cfee708fbe3a36490b890e0315947363d5364e0",
+        "base_public_commit_sha": "36c80ae67d0059676274df8da80c2b3fb6596903",
+        "state": "open",
+        "received": false,
+        "url": "https://github.com/edithatogo/repository-standards/pull/821"
+      },
+      {
+        "pull_request": 822,
+        "public_commit_sha": "16751f504e433526d169b42bc059c35ac88ada58",
+        "base_public_commit_sha": "36c80ae67d0059676274df8da80c2b3fb6596903",
+        "state": "open",
+        "received": false,
+        "url": "https://github.com/edithatogo/repository-standards/pull/822"
+      },
+      {
+        "pull_request": 826,
+        "public_commit_sha": "8cf580a1278c84401a634eb7947fa1efb2a1d3a2",
+        "base_public_commit_sha": "f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+        "state": "open",
+        "received": false,
+        "url": "https://github.com/edithatogo/repository-standards/pull/826"
+      },
+      {
+        "pull_request": 805,
+        "public_commit_sha": "cb8a77a1956e46f43e2a42bb5f4300d867c95bf7",
+        "base_public_commit_sha": "36c80ae67d0059676274df8da80c2b3fb6596903",
+        "state": "open",
+        "received": false,
+        "url": "https://github.com/edithatogo/repository-standards/pull/805"
+      },
+      {
+        "pull_request": 819,
+        "public_commit_sha": "a8918c205fc090f022c1f6936e06c4b7e227c2d2",
+        "base_public_commit_sha": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+        "state": "open",
+        "received": false,
+        "url": "https://github.com/edithatogo/repository-standards/pull/819"
+      }
+    ],
+    "privacy_registry_static_review": {
+      "owner": 826,
+      "candidate_registry_sha256": "aea55df2924e31aa4cac30fcd3e039c24d5813ac89bc3cf442ba87fac4b11f2d",
+      "utf8_bytes": 312962,
+      "unchanged_loader_bound_bytes": 311296,
+      "excess_bytes": 1666,
+      "candidate_registry_consumed_by_current_caller": false,
+      "trusted_caller_public_commit_sha": "a4e9b02632aab16a77fdea5474c763414588099a",
+      "method": "Static source and byte-count review; no scanner or loader execution.",
+      "hold": "Existing owners must reconcile the bounded registry contract, exact disposition evidence and received producer adoption; no limit change, suppression or unreceived pin is proposed here."
+    },
+    "receiving_held": true
+  },
+  "historical_dependency_observations": {
+    "received_pr817": {
+      "public_commit_sha": "cfa1392c7939bc201b591684a1ce7d2a63f7f770",
+      "received": true
+    },
+    "main36_compatibility": {
+      "observed_at_utc": "2026-12-30T14:50:14.436401+00:00",
+      "public_commit_sha": "36c80ae67d0059676274df8da80c2b3fb6596903",
+      "bindings_verified": 106,
+      "classification": "Historical source compatibility; superseded as the current dependency conclusion by PR816 receiving and the resulting six source-binding changes."
+    },
+    "enrolled_outcomes": [
+      {
+        "candidate": {
+          "public_commit_sha": "bb1fe0e5d8c57c8804460224d7212fec59ff0b12"
+        },
+        "tested": {
+          "public_commit_sha": "0681125dbe8db348f0a3573f75babaa58ccb1fa5",
+          "tree_sha": "b5b3dd0f6e2d30b57072c79af52bba8464187753"
+        },
+        "run_id": 52772128504,
+        "job_id": 163339337580,
+        "producer": {
+          "public_commit_sha": "e95df800eaa89dfe6962b955f3e6448e056d9493"
+        },
+        "verdict": "fail",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772128504/job/163339337580"
+      },
+      {
+        "candidate": {
+          "public_commit_sha": "9cfee708fbe3a36490b890e0315947363d5364e0"
+        },
+        "tested": {
+          "public_commit_sha": "33482e8337d35b831356b0f7b6b110883ca0900b",
+          "tree_sha": "4d06fd3db7e75708f7b4f2d1b2590c8b4349ed1f"
+        },
+        "run_id": 52772583904,
+        "job_id": 163340876562,
+        "producer": {
+          "public_commit_sha": "cfa1392c7939bc201b591684a1ce7d2a63f7f770"
+        },
+        "verdict": "pass",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772583904/job/163340876562"
+      }
+    ],
+    "causal_limit": "These are separate source trees, not a controlled one-variable before/after experiment. Each report is bound to its actual tested checkout.",
+    "pr821_received": false,
+    "current_main_requalified_by_old_pr821_success": false
+  },
+  "pending_consumer_composition": {
+    "state": "local_implementation_and_review_retained_not_published_or_received",
+    "owner": "release_evidence_20261229",
+    "excluded_local_proposal_sha256": {
+      "scripts/native_profile_adapter.py": "f57abd19c66e681496aa9c6a3f89f173a3576d5ef95ecd1939a86827defcbfde",
+      "scripts/test_native_profile_adapter.py": "2b76f056fc86ad151a36ed4f27620e7597690bb1768ee8c50c59865afad4d72a"
+    },
+    "consumer_workflows_changed": false,
+    "hosted_qualified": false,
+    "received": false,
+    "required": "Receive and qualify the current upstream producer and caller/privacy prerequisites, then explicitly adopt the immutable received producer and complete lock in the existing consumer jobs."
+  },
+  "remaining_sequence": [
+    "Existing PR822 owner qualifies and receives the six-binding producer renewal applicable after PR816.",
+    "PR821/PR826 caller owners and PR805/PR819/PR826 privacy owners resolve overlaps, bounded registry acceptance and exact disposition evidence, then receive and adopt the actual immutable producer revisions.",
+    "PR808 integrates the resulting received main and obtains all required and applicable exact-candidate results before ordinary protected receiving.",
+    "The separate consumer composition increment adopts the actually received producer and complete lock, receives fresh independent review and hosted qualification, then is protected-received."
+  ],
+  "preserved_history": [
+    "Original head-63 policy and canary outcomes remain source-bound; guarded installer skips did not qualify the new installation route.",
+    "Original local 5090-test outcome retains two failures, one error and 154 skips; hosted socket results do not rewrite it.",
+    "Test-first failures, superseded unpublished pin proposal, corrected local Conductor-origin setup and disk-full metadata-writer failure remain retained.",
+    "The original audit-only log-inspection assertion about the omitted workflow-step display name is retained; the original ZIP digest/CRC inspection did not fail.",
+    "PR83 first-candidate spelling failure, PR821 superseded cancellations and the PR83 cancelled direct-push observer remain historical.",
+    "The applicable PR808 privacy and enrolled failures remain failed despite F05 and required-check success."
+  ],
+  "qualification_holds": {
+    "upstream_pr808_received": false,
+    "consumer_composition_received": false,
+    "release_publication_authorized": false,
+    "complete_built_artifact_sbom": false,
+    "provenance_authenticated": false,
+    "independent_release_reproducibility": false,
+    "minimum_runtime_qualified": false,
+    "package_lifecycle_qualified": false,
+    "physical_qualification": false,
+    "production_support_approved": false,
+    "maturity_increased": false,
+    "slsa_level_claim": "none"
+  },
+  "document_package": {
+    "branch": "docs/upstream-qualification-20261231",
+    "state": "prepared_for_independent_review_and_normal_hosted_receiving",
+    "runtime_or_workflow_changes": false,
+    "independently_reviewed": false,
+    "hosted_tested": false,
+    "received": false,
+    "own_receiving": "Observe externally after review and normal checks; no future receiving identity is inferred."
+  },
+  "evidence_storage": "Minimal public projection. Original receipts, decoded logs and provider payloads remain in the private retained execution packet; these projections are not byte-identical copies or complete substitutes for originals.",
+  "evidence_bindings": [
+    {
+      "packet_member": "upstream-estate-lock/hosted-pr808-bb1-current-assessment.json",
+      "bytes": 52917,
+      "sha256": "58fe1b9b8ca7e8750bc99657129636f4023235cea8842747f3dfd5352e613836"
+    },
+    {
+      "packet_member": "upstream-estate-lock/hosted-pr808-bb1-final-provider-observation.json",
+      "bytes": 901312,
+      "sha256": "3cd532566867cee63e12f90576022ae74dd87169937695540c09c58f07e3720c"
+    },
+    {
+      "packet_member": "upstream-estate-lock/hosted-pr808-bb1-f05-qualification.json",
+      "bytes": 7258,
+      "sha256": "6d883fda3195b29abb503bc64639b7ea16d3d60c224545ac03857edbd4d5fb3e"
+    },
+    {
+      "packet_member": "upstream-estate-lock/hosted-pr808-bb1-policy-assessment.json",
+      "bytes": 7460,
+      "sha256": "f68cb4a72f36ead8ccba4e066c0b56ce19e94b1cbc037c51e854ef02347b9335"
+    },
+    {
+      "packet_member": "upstream-estate-lock/hosted-pr808-bb1-privacy-diagnosis.json",
+      "bytes": 11451,
+      "sha256": "d836b14e3f6ff6548971d1b5ce3e2e804ff192386f50da48f18b0e04a80ee6ef"
+    },
+    {
+      "packet_member": "upstream-estate-lock/hosted-pr808-bb1-pr821-9cfee-enrolled-observations.json",
+      "bytes": 4348,
+      "sha256": "a42b888f79de5a59493e258e7228bdc7e35fe08cf062e1bd7dead612f8563b7b"
+    },
+    {
+      "packet_member": "upstream-estate-lock/bb1-tested-merge-source-rebind.json",
+      "bytes": 1452,
+      "sha256": "f1d1e4c2aa7a333d209c094dd9f8fd6b9f784e56c63fab2ac48e7a37f789c294"
+    },
+    {
+      "packet_member": "review/pr808-privacy-current-owner-review.json",
+      "bytes": 10479,
+      "sha256": "cd447a70fc19bd83ee3d2afa09f634ef8918ff3c88fd3fdc1ad9ae3e48699ae5"
+    },
+    {
+      "packet_member": "review/rs808-f06-dependencies-final.json",
+      "bytes": 8992,
+      "sha256": "cf335d729ba60b7b8e7f881bd08bec8ec570262339c9af2f726f692de5d26e62"
+    },
+    {
+      "packet_member": "consumer-evidence-docs/protected-receiving.json",
+      "bytes": 1088,
+      "sha256": "149bb5a4119a297ca710a675554d15aab1d34d381bf854ba9e9de6c8520c3e4d"
+    },
+    {
+      "packet_member": "consumer-evidence-docs/hosted/corrected-head/hosted-results.json",
+      "bytes": 18922,
+      "sha256": "0bfd80b5afa01cda2bae99a4f8603be6b1ad2a544cc2435156679c4c4007791f"
+    },
+    {
+      "packet_member": "consumer-evidence-docs/hosted/received-main/hosted-followthrough.json",
+      "bytes": 19923,
+      "sha256": "3d3919ff7fe9856bee6fde791e777cc2795aa5be03ec37663f4f371eb76537ac"
+    },
+    {
+      "packet_member": "consumer-evidence-docs/hosted/corrected-head/coherence-163314066667.log",
+      "bytes": 35473,
+      "sha256": "31adb6421879952e14332fc7e73ad7c4432e551644091cb61873d6915ba3bfdc"
+    }
+  ]
+}
