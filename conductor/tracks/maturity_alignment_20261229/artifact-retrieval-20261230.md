@@ -31,7 +31,12 @@ Original diagnostics and upstream source bindings are retained in packet
 `7531f93603182a5abde8841841b97d48cdace98640868e134eadeb6e91a45c54`.
 The candidate workflow SHA256 is
 `92c994c449b9bf2f63c264385b0beba8352315ebb5851c0ff548e25479dff7c4`.
-Authenticated retrieval remains pending the ordinary exact-candidate hosted
-workflow and original step-log inspection. A successful overall job alone
-will not clear failed retrievals. Prior failures remain historical, and this
-correction grants no runtime, release or production-support qualification.
+At the preparation checkpoint, authenticated retrieval still required the
+ordinary exact-candidate workflow and original step-log inspection. Subsequent
+PR80 qualification and protected receiving passed: four original successful
+corpus downloads were recorded, with no corresponding authentication or
+failed-download diagnostic. See the [receiving record](client-transport-receiving-20261230.md).
+The earlier five HTTP 401 responses and four failures remain historical.
+Version-tagged container source equivalence, corpus archive byte identity and
+broader testing effectiveness were not newly qualified. No runtime, release or
+production-support approval follows.

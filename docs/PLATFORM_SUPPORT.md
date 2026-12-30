@@ -281,3 +281,20 @@ and the release manifest. A cross-build or skipped job cannot close native
 qualification. The initial design record performed no execution; the later
 received native observations above are attributed to their original workflow.
 No physical-device qualification follows from this reconciliation.
+
+## Current original-artifact linkage observation — 30 December 2026
+
+The [offline inspection](../conductor/tracks/platform_support_20261229/native-linkage-inspection-20261230.json)
+reuses four original PR79 Linux executable bytes, independently rehashed against
+the retained artifact receipt. Both GNU builds reference GLIBC_2.39 symbols and
+name libgcc_s, libm, libc and their architecture's loader. Both musl artifacts
+have no ELF interpreter, DT_NEEDED entries or version-information section.
+
+This is static metadata from GNU readelf 2.44, separately independently reviewed;
+no executable or device was run. Symbol-version references do not establish a
+tested minimum OS/libc/kernel/CPU. Shared-library names are not a complete built
+dependency/licence inventory. macOS deployment/import and Windows runtime-import
+inspection remain separate from their already verified format/architecture.
+The canonical registry, all unknown minimum-runtime values and support holds
+remain unchanged. Original source/run/tool/output identities and the initial
+collector path-lookup failure are retained in the inspection record.

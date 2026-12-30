@@ -51,7 +51,7 @@
   "native_receiving_record": "../cli_mcp_contract_20261229/credential-receiving-20261230.md",
   "native_candidate_receipt": "native-credential-receipt-20261230.json",
   "native_receiving_tree_receipt": "../cli_mcp_contract_20261229/credential-receiving-20261230.json",
-  "documentation_reconciliation_source": "375078f73b76c0c49707aec463b60b5c8948c7b7",
+  "documentation_reconciliation_source": "db144555d8190355ac8ca208b9368f654e0227f2",
   "readiness": "../../readiness.json",
   "latest_native_byte_receipt": "native-credential-receipt-20261230.json",
   "historical_native_receipt_pointers": [
@@ -64,5 +64,7 @@
       }
     }
   ],
-  "native_receiving_tree_receipt_scope": "Original provider metadata and source-tree applicability; current receiving native archives were not downloaded or independently hashed. Original PR79 candidate archives were independently verified twice."
+  "native_receiving_tree_receipt_scope": "Original provider metadata and source-tree applicability; current receiving native archives were not downloaded or independently hashed. Original PR79 candidate archives were independently verified twice.",
+  "static_linkage_receipt": "native-linkage-inspection-20261230.json",
+  "static_linkage_scope": "Four original PR79 ELF artifacts inspected offline; GNU GLIBC_2.39 symbol references and musl static-linkage observations do not qualify minimum runtime or complete built inventory."
 }

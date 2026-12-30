@@ -259,8 +259,10 @@ updates only the assigned documentation and evidence pointers.
   JSON files, six changed Markdown files and their two heading-anchor links.
   Original Boolean qualification fields and the complete registry are unchanged.
   These are local source/documentation checks, not hosted or runtime evidence.
-- [ ] Obtain independent final-diff review and integrate through the single
-  receiving owner with applicable hosted checks and protected receiving.
+- [x] Obtain independent final-diff review and integrate through the single
+  receiving owner with applicable hosted checks and protected receiving in
+  PR79; the [PR80 follow-through](client-transport-receiving-20261230.md) retains
+  the later client, transport and documentation corrections.
 
 The [source-checker follow-through](q03-upstream-receipts-20261229.md#received-checker-follow-through)
 and [native-profile receiving record](../release_evidence_20261229/native-profile-receiving-20261229.md)
@@ -275,7 +277,28 @@ the original successful job and its five failed authentication observations.
 - [x] Inspect original diagnostics and both exact pinned upstream input contracts.
 - [x] Supply the existing ephemeral read-only token through the two missing
   inputs; independently verify all other configuration values are unchanged.
-- [ ] Inspect ordinary hosted execution for actual authenticated artifact access
+- [x] Inspect ordinary hosted execution for actual authenticated artifact access
   and retain absent artifacts, retrieval failures and other conditional outcomes.
-- [ ] Receive normally with the final reviewed source and reconcile the actual
-  receiving outcome; keep broader Q02, release and support limits explicit.
+- [x] Receive normally with the final reviewed source and reconcile the actual
+  receiving outcome; see the [PR80 record](client-transport-receiving-20261230.md).
+  Broader Q02, release and support limits remain explicit.
+
+## Received client/transport and final documentation snapshot
+
+Owning requirements: Q01/Q02 current-source coherence, Q07 CM-M06/CM-M08,
+Q08 REL-M04 transport evidence, and Q06 bounded artifact inspection.
+This snapshot starts from received PR80 at db144555d8190355ac8ca208b9368f654e0227f2.
+
+- [x] Verify ordinary protected PR80 receiving and original exact-candidate
+  client/transport/retrieval results, preserving the first spelling failure.
+- [x] Preserve and correct the three remaining current-tense documentation
+  inconsistencies, retaining original historical states and failure records.
+- [x] Record the separately reviewed four-artifact Linux linkage inspection
+  without changing the target registry or minimum-runtime/support dispositions.
+- [ ] Complete local coherence and independent review of this documentation
+  diff, applicable hosted checks and ordinary protected receiving.
+
+The [source-bound receipt](client-transport-receiving-20261230.md) records prior
+PR80 receiving. This documentation snapshot's own receiving is observed in an
+external receipt; it creates no recursive task to insert its future commit.
+All unfulfilled Q03–Q10 runtime, physical, release and support criteria stay open.

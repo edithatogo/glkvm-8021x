@@ -1,8 +1,10 @@
 # Maintained official-client metadata qualification
 
 Observation: 30 December 2026, Australia/Brisbane. Owner: Q07,
-`cli_mcp_contract_20261229`, CM-M06/CM-M08. **Local evidence is established;
-final-base integration, hosted qualification and protected receiving are pending.**
+`cli_mcp_contract_20261229`, CM-M06/CM-M08. **Local, independently reviewed
+and hosted legacy-metadata qualification was received through PR80.**
+See the [original execution and receiving record](../maturity_alignment_20261229/client-transport-receiving-20261230.md).
+The local observations below remain their separately identified earlier stage.
 
 ## Implemented boundary
 
@@ -90,16 +92,22 @@ originals were unavailable after workspace interruption. The newly implemented
 fixtures and newly executed receipts do not reconstruct or retroactively
 verify those missing originals.
 
-## Remaining acceptance
+## Received bounded acceptance and remaining qualification
 
-- Reconcile the final received PR79 source and exact applicable native artifact
-  identities; independently inspect any packaged binary before using it.
-- Independently review the final combined source, assessment and Conductor
-  records, then qualify the exact candidate in GitHub Actions.
-- Verify normal protected receiving and receiving-tree identity; preserve every
-  failed, skipped or superseded result.
-- Keep modern MCP, operational calls, other-host SDK lifecycle, full dependency
-  SBOM/provenance and production-support requirements open.
+PR80 received the combined reviewed source and exact-candidate hosted results.
+Nine fixture methods, both real metadata probes, the client dependency audit and
+all applicable gates passed. The first candidate's spelling failure is retained;
+only the exact distribution identifier was added to the spelling configuration.
+The original client report artifact binds source and reports the binary hash;
+it does not contain the binary for independent byte rehash. The separate PR79
+eight-archive proof remains source-bound and was not repeated.
+
+The audit action's tool dependencies are inventoried but not fully hash locked.
+Its clean pip-audit run did not produce the optional per-package JSON report;
+the original process log is retained and is not represented as that missing report.
+The TypeScript SDK disables schema meta-validation upstream, as recorded above.
+Modern MCP, operational calls, other-host SDK lifecycle, full dependency
+SBOM/provenance and production support remain open.
 
 No physical recovery, service-health restoration, release publication or
 production support follows from these metadata-only observations.

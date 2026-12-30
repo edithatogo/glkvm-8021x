@@ -1,0 +1,716 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-30T01:39:01.921435+00:00",
+  "repository": "edithatogo/glkvm-8021x",
+  "owners": [
+    "Q02",
+    "Q07",
+    "Q08"
+  ],
+  "scope": "Maintained-client legacy metadata, inert native transport and existing artifact-retrieval inputs; bounded received increment, not full work-package closure.",
+  "pull_request": 80,
+  "base": "375078f73b76c0c49707aec463b60b5c8948c7b7",
+  "candidate_head": "7b23d57f8306d9ad099b06218190395c069f3d1b",
+  "tested_merge": "9baa0b945d777aee894e8cd1a95a60c4f330604b",
+  "tested_and_received_tree": "2d526b5c2b811e93d0a87efe7cf9d65c5b464d7e",
+  "received_commit": "db144555d8190355ac8ca208b9368f654e0227f2",
+  "receiving_parent": "375078f73b76c0c49707aec463b60b5c8948c7b7",
+  "receiving_events_utc": {
+    "ready_for_review": "2026-12-30T01:26:56Z",
+    "git_committer": "2026-12-30T01:27:08Z",
+    "pull_request_merged": "2026-12-30T01:27:09Z",
+    "branch_deleted": "2026-12-30T01:27:11Z",
+    "branch_absence_readback": true
+  },
+  "ordinary_protected_receiving": true,
+  "bypass_used": false,
+  "candidate": {
+    "workflow_count": 9,
+    "workflow_outcomes": {
+      "success": 9
+    },
+    "job_count": 24,
+    "job_outcomes": {
+      "success": 24
+    },
+    "check_count": 26,
+    "check_outcomes": {
+      "success": 26
+    },
+    "required_contexts": [
+      {
+        "context": "test",
+        "check_id": 162941582925,
+        "conclusion": "success",
+        "app_id": 15368,
+        "required_integration_id": null
+      },
+      {
+        "context": "rust",
+        "check_id": 162941584732,
+        "conclusion": "success",
+        "app_id": 15368,
+        "required_integration_id": null
+      },
+      {
+        "context": "advisory-audit / advisory-audit",
+        "check_id": 162941584661,
+        "conclusion": "success",
+        "app_id": 15368,
+        "required_integration_id": null
+      },
+      {
+        "context": "dependency-policy / dependency-policy",
+        "check_id": 162941584880,
+        "conclusion": "success",
+        "app_id": 15368,
+        "required_integration_id": null
+      },
+      {
+        "context": "privacy-and-secrets",
+        "check_id": 162941583347,
+        "conclusion": "success",
+        "app_id": 15368,
+        "required_integration_id": null
+      },
+      {
+        "context": "Analyze (actions)",
+        "check_id": 162941583561,
+        "conclusion": "success",
+        "app_id": 15368,
+        "required_integration_id": null
+      },
+      {
+        "context": "Analyze (python)",
+        "check_id": 162941583550,
+        "conclusion": "success",
+        "app_id": 15368,
+        "required_integration_id": null
+      },
+      {
+        "context": "Analyze (rust)",
+        "check_id": 162941582989,
+        "conclusion": "success",
+        "app_id": 15368,
+        "required_integration_id": null
+      },
+      {
+        "context": "dependency-review",
+        "check_id": 162941583126,
+        "conclusion": "success",
+        "app_id": 15368,
+        "required_integration_id": null
+      }
+    ],
+    "last_whole_job_completion_utc": "2026-12-30T01:22:55Z",
+    "conditional_skipped_steps": [
+      {
+        "job_id": 162941682832,
+        "job_name": "verify-native-transport / Verify F05 release supply-chain contract",
+        "name": "Checkout caller repository without credentials",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 3,
+        "started_at": "2026-12-30T01:14:10Z",
+        "completed_at": "2026-12-30T01:14:10Z"
+      },
+      {
+        "job_id": 162941682832,
+        "job_name": "verify-native-transport / Verify F05 release supply-chain contract",
+        "name": "Checkout pinned central standards repository without credentials",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 4,
+        "started_at": "2026-12-30T01:14:10Z",
+        "completed_at": "2026-12-30T01:14:10Z"
+      },
+      {
+        "job_id": 162941682832,
+        "job_name": "verify-native-transport / Verify F05 release supply-chain contract",
+        "name": "Verify checked-out central standards commit identity",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 5,
+        "started_at": "2026-12-30T01:14:10Z",
+        "completed_at": "2026-12-30T01:14:10Z"
+      },
+      {
+        "job_id": 162941682832,
+        "job_name": "verify-native-transport / Verify F05 release supply-chain contract",
+        "name": "Set up Python",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 6,
+        "started_at": "2026-12-30T01:14:10Z",
+        "completed_at": "2026-12-30T01:14:10Z"
+      },
+      {
+        "job_id": 162941682832,
+        "job_name": "verify-native-transport / Verify F05 release supply-chain contract",
+        "name": "Prepare private copied Python interpreter",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 7,
+        "started_at": "2026-12-30T01:14:10Z",
+        "completed_at": "2026-12-30T01:14:10Z"
+      },
+      {
+        "job_id": 162941682832,
+        "job_name": "verify-native-transport / Verify F05 release supply-chain contract",
+        "name": "Install hash-verified contract schema tooling",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 8,
+        "started_at": "2026-12-30T01:14:10Z",
+        "completed_at": "2026-12-30T01:14:10Z"
+      },
+      {
+        "job_id": 162941682832,
+        "job_name": "verify-native-transport / Verify F05 release supply-chain contract",
+        "name": "Verify F05 release supply-chain contract (offline fail-closed)",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 9,
+        "started_at": "2026-12-30T01:14:10Z",
+        "completed_at": "2026-12-30T01:14:10Z"
+      },
+      {
+        "job_id": 162941682832,
+        "job_name": "verify-native-transport / Verify F05 release supply-chain contract",
+        "name": "Upload F05 contract verification receipt",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 10,
+        "started_at": "2026-12-30T01:14:10Z",
+        "completed_at": "2026-12-30T01:14:10Z"
+      },
+      {
+        "job_id": 162941734519,
+        "job_name": "verify-native-transport / Verify held native archive transport",
+        "name": "Derive bounded wheel metadata from verified bytes",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 7,
+        "started_at": "2026-12-30T01:14:28Z",
+        "completed_at": "2026-12-30T01:14:28Z"
+      },
+      {
+        "job_id": 162941734519,
+        "job_name": "verify-native-transport / Verify held native archive transport",
+        "name": "Acquire Syft and inventory once without networking",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 8,
+        "started_at": "2026-12-30T01:14:28Z",
+        "completed_at": "2026-12-30T01:14:28Z"
+      },
+      {
+        "job_id": 162941734519,
+        "job_name": "verify-native-transport / Verify held native archive transport",
+        "name": "Require package parity and unchanged build bytes",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 9,
+        "started_at": "2026-12-30T01:14:28Z",
+        "completed_at": "2026-12-30T01:14:28Z"
+      }
+    ],
+    "original_decoded_logs": 24,
+    "original_verified_report_zips": 3,
+    "manifest_sha256": "6081bc9353415747cb16b6e813906e41b9c85267485f3f869813dc53a172c352",
+    "assessment_sha256": "2e0566f7feacc742a22e6fca82c9d87211534450ac352c7e875e9b465f99c7bb"
+  },
+  "client": {
+    "job": 162941678227,
+    "run": 52652704124,
+    "attempt": 1,
+    "artifact_id": 18199754003,
+    "source_inputs_verified": 15,
+    "receipt_log_hashes_verified": 21,
+    "stage_outcomes": {
+      "application": "success",
+      "dependencies": "success",
+      "fixture_tests": "success",
+      "npm_audit": "success",
+      "python_audit": "success"
+    },
+    "self_test_methods": 9,
+    "self_test_client_invocations_from_exact_source": 17,
+    "independent_statistical_replicates": false,
+    "actual_binary_probes": [
+      {
+        "binary_sha256": "043b3a421abb13dc5d512de52ff1de9fa81f4e31b6d8d2566b3610e7fd9fb93d",
+        "catalogue_requests": 2,
+        "cli_mcp_data_equal": true,
+        "device_operations": false,
+        "execution_class": "caller_must_bind_source_environment_and_hosted_or_local_receipt",
+        "machine": "x86_64",
+        "modern_mcp_qualified": false,
+        "negotiated_protocol": "2024-11-05",
+        "operational_interoperability_qualified": false,
+        "preferred_protocol": "2025-11-25",
+        "probe_sha256": "5aa1ff06b971da65db188505e5c113231d2e115b77a3cedab79a5b4653ae3184",
+        "python": "3.14.11",
+        "request_timeout_seconds": 3,
+        "schema_scope": "Draft 2020-12 advertised schema checks and empty result validation",
+        "schema_sha256": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+        "schema_version": 1,
+        "sdk": "mcp",
+        "sdk_selected_source_files_sha256": {
+          "mcp/client/session.py": "7606a75a9b65cfa21df57901df600a80fdf4bab10ef0bb92abe6aa1cc0db35c9",
+          "mcp/client/stdio/__init__.py": "a23227cfe1e3456f16ab41311486a399cf547fcc6b645399bf9bf3a6dc6cf654",
+          "mcp/types.py": "6824109cd1eabaf43c5dab829a83015b1b88ec9ae149765e6814afaf23f9bde5"
+        },
+        "sdk_version": "1.30.0",
+        "sequence_deadline_seconds": 15,
+        "stable_tool_list": true,
+        "stderr_empty": true,
+        "system": "Linux",
+        "tool_count": 14
+      },
+      {
+        "schema_version": 1,
+        "sdk": "@modelcontextprotocol/client",
+        "sdk_version": "2.6.0",
+        "node": "v24.24.0",
+        "system": "linux",
+        "machine": "x64",
+        "binary_sha256": "043b3a421abb13dc5d512de52ff1de9fa81f4e31b6d8d2566b3610e7fd9fb93d",
+        "schema_sha256": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+        "probe_sha256": "566a1d36b0582c72461c2f24b991459ee5aaafa9d271a71e2b276ca04684b6c0",
+        "sdk_selected_source_files_sha256": {
+          "@modelcontextprotocol/client": "7a4841c6d1a8295d82a12b26442e41fa1e03dcfc5a4d5e35ef9358865f4505f7",
+          "@modelcontextprotocol/client/stdio": "d5394b3f26ee7c0ae7c14415b17f297a5fbabe7164dadc48392eb7cdb3d749fe",
+          "@modelcontextprotocol/client/validators/ajv": "da0b3ba21beb50d88b8673ef2bb3a6732b1beb60fb7ed59ac54d636a9d45a80c"
+        },
+        "preferred_protocol": "2025-11-25",
+        "negotiated_protocol": "2024-11-05",
+        "tool_count": 14,
+        "stable_tool_list": true,
+        "catalogue_requests": 2,
+        "schema_scope": "SDK schema compilation and empty result validation; schema meta-validation disabled upstream",
+        "cli_mcp_data_equal": true,
+        "stderr_empty": true,
+        "device_operations": false,
+        "modern_mcp_qualified": false,
+        "operational_interoperability_qualified": false,
+        "request_timeout_seconds": 3,
+        "sequence_deadline_seconds": 15,
+        "execution_class": "caller_must_bind_source_environment_and_hosted_or_local_receipt"
+      }
+    ],
+    "python_lock_packages": 29,
+    "python_installed_bootstrap_extra": {
+      "pip": "26.3"
+    },
+    "python_auditor_version": "2.10.1",
+    "auditor_installed_packages": 28,
+    "python_audit_observation": "Original job reports no known vulnerabilities; strict hash-required lock input and zero ignore values are source/log bound. No per-package JSON audit report is claimed.",
+    "python_audit_report_member_present": false,
+    "python_audit_report_limit": "Pinned upstream action always logs process output; an empty clean result need not create the optional report file. Original decoded job log retained.",
+    "npm_package_count": 14,
+    "npm_audit": {
+      "auditReportVersion": 2,
+      "vulnerabilities": {},
+      "metadata": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        },
+        "dependencies": {
+          "prod": 15,
+          "dev": 0,
+          "optional": 0,
+          "peer": 0,
+          "peerOptional": 0,
+          "total": 14
+        }
+      }
+    },
+    "npm_signatures": {
+      "invalid": [],
+      "missing": []
+    },
+    "complete_built_artifact_sbom": false,
+    "auditor_fully_hash_locked": false
+  },
+  "client_binary_boundary": "Both hosted probes report the same CI-built binary hash; the report ZIP omits executable bytes, so no independent byte rehash of that binary is claimed. Separate native archive verification retains its original scope.",
+  "native_transport": {
+    "job": 162941734519,
+    "run": 52652704070,
+    "attempt": 1,
+    "build_artifact_id": 18198869361,
+    "receipt_artifact_id": 18198399496,
+    "receipt": {
+      "archive_bytes": 310,
+      "archive_sha256": "4bd04ec1a8a815b2d138820963315ca78f04c2ebfe3e50196d8f6aeb40fa3a38",
+      "artifact_id": 18198869361,
+      "artifact_kind": "native_binary_archive",
+      "claim_boundary": "Artifact transport only; native members, profile/aggregate, inventory, provenance and publication remain unqualified.",
+      "disposition": "held",
+      "execution_class": "github_hosted_transport_only",
+      "hosted_attestation_verified": false,
+      "inventory_completeness_verified": false,
+      "native_members_verified": false,
+      "payload_bytes": 146,
+      "payload_filename": "glkvm_native_fixture.tar.gz",
+      "payload_sha256": "2d2861ffb9315affe357789415bee90bb9e9729d5277a7b80b4288efc560c851",
+      "production_support_approved": false,
+      "provider_head_sha": "7b23d57f8306d9ad099b06218190395c069f3d1b",
+      "publish_authorized": false,
+      "repository_id": 1509334985,
+      "run_attempt": 1,
+      "run_id": 52652704070,
+      "schema_version": 1,
+      "slsa_level_claim": "none",
+      "standards_sha": "4350153a8f0fb264da1c17a428c4b3610b6d1ec4",
+      "status": "transport_verified",
+      "write_authorized": false
+    },
+    "known_inert_member_bytes": 53,
+    "known_inert_member_sha256": "99a4dbcc4a50fecb631e61c640ce0ff514c15e51b280a7ba2488e0b51dd7c75d",
+    "cross_environment_reproducibility_claimed": false,
+    "payload_execution": false,
+    "fixture_retention_days": 30,
+    "receipt_retention_days": 7
+  },
+  "artifact_retrieval": {
+    "job": 162941583015,
+    "conclusion": "success",
+    "completed_downloads": [
+      {
+        "target_name": "fuzz_vision_image",
+        "line": 818,
+        "elements": 507,
+        "original_line": "2026-12-30T01:21:38.1317129Z 2026-12-30 01:21:38,131 - root - INFO - Done downloading corpus. Contains 507 elements."
+      },
+      {
+        "target_name": "fuzz_mcp_io",
+        "line": 1086,
+        "elements": 726,
+        "original_line": "2026-12-30T01:21:57.9715139Z 2026-12-30 01:21:57,971 - root - INFO - Done downloading corpus. Contains 726 elements."
+      },
+      {
+        "target_name": "fuzz_config_toml",
+        "line": 1838,
+        "elements": 2499,
+        "original_line": "2026-12-30T01:22:17.8991063Z 2026-12-30 01:22:17,898 - root - INFO - Done downloading corpus. Contains 2499 elements."
+      },
+      {
+        "target_name": "fuzz_tesseract_tsv",
+        "line": 4227,
+        "elements": 168,
+        "original_line": "2026-12-30T01:22:37.3551330Z 2026-12-30 01:22:37,354 - root - INFO - Done downloading corpus. Contains 168 elements."
+      }
+    ],
+    "failed_retrieval_diagnostics": [],
+    "corpus_archives_downloaded_by_collector": 0,
+    "new_fuzz_execution_by_collector": false,
+    "scope": "Positive ordinary hosted retrieval observations only. Inherited version-tagged container source identities and broader fuzz effectiveness are not newly qualified."
+  },
+  "privacy": [
+    {
+      "counts_by_rule": {},
+      "detected_finding_count": 1,
+      "finding_count": 0,
+      "mode": "full_history",
+      "reviewed_nonsecret_count": 1,
+      "scanner": "gitleaks",
+      "status": "reviewed_nonsecret",
+      "summary_truncated": false
+    },
+    {
+      "advisory_findings": 19,
+      "blocking_findings": 0,
+      "coverage_complete": false,
+      "engine": "presidio",
+      "files_scanned": 405,
+      "files_selected": 406,
+      "findings_omitted": 0,
+      "limitations": [
+        "Names, addresses, clinical narratives and re-identification risk are not covered by this baseline.",
+        "Only selected Git text blobs are scanned; images, binary documents, LFS payloads and submodule contents are not scanned.",
+        "Repository checks do not inspect application runtime data or prevent upload before CI executes.",
+        "Detection is probabilistic; no findings is not a declaration that data is anonymous or safe to publish."
+      ],
+      "profile": "repository",
+      "reviewed_nonidentifier_count": 0,
+      "schema_version": 1,
+      "scope": "tracked",
+      "skipped": [
+        {
+          "path": ".repo-tools/conductor",
+          "reason": "submodule"
+        }
+      ],
+      "skipped_count": 1,
+      "skipped_counts_by_reason": {
+        "submodule": 1
+      },
+      "skipped_omitted": 0,
+      "status": "incomplete"
+    }
+  ],
+  "inherited_pillow_exception": {
+    "advisory": "GHSA-rr9w-vmjp-9cg9",
+    "audit_ignore": "CVE-2026-137940",
+    "resolved": false,
+    "scope": "Existing general Python audit exception remains; maintained-client audit has no ignored identifiers."
+  },
+  "original_candidate": {
+    "head": "2b0aab3a21b4788a647017a68bae42f502997852",
+    "tested_merge": "b4f8e3964f8255086178c6c910cd2f8a50768803",
+    "tree": "b2b342978f722100549d6a0ff4135c4460dfcbf7",
+    "workflow_outcomes": {
+      "success": 8,
+      "failure": 1
+    },
+    "job_outcomes": {
+      "success": 23,
+      "failure": 1
+    },
+    "check_outcomes": {
+      "success": 25,
+      "failure": 1
+    },
+    "failure_run": 52651621629,
+    "failure_job": 162938011019,
+    "failure_log_sha256": "9e1ac38529d5b56525897fdf22cf749811a91eaa88bfb7d979fbbf8dbe55748f",
+    "failure": "Two spelling diagnostics for the actual certifi distribution/wheel identity; fixed with one exact identifier mapping, preserving inventory and every previous configuration value.",
+    "manifest_sha256": "c04557c62746e380e51cc6368abaab9b4e579ab0965f44ce93239fb091481959",
+    "all_original_logs_and_artifacts_preserved": true
+  },
+  "independent_reviews": [
+    {
+      "scope": "Final 34-path integration and GL33-R1 correction",
+      "sha256": "48dad773af9f6f12d560c977839bcfb7442ba83be8f74a23347f772e8b99f06a"
+    },
+    {
+      "scope": "Second final integration review",
+      "sha256": "c1b2dcb1436b8a765ff4f2a270f2c1f414152d965b134d985cac278b0aa64b9e"
+    },
+    {
+      "scope": "Exact spelling identity correction",
+      "sha256": "455762096fa04d981ee81961d8ed0e9c28e9a8fdd836da696aacab6b008a33c5"
+    },
+    {
+      "scope": "Root original client/transport material verification",
+      "sha256": "15251014e9a1f6f9e04ef268cb7e6528dfc138816b568efd29954ba2ad4affa5"
+    },
+    {
+      "scope": "Root final exact-candidate receiving review",
+      "sha256": "2b6897cff75ae3cc795df1c1a0515ba378c810c826be97095248f2d1f525c218"
+    }
+  ],
+  "native_artifact_applicability": {
+    "original_receiving": "375078f73b76c0c49707aec463b60b5c8948c7b7",
+    "original_run": 52644397114,
+    "original_receipt": "../platform_support_20261229/native-credential-receipt-20261230.json",
+    "original_receipt_sha256": "ccfc8a789cd6ad0cb7d5b71bfadaaadfecabb38e52607601120d431c71f0e37f",
+    "application_tree": "a9bf5771988c8800034123d5fe0feb209f23c318",
+    "application_lock_registry_native_workflow_and_helper_unchanged": true,
+    "new_native_archive_downloads": 0,
+    "new_native_builds_dispatched": 0,
+    "current_candidate_native_workflow_runs": 0,
+    "qualification_scope": "Eight original builds, three stdio and five list tests per target; no minimum-runtime/package/support promotion."
+  },
+  "upstream_documentation_receiving": {
+    "pull_request": 800,
+    "received_commit": "1313d04e369aed9cbd23064cb44ebecc51ebf23d",
+    "tree": "6e3d682f0cf5c9ae10887341b41d72b7b0e56344",
+    "receiving_manifest_sha256": "a14fb7a488b1ca4ec9c7233d9240b6d7c119cd4f547a101de9df6e5b6b3d2c01",
+    "receiving_workflows": {
+      "success": 13,
+      "failure": 1,
+      "skipped": 1
+    },
+    "receiving_jobs_and_checks": {
+      "success": 30,
+      "failure": 2,
+      "skipped": 7
+    },
+    "starter_unreviewed_records": 9,
+    "starter_response_sha256": "50df4a6ae52c3fd8657f44bd903fef28417975dfac72b91303c393ee5c39cc1c",
+    "starter_response_equal_to_PR799": true,
+    "starter_admissions_changed": false,
+    "main_fully_green": false
+  },
+  "postmerge_receiving": {
+    "state": "original_receiving_workflows_and_material_verified",
+    "workflow_count": 13,
+    "workflow_outcomes": {
+      "success": 13
+    },
+    "job_count": 31,
+    "job_outcomes": {
+      "success": 29,
+      "skipped": 2
+    },
+    "check_count": 31,
+    "check_outcomes": {
+      "success": 29,
+      "skipped": 2
+    },
+    "step_outcomes": {
+      "success": 246,
+      "skipped": 11
+    },
+    "last_whole_job_completion_utc": "2026-12-30T01:33:33Z",
+    "expected_pr_only_skipped_jobs": [
+      {
+        "name": "dependency-review",
+        "id": 162947929917,
+        "run_id": 52654615573
+      },
+      {
+        "name": "Detect ipkvm changes",
+        "id": 162947931482,
+        "run_id": 52654616274
+      }
+    ],
+    "all_candidate_required_contexts_passed_before_receiving": true,
+    "receiving_dependency_review_context_skipped_by_existing_pr_only_condition": true,
+    "manifest_sha256": "1c8a79386e27813287011f6e7320b022e52dd8b63945c19f023a4414e27033ce",
+    "assessment_sha256": "f0e3cbf59b45a88ee7de16e55abcffc46d5c05bf98b9efab7d11508cbb552a7f",
+    "root_material_review_sha256": "b751b1b54560e1b57794c3c7359f9141fc0b04a59548bace08599c305a658f46",
+    "original_logs": 29,
+    "original_report_zips": [
+      {
+        "artifact_id": 18200597499,
+        "bytes": 12078,
+        "sha256": "07c00a67ca359791e11ffebb5eae3630911c8ce07c6dd959724c722b34ef6246",
+        "run_id": 52654616274
+      },
+      {
+        "artifact_id": 18201570249,
+        "bytes": 310,
+        "sha256": "c1396b32d75a5602b36e706327d799ea0010669a54815adee559c816d22ee610",
+        "run_id": 52654616069
+      },
+      {
+        "artifact_id": 18200768590,
+        "bytes": 726,
+        "sha256": "7c55277d709777d9bc9efbd3b081fdabb78ac06cd41310702b209604eb916107",
+        "run_id": 52654616069
+      }
+    ],
+    "client": {
+      "run": 52654616274,
+      "job": 162947930437,
+      "attempt": 1,
+      "artifact_id": 18200597499,
+      "source_inputs_verified": 15,
+      "receipt_log_hashes_verified": 21,
+      "stage_outcomes": {
+        "application": "success",
+        "dependencies": "success",
+        "fixture_tests": "success",
+        "npm_audit": "success",
+        "python_audit": "success"
+      },
+      "self_test_methods": 9,
+      "self_test_client_invocations_from_exact_source": 17
+    },
+    "client_source_event": "push",
+    "client_source_sha": "db144555d8190355ac8ca208b9368f654e0227f2",
+    "client_source_tree": "2d526b5c2b811e93d0a87efe7cf9d65c5b464d7e",
+    "client_reported_binary_sha256": "043b3a421abb13dc5d512de52ff1de9fa81f4e31b6d8d2566b3610e7fd9fb93d",
+    "client_binary_bytes_independently_rehashed": false,
+    "native_transport": {
+      "run": 52654616069,
+      "job": 162948138602,
+      "attempt": 1,
+      "build_artifact_id": 18201570249,
+      "receipt_artifact_id": 18200768590,
+      "receipt": {
+        "archive_bytes": 310,
+        "archive_sha256": "c1396b32d75a5602b36e706327d799ea0010669a54815adee559c816d22ee610",
+        "artifact_id": 18201570249,
+        "artifact_kind": "native_binary_archive",
+        "claim_boundary": "Artifact transport only; native members, profile/aggregate, inventory, provenance and publication remain unqualified.",
+        "disposition": "held",
+        "execution_class": "github_hosted_transport_only",
+        "hosted_attestation_verified": false,
+        "inventory_completeness_verified": false,
+        "native_members_verified": false,
+        "payload_bytes": 146,
+        "payload_filename": "glkvm_native_fixture.tar.gz",
+        "payload_sha256": "2d2861ffb9315affe357789415bee90bb9e9729d5277a7b80b4288efc560c851",
+        "production_support_approved": false,
+        "provider_head_sha": "db144555d8190355ac8ca208b9368f654e0227f2",
+        "publish_authorized": false,
+        "repository_id": 1509334985,
+        "run_attempt": 1,
+        "run_id": 52654616069,
+        "schema_version": 1,
+        "slsa_level_claim": "none",
+        "standards_sha": "4350153a8f0fb264da1c17a428c4b3610b6d1ec4",
+        "status": "transport_verified",
+        "write_authorized": false
+      }
+    },
+    "coverage_publication": {
+      "run_id": 52654615752,
+      "original_observation_sha256": "fbd5209def17362b70359aad0630a685bda24cfc7a459383bf0cbae459632acb",
+      "publishers": [
+        {
+          "job_id": 162948737642,
+          "artifact_id": 18199733551,
+          "provider_digest": "sha256:616a057d689171ba0cc0a60e9b7975cbb421d8e8ed39d6e6e126012862d99b43",
+          "positive_upload_queue_observation": true,
+          "external_ingestion_complete": "not_observed",
+          "inherited_fail_ci_if_error": false
+        },
+        {
+          "job_id": 162948737680,
+          "artifact_id": 18200329635,
+          "provider_digest": "sha256:f31afcbf4c2fd6d517120a72ff1995f7b17967ec75882e3bc1e5f0428691a0ba",
+          "positive_upload_queue_observation": true,
+          "external_ingestion_complete": "not_observed",
+          "inherited_fail_ci_if_error": false
+        }
+      ],
+      "external_commit_status_observations": [
+        {
+          "context": "codecov/patch",
+          "state": "success",
+          "description": "Coverage not affected when comparing 375078f...db14455",
+          "created_at": "2026-12-30T01:29:48Z",
+          "updated_at": "2026-12-30T01:29:48Z",
+          "target_url": "https://app.codecov.io/gh/edithatogo/glkvm-8021x/commit/db144555d8190355ac8ca208b9368f654e0227f2"
+        }
+      ],
+      "individual_artifact_ingestion_complete_independently_observed": false
+    },
+    "conductor": {
+      "run_id": 52654615579,
+      "job_id": 162947927475,
+      "tracks_passed": [
+        "public_maintenance_20261228",
+        "maturity_alignment_20261229",
+        "maximal_testing_kvm_testbed_20261228",
+        "cli_mcp_contract_20261229",
+        "release_evidence_20261229",
+        "platform_support_20261229"
+      ],
+      "original_log_sha256": "c5afca4643cc80124ee036107a0ab42954421acd006471062acb9dfe448bdf8f"
+    },
+    "native_platform_runs": 0,
+    "unchanged_native_archive_downloads": 0,
+    "cflite_receiving_runs": 0
+  },
+  "modern_mcp_qualified": false,
+  "operational_interoperability_qualified": false,
+  "physical_qualification": false,
+  "minimum_runtime_qualified": false,
+  "built_inventory_complete": false,
+  "provenance_authenticated": false,
+  "independent_rebuild_complete": false,
+  "publication_authorized": false,
+  "production_support_approved": false,
+  "snapshot_boundary": "This later documentation snapshot records received PR80; its own receiving is externally observed, without recursively editing the snapshot to insert its future commit."
+}

@@ -54,6 +54,10 @@ portability claim; it does not block maintaining the Comet product.
 
 ## Evidence gaps that remain material
 
+**Historical compiler checkpoint before final PR79 qualification:** the next
+paragraph preserves the earlier received and unreceived candidate outcomes.
+Current corrective acceptance is stated immediately after it.
+
 Exact Rust 1.85.0 failed against the current committed dependency lock in
 [PR #78](https://github.com/edithatogo/glkvm-8021x/pull/78). Earlier green jobs
 installed 1.85.1 but did not bind their Cargo command to it; they do not qualify
@@ -66,6 +70,15 @@ correction still requires exact-candidate acceptance and protected receiving.
 These observations earn no maturity increase and do not qualify the compiler
 floor on every platform or establish minimum OS support. Stable native receipts
 retain their original scope.
+
+**Current corrective disposition:** PR79 subsequently passed all applicable
+final-candidate gates, independent review and ordinary protected receiving at
+375078f73b76c0c49707aec463b60b5c8948c7b7. PR80 received the maintained-client
+legacy metadata and inert transport scope at
+db144555d8190355ac8ca208b9368f654e0227f2. The
+[source-bound receiving record](../conductor/tracks/maturity_alignment_20261229/client-transport-receiving-20261230.md)
+preserves the separate first spelling failure and every qualification limit.
+Earlier unsuccessful candidates remain unsuccessful at their original source.
 
 The historical [RM1V2 baseline](../bench/baselines/rm1v2-tier-a.json) records
 `restored_human: false`, two expected services false, five samples per measured
@@ -148,8 +161,8 @@ preserved and superseded by the explicitly checked library-test selection.
 All applicable final PR79 hosted gates, fresh independent final-diff review and
 protected receiving subsequently passed; the [receiving record](../conductor/tracks/cli_mcp_contract_20261229/credential-receiving-20261230.md)
 binds the exact source and eight original native archives. The earlier failures
-remain historical. Two maintained official-client probes are locally tested
-and independently reviewed, while their final integrated hosted qualification
-is separate. The [inert native transport consumer](../conductor/tracks/release_evidence_20261229/native-transport-consumer.md)
+remain historical. Two maintained official-client probes subsequently passed
+exact-candidate hosted legacy metadata qualification and ordinary protected
+receiving through PR80. The [inert native transport consumer](../conductor/tracks/release_evidence_20261229/native-transport-consumer.md)
 reuses a received upstream contract and retains all release holds. These bounded
 improvements do not alter the maturity bands or close broader acceptance gates.

@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-30T01:11:10.318848+00:00",
+  "scope": "Read-only ELF link metadata of four already verified original PR79 executables; no build, download or executable invocation.",
+  "head": "13002ff5e3795afb9ba986696a1a3baf85ea5d80",
+  "tested_source": "e07a5de288ec80196b902a45d72a1025512555bb",
+  "received_source": "375078f73b76c0c49707aec463b60b5c8948c7b7",
+  "source_tree": "5c7a36c5ae683926df6aeb56995c63b186897aea",
+  "original_receipt_sha256": "ccfc8a789cd6ad0cb7d5b71bfadaaadfecabb38e52607601120d431c71f0e37f",
+  "tool": {
+    "path": "/usr/bin/readelf",
+    "sha256": "4a387d80a70e6e97ef940a666fab59d5c38e7cf19ff907192fa983cb8505a7de",
+    "version": "GNU readelf (GNU Binutils for Debian) 2.44"
+  },
+  "targets": [
+    {
+      "target_id": "linux-arm64-gnu",
+      "triple": "aarch64-unknown-linux-gnu",
+      "artifact_id": 18196886120,
+      "artifact_sha256": "910a6d99981fca44b80345a829fa9b53db14d65808b40f51e692422d34046622",
+      "executable_sha256": "e33b181e48f460bf790eae1adde3f38ae85ac706ada47b4762b88082f47201c7",
+      "executable_bytes": 9880160,
+      "original_run": 52644397114,
+      "original_run_attempt": 1,
+      "interpreters": [
+        "/lib/ld-linux-aarch64.so.1"
+      ],
+      "dynamic_dependencies": [
+        "libgcc_s.so.1",
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "glibc_symbol_versions": [
+        "2.17",
+        "2.18",
+        "2.25",
+        "2.27",
+        "2.28",
+        "2.29",
+        "2.30",
+        "2.32",
+        "2.33",
+        "2.34",
+        "2.38",
+        "2.39"
+      ],
+      "highest_observed_glibc_symbol_version": "2.39",
+      "inspection_log": "linux-arm64-gnu-readelf.txt",
+      "inspection_log_sha256": "1a638b6a981a436cf0ca95a09717952778e083a89d139c38aab1bd5311828ac2",
+      "artifact_execution": false,
+      "minimum_runtime_qualified": false,
+      "package_lifecycle_qualified": false
+    },
+    {
+      "target_id": "linux-arm64-musl",
+      "triple": "aarch64-unknown-linux-musl",
+      "artifact_id": 18197815027,
+      "artifact_sha256": "4dc64fe36bd61430b247d6c78a4a463e1363eeb5fec337b9863b87adef8df8c4",
+      "executable_sha256": "fc261bb632a6cfc7c4e2d8901dc4704fb74b6904e1f5be9a1e30a0373931009d",
+      "executable_bytes": 9789776,
+      "original_run": 52644397114,
+      "original_run_attempt": 1,
+      "interpreters": [],
+      "dynamic_dependencies": [],
+      "glibc_symbol_versions": [],
+      "highest_observed_glibc_symbol_version": null,
+      "inspection_log": "linux-arm64-musl-readelf.txt",
+      "inspection_log_sha256": "83627ce452159e4beddf8e095f754e10abeb50c4b5b771bf266bc07d896de5f9",
+      "artifact_execution": false,
+      "minimum_runtime_qualified": false,
+      "package_lifecycle_qualified": false
+    },
+    {
+      "target_id": "linux-x64-gnu",
+      "triple": "x86_64-unknown-linux-gnu",
+      "artifact_id": 18196557130,
+      "artifact_sha256": "94a009af2e8c2c9333be9b45f950a88f2bac9917e957d10fe857f4a484c30acc",
+      "executable_sha256": "93cf73afffe9f087dba532d18a26e7c8b4cdca4783c1510455756efc013aa8a5",
+      "executable_bytes": 11097472,
+      "original_run": 52644397114,
+      "original_run_attempt": 1,
+      "interpreters": [
+        "/lib64/ld-linux-x86-64.so.2"
+      ],
+      "dynamic_dependencies": [
+        "libgcc_s.so.1",
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "glibc_symbol_versions": [
+        "2.2.5",
+        "2.3",
+        "2.3.2",
+        "2.3.4",
+        "2.4",
+        "2.7",
+        "2.9",
+        "2.14",
+        "2.15",
+        "2.16",
+        "2.17",
+        "2.18",
+        "2.25",
+        "2.27",
+        "2.28",
+        "2.29",
+        "2.30",
+        "2.32",
+        "2.33",
+        "2.34",
+        "2.38",
+        "2.39"
+      ],
+      "highest_observed_glibc_symbol_version": "2.39",
+      "inspection_log": "linux-x64-gnu-readelf.txt",
+      "inspection_log_sha256": "2076310ccd8ff4ddb8f0ca9dde670acac3b3d431dfdd3877cbb1805f52f74dc1",
+      "artifact_execution": false,
+      "minimum_runtime_qualified": false,
+      "package_lifecycle_qualified": false
+    },
+    {
+      "target_id": "linux-x64-musl",
+      "triple": "x86_64-unknown-linux-musl",
+      "artifact_id": 18196273953,
+      "artifact_sha256": "da29c1da2d1aaed98f2492f0656b61176e9894afe8472e4b6331bbbff29eddbb",
+      "executable_sha256": "c27aa0db75a6f6ec7ab665d6181bbf16552d2b47eab9b518948fd3e87d8734a7",
+      "executable_bytes": 10912672,
+      "original_run": 52644397114,
+      "original_run_attempt": 1,
+      "interpreters": [],
+      "dynamic_dependencies": [],
+      "glibc_symbol_versions": [],
+      "highest_observed_glibc_symbol_version": null,
+      "inspection_log": "linux-x64-musl-readelf.txt",
+      "inspection_log_sha256": "927c4eed92461c5831b174fbaf118ee4d4e684057b37cb21253d7d1e0f4ffa9a",
+      "artifact_execution": false,
+      "minimum_runtime_qualified": false,
+      "package_lifecycle_qualified": false
+    }
+  ],
+  "initial_collector_failure": {
+    "operation": "locate existing archive",
+    "error": "FileNotFoundError",
+    "incorrect_path": "evidence/gl-pr79-final-hosted-20261230/artifact-18196886120.zip",
+    "corrected_to_existing_path": "evidence/gl-pr79-final-hosted-20261230/native-archives/18196886120.zip",
+    "before_binary_read_or_inspection": true,
+    "new_download_or_build": false
+  },
+  "qualification_limits": [
+    "The highest linked GLIBC symbol version is a necessary symbol-availability observation, not a tested OS/libc/kernel/CPU minimum.",
+    "DT_NEEDED is a linked shared-library name inventory, not a complete native or Rust built-artifact SBOM or licence inventory.",
+    "Static ELF linkage does not qualify all kernels, CPUs, name-resolution/CA/credential behavior or package lifecycle.",
+    "macOS and Windows import/deployment metadata are outside this GNU readelf inspection; prior format/architecture and REPRO observations retain their original scope."
+  ],
+  "production_support_approved": false,
+  "publication_authorized": false
+}
