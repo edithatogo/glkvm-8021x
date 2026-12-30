@@ -2,7 +2,19 @@
 
 Status: scoped qualification remains pending.
 
-## Current reconciliation — 30 December 2026
+## Current reconciliation — 31 December 2026
+
+Documentation/evidence PR83 is received at
+`daec04a1f37630da0934b3419c8b30fb9a3d162c`; Q06/Q07 functional receiving remains
+PR82 at `d185b43dbba751baf6511e104b785e568455c3a6`.
+The [upstream qualification record](../conductor/tracks/release_evidence_20261229/upstream-qualification-20261231.md)
+adds actual hosted complete-lock installation, both verifier imports, 43 tests
+and eight inert F05 cases, while keeping upstream PR808 unreceived and current
+producer/caller/privacy dependencies explicit. The consumer adapter proposal
+remains local and excluded. All ordinal bands and physical, runtime, lifecycle,
+release and production-support holds remain unchanged.
+
+## Previous reconciliation — 30 December 2026
 
 The latest received source recorded here is
 `d185b43dbba751baf6511e104b785e568455c3a6` (PR #82).

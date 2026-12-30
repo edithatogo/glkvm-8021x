@@ -17,6 +17,7 @@
 - [Matched CLI and MCP Contract](../docs/CLI_MCP_CONTRACT.md)
 - [Repository Standards Gap Assessment](../docs/REPOSITORY_STANDARDS_GAP.md)
 - [Current Offline Contract Assurance](./tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.md)
+- [Hosted Upstream Qualification and Current Receiving Holds](./tracks/release_evidence_20261229/upstream-qualification-20261231.md)
 
 These records distinguish planning, implementation, execution, qualification
 and receiving. Existing track completion records retain their historical

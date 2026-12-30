@@ -1,5 +1,32 @@
 # Plan: Q08 release evidence qualification
 
+## Hosted tooling qualification and current receiving holds — 31 December 2026
+
+This documentation package starts from received PR83 at
+`daec04a1f37630da0934b3419c8b30fb9a3d162c`; Q06/Q07 functional receiving stays
+at PR82. Requirements R-M01/R-M02/R-M12/R-M13/R-M14/R-M17 use the existing Q08
+owner and the [source-bound qualification record](upstream-qualification-20261231.md).
+
+- [x] Verify PR83 documentation receiving and its separate natural main results,
+  preserving the cancelled observer and successful successor.
+- [x] Bind actual upstream F05 complete-lock installation, both imports, 43 tests
+  and eight inert cases to tested merge `0681125dbe8db348f0a3573f75babaa58ccb1fa5`;
+  distinguish its tree from the reviewed head and preserve all nine blob identities.
+- [x] Retain the 5,161-test policy receipt, 154 skips and the two applicable
+  failures without treating required-check success as full receiving acceptance.
+- [x] Reconcile current PR822 producer, PR821/826 caller and PR805/819/826 privacy
+  ownership after received PR816; preserve the earlier main36/cfa assessment as history.
+- [ ] Complete independent review, normal hosted checks and protected receiving
+  of this documentation candidate; its own receiving is observed externally.
+- [ ] Receive the applicable upstream producer/privacy corrections and caller
+  adoption, then integrate and qualify the final PR808 receiving candidate.
+- [ ] Adopt the actual received producer and complete lock in the separate
+  consumer composition package; qualify its hosted execution and receiving.
+
+Both pending adapter Python files remain local proposals and are excluded here.
+No application, workflow, platform registry, release permission or maturity
+rating changes. Full release, runtime, lifecycle, physical and support gates stay open.
+
 ## Initial transport/profile preparation
 
 Initial preparation used consumer baseline

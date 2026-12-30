@@ -1,11 +1,16 @@
 # Q08 consumer native-profile adapter
 
-This is the historical aggregate-adapter receiving record. The
-[30 December composition follow-through](../maturity_alignment_20261229/offline-contract-assurance-20261230.md)
-locally implements the received upstream transport/profile composition in this
-same adapter. Its consumer pin and hosted/receiving acceptance remain separately
-tracked. It preserves the aggregate-only API and all release holds. New source,
-tests and review are recorded separately from the PR #76 facts below.
+This is the historical aggregate-adapter receiving record. The separately
+retained 30 December transport/profile composition proposal is locally
+implemented and reviewed, but its two Python files are excluded from PR83 and
+this documentation follow-through. It is not hosted-qualified or received in
+this consumer. The received aggregate-only API below remains unchanged.
+
+The [31 December upstream qualification](upstream-qualification-20261231.md)
+records actual hosted complete-lock installation and inert F05 contracts at
+PR808's tested merge, plus current producer/caller/privacy receiving holds.
+Upstream PR808 remains unreceived; consumer pins and workflow installation
+remain unchanged until the actual received producer is adopted and qualified.
 
 Status: implemented, locally and hosted-tested, independently reviewed and
 received in PR #76 at `2b52f17b0f0db37dbca79806488268fb87b97b29`.
