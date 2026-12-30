@@ -1,0 +1,1169 @@
+{
+  "artifact_execution": false,
+  "built_artifact_inventory_complete": false,
+  "capture_receipt": {
+    "path": "receipt.json",
+    "sha256": "02c1da9e6ee472871725339cc854faeaf109a7ee95a1376aa37e6182de8247a0"
+  },
+  "counts": {
+    "candidate_executions": 0,
+    "downloads": 0,
+    "metadata_commands": 10,
+    "stderr_bytes": 0,
+    "stderr_logs": 10,
+    "stdout_logs": 10,
+    "successful_metadata_commands": 10,
+    "targets": 8,
+    "unchanged_binary_postchecks": 8,
+    "validated_log_identities": 20,
+    "verified_archive_and_binary_bindings": 8
+  },
+  "expected_source_tree": "ea2f31a08c76d061f5d38bb59374da46d22a6f5a",
+  "historical_missing_input_receipt": {
+    "path": "../pr79-original-missing-inputs/receipt.json",
+    "sha256": "57c590dc9d55d134cdb9b6d9465859facbd131da42512ca37a0fc0f68fb5fd45"
+  },
+  "independent_inspector_review": {
+    "path": "/workspace/scratch/d1ce05eacd8c/evidence/review/static-metadata-v2-source-review.json",
+    "sha256": "bca02dad73cc172c68491d3fae94fa224cdc7e8bcf1ba00254e4a78d27a096de"
+  },
+  "inspector_sha256": "74fdd238ba792140165b4bbda454e388799319f831915a8a4b3269b6789ef091",
+  "local_commit_object_limitation": "Direct commit-to-tree resolution returned exit 128 for both provider commit identities in this clone; those observations remain recorded. The original native audit binds provider commit identities to the local tree/blob identities. No Git fetch or candidate rebuild was performed here.",
+  "local_tree_identity_checks": {
+    "c2454e006a61afc5be21834015bc168453260d99": {
+      "exit_code": 128,
+      "tree": null
+    },
+    "f933adb57216c56d3478534c47e0f4b28f28f41a": {
+      "exit_code": 128,
+      "tree": null
+    }
+  },
+  "local_tree_object_check": {
+    "command": [
+      "git",
+      "cat-file",
+      "tree",
+      "ea2f31a08c76d061f5d38bb59374da46d22a6f5a"
+    ],
+    "exit_code": 0,
+    "git_object_id_matches": true,
+    "local_tree_object_available": true,
+    "raw_tree_bytes": 1430,
+    "recomputed_git_object_id": "ea2f31a08c76d061f5d38bb59374da46d22a6f5a",
+    "stderr": "",
+    "tree": "ea2f31a08c76d061f5d38bb59374da46d22a6f5a"
+  },
+  "minimum_runtime_qualified": false,
+  "native_audit": {
+    "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/native-audit.json",
+    "sha256": "05c60ec8d11d72d6f812d9e507d11fa22a328cf622058f677a5625a25454e65e"
+  },
+  "observed_at_utc": "2026-12-30T13:07:23.352159+00:00",
+  "original_identity": {
+    "head_sha": "f933adb57216c56d3478534c47e0f4b28f28f41a",
+    "repository": "edithatogo/glkvm-8021x",
+    "run_attempt": 1,
+    "run_id": 52751408792,
+    "source_commit": "c2454e006a61afc5be21834015bc168453260d99"
+  },
+  "package_lifecycle_qualified": false,
+  "production_support_approved": false,
+  "publication_authorized": false,
+  "qualification_limits": [
+    "All statements apply to the exact PR82 archive/executable hashes and original tested merge, not to unrelated PR79/PR81 bytes or future builds.",
+    "Version nodes retain their GNU weak/non-weak flags. In particular the x64 GLIBC_2.39 node is WEAK; a greatest-version number alone is not a tested or sufficient minimum runtime.",
+    "No PT_INTERP and no DT_NEEDED establishes bounded linkage metadata only. The x64 musl artifact also has a dynamic table and PIE flag; this does not by itself imply dynamic libc dependencies. Kernel/CPU/DNS/CA/credential/lifecycle compatibility remains unqualified.",
+    "Mach-O deployment minimums, SDK values and dylib compatibility/current versions are static declarations; no older macOS runtime, framework availability, signing/notarization or package lifecycle was tested.",
+    "PE OS/subsystem versions, DLL descriptors and import names do not prove any named Windows version, imported API availability, VC/UCRT redistribution adequacy or package lifecycle. DLL names are not resolved transitive dependencies; ordinal-only imports remain unresolved.",
+    "This inspection is not a complete built-artifact SBOM, licence/legal/advisory audit, authenticated provenance attestation or reproducible-build proof. Header timestamps are not treated as build or execution receipts.",
+    "Independent review of the inspector source preceded use. The interpretation recorded here is a separate analyst assessment; receiving and qualification decisions remain with the integration owner."
+  ],
+  "record_type": "q06_pr82_original_static_native_metadata",
+  "schema_version": 1,
+  "scope": "Static standard-tool inspection of eight original PR82 audited binary members; no execution or platform support promotion",
+  "source_tree_binding_reused_from_native_audit": {
+    "binding_method": "Provider immutable commit/tree identities matched to local Git tree/blob objects; replacements and lazy fetch disabled.",
+    "head_commit": "f933adb57216c56d3478534c47e0f4b28f28f41a",
+    "head_tree": "ea2f31a08c76d061f5d38bb59374da46d22a6f5a",
+    "received_commit": null,
+    "receiving_state": "PR82 open and unmerged at observation; tested source c2454e006a61afc5be21834015bc168453260d99 was independently observed in all eight original receipt.json members. This test merge is not a protected-branch receiving commit.",
+    "tested_commit": "c2454e006a61afc5be21834015bc168453260d99",
+    "tested_tree": "ea2f31a08c76d061f5d38bb59374da46d22a6f5a"
+  },
+  "targets": [
+    {
+      "artifact": {
+        "artifact_id": 18242387035,
+        "bytes": 3972551,
+        "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18242387035.zip",
+        "sha256": "77c2c9e1bf911a507a430284944b738688d6cc2d829e9f6cdab6bb9d5e3cfba9",
+        "target_id": "linux-arm64-gnu"
+      },
+      "artifact_execution": false,
+      "binary": {
+        "identity": {
+          "arch": "aarch64",
+          "format": "ELF64",
+          "has_interpreter": true,
+          "machine": 183,
+          "needed_entries": 4,
+          "static_linkage_observed": false
+        },
+        "name": "ipkvm",
+        "sha256": "166d803e06956bf82ebfd7f944a25e9687f6f25fe6ff762de56fc07f20efa57a",
+        "size": 9881176
+      },
+      "binary_unchanged_after_capture": true,
+      "metadata": {
+        "bounded_static_linkage_observed": false,
+        "dynamic_entry_count": 30,
+        "elf_type": "DYN (Shared object file)",
+        "flags_1": [
+          "NOW PIE "
+        ],
+        "format": "ELF64",
+        "gnu_version_requirements": [
+          {
+            "flags": "none",
+            "library": "libm.so.6",
+            "name": "GLIBC_2.17",
+            "version_index": 18
+          },
+          {
+            "flags": "none",
+            "library": "libm.so.6",
+            "name": "GLIBC_2.27",
+            "version_index": 17
+          },
+          {
+            "flags": "none",
+            "library": "ld-linux-aarch64.so.1",
+            "name": "GLIBC_2.17",
+            "version_index": 11
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.28",
+            "version_index": 16
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.30",
+            "version_index": 15
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.33",
+            "version_index": 14
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.32",
+            "version_index": 13
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.18",
+            "version_index": 12
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.38",
+            "version_index": 10
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.25",
+            "version_index": 8
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.29",
+            "version_index": 7
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.34",
+            "version_index": 6
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.17",
+            "version_index": 5
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.39",
+            "version_index": 3
+          },
+          {
+            "flags": "none",
+            "library": "libgcc_s.so.1",
+            "name": "GCC_3.0",
+            "version_index": 9
+          },
+          {
+            "flags": "none",
+            "library": "libgcc_s.so.1",
+            "name": "GCC_4.2.0",
+            "version_index": 4
+          },
+          {
+            "flags": "none",
+            "library": "libgcc_s.so.1",
+            "name": "GCC_3.3",
+            "version_index": 2
+          }
+        ],
+        "highest_listed_glibc_version": "2.39",
+        "highest_listed_nonweak_glibc_version": "2.39",
+        "interpreter_paths": [
+          "/lib/ld-linux-aarch64.so.1"
+        ],
+        "machine": "AArch64",
+        "needed_libraries": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-aarch64.so.1"
+        ],
+        "pt_dynamic_observed": true,
+        "pt_interp_observed": true,
+        "weak_glibc_version_nodes": []
+      },
+      "minimum_runtime_qualified": false,
+      "package_lifecycle_qualified": false,
+      "raw_logs": [
+        {
+          "bytes": 9452,
+          "path": "linux-arm64-gnu/llvm-readobj-stdout.txt",
+          "sha256": "e68729e5ee8aab51c806ac6b8203761922dc5332ee053d09c3adfc17bcbacbaa"
+        },
+        {
+          "bytes": 0,
+          "path": "linux-arm64-gnu/llvm-readobj-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "selected_member": "ipkvm",
+      "target_id": "linux-arm64-gnu",
+      "triple": "aarch64-unknown-linux-gnu"
+    },
+    {
+      "artifact": {
+        "artifact_id": 18241983066,
+        "bytes": 4044324,
+        "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18241983066.zip",
+        "sha256": "a6aa27e4afa371f45e95ef48ffdb8b6c7f2f8c4ff226ee0e5b04da1760f95a26",
+        "target_id": "linux-arm64-musl"
+      },
+      "artifact_execution": false,
+      "binary": {
+        "identity": {
+          "arch": "aarch64",
+          "format": "ELF64",
+          "has_interpreter": false,
+          "machine": 183,
+          "needed_entries": 0,
+          "static_linkage_observed": true
+        },
+        "name": "ipkvm",
+        "sha256": "f4ab33647801710c8ff5eb3d510cb6676891471caa0d8a0cb0cc452c4390cb8c",
+        "size": 9790344
+      },
+      "binary_unchanged_after_capture": true,
+      "metadata": {
+        "bounded_static_linkage_observed": true,
+        "dynamic_entry_count": 0,
+        "elf_type": "EXEC (Executable file)",
+        "flags_1": [],
+        "format": "ELF64",
+        "gnu_version_requirements": [],
+        "highest_listed_glibc_version": null,
+        "highest_listed_nonweak_glibc_version": null,
+        "interpreter_paths": [],
+        "machine": "AArch64",
+        "needed_libraries": [],
+        "pt_dynamic_observed": false,
+        "pt_interp_observed": false,
+        "weak_glibc_version_nodes": []
+      },
+      "minimum_runtime_qualified": false,
+      "package_lifecycle_qualified": false,
+      "raw_logs": [
+        {
+          "bytes": 2099,
+          "path": "linux-arm64-musl/llvm-readobj-stdout.txt",
+          "sha256": "b2101e2768a1db0c99b3fe91565d1c9b480e011c97578d66731330ff80c92bd9"
+        },
+        {
+          "bytes": 0,
+          "path": "linux-arm64-musl/llvm-readobj-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "selected_member": "ipkvm",
+      "target_id": "linux-arm64-musl",
+      "triple": "aarch64-unknown-linux-musl"
+    },
+    {
+      "artifact": {
+        "artifact_id": 18240579252,
+        "bytes": 4029047,
+        "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18240579252.zip",
+        "sha256": "94a4127640b806f113d071c4d79e4bf69af398e01186c67abeff6c70ce5d6570",
+        "target_id": "linux-x64-gnu"
+      },
+      "artifact_execution": false,
+      "binary": {
+        "identity": {
+          "arch": "x86_64",
+          "format": "ELF64",
+          "has_interpreter": true,
+          "machine": 62,
+          "needed_entries": 4,
+          "static_linkage_observed": false
+        },
+        "name": "ipkvm",
+        "sha256": "75948b89c3e73602dce7d98fd51b219912c463f75d3459fca87c3a42dcfc4db5",
+        "size": 11102360
+      },
+      "binary_unchanged_after_capture": true,
+      "metadata": {
+        "bounded_static_linkage_observed": false,
+        "dynamic_entry_count": 30,
+        "elf_type": "DYN (Shared object file)",
+        "flags_1": [
+          "NOW PIE "
+        ],
+        "format": "ELF64",
+        "gnu_version_requirements": [
+          {
+            "flags": "none",
+            "library": "libgcc_s.so.1",
+            "name": "GCC_3.0",
+            "version_index": 4
+          },
+          {
+            "flags": "none",
+            "library": "libgcc_s.so.1",
+            "name": "GCC_3.3",
+            "version_index": 18
+          },
+          {
+            "flags": "none",
+            "library": "libgcc_s.so.1",
+            "name": "GCC_4.2.0",
+            "version_index": 28
+          },
+          {
+            "flags": "none",
+            "library": "libm.so.6",
+            "name": "GLIBC_2.2.5",
+            "version_index": 7
+          },
+          {
+            "flags": "none",
+            "library": "libm.so.6",
+            "name": "GLIBC_2.27",
+            "version_index": 6
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.2.5",
+            "version_index": 3
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.3",
+            "version_index": 24
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.3.2",
+            "version_index": 15
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.3.4",
+            "version_index": 10
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.4",
+            "version_index": 9
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.7",
+            "version_index": 14
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.9",
+            "version_index": 16
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.14",
+            "version_index": 5
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.15",
+            "version_index": 22
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.16",
+            "version_index": 12
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.17",
+            "version_index": 19
+          },
+          {
+            "flags": "WEAK",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.18",
+            "version_index": 27
+          },
+          {
+            "flags": "WEAK",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.25",
+            "version_index": 26
+          },
+          {
+            "flags": "WEAK",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.28",
+            "version_index": 25
+          },
+          {
+            "flags": "WEAK",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.29",
+            "version_index": 21
+          },
+          {
+            "flags": "WEAK",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.30",
+            "version_index": 17
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.32",
+            "version_index": 23
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.33",
+            "version_index": 13
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.34",
+            "version_index": 2
+          },
+          {
+            "flags": "none",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.38",
+            "version_index": 11
+          },
+          {
+            "flags": "WEAK",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.39",
+            "version_index": 20
+          },
+          {
+            "flags": "none",
+            "library": "ld-linux-x86-64.so.2",
+            "name": "GLIBC_2.3",
+            "version_index": 8
+          }
+        ],
+        "highest_listed_glibc_version": "2.39",
+        "highest_listed_nonweak_glibc_version": "2.38",
+        "interpreter_paths": [
+          "/lib64/ld-linux-x86-64.so.2"
+        ],
+        "machine": "Advanced Micro Devices X86-64",
+        "needed_libraries": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "pt_dynamic_observed": true,
+        "pt_interp_observed": true,
+        "weak_glibc_version_nodes": [
+          {
+            "flags": "WEAK",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.18",
+            "version_index": 27
+          },
+          {
+            "flags": "WEAK",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.25",
+            "version_index": 26
+          },
+          {
+            "flags": "WEAK",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.28",
+            "version_index": 25
+          },
+          {
+            "flags": "WEAK",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.29",
+            "version_index": 21
+          },
+          {
+            "flags": "WEAK",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.30",
+            "version_index": 17
+          },
+          {
+            "flags": "WEAK",
+            "library": "libc.so.6",
+            "name": "GLIBC_2.39",
+            "version_index": 20
+          }
+        ]
+      },
+      "minimum_runtime_qualified": false,
+      "package_lifecycle_qualified": false,
+      "raw_logs": [
+        {
+          "bytes": 10142,
+          "path": "linux-x64-gnu/llvm-readobj-stdout.txt",
+          "sha256": "7b852223e811a7bd0dfea96b1737cda425970f2c521a0dc4af94e67d85d987df"
+        },
+        {
+          "bytes": 0,
+          "path": "linux-x64-gnu/llvm-readobj-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "selected_member": "ipkvm",
+      "target_id": "linux-x64-gnu",
+      "triple": "x86_64-unknown-linux-gnu"
+    },
+    {
+      "artifact": {
+        "artifact_id": 18241434805,
+        "bytes": 4188521,
+        "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18241434805.zip",
+        "sha256": "2b6e8c2f9d17e53d4112ab0ade655e0e4f538d3cfa90b8e45e88cad108c98e91",
+        "target_id": "linux-x64-musl"
+      },
+      "artifact_execution": false,
+      "binary": {
+        "identity": {
+          "arch": "x86_64",
+          "format": "ELF64",
+          "has_interpreter": false,
+          "machine": 62,
+          "needed_entries": 0,
+          "static_linkage_observed": true
+        },
+        "name": "ipkvm",
+        "sha256": "ef3c61388e4744d875f9fd4ae3533e2525e86ee371261804f43b66a2a627237b",
+        "size": 10917488
+      },
+      "binary_unchanged_after_capture": true,
+      "metadata": {
+        "bounded_static_linkage_observed": true,
+        "dynamic_entry_count": 20,
+        "elf_type": "DYN (Shared object file)",
+        "flags_1": [
+          "NOW PIE "
+        ],
+        "format": "ELF64",
+        "gnu_version_requirements": [],
+        "highest_listed_glibc_version": null,
+        "highest_listed_nonweak_glibc_version": null,
+        "interpreter_paths": [],
+        "machine": "Advanced Micro Devices X86-64",
+        "needed_libraries": [],
+        "pt_dynamic_observed": true,
+        "pt_interp_observed": false,
+        "weak_glibc_version_nodes": []
+      },
+      "minimum_runtime_qualified": false,
+      "package_lifecycle_qualified": false,
+      "raw_logs": [
+        {
+          "bytes": 3501,
+          "path": "linux-x64-musl/llvm-readobj-stdout.txt",
+          "sha256": "56c871be194484d4267c521dfcb1666061633d494695da33c030eb126459a912"
+        },
+        {
+          "bytes": 0,
+          "path": "linux-x64-musl/llvm-readobj-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "selected_member": "ipkvm",
+      "target_id": "linux-x64-musl",
+      "triple": "x86_64-unknown-linux-musl"
+    },
+    {
+      "artifact": {
+        "artifact_id": 18242026385,
+        "bytes": 3735370,
+        "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18242026385.zip",
+        "sha256": "06853627945b97d325eb17f130e71d201b3f426374819070e9dbafb9e351991e",
+        "target_id": "macos-arm64"
+      },
+      "artifact_execution": false,
+      "binary": {
+        "identity": {
+          "arch": "aarch64",
+          "format": "Mach-O64",
+          "machine": 16777228
+        },
+        "name": "ipkvm",
+        "sha256": "6fb63a40fbdd3f6a1c12dd7c9edba5a91818d6917170a5a3f816c0ee67bc926c",
+        "size": 9072208
+      },
+      "binary_unchanged_after_capture": true,
+      "metadata": {
+        "arch": "aarch64",
+        "cpu_subtype": "CPU_SUBTYPE_ARM64_ALL (0x0)",
+        "cpu_type": "Arm64 (0x100000C)",
+        "deployment_commands": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "linker_version": "1167.5",
+            "minimum_os_declaration": "11.0",
+            "platform": "macos",
+            "sdk": "15.5"
+          }
+        ],
+        "dylibs": [
+          {
+            "command": "LC_LOAD_DYLIB",
+            "compatibility_version": "1.0.0",
+            "current_version": "61439.120.27",
+            "name": "/System/Library/Frameworks/Security.framework/Versions/A/Security"
+          },
+          {
+            "command": "LC_LOAD_DYLIB",
+            "compatibility_version": "150.0.0",
+            "current_version": "3502.1.255",
+            "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+          },
+          {
+            "command": "LC_LOAD_DYLIB",
+            "compatibility_version": "7.0.0",
+            "current_version": "7.0.0",
+            "name": "/usr/lib/libiconv.2.dylib"
+          },
+          {
+            "command": "LC_LOAD_DYLIB",
+            "compatibility_version": "1.0.0",
+            "current_version": "1351.0.0",
+            "name": "/usr/lib/libSystem.B.dylib"
+          }
+        ],
+        "dylinker_paths": [
+          "/usr/lib/dyld"
+        ],
+        "file_type": "Executable (0x2)",
+        "format": "Mach-O arm64",
+        "lc_rpath_entries": [],
+        "load_command_count": 20,
+        "load_command_types": [
+          "LC_SEGMENT_64",
+          "LC_SEGMENT_64",
+          "LC_SEGMENT_64",
+          "LC_SEGMENT_64",
+          "LC_SEGMENT_64",
+          "LC_DYLD_INFO_ONLY",
+          "LC_SYMTAB",
+          "LC_DYSYMTAB",
+          "LC_LOAD_DYLINKER",
+          "LC_UUID",
+          "LC_BUILD_VERSION",
+          "LC_SOURCE_VERSION",
+          "LC_MAIN",
+          "LC_LOAD_DYLIB",
+          "LC_LOAD_DYLIB",
+          "LC_LOAD_DYLIB",
+          "LC_LOAD_DYLIB",
+          "LC_FUNCTION_STARTS",
+          "LC_DATA_IN_CODE",
+          "LC_CODE_SIGNATURE"
+        ]
+      },
+      "minimum_runtime_qualified": false,
+      "package_lifecycle_qualified": false,
+      "raw_logs": [
+        {
+          "bytes": 532,
+          "path": "macos-arm64/llvm-readobj-stdout.txt",
+          "sha256": "0fdd98d998c305f8f8d4466fa06249e6fa260ee2c4ed701735e17120c95c21e3"
+        },
+        {
+          "bytes": 0,
+          "path": "macos-arm64/llvm-readobj-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 8992,
+          "path": "macos-arm64/llvm-objdump-stdout.txt",
+          "sha256": "602e9995323f230323a5c860b848a5227d23622e0f14f82ed08eefa64b60c4f2"
+        },
+        {
+          "bytes": 0,
+          "path": "macos-arm64/llvm-objdump-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "selected_member": "ipkvm",
+      "target_id": "macos-arm64",
+      "triple": "aarch64-apple-darwin"
+    },
+    {
+      "artifact": {
+        "artifact_id": 18243050304,
+        "bytes": 3853129,
+        "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18243050304.zip",
+        "sha256": "f64b17e09ce3e5f8086993c98f796c255c10b168f3a788448db5013eae3be5ed",
+        "target_id": "macos-x64"
+      },
+      "artifact_execution": false,
+      "binary": {
+        "identity": {
+          "arch": "x86_64",
+          "format": "Mach-O64",
+          "machine": 16777223
+        },
+        "name": "ipkvm",
+        "sha256": "dc65b2d0c3b1cef8388d6ab7c3f2d7b76b9fac827311c4d8b1743fe291485b70",
+        "size": 10104232
+      },
+      "binary_unchanged_after_capture": true,
+      "metadata": {
+        "arch": "x86_64",
+        "cpu_subtype": "CPU_SUBTYPE_X86_64_ALL (0x3)",
+        "cpu_type": "X86-64 (0x1000007)",
+        "deployment_commands": [
+          {
+            "command": "LC_VERSION_MIN_MACOSX",
+            "minimum_os_declaration": "10.12",
+            "platform": "macos",
+            "sdk": "15.5"
+          }
+        ],
+        "dylibs": [
+          {
+            "command": "LC_LOAD_DYLIB",
+            "compatibility_version": "1.0.0",
+            "current_version": "61439.120.27",
+            "name": "/System/Library/Frameworks/Security.framework/Versions/A/Security"
+          },
+          {
+            "command": "LC_LOAD_DYLIB",
+            "compatibility_version": "150.0.0",
+            "current_version": "3502.1.255",
+            "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+          },
+          {
+            "command": "LC_LOAD_DYLIB",
+            "compatibility_version": "7.0.0",
+            "current_version": "7.0.0",
+            "name": "/usr/lib/libiconv.2.dylib"
+          },
+          {
+            "command": "LC_LOAD_DYLIB",
+            "compatibility_version": "1.0.0",
+            "current_version": "1351.0.0",
+            "name": "/usr/lib/libSystem.B.dylib"
+          }
+        ],
+        "dylinker_paths": [
+          "/usr/lib/dyld"
+        ],
+        "file_type": "Executable (0x2)",
+        "format": "Mach-O 64-bit x86-64",
+        "lc_rpath_entries": [],
+        "load_command_count": 18,
+        "load_command_types": [
+          "LC_SEGMENT_64",
+          "LC_SEGMENT_64",
+          "LC_SEGMENT_64",
+          "LC_SEGMENT_64",
+          "LC_DYLD_INFO_ONLY",
+          "LC_SYMTAB",
+          "LC_DYSYMTAB",
+          "LC_LOAD_DYLINKER",
+          "LC_UUID",
+          "LC_VERSION_MIN_MACOSX",
+          "LC_SOURCE_VERSION",
+          "LC_MAIN",
+          "LC_LOAD_DYLIB",
+          "LC_LOAD_DYLIB",
+          "LC_LOAD_DYLIB",
+          "LC_LOAD_DYLIB",
+          "LC_FUNCTION_STARTS",
+          "LC_DATA_IN_CODE"
+        ]
+      },
+      "minimum_runtime_qualified": false,
+      "package_lifecycle_qualified": false,
+      "raw_logs": [
+        {
+          "bytes": 539,
+          "path": "macos-x64/llvm-readobj-stdout.txt",
+          "sha256": "ea15a71f286842bb0ecbf0544204c0ba4d39d6506786f203ca650095191e1419"
+        },
+        {
+          "bytes": 0,
+          "path": "macos-x64/llvm-readobj-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 8591,
+          "path": "macos-x64/llvm-objdump-stdout.txt",
+          "sha256": "4abebb2f2bd74b90de57b2146508142c0b9841621dd28502a068148cc44362d1"
+        },
+        {
+          "bytes": 0,
+          "path": "macos-x64/llvm-objdump-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "selected_member": "ipkvm",
+      "target_id": "macos-x64",
+      "triple": "x86_64-apple-darwin"
+    },
+    {
+      "artifact": {
+        "artifact_id": 18242567216,
+        "bytes": 3274982,
+        "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18242567216.zip",
+        "sha256": "bce0cc739d9c5dc803f80dc7d54a204addd34869a6ec031b80688a83c1c0418d",
+        "target_id": "windows-arm64-msvc"
+      },
+      "artifact_execution": false,
+      "binary": {
+        "identity": {
+          "arch": "aarch64",
+          "format": "PE",
+          "machine": 43620
+        },
+        "name": "ipkvm.exe",
+        "sha256": "b8b50b8054aa991cd91a4db2475397ba6a74ed197c4ef059dde2dfe947a539d0",
+        "size": 6702080
+      },
+      "binary_unchanged_after_capture": true,
+      "metadata": {
+        "arch": "aarch64",
+        "casefold_unique_dll_count": 15,
+        "delay_import_descriptor_rva": "0x0",
+        "delay_import_descriptor_size": "0x0",
+        "format": "PE32+",
+        "image_version_declaration": "0.0",
+        "import_descriptor_count": 17,
+        "imported_symbol_entries": 219,
+        "imports": [
+          {
+            "name": "crypt32.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 14
+          },
+          {
+            "name": "kernel32.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 34
+          },
+          {
+            "name": "bcryptprimitives.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 1
+          },
+          {
+            "name": "ws2_32.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 16
+          },
+          {
+            "name": "api-ms-win-core-synch-l1-2-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 3
+          },
+          {
+            "name": "ntdll.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 9
+          },
+          {
+            "name": "KERNEL32.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 78
+          },
+          {
+            "name": "WS2_32.dll",
+            "ordinal_only_entry_count": 2,
+            "symbol_entry_count": 4
+          },
+          {
+            "name": "VCRUNTIME140.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 10
+          },
+          {
+            "name": "api-ms-win-crt-math-l1-1-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 3
+          },
+          {
+            "name": "api-ms-win-crt-string-l1-1-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 3
+          },
+          {
+            "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 21
+          },
+          {
+            "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 15
+          },
+          {
+            "name": "api-ms-win-crt-convert-l1-1-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 1
+          },
+          {
+            "name": "api-ms-win-crt-heap-l1-1-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 5
+          },
+          {
+            "name": "api-ms-win-crt-utility-l1-1-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 1
+          },
+          {
+            "name": "api-ms-win-crt-locale-l1-1-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 1
+          }
+        ],
+        "llvm_format": "COFF-ARM64",
+        "machine": "IMAGE_FILE_MACHINE_ARM64 (0xAA64)",
+        "optional_header_magic": "0x20B",
+        "os_version_declaration": "6.2",
+        "subsystem": "IMAGE_SUBSYSTEM_WINDOWS_CUI (0x3)",
+        "subsystem_version_declaration": "6.2"
+      },
+      "minimum_runtime_qualified": false,
+      "package_lifecycle_qualified": false,
+      "raw_logs": [
+        {
+          "bytes": 11413,
+          "path": "windows-arm64-msvc/llvm-readobj-stdout.txt",
+          "sha256": "66f9761a6c662f5baa6c26d588724f28ac9538982bf37dbef4272f831521323c"
+        },
+        {
+          "bytes": 0,
+          "path": "windows-arm64-msvc/llvm-readobj-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "selected_member": "ipkvm.exe",
+      "target_id": "windows-arm64-msvc",
+      "triple": "aarch64-pc-windows-msvc"
+    },
+    {
+      "artifact": {
+        "artifact_id": 18241607875,
+        "bytes": 3335083,
+        "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18241607875.zip",
+        "sha256": "b64c9895f4f2eb4803f73fc29650c0ec94d51a486fa7779a00a3edfb6f9859c6",
+        "target_id": "windows-x64-msvc"
+      },
+      "artifact_execution": false,
+      "binary": {
+        "identity": {
+          "arch": "x86_64",
+          "format": "PE",
+          "machine": 34404
+        },
+        "name": "ipkvm.exe",
+        "sha256": "cfd8504986d153c1dc4ed8feae612ae5481c76b61a96cb80360b7e905007a8fc",
+        "size": 7678464
+      },
+      "binary_unchanged_after_capture": true,
+      "metadata": {
+        "arch": "x86_64",
+        "casefold_unique_dll_count": 16,
+        "delay_import_descriptor_rva": "0x0",
+        "delay_import_descriptor_size": "0x0",
+        "format": "PE32+",
+        "image_version_declaration": "0.0",
+        "import_descriptor_count": 18,
+        "imported_symbol_entries": 225,
+        "imports": [
+          {
+            "name": "crypt32.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 14
+          },
+          {
+            "name": "kernel32.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 33
+          },
+          {
+            "name": "bcryptprimitives.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 1
+          },
+          {
+            "name": "ws2_32.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 16
+          },
+          {
+            "name": "api-ms-win-core-synch-l1-2-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 3
+          },
+          {
+            "name": "ntdll.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 9
+          },
+          {
+            "name": "KERNEL32.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 76
+          },
+          {
+            "name": "WS2_32.dll",
+            "ordinal_only_entry_count": 2,
+            "symbol_entry_count": 4
+          },
+          {
+            "name": "VCRUNTIME140.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 11
+          },
+          {
+            "name": "api-ms-win-crt-math-l1-1-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 7
+          },
+          {
+            "name": "api-ms-win-crt-string-l1-1-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 3
+          },
+          {
+            "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 21
+          },
+          {
+            "name": "api-ms-win-crt-environment-l1-1-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 1
+          },
+          {
+            "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 18
+          },
+          {
+            "name": "api-ms-win-crt-convert-l1-1-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 1
+          },
+          {
+            "name": "api-ms-win-crt-heap-l1-1-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 5
+          },
+          {
+            "name": "api-ms-win-crt-utility-l1-1-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 1
+          },
+          {
+            "name": "api-ms-win-crt-locale-l1-1-0.dll",
+            "ordinal_only_entry_count": 0,
+            "symbol_entry_count": 1
+          }
+        ],
+        "llvm_format": "COFF-x86-64",
+        "machine": "IMAGE_FILE_MACHINE_AMD64 (0x8664)",
+        "optional_header_magic": "0x20B",
+        "os_version_declaration": "6.0",
+        "subsystem": "IMAGE_SUBSYSTEM_WINDOWS_CUI (0x3)",
+        "subsystem_version_declaration": "6.0"
+      },
+      "minimum_runtime_qualified": false,
+      "package_lifecycle_qualified": false,
+      "raw_logs": [
+        {
+          "bytes": 11685,
+          "path": "windows-x64-msvc/llvm-readobj-stdout.txt",
+          "sha256": "6b64e6e1d79cff3c40c67fea954aa94dd2aacede8ded979b45e0f23180ac6eae"
+        },
+        {
+          "bytes": 0,
+          "path": "windows-x64-msvc/llvm-readobj-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "selected_member": "ipkvm.exe",
+      "target_id": "windows-x64-msvc",
+      "triple": "x86_64-pc-windows-msvc"
+    }
+  ],
+  "tooling_receipt": {
+    "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/tooling/tooling-receipt.json",
+    "sha256": "c8178dc26057f3b0c6833649ac4e848458f82ba8a8609eae2a1b4c37ef6722f5"
+  }
+}

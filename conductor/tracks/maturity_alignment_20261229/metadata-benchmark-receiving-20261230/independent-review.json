@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/upstream_release",
+  "reviewed_at_utc": "2026-12-30T12:36:26.473066+00:00",
+  "scope": "Independent review of the 16-path Q02/Q05/Q07 consumer tranche: actual source/documentation diff, retained source review identities, Conductor boundaries and local evidence. Q08 is excluded.",
+  "worktree": "/workspace/scratch/d1ce05eacd8c/consumer-metadata-review",
+  "base": "3196964cffa6fecac987d6c285ae18979da92903",
+  "base_tree": "3edd8f457d8c6738bb1caf64d034872e699dc5b5",
+  "candidate_tree": "ea2f31a08c76d061f5d38bb59374da46d22a6f5a",
+  "publication_manifest_sha256": "05880c614d6d6099c11e144d92c8a1bc4e4724c5ad00b4bd45f6926c4069a30c",
+  "reviewed_file_sha256": {
+    "bench/report.py": "34feef269ffc176597e79c9b8a0c724be4ab8f6581afe098682a52c3e07144d0",
+    "bench/test_legacy_report_evidence.py": "cf3de133ae7f5382882822925ac7370823dec8a5ec6e53ecc8ad6162f8c17451",
+    "bench/testdata/layered_mock.md": "7f137497eb0404c18bc10a954c45e82ffe68c3d91982a7b4adf7b8fa36fd1c17",
+    "conductor/readiness.json": "9a85ce2381dc807a3948b5fd6685a299167fa26ce43880e5d7e3eb1c64f71fc8",
+    "conductor/tracks/cli_mcp_contract_20261229/plan.md": "9f8a3ad723233b23d1b1a8280a06c8daf368224f192a189a02f88e44dae58b47",
+    "conductor/tracks/maturity_alignment_20261229/index.md": "dd7231cce2e5e7ac7856c3810910c186a5b9a4452e397e81990f4e075f40a3ba",
+    "conductor/tracks/maturity_alignment_20261229/metadata-benchmark-increment-20261230.json": "908ee5bba279b1ead0ee7c3741ff2181aca0fe4fa260deee9f040c03397dc7b6",
+    "conductor/tracks/maturity_alignment_20261229/metadata-benchmark-increment-20261230.md": "4bbdb64f80b3d485092b5b2e9b76fb0e8baf296e6bef276794fcaa0aef451715",
+    "conductor/tracks/maturity_alignment_20261229/plan.md": "0e0e25e616c05295f1176221b018321112420a7c256cbeafa3aacf33617a49c3",
+    "docs/BENCHMARK_EVIDENCE.md": "2ded25146a5e098b9b076adca2c890c938b35f72bcf6e0c30fd8a4110527b690",
+    "docs/CLI_MCP_CONTRACT.md": "921d36f376889f7e1c8bb7b22dfa3d17bdd18b4bcccf0510fbc8d285e4aca2ee",
+    "ipkvm/src/mcp.rs": "57495b112b5858abe2e2013ca9978d53c5827f5b754ee933966476f289210043",
+    "ipkvm/tests/cli_e2e.rs": "17a29c90885573a6ef61d45496152ba63c6119575e180dc589a6a7fc1ee97dde",
+    "ipkvm/tests/conformance.rs": "6325606e9e11e965d746bdd33f4cbb56cc21acf81bb1f05100888573b98bf38b",
+    "ipkvm/tests/integration.rs": "3c6074ce9f4a6106ab9c681eb2b6ec5aae270eae0d083f1135b7f2e80e0bd935",
+    "ipkvm/tests/stdio_contract.rs": "ee0d1c501950da6d0ff8f9f0dc23cfcb10a9a07f4725acfcf6e3da24af83e785"
+  },
+  "change_count": 16,
+  "source_and_golden_bytes_equal_prior_accepted_reviews": true,
+  "all_five_rust_sources_independently_reviewed_previously": true,
+  "scientific_review_reused_for_unchanged_three_benchmark_paths": true,
+  "unchanged_controls": {
+    ".github/workflows/lint.yml": true,
+    ".github/workflows/coverage.yml": true,
+    ".github/workflows/release.yml": true,
+    ".github/workflows/native-evidence-transport.yml": true,
+    "ipkvm/Cargo.toml": true,
+    "ipkvm/Cargo.lock": true,
+    "ipkvm/clippy.toml": true,
+    "docs/MATURITY.md": true
+  },
+  "embedded_reviews": {
+    "scientific": {
+      "file": "/workspace/scratch/d1ce05eacd8c/evidence/q05/independent-review.json",
+      "sha256": "3a8c44adadcff0f8aa0daeb2aaad596d6b72dae9f8663f6ee3b480e83ae61891",
+      "embedded_content_equal": true
+    },
+    "protocol_and_boundaries": {
+      "file": "/workspace/scratch/d1ce05eacd8c/evidence/review/q07-q08-maintenance-review.json",
+      "sha256": "ab7fd452e39f5b00a660d8f3d7e6609efdc3d599c76b1e75e19d900252aa082c",
+      "embedded_content_equal": true
+    },
+    "helper_correction": {
+      "file": "/workspace/scratch/d1ce05eacd8c/evidence/review/rust-helper-result-independent-clippy.json",
+      "sha256": "13689372881cdf34c323063e33952a2b45ab49f6d5e8e9c91716327bca59385a",
+      "embedded_content_equal": true
+    }
+  },
+  "bound_local_logs": {
+    "benchmark_suite": {
+      "file": "/workspace/scratch/d1ce05eacd8c/evidence/q05/bench-suite-final.txt",
+      "sha256": "b06f1320ca76d5b72119aab35f777fe3d768577c2a2c7e2e2950855999455211",
+      "matches_tranche_record": true
+    },
+    "rust_suite": {
+      "file": "/workspace/scratch/d1ce05eacd8c/evidence/q07/helper-result-full-tests.log",
+      "sha256": "fce157bef9bc5e8aedb2c36e734041a41eaf55b602529b5fa48d85b86969c806",
+      "matches_tranche_record": true
+    },
+    "rust_clippy": {
+      "file": "/workspace/scratch/d1ce05eacd8c/evidence/q07/helper-result-clippy-all-targets.log",
+      "sha256": "01b4af311382a7ed51389e5c1536bc40b41dd04b40ebada9c912e3ed80ced3d2",
+      "matches_tranche_record": true
+    },
+    "rust_fmt": {
+      "file": "/workspace/scratch/d1ce05eacd8c/evidence/q07/helper-result-fmt-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_tranche_record": true
+    }
+  },
+  "diff_check": {
+    "returncode": 0,
+    "output": ""
+  },
+  "findings": [],
+  "disposition": "accepted_for_exact_candidate_publication_and_hosted_qualification",
+  "conclusions": [
+    "The unknown-tool correction remains metadata-only: catalogue validation precedes device resolution and produces a fixed error without echoing input. Protocol version, tools, backends and permissions are unchanged.",
+    "All eight fixture helpers retain fail-on-setup-error behavior through Result/context/?; assertions and strict lint gates are unchanged. The original unwrap failure and failed expect replacement remain embedded with the subsequent source-bound resolution.",
+    "The benchmark changes retain raw inputs, expose synthetic/unverified scope and withhold quantiles for missing or invalid/non-positive sample counts. Positive-count zero latency remains numeric. Independent scientific acceptance is reused only for its identical reviewed bytes.",
+    "Readiness, plans and increment documents consistently mark hosted checks and protected receiving pending. They do not award maturity or physical/modern-MCP/runtime/release/production support.",
+    "The mixed original Q07/Q08 review is retained intact and explicitly narrowed for this tranche. No Q08 adapter, workflow-pin or dependency change is included.",
+    "All inspected relative document links resolve locally; the baseline/tree and every declared source hash match the frozen tranche."
+  ],
+  "tests_reexecuted": false,
+  "test_reexecution_rationale": "Previously independently reviewed source/test/dependency bytes are identical; this pass validates document/source/evidence bindings. No Rust or benchmark rerun was requested or performed.",
+  "remote_actions": false,
+  "device_operations": false,
+  "remaining_acceptance": [
+    "Verify exact published candidate and actual checkout/merge tree in hosted required/applicable checks.",
+    "Obtain fresh eight-platform bounded build/contract receipts for changed Rust source; retain older receipts as historical.",
+    "Receive through ordinary protections and record the actual receiving identity.",
+    "Complete Q08 adoption and full Q01-Q10 reconciliation as their separately owned pending increment."
+  ]
+}

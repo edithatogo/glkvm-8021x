@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/glkvm-8021x",
+  "pull_request": 82,
+  "url": "https://github.com/edithatogo/glkvm-8021x/pull/82",
+  "reviewed_head": "f933adb57216c56d3478534c47e0f4b28f28f41a",
+  "tested_commit": "c2454e006a61afc5be21834015bc168453260d99",
+  "received_commit": "d185b43dbba751baf6511e104b785e568455c3a6",
+  "tested_and_received_tree": "ea2f31a08c76d061f5d38bb59374da46d22a6f5a",
+  "merged_at": "2026-12-30T13:05:13Z",
+  "receiving_method": "ordinary_expected_head_squash_with_all_nine_required_checks_successful",
+  "bypass_used": false,
+  "branch_pruned": true,
+  "check_counts": {
+    "cancelled": 0,
+    "failure": 0,
+    "neutral": 0,
+    "skipped": 2,
+    "success": 39
+  },
+  "workflow_runs": [
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751408852,
+      "name": "Mutation Testing (Weekly & PR Diff)"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751409010,
+      "name": "Lint & Smoke Test"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751409346,
+      "name": "OpenGrep SAST (Python)"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751408782,
+      "name": "ClusterFuzzLite"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751408772,
+      "name": "Conductor coherence (read-only)"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751408877,
+      "name": "Privacy and secrets"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751408864,
+      "name": "Multi-KVM Testbed (Layer 1)"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751408792,
+      "name": "Native application platform evidence"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751408787,
+      "name": "Quality Gates"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751408823,
+      "name": "CodeQL"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751409238,
+      "name": "Rust CI (ipkvm)"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751408985,
+      "name": "Coverage (Rust & Python)"
+    }
+  ],
+  "scope": [
+    "Q05 legacy benchmark evidence and empty-sample reporting",
+    "Q07 legacy unknown-tool metadata error and test fixture maintenance"
+  ],
+  "source_record": "../metadata-benchmark-increment-20261230.json",
+  "artifacts": {
+    "hosted-results.json": "545a406987bc8debbe69e42ab296c6ec7d126a78e2ffccc197926cc78321fa1f",
+    "native-audit.json": "05c60ec8d11d72d6f812d9e507d11fa22a328cf622058f677a5625a25454e65e",
+    "independent-review.json": "4e07f77a7bca108403d08a9f70e3ec4c8f30a85e42f710537273e15588cc311a",
+    "direct-git-identity-followthrough.json": "f4eead6e28e9b4d03a048f2fd28f4b7825e36895f70a04dc4a03df06687d26c5",
+    "received-main-native-audit.json": "a03090b0d9bb29d3487270a9cc9698fe7bf35e50129a9bb7c64ce7aec4524758",
+    "observed-repeatability.json": "42b428f189f8248c0590e9010290a6b224a754c4c930bf3ef9301db506a4faee",
+    "received-main-checks.json": "894367d8ab5bbf1e8578495638c6dce2cbc026e3638b647212e14abeb0645c7e",
+    "pr81-baseline-receiving.json": "d79070fe4ccc78939a10c3c9d8b82a738fabdef36a10a72148bf28c6b2d9b29b",
+    "lcov-accounting-adjudication.json": "f372b664ca25355f5bca0181f8725740f16d544d12059d38b2f894fa989646a0",
+    "coherence.json": "738508e4339e86fe82399c9df98cd6f34ef45c40735bf68dc44d760a05495ace",
+    "pr81-original-check-summary.json": "3cf74e25995d164bf4fc9c873c1325ed57b03416e9749be6459a42339a25d6b6"
+  },
+  "provider_receiving_receipt_sha256": "f54e9e842189e9354e51a2c2ea0005c4152072531f7db0aae60b6355312d6348",
+  "raw_provider_receipt_location": "Library evidence packet: evidence/consumer-metadata/protected-receiving.json",
+  "native_run_id": 52751408792,
+  "native_counts": {
+    "archives": 8,
+    "executables": 8,
+    "source_bindings": 72,
+    "command_logs": 75
+  },
+  "historical_capture_note": "The copied native audit was captured before receiving and is preserved byte for byte. This later record and the direct Git object follow-through establish receiving of the same tree.",
+  "rust_coverage_limit": "Original LF/LH exporter totals and unique DA row counts differ. Both are preserved; neither is substituted for the other. Cause is unadjudicated; no upstream defect or independently reconciled Rust overall percentage is claimed.",
+  "physical_qualification": false,
+  "minimum_runtime_qualified": false,
+  "full_protocol_qualified": false,
+  "production_support_approved": false,
+  "publication_authorized": false,
+  "receiving_followthrough": {
+    "run_id": 52755974083,
+    "checks": {
+      "success": 33,
+      "skipped": 2,
+      "failure": 0,
+      "cancelled": 0,
+      "neutral": 0
+    },
+    "workflow_count": 12,
+    "natural_push_workflows": 11,
+    "natural_workflow_run_followup": 1,
+    "native_counts": {
+      "archives": 8,
+      "binaries": 8,
+      "command_logs": 75,
+      "source_bindings": 72
+    },
+    "binary_digest_and_size_matches": 8,
+    "archive_digest_matches": 0,
+    "independent_reproducibility_qualified": false,
+    "manual_dispatch_or_rerun": false
+  },
+  "rust_coverage_adjudication": "The stored LF/LH and unique positive DA ratios use different counting totals. No duplicate file/line records explain the difference. LCOV reader documentation recomputes summary values from coverpoints; the exact LLVM exporter cause and internal gate metric remain unresolved. The original failed equality assertion and successful hosted 50% gate are preserved.",
+  "derived_summaries": {
+    "received-main-checks.json": {
+      "source_sha256": "6b23b26088c823a48c3c0133c4e2b4d6ad15c8cfc6b3bbeaf869b8ecc28fb8b1",
+      "source_preserved_in_library_packet": true,
+      "personal_provider_identity_fields_omitted": true
+    }
+  }
+}

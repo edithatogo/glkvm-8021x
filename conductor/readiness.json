@@ -27,7 +27,9 @@
       "evidence": [
         "tracks/maturity_alignment_20261229/review.md",
         "https://github.com/edithatogo/glkvm-8021x/pull/64",
-        "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md"
+        "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md",
+        "tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.md",
+        "tracks/maturity_alignment_20261229/metadata-benchmark-receiving-20261230/README.md"
       ]
     },
     {
@@ -46,9 +48,11 @@
         "https://github.com/edithatogo/glkvm-8021x/pull/72",
         "https://github.com/edithatogo/glkvm-8021x/actions/runs/52515323727/job/162470966881",
         "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md",
-        "tracks/maturity_alignment_20261229/artifact-retrieval-20261230.md"
+        "tracks/maturity_alignment_20261229/artifact-retrieval-20261230.md",
+        "tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.md",
+        "tracks/maturity_alignment_20261229/metadata-benchmark-receiving-20261230/README.md"
       ],
-      "acceptance_scope": "Owner-only documentation preview and received read-only Conductor audit; latest bounded six-track receiving coherence receipt is PR80. Full local23-track integration checks are separate. Four completed consolidation branches were pruned; broader implementation, native-profile, publication and maintenance follow-through retain their own gates.",
+      "acceptance_scope": "Owner-only documentation preview and received read-only Conductor audit; latest bounded six-track hosted coherence receipt is the received PR82 candidate. Full local23-track integration checks are separate. Four completed consolidation branches were pruned; broader implementation, native-profile, publication and maintenance follow-through retain their own gates.",
       "preview": {
         "run_id": 52468710225,
         "attempt": 1,
@@ -60,17 +64,23 @@
         "publication_executed": false
       },
       "coherence": {
-        "pull_request": 80,
-        "received_commit": "db144555d8190355ac8ca208b9368f654e0227f2",
-        "current_source": "db144555d8190355ac8ca208b9368f654e0227f2",
-        "tested_checkout": "db144555d8190355ac8ca208b9368f654e0227f2",
-        "tested_and_received_tree": "2d526b5c2b811e93d0a87efe7cf9d65c5b464d7e",
-        "run_id": 52654615579,
-        "job_id": 162947927475,
+        "schema_version": 1,
+        "repository": "edithatogo/glkvm-8021x",
+        "pull_request": 82,
+        "run_id": 52751408772,
+        "job_id": 163269033053,
+        "head": "f933adb57216c56d3478534c47e0f4b28f28f41a",
+        "tested_commit": "c2454e006a61afc5be21834015bc168453260d99",
+        "received_commit": "d185b43dbba751baf6511e104b785e568455c3a6",
+        "tree": "ea2f31a08c76d061f5d38bb59374da46d22a6f5a",
+        "checker_commit": "2507ec6f847e2bcc9f5dc44159b15a47c08c90c5",
+        "checker_blob": "39cb523e1cd14288620fa763e70d6b70266a72c9",
         "tracks_passed": 6,
         "agent_execution": false,
-        "observation_scope": "Original receiving-push six-track audit; this does not imply all 23 locally audited tracks ran hosted.",
-        "receipt": "tracks/maturity_alignment_20261229/client-transport-receiving-20261230.json"
+        "log_sha256": "c2463961390b68145f452825e42ac8fed4615c312a090d5deb664ccf6a7ab28d",
+        "original_log_location": "Private Library evidence packet: evidence/consumer-metadata/pr82-original-coherence.log",
+        "scope": "Original hosted six-track structural audit; separate from local 23-track verification.",
+        "receipt": "tracks/maturity_alignment_20261229/metadata-benchmark-receiving-20261230/coherence.json"
       },
       "publication_qualified": false,
       "completed_branch_pruning": {
@@ -284,6 +294,19 @@
             "job_id": 162913880426,
             "tracks_passed": 6
           }
+        },
+        {
+          "pull_request": 80,
+          "received_commit": "db144555d8190355ac8ca208b9368f654e0227f2",
+          "current_source": "db144555d8190355ac8ca208b9368f654e0227f2",
+          "tested_checkout": "db144555d8190355ac8ca208b9368f654e0227f2",
+          "tested_and_received_tree": "2d526b5c2b811e93d0a87efe7cf9d65c5b464d7e",
+          "run_id": 52654615579,
+          "job_id": 162947927475,
+          "tracks_passed": 6,
+          "agent_execution": false,
+          "observation_scope": "Original receiving-push six-track audit; this does not imply all 23 locally audited tracks ran hosted.",
+          "receipt": "tracks/maturity_alignment_20261229/client-transport-receiving-20261230.json"
         }
       ],
       "acceptance_scope_history": [
@@ -291,7 +314,8 @@
           "recorded_in_source": "db144555d8190355ac8ca208b9368f654e0227f2",
           "value": "Owner-only documentation preview and received read-only Conductor audit; latest bounded six-track receiving coherence receipt is PR79. Full local23-track integration checks are separate. Four completed consolidation branches were pruned; broader implementation, native-profile, publication and maintenance follow-through retain their own gates.",
           "reason": "GLDOC-S1: current summary corrected to the independently verified PR80 receiving audit; original PR79 evidence remains historical."
-        }
+        },
+        "Owner-only documentation preview and received read-only Conductor audit; latest bounded six-track receiving coherence receipt is PR80. Full local23-track integration checks are separate. Four completed consolidation branches were pruned; broader implementation, native-profile, publication and maintenance follow-through retain their own gates."
       ]
     },
     {
@@ -304,7 +328,8 @@
       "evidence": [
         "tracks/maturity_alignment_20261229/qualification-evidence-20261229.json",
         "https://github.com/edithatogo/glkvm-8021x/pull/67",
-        "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md"
+        "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md",
+        "tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.md"
       ],
       "received_scope": "Vendor source/simulator register plus current-checker hosted pinned-source inspection and local-component tests; actual upstream runtime and physical acceptance remain pending",
       "current_checker_receipt": "tracks/maturity_alignment_20261229/qualification-evidence-20261229.json",
@@ -322,7 +347,8 @@
         "tracks/maturity_alignment_20261229/qualification-adjudication-20261229.md",
         "tracks/maturity_alignment_20261229/q04-physical-recovery-template.json",
         "https://github.com/edithatogo/glkvm-8021x/pull/67",
-        "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md"
+        "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md",
+        "tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.md"
       ],
       "received_scope": "Historical adjudication, strict schema-v2 recovery intake and owner checklist received through #74; physical receipt remains unexecuted",
       "offline_followthrough": "Received offline validator/checklist; human observations and independent physical adjudication remain pending"
@@ -338,10 +364,15 @@
         "tracks/maturity_alignment_20261229/qualification-adjudication-20261229.md",
         "https://github.com/edithatogo/glkvm-8021x/pull/67",
         "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md",
-        "../docs/BENCHMARK_EVIDENCE.md"
+        "../docs/BENCHMARK_EVIDENCE.md",
+        "tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.md",
+        "tracks/maturity_alignment_20261229/metadata-benchmark-receiving-20261230/README.md"
       ],
-      "received_scope": "Historical reporting corrections and versioned observation validation/descriptive analysis received through #74; qualified physical observations, design verification and replication remain pending",
-      "offline_followthrough": "Received offline analytical/reporting increment; no physical performance or comparative claims qualified"
+      "received_scope": "Historical reporting corrections and versioned observation validation/descriptive analysis received through #74; qualified physical observations, design verification and replication remain pending; PR82 additionally received legacy source/evidence classification and defensible empty-sample display with exact-candidate hosted tests.",
+      "offline_followthrough": "Received offline analytical/reporting increment; no physical performance or comparative claims qualified",
+      "received_scope_history": [
+        "Historical reporting corrections and versioned observation validation/descriptive analysis received through #74; qualified physical observations, design verification and replication remain pending"
+      ]
     },
     {
       "id": "Q06",
@@ -369,10 +400,12 @@
         "tracks/platform_support_20261229/native-revalidation-20261229.json",
         "tracks/platform_support_20261229/native-linkage-method-20261229.json",
         "tracks/release_evidence_20261229/native-profile-receiving-20261229.md",
-        "tracks/platform_support_20261229/native-credential-receipt-20261230.json"
+        "tracks/platform_support_20261229/native-credential-receipt-20261230.json",
+        "tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.md",
+        "tracks/maturity_alignment_20261229/metadata-benchmark-receiving-20261230/README.md"
       ],
-      "received_commit": "375078f73b76c0c49707aec463b60b5c8948c7b7",
-      "received_scope": "Eight original PR79 locked native builds and staged version/help, with three legacy stdio and five matched-list metadata tests per target; original archives, executables, 72 source bindings and 75 command-log hashes verified. Minimum runtime, package lifecycle and production support remain unqualified.",
+      "received_commit": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "received_scope": "PR82 received eight original native locked build/startup receipts, three legacy stdio and five device-list methods per target; all eight archives/executables, 72 source bindings and 75 command-log hashes were independently verified. Minimum runtime, lifecycle and production support remain unqualified.",
       "quality_followup": {
         "source_commit": "6eea9c08dbc8e38d62b8c79142d08222e0997123",
         "check_id": 162455725108,
@@ -594,10 +627,15 @@
           "received_commit": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b",
           "received_scope": "Inert fixture evidence plus actual locked native builds, staged version/help and one legacy stdio plus five matched-list metadata tests on each of eight primary targets; full runtime, minimum-runtime, lifecycle and supported-release qualification remain pending",
           "scope": "Earlier aggregate wording described the PR71 one-stdio-test receipt; original PR71-bound records remain unchanged."
+        },
+        {
+          "received_commit": "375078f73b76c0c49707aec463b60b5c8948c7b7",
+          "received_scope": "Eight original PR79 locked native builds and staged version/help, with three legacy stdio and five matched-list metadata tests per target; original archives, executables, 72 source bindings and 75 command-log hashes verified. Minimum runtime, package lifecycle and production support remain unqualified.",
+          "scope_note": "Previously current received scope, preserved when PR82 became the current bounded receiving."
         }
       ],
       "static_linkage_inspection": {
-        "state": "offline_current_artifact_metadata_independently_reviewed",
+        "state": "historical_pr79_offline_artifact_metadata_independently_reviewed",
         "receipt": "tracks/platform_support_20261229/native-linkage-inspection-20261230.json",
         "original_run": 52644397114,
         "gnu_highest_observed_glibc_symbol_version": "2.39",
@@ -606,7 +644,23 @@
         "artifact_execution": false,
         "minimum_runtime_qualified": false,
         "complete_built_inventory": false,
-        "production_support_approved": false
+        "production_support_approved": false,
+        "scope_note": "Historical four-Linux-artifact PR79 inspection; current eight-target PR82 static inspection is separately recorded."
+      },
+      "latest_native_metadata_receiving": {
+        "pull_request": 82,
+        "commit": "d185b43dbba751baf6511e104b785e568455c3a6",
+        "run_id": 52751408792,
+        "receipt": "tracks/maturity_alignment_20261229/metadata-benchmark-receiving-20261230/receiving.json",
+        "receiving_native_run_id": 52755974083
+      },
+      "latest_static_artifact_inspection": {
+        "source_pull_request": 82,
+        "native_run_id": 52751408792,
+        "native_receiving_run_id": 52755974083,
+        "target_count": 8,
+        "record": "tracks/platform_support_20261229/native-static-inspection-20261230/README.md",
+        "scope": "Offline static inspection and independent interpretation of original PR82 bytes; all8 receiving-run executable digests match. Minimum-runtime and production support remain unqualified."
       }
     },
     {
@@ -628,10 +682,12 @@
         "tracks/cli_mcp_contract_20261229/official-client-metadata.md",
         "tracks/cli_mcp_contract_20261229/tools-call-shape-20261229.md",
         "tracks/cli_mcp_contract_20261229/credential-receiving-20261230.md",
-        "tracks/cli_mcp_contract_20261229/maintained-client-metadata.md"
+        "tracks/cli_mcp_contract_20261229/maintained-client-metadata.md",
+        "tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.md",
+        "tracks/maturity_alignment_20261229/metadata-benchmark-receiving-20261230/README.md"
       ],
-      "received_commit": "db144555d8190355ac8ca208b9368f654e0227f2",
-      "received_scope": "Legacy stdio/request-shape, shared typed device-list and credential/modifier fixtures plus maintained Python 1.30.0 and TypeScript 2.6.0 hosted legacy metadata observations are received. Modern protocol, operational calls, real credential-store and all-platform runtime qualification remain open.",
+      "received_commit": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "received_scope": "Legacy stdio/request-shape, shared typed device-list and credential/modifier fixtures plus maintained Python 1.30.0 and TypeScript 2.6.0 hosted legacy metadata observations are received. Modern protocol, operational calls, real credential-store and all-platform runtime qualification remain open. PR82 additionally received unknown-tool validation before device resolution, fixed legacy errors, fixture-helper maintenance, exact Rust 1.99 tests and fresh official-client metadata observations.",
       "candidate_history": [
         {
           "pull_request": 70,
@@ -1397,6 +1453,11 @@
           "observed_in_commit": "db144555d8190355ac8ca208b9368f654e0227f2",
           "received_commit": "ab31508bffe2914f4b84950fbeff9e2a9739c151",
           "received_scope": "Legacy stdio baseline and first shared typed device-list CLI/MCP application contract only; full modern MCP and remaining operation qualification stay open"
+        },
+        {
+          "received_commit": "db144555d8190355ac8ca208b9368f654e0227f2",
+          "received_scope": "Legacy stdio/request-shape, shared typed device-list and credential/modifier fixtures plus maintained Python 1.30.0 and TypeScript 2.6.0 hosted legacy metadata observations are received. Modern protocol, operational calls, real credential-store and all-platform runtime qualification remain open.",
+          "scope_note": "Previously current received scope, preserved when PR82 became the current bounded receiving."
         }
       ]
     },
@@ -1423,7 +1484,8 @@
         "tracks/release_evidence_20261229/native-profile-adoption.md",
         "tracks/release_evidence_20261229/windows-reproducibility-20261229.md",
         "tracks/release_evidence_20261229/native-profile-receiving-20261229.md",
-        "tracks/release_evidence_20261229/native-transport-consumer.md"
+        "tracks/release_evidence_20261229/native-transport-consumer.md",
+        "tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.md"
       ],
       "non_release_controls": {
         "state": "coverage_boundary_received_remaining_controls_pending",
@@ -1828,7 +1890,8 @@
       ],
       "evidence": [
         "tracks/maturity_alignment_20261229/qualification-adjudication-20261229.md",
-        "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md"
+        "tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md",
+        "tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.md"
       ]
     },
     {
@@ -1845,7 +1908,8 @@
         "https://github.com/edithatogo/repository-standards/pull/779",
         "https://github.com/edithatogo/repository-standards/pull/783",
         "https://github.com/edithatogo/repository-standards/pull/790",
-        "https://github.com/edithatogo/glkvm-8021x/pull/76"
+        "https://github.com/edithatogo/glkvm-8021x/pull/76",
+        "tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.md"
       ],
       "received_scope": "Central held metadata/context contracts and supplied-byte offline native profile received, followed by the consumer offline adapter in PR76; full native production qualification, actual consumer release adoption, vendor acceptance and distribution qualification remain pending",
       "rust_runtime_policy_followthrough": "Q07 applies existing N-2 policy. PR78 exact Linux x64 1.99, lint and builder success with failed mutation/patch acceptance remains historical. Final corrective PR79 passed all applicable candidate gates and original eight-platform byte verification, then received at 375078f73b76c0c49707aec463b60b5c8948c7b7; see tracks/cli_mcp_contract_20261229/credential-receiving-20261230.md. Modern/operational MCP, other compiler/runtime combinations, release and complete standards adoption remain open.",
@@ -1868,9 +1932,9 @@
   ],
   "dependency_semantics": "Dependencies gate milestone acceptance; independent preparation may run in parallel. Per-proposal upstream dependencies remain in the strategy.",
   "claim_boundary": "Planning and source review do not establish runtime, native platform, physical recovery, benchmark or release qualification.",
-  "reconciliation_source": "db144555d8190355ac8ca208b9368f654e0227f2",
-  "reconciliation_receipt": "tracks/maturity_alignment_20261229/client-transport-receiving-20261230.md",
-  "reconciliation_document_status": "dated_snapshot_records_received_PR80_own_receiving_observed_externally",
+  "reconciliation_source": "d185b43dbba751baf6511e104b785e568455c3a6",
+  "reconciliation_receipt": "tracks/maturity_alignment_20261229/metadata-benchmark-receiving-20261230/receiving.json",
+  "reconciliation_document_status": "dated_snapshot_records_received_PR82_own_receiving_observed_externally",
   "received_increments": [
     {
       "pull_request": 68,
@@ -1991,13 +2055,34 @@
       "tested_and_received_tree": "2d526b5c2b811e93d0a87efe7cf9d65c5b464d7e",
       "scope": "Maintained-client legacy metadata, inert native transport and existing artifact-retrieval inputs; bounded received increment, not full work-package closure.",
       "receipt": "tracks/maturity_alignment_20261229/client-transport-receiving-20261230.json"
+    },
+    {
+      "repository": "edithatogo/glkvm-8021x",
+      "pull_request": 81,
+      "head": "aadf86d8ed7a5779ce00cd5b6ce439f4342c9bba",
+      "base": "db144555d8190355ac8ca208b9368f654e0227f2",
+      "received_commit": "3196964cffa6fecac987d6c285ae18979da92903",
+      "merged": true,
+      "merged_at": "2026-12-30T02:01:07Z",
+      "url": "https://github.com/edithatogo/glkvm-8021x/pull/81",
+      "scope": "Previously received documentation reconciliation; observed as the implementation baseline. No new claim about its historical CI is made here.",
+      "receipt": "tracks/maturity_alignment_20261229/metadata-benchmark-receiving-20261230/pr81-baseline-receiving.json"
+    },
+    {
+      "pull_request": 82,
+      "reviewed_head": "f933adb57216c56d3478534c47e0f4b28f28f41a",
+      "tested_merge": "c2454e006a61afc5be21834015bc168453260d99",
+      "received_commit": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "tested_and_received_tree": "ea2f31a08c76d061f5d38bb59374da46d22a6f5a",
+      "scope": "Bounded legacy metadata error and benchmark reporting correction with fixture-helper maintenance; full work packages remain open.",
+      "receipt": "tracks/maturity_alignment_20261229/metadata-benchmark-receiving-20261230/receiving.json"
     }
   ],
-  "latest_recorded_receiving": "db144555d8190355ac8ca208b9368f654e0227f2",
-  "reconciliation_document_pull_request": 80,
-  "reconciliation_document_tested_head": "7b23d57f8306d9ad099b06218190395c069f3d1b",
-  "reconciliation_document_received_commit": "db144555d8190355ac8ca208b9368f654e0227f2",
-  "reconciliation_document_tested_and_received_tree": "2d526b5c2b811e93d0a87efe7cf9d65c5b464d7e",
+  "latest_recorded_receiving": "d185b43dbba751baf6511e104b785e568455c3a6",
+  "reconciliation_document_pull_request": 82,
+  "reconciliation_document_tested_head": "f933adb57216c56d3478534c47e0f4b28f28f41a",
+  "reconciliation_document_received_commit": "d185b43dbba751baf6511e104b785e568455c3a6",
+  "reconciliation_document_tested_and_received_tree": "ea2f31a08c76d061f5d38bb59374da46d22a6f5a",
   "offline_assurance_followthrough": {
     "state": "received_bounded_offline_assurance",
     "source_baseline": "398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a",
@@ -2319,25 +2404,107 @@
       "reconciliation_document_scope": "These identifiers describe received PR79. This later client/transport qualification snapshot records that prior receiving and does not claim its own new files were present in PR79. Its own hosted qualification and receiving remain pending; no recursive self-receiving edit is required.",
       "reconciliation_source": "375078f73b76c0c49707aec463b60b5c8948c7b7",
       "reconciliation_receipt": "tracks/cli_mcp_contract_20261229/credential-receiving-20261230.md"
+    },
+    {
+      "reconciliation_document_status": "dated_snapshot_records_received_PR80_own_receiving_observed_externally",
+      "reconciliation_document_pull_request": 80,
+      "reconciliation_document_tested_head": "7b23d57f8306d9ad099b06218190395c069f3d1b",
+      "reconciliation_document_received_commit": "db144555d8190355ac8ca208b9368f654e0227f2",
+      "reconciliation_document_tested_and_received_tree": "2d526b5c2b811e93d0a87efe7cf9d65c5b464d7e",
+      "reconciliation_document_scope": "These identifiers describe received PR80 and its bounded client/transport/retrieval scope. This later documentation snapshot does not claim its new records existed in PR80; its own receiving is external, with no recursive self-receiving task.",
+      "reconciliation_source": "db144555d8190355ac8ca208b9368f654e0227f2",
+      "reconciliation_receipt": "tracks/maturity_alignment_20261229/client-transport-receiving-20261230.md",
+      "latest_recorded_receiving": "db144555d8190355ac8ca208b9368f654e0227f2"
     }
   ],
-  "reconciliation_document_scope": "These identifiers describe received PR80 and its bounded client/transport/retrieval scope. This later documentation snapshot does not claim its new records existed in PR80; its own receiving is external, with no recursive self-receiving task.",
+  "reconciliation_document_scope": "These identifiers describe already received PR82 reporting and legacy metadata source. This follow-on Q06/Q08 documentation and adapter snapshot is authored before its own receiving; its new files are not attributed to PR82. Its own receiving is observed externally without a recursive self-receiving edit.",
   "current_work_package": {
-    "owner": "maturity_alignment_20261229",
-    "branch": "assurance/offline-contracts-20261230",
+    "branch": "docs/qualified-evidence-20261230",
     "source_baseline": "3196964cffa6fecac987d6c285ae18979da92903",
+    "standards_baseline": "6874349bd7089e488f40b107d9d3417fb01d1788",
+    "state": "documentation_inventory_and_receiving_snapshot_prepared",
+    "owner": "maturity_alignment_20261229",
     "scope": [
-      "Q02 bounded fixture-helper maintenance",
-      "Q05 legacy report evidence",
-      "Q07 legacy unknown-tool metadata"
+      "Q01-Q10 current and historical qualification reconciliation",
+      "Q06 complete source-package metadata and independently reviewed static artifact inspection",
+      "PR82 exact-candidate and natural receiving evidence, with explicit coverage limitations"
     ],
-    "state": "implemented_locally_tested_independently_reviewed",
-    "hosted_state": "pending_exact_candidate",
-    "receiving_state": "pending",
-    "receipt": "tracks/maturity_alignment_20261229/metadata-benchmark-increment-20261230.json",
-    "assessment": "tracks/maturity_alignment_20261229/metadata-benchmark-increment-20261230.md",
-    "physical_qualification_performed": false,
+    "requirements": [
+      "R-M01",
+      "R-M02",
+      "R-M06",
+      "R-M10",
+      "R-M12",
+      "R-M13",
+      "R-M14"
+    ],
     "publication_authorized": false,
-    "production_support_approved": false
+    "production_support_approved": false,
+    "physical_qualification_performed": false,
+    "receipt": "tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.json",
+    "assessment": "tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.md",
+    "hosted_state": "pending_for_documentation_candidate",
+    "receiving_state": "pending_for_documentation_candidate",
+    "integration_baseline": "d185b43dbba751baf6511e104b785e568455c3a6",
+    "source_tranche_received": 82,
+    "runtime_or_workflow_changes": false
+  },
+  "received_metadata_benchmark_increment": {
+    "pull_request": 82,
+    "candidate": "f933adb57216c56d3478534c47e0f4b28f28f41a",
+    "tested_commit": "c2454e006a61afc5be21834015bc168453260d99",
+    "received_commit": "d185b43dbba751baf6511e104b785e568455c3a6",
+    "tree": "ea2f31a08c76d061f5d38bb59374da46d22a6f5a",
+    "checks": {
+      "success": 39,
+      "skipped": 2,
+      "failure": 0,
+      "cancelled": 0
+    },
+    "native_run_id": 52751408792,
+    "native_audit_sha256": "05c60ec8d11d72d6f812d9e507d11fa22a328cf622058f677a5625a25454e65e",
+    "state": "received_bounded_metadata_and_reporting_only",
+    "historical_preparation_record": "tracks/maturity_alignment_20261229/metadata-benchmark-increment-20261230.json",
+    "publication_authorized": false,
+    "physical_qualification": false,
+    "production_support_approved": false,
+    "receiving_receipt": "tracks/maturity_alignment_20261229/metadata-benchmark-receiving-20261230/receiving.json",
+    "receiving_followthrough": {
+      "run_id": 52755974083,
+      "checks": {
+        "success": 33,
+        "skipped": 2,
+        "failure": 0,
+        "cancelled": 0,
+        "neutral": 0
+      },
+      "workflow_count": 12,
+      "natural_push_workflows": 11,
+      "natural_workflow_run_followup": 1,
+      "native_counts": {
+        "archives": 8,
+        "binaries": 8,
+        "command_logs": 75,
+        "source_bindings": 72
+      },
+      "binary_digest_and_size_matches": 8,
+      "archive_digest_matches": 0,
+      "independent_reproducibility_qualified": false,
+      "manual_dispatch_or_rerun": false
+    }
+  },
+  "pending_transport_work_package": {
+    "owner": "release_evidence_20261229",
+    "state": "local_implementation_and_review_complete_producer_receiving_pending",
+    "source_sha256": {
+      "scripts/native_profile_adapter.py": "f57abd19c66e681496aa9c6a3f89f173a3576d5ef95ecd1939a86827defcbfde",
+      "scripts/test_native_profile_adapter.py": "2b76f056fc86ad151a36ed4f27620e7597690bb1768ee8c50c59865afad4d72a"
+    },
+    "upstream_pull_request": 808,
+    "upstream_applicable_security_dependency": 817,
+    "consumer_workflows_changed": false,
+    "hosted_qualified": false,
+    "received": false,
+    "publication_authorized": false
   }
 }

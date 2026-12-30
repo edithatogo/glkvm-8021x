@@ -1,0 +1,1171 @@
+{
+  "status": "verified_historical_bytes",
+  "report_sha256": "e32a209f4a67d7ff101d35acaa2a7af61a11e5c4784a5b2e1f5295e786573d93",
+  "original_run_id": 52516287502,
+  "original_run_attempt": 1,
+  "reviewed_head": "96a0e60479ff27fa174cccc3a9d2130fb96d9bc8",
+  "tested_checkout": "2ccfa972dee6ea892ef55024a4d1d1a7e6e5794c",
+  "receiving_commit": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b",
+  "shared_original_tree": "2a2ad5c5f4c364bdbd77ad20927bd5d9bf91db4c",
+  "comparison_base": "3196964cffa6fecac987d6c285ae18979da92903",
+  "archive_hashes_verified": 8,
+  "executable_hashes_verified": 8,
+  "source_bindings_verified": 72,
+  "command_log_hashes_verified": 75,
+  "original_hosted_jobs_successful": 8,
+  "downloaded_binaries_executed": false,
+  "archives_extracted": false,
+  "rebuilds_performed": false,
+  "tls_verification_retained": true,
+  "source_changes_since_original_tree": [
+    "conductor/platform-targets.json",
+    "ipkvm/Cargo.toml",
+    "ipkvm/src/config.rs",
+    "ipkvm/src/creds.rs",
+    "ipkvm/src/drivers/jetkvm.rs",
+    "ipkvm/src/drivers/nanokvm.rs",
+    "ipkvm/src/drivers/tinypilot.rs",
+    "ipkvm/src/mcp.rs",
+    "ipkvm/src/tls.rs",
+    "ipkvm/tests/credential_contract.rs",
+    "ipkvm/tests/stdio_contract.rs",
+    "scripts/native_platform_evidence.py"
+  ],
+  "cargo_lock_changed_since_original_tree": false,
+  "current_source_native_qualification_inferred": false,
+  "limitations": [
+    "This is a byte-level historical audit, not a new native execution.",
+    "Source changed after PR71, including MCP, credentials, manifest, registry and test/helper code.",
+    "The Cargo.lock bytes are unchanged at the explicitly compared base.",
+    "The 72 bindings are nine paths across eight receipts, not 72 independent source files.",
+    "Minimum runtime, full runtime, lifecycle, release and support remain unqualified by this run."
+  ],
+  "targets": [
+    {
+      "target_id": "linux-arm64-gnu",
+      "artifact_id": 18143065901,
+      "archive_sha256": "5d6c3fb9a3fdb24ab10ee9059020a9f5430594ddd69dc8495b1e8b8d560415f8",
+      "archive_size": 3972623,
+      "binary_sha256": "88102f285525ea615bea54e2b1f199311bccae22621ba0fcd3d09c12b410ef97",
+      "binary_size": 9883216,
+      "receipt_sha256": "52443b3800698670869c7a3d4033aca45da535dfe92829e980912888d3ad078a",
+      "header": {
+        "format": "ELF64",
+        "machine": 183,
+        "has_interpreter": true,
+        "needed_entries": 4,
+        "static_linkage_observed": false
+      },
+      "source_bindings": [
+        {
+          "path": ".github/workflows/native-platforms.yml",
+          "checkout_sha256": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "git_blob_sha256": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "conductor/platform-targets.json",
+          "checkout_sha256": "421f4b4c24b130748b5e80c0e8700aff7ecfb361bc596a1b2d9d21fa179a4db2",
+          "git_blob_sha256": "421f4b4c24b130748b5e80c0e8700aff7ecfb361bc596a1b2d9d21fa179a4db2",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "ipkvm/Cargo.lock",
+          "checkout_sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "git_blob_sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/Cargo.toml",
+          "checkout_sha256": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "git_blob_sha256": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "ipkvm/rust-toolchain.toml",
+          "checkout_sha256": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "git_blob_sha256": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/schemas/device-list-result-v1.json",
+          "checkout_sha256": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "git_blob_sha256": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/tests/device_list_contract.rs",
+          "checkout_sha256": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "git_blob_sha256": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/tests/stdio_contract.rs",
+          "checkout_sha256": "4f13b8d5db1ff8fa958eedbfac76bdb605d87c1178dc0252bf51ead314363323",
+          "git_blob_sha256": "4f13b8d5db1ff8fa958eedbfac76bdb605d87c1178dc0252bf51ead314363323",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "scripts/native_platform_evidence.py",
+          "checkout_sha256": "c5b1540e17d8c9625b61395982e84f34c2593a5b4f0762e299678c2ebc87a413",
+          "git_blob_sha256": "c5b1540e17d8c9625b61395982e84f34c2593a5b4f0762e299678c2ebc87a413",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        }
+      ],
+      "command_logs": [
+        {
+          "command": "active_toolchain",
+          "file": "active_toolchain.log",
+          "sha256": "68e2b0fcfe17089b82904bc37589d497cbaf5c02134a3dbfb4158a752bb1fb50",
+          "bytes": 119
+        },
+        {
+          "command": "c_compiler",
+          "file": "c_compiler.log",
+          "sha256": "f6ab9d76ae8dcab3e133254944fbc77f41e0ba766287e289345c1ab77df09c45",
+          "bytes": 238
+        },
+        {
+          "command": "cargo",
+          "file": "cargo.log",
+          "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+          "bytes": 37
+        },
+        {
+          "command": "cli_help",
+          "file": "cli_help.log",
+          "sha256": "0eec9f0cb3f84c44245ca2e083d33d3be127e9a2951840179b9579c4e8bca7c4",
+          "bytes": 1890
+        },
+        {
+          "command": "cli_version",
+          "file": "cli_version.log",
+          "sha256": "703ff602ce21c0b3f573282b18f2c96533abd7e824e2aad44717112ffb9e884d",
+          "bytes": 12
+        },
+        {
+          "command": "device_list_contract",
+          "file": "device_list_contract.log",
+          "sha256": "e9dabec08549f9521e1aa488d226cab9afdba20a455cbefa1e96bdb53d9744d7",
+          "bytes": 713
+        },
+        {
+          "command": "release_build",
+          "file": "release_build.log",
+          "sha256": "384246c19f9a64641ba22c6ac5251c981a766b177c91d60d10207f658e11909f",
+          "bytes": 9940
+        },
+        {
+          "command": "rustc",
+          "file": "rustc.log",
+          "sha256": "82b8e74361455d2ed27803dcb38d9ac1e4e5387f0c20ef442228a51ddc4b4591",
+          "bytes": 199
+        },
+        {
+          "command": "stdio_contract",
+          "file": "stdio_contract.log",
+          "sha256": "da441756089db3ee963c21fc43921033f63a14a79b19bbc6f3a6127297c4346c",
+          "bytes": 1701
+        }
+      ],
+      "stdio_tests": 1,
+      "device_list_tests": 5,
+      "qualification_disposition": "held"
+    },
+    {
+      "target_id": "linux-arm64-musl",
+      "artifact_id": 18141874676,
+      "archive_sha256": "7cbd1a488a8b6b03ef45f0622f0a3c2967be1437df92d77c51f88146fcb77b02",
+      "archive_size": 4042499,
+      "binary_sha256": "0c768fa9fb23d2d533b65e896935c331b3aed51a0bb8bddc83589f5758d2dca6",
+      "binary_size": 9792144,
+      "receipt_sha256": "f1de76f975ea26b78efe2de4c67e8b132b6c4b11db4e0395ddb641177f86e60a",
+      "header": {
+        "format": "ELF64",
+        "machine": 183,
+        "has_interpreter": false,
+        "needed_entries": 0,
+        "static_linkage_observed": true
+      },
+      "source_bindings": [
+        {
+          "path": ".github/workflows/native-platforms.yml",
+          "checkout_sha256": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "git_blob_sha256": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "conductor/platform-targets.json",
+          "checkout_sha256": "421f4b4c24b130748b5e80c0e8700aff7ecfb361bc596a1b2d9d21fa179a4db2",
+          "git_blob_sha256": "421f4b4c24b130748b5e80c0e8700aff7ecfb361bc596a1b2d9d21fa179a4db2",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "ipkvm/Cargo.lock",
+          "checkout_sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "git_blob_sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/Cargo.toml",
+          "checkout_sha256": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "git_blob_sha256": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "ipkvm/rust-toolchain.toml",
+          "checkout_sha256": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "git_blob_sha256": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/schemas/device-list-result-v1.json",
+          "checkout_sha256": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "git_blob_sha256": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/tests/device_list_contract.rs",
+          "checkout_sha256": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "git_blob_sha256": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/tests/stdio_contract.rs",
+          "checkout_sha256": "4f13b8d5db1ff8fa958eedbfac76bdb605d87c1178dc0252bf51ead314363323",
+          "git_blob_sha256": "4f13b8d5db1ff8fa958eedbfac76bdb605d87c1178dc0252bf51ead314363323",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "scripts/native_platform_evidence.py",
+          "checkout_sha256": "c5b1540e17d8c9625b61395982e84f34c2593a5b4f0762e299678c2ebc87a413",
+          "git_blob_sha256": "c5b1540e17d8c9625b61395982e84f34c2593a5b4f0762e299678c2ebc87a413",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        }
+      ],
+      "command_logs": [
+        {
+          "command": "active_toolchain",
+          "file": "active_toolchain.log",
+          "sha256": "68e2b0fcfe17089b82904bc37589d497cbaf5c02134a3dbfb4158a752bb1fb50",
+          "bytes": 119
+        },
+        {
+          "command": "cargo",
+          "file": "cargo.log",
+          "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+          "bytes": 37
+        },
+        {
+          "command": "cli_help",
+          "file": "cli_help.log",
+          "sha256": "0eec9f0cb3f84c44245ca2e083d33d3be127e9a2951840179b9579c4e8bca7c4",
+          "bytes": 1890
+        },
+        {
+          "command": "cli_version",
+          "file": "cli_version.log",
+          "sha256": "703ff602ce21c0b3f573282b18f2c96533abd7e824e2aad44717112ffb9e884d",
+          "bytes": 12
+        },
+        {
+          "command": "device_list_contract",
+          "file": "device_list_contract.log",
+          "sha256": "0e49a2c3316ae64c40ae2ff88f99dc4a8de40207204eeea5d51d34224769ed16",
+          "bytes": 714
+        },
+        {
+          "command": "musl_compiler",
+          "file": "musl_compiler.log",
+          "sha256": "0958916a79285b07a23628cc3097ec28bdb27f93c67704e33617e97c0f96f7e3",
+          "bytes": 257
+        },
+        {
+          "command": "musl_packages",
+          "file": "musl_packages.log",
+          "sha256": "04ee9dc2c7335ef70386610e63ba04066e93f254c464a5e34836f49a8edcc7c1",
+          "bytes": 79
+        },
+        {
+          "command": "release_build",
+          "file": "release_build.log",
+          "sha256": "4e9b5fb2cdf19c5338bd516bd27c036abe345d8b257f14760282f459e1c98555",
+          "bytes": 9940
+        },
+        {
+          "command": "rustc",
+          "file": "rustc.log",
+          "sha256": "82b8e74361455d2ed27803dcb38d9ac1e4e5387f0c20ef442228a51ddc4b4591",
+          "bytes": 199
+        },
+        {
+          "command": "stdio_contract",
+          "file": "stdio_contract.log",
+          "sha256": "d3261dfda38ec379cfddcd52b0f2c1233e2a011dec59bc31bfbb73169fd0954a",
+          "bytes": 1702
+        }
+      ],
+      "stdio_tests": 1,
+      "device_list_tests": 5,
+      "qualification_disposition": "held"
+    },
+    {
+      "target_id": "linux-x64-gnu",
+      "artifact_id": 18141054518,
+      "archive_sha256": "859bb29d51a42cd069f536bc575e800a32e349bddec4da3a1666e907d020888e",
+      "archive_size": 4027014,
+      "binary_sha256": "22ac78bc1d36d5e0bbcefc3a4c171c7f3ecea02b8a24c855792d21d8f48b684b",
+      "binary_size": 11106296,
+      "receipt_sha256": "b2bff8bf87417e10c6066bcaf7f1f285736fdc57a054e7ab4de17423f100d889",
+      "header": {
+        "format": "ELF64",
+        "machine": 62,
+        "has_interpreter": true,
+        "needed_entries": 4,
+        "static_linkage_observed": false
+      },
+      "source_bindings": [
+        {
+          "path": ".github/workflows/native-platforms.yml",
+          "checkout_sha256": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "git_blob_sha256": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "conductor/platform-targets.json",
+          "checkout_sha256": "421f4b4c24b130748b5e80c0e8700aff7ecfb361bc596a1b2d9d21fa179a4db2",
+          "git_blob_sha256": "421f4b4c24b130748b5e80c0e8700aff7ecfb361bc596a1b2d9d21fa179a4db2",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "ipkvm/Cargo.lock",
+          "checkout_sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "git_blob_sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/Cargo.toml",
+          "checkout_sha256": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "git_blob_sha256": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "ipkvm/rust-toolchain.toml",
+          "checkout_sha256": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "git_blob_sha256": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/schemas/device-list-result-v1.json",
+          "checkout_sha256": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "git_blob_sha256": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/tests/device_list_contract.rs",
+          "checkout_sha256": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "git_blob_sha256": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/tests/stdio_contract.rs",
+          "checkout_sha256": "4f13b8d5db1ff8fa958eedbfac76bdb605d87c1178dc0252bf51ead314363323",
+          "git_blob_sha256": "4f13b8d5db1ff8fa958eedbfac76bdb605d87c1178dc0252bf51ead314363323",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "scripts/native_platform_evidence.py",
+          "checkout_sha256": "c5b1540e17d8c9625b61395982e84f34c2593a5b4f0762e299678c2ebc87a413",
+          "git_blob_sha256": "c5b1540e17d8c9625b61395982e84f34c2593a5b4f0762e299678c2ebc87a413",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        }
+      ],
+      "command_logs": [
+        {
+          "command": "active_toolchain",
+          "file": "active_toolchain.log",
+          "sha256": "becac51403409afe25b1b69c494cb1fc193581b853508f6690a73dbf9f89dda9",
+          "bytes": 118
+        },
+        {
+          "command": "c_compiler",
+          "file": "c_compiler.log",
+          "sha256": "f6ab9d76ae8dcab3e133254944fbc77f41e0ba766287e289345c1ab77df09c45",
+          "bytes": 238
+        },
+        {
+          "command": "cargo",
+          "file": "cargo.log",
+          "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+          "bytes": 37
+        },
+        {
+          "command": "cli_help",
+          "file": "cli_help.log",
+          "sha256": "0eec9f0cb3f84c44245ca2e083d33d3be127e9a2951840179b9579c4e8bca7c4",
+          "bytes": 1890
+        },
+        {
+          "command": "cli_version",
+          "file": "cli_version.log",
+          "sha256": "703ff602ce21c0b3f573282b18f2c96533abd7e824e2aad44717112ffb9e884d",
+          "bytes": 12
+        },
+        {
+          "command": "device_list_contract",
+          "file": "device_list_contract.log",
+          "sha256": "b515d98efc408c97ec2c35cc762eea19980206308f6523f6be2bce3c58040e96",
+          "bytes": 712
+        },
+        {
+          "command": "release_build",
+          "file": "release_build.log",
+          "sha256": "3562ffd93a2de3102f145ed63b368d6f8b2e462534a48968801f69d24194761a",
+          "bytes": 9940
+        },
+        {
+          "command": "rustc",
+          "file": "rustc.log",
+          "sha256": "e582bc0c85af96820a08c387aa34d86f27326eb54e3679012f364798ec954770",
+          "bytes": 198
+        },
+        {
+          "command": "stdio_contract",
+          "file": "stdio_contract.log",
+          "sha256": "e056b82e0108a9db7081540af372a86cf4bc4090d1878fad6cb4db59f95acfd9",
+          "bytes": 1700
+        }
+      ],
+      "stdio_tests": 1,
+      "device_list_tests": 5,
+      "qualification_disposition": "held"
+    },
+    {
+      "target_id": "linux-x64-musl",
+      "artifact_id": 18142772739,
+      "archive_sha256": "adce2481036981cd8adbc653307334a45b3cce929389f6b36bf4287e32c3ae15",
+      "archive_size": 4186299,
+      "binary_sha256": "2908d869d6339aa8e3d2492c0febc870b714257a6e34847917e527ba43398a9e",
+      "binary_size": 10917480,
+      "receipt_sha256": "3b9fb978e8ebb7fff38ee6ac5cb954a7a769882042a897ccfdf52a972c8ab631",
+      "header": {
+        "format": "ELF64",
+        "machine": 62,
+        "has_interpreter": false,
+        "needed_entries": 0,
+        "static_linkage_observed": true
+      },
+      "source_bindings": [
+        {
+          "path": ".github/workflows/native-platforms.yml",
+          "checkout_sha256": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "git_blob_sha256": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "conductor/platform-targets.json",
+          "checkout_sha256": "421f4b4c24b130748b5e80c0e8700aff7ecfb361bc596a1b2d9d21fa179a4db2",
+          "git_blob_sha256": "421f4b4c24b130748b5e80c0e8700aff7ecfb361bc596a1b2d9d21fa179a4db2",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "ipkvm/Cargo.lock",
+          "checkout_sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "git_blob_sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/Cargo.toml",
+          "checkout_sha256": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "git_blob_sha256": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "ipkvm/rust-toolchain.toml",
+          "checkout_sha256": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "git_blob_sha256": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/schemas/device-list-result-v1.json",
+          "checkout_sha256": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "git_blob_sha256": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/tests/device_list_contract.rs",
+          "checkout_sha256": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "git_blob_sha256": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/tests/stdio_contract.rs",
+          "checkout_sha256": "4f13b8d5db1ff8fa958eedbfac76bdb605d87c1178dc0252bf51ead314363323",
+          "git_blob_sha256": "4f13b8d5db1ff8fa958eedbfac76bdb605d87c1178dc0252bf51ead314363323",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "scripts/native_platform_evidence.py",
+          "checkout_sha256": "c5b1540e17d8c9625b61395982e84f34c2593a5b4f0762e299678c2ebc87a413",
+          "git_blob_sha256": "c5b1540e17d8c9625b61395982e84f34c2593a5b4f0762e299678c2ebc87a413",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        }
+      ],
+      "command_logs": [
+        {
+          "command": "active_toolchain",
+          "file": "active_toolchain.log",
+          "sha256": "becac51403409afe25b1b69c494cb1fc193581b853508f6690a73dbf9f89dda9",
+          "bytes": 118
+        },
+        {
+          "command": "cargo",
+          "file": "cargo.log",
+          "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+          "bytes": 37
+        },
+        {
+          "command": "cli_help",
+          "file": "cli_help.log",
+          "sha256": "0eec9f0cb3f84c44245ca2e083d33d3be127e9a2951840179b9579c4e8bca7c4",
+          "bytes": 1890
+        },
+        {
+          "command": "cli_version",
+          "file": "cli_version.log",
+          "sha256": "703ff602ce21c0b3f573282b18f2c96533abd7e824e2aad44717112ffb9e884d",
+          "bytes": 12
+        },
+        {
+          "command": "device_list_contract",
+          "file": "device_list_contract.log",
+          "sha256": "53e273791c97e7c47f4e26d468bf0960206d8aece740e7043d06ef77f27892b7",
+          "bytes": 713
+        },
+        {
+          "command": "musl_compiler",
+          "file": "musl_compiler.log",
+          "sha256": "341bf30a2fa055cd06fedb99443187da8a11a93280e036da9650c0b0cf2c3230",
+          "bytes": 256
+        },
+        {
+          "command": "musl_packages",
+          "file": "musl_packages.log",
+          "sha256": "b2536834b3333649d297c88d29e54b350b4c7d7518afadfb8ef004b3845bca8e",
+          "bytes": 79
+        },
+        {
+          "command": "release_build",
+          "file": "release_build.log",
+          "sha256": "61c927da06e7396b62db55c8a2763c843c68ebe900217dfb93e78b93138afecd",
+          "bytes": 9940
+        },
+        {
+          "command": "rustc",
+          "file": "rustc.log",
+          "sha256": "e582bc0c85af96820a08c387aa34d86f27326eb54e3679012f364798ec954770",
+          "bytes": 198
+        },
+        {
+          "command": "stdio_contract",
+          "file": "stdio_contract.log",
+          "sha256": "17f7f18e152413e6ad1c04779a8369e8db8141515573e07332a04f29b3474f6d",
+          "bytes": 1701
+        }
+      ],
+      "stdio_tests": 1,
+      "device_list_tests": 5,
+      "qualification_disposition": "held"
+    },
+    {
+      "target_id": "macos-arm64",
+      "artifact_id": 18142387621,
+      "archive_sha256": "4903b2da92c20e157353ab8433e34781debf38c6df594015469ecf231062b274",
+      "archive_size": 3729161,
+      "binary_sha256": "ba9292b425223a8d3aa6f798609cb41aa1effdb7bfa602fdeae7aa80d269b14e",
+      "binary_size": 9056336,
+      "receipt_sha256": "baa7505b0975b4e263d638b3bdca24c94c25025788fc957463687d9275a5912b",
+      "header": {
+        "format": "Mach-O64",
+        "machine": 16777228
+      },
+      "source_bindings": [
+        {
+          "path": ".github/workflows/native-platforms.yml",
+          "checkout_sha256": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "git_blob_sha256": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "conductor/platform-targets.json",
+          "checkout_sha256": "421f4b4c24b130748b5e80c0e8700aff7ecfb361bc596a1b2d9d21fa179a4db2",
+          "git_blob_sha256": "421f4b4c24b130748b5e80c0e8700aff7ecfb361bc596a1b2d9d21fa179a4db2",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "ipkvm/Cargo.lock",
+          "checkout_sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "git_blob_sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/Cargo.toml",
+          "checkout_sha256": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "git_blob_sha256": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "ipkvm/rust-toolchain.toml",
+          "checkout_sha256": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "git_blob_sha256": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/schemas/device-list-result-v1.json",
+          "checkout_sha256": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "git_blob_sha256": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/tests/device_list_contract.rs",
+          "checkout_sha256": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "git_blob_sha256": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/tests/stdio_contract.rs",
+          "checkout_sha256": "4f13b8d5db1ff8fa958eedbfac76bdb605d87c1178dc0252bf51ead314363323",
+          "git_blob_sha256": "4f13b8d5db1ff8fa958eedbfac76bdb605d87c1178dc0252bf51ead314363323",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "scripts/native_platform_evidence.py",
+          "checkout_sha256": "c5b1540e17d8c9625b61395982e84f34c2593a5b4f0762e299678c2ebc87a413",
+          "git_blob_sha256": "c5b1540e17d8c9625b61395982e84f34c2593a5b4f0762e299678c2ebc87a413",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        }
+      ],
+      "command_logs": [
+        {
+          "command": "active_toolchain",
+          "file": "active_toolchain.log",
+          "sha256": "2dfd7e2b27a205a0a2aa245f9bdbb8b5a828a880f369600ded5856fa3c5dce56",
+          "bytes": 115
+        },
+        {
+          "command": "c_compiler",
+          "file": "c_compiler.log",
+          "sha256": "df12815703ce3452ab4bd51ecbea4cf8155246b94b5b15113a580ff6aec2befd",
+          "bytes": 206
+        },
+        {
+          "command": "cargo",
+          "file": "cargo.log",
+          "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+          "bytes": 37
+        },
+        {
+          "command": "cli_help",
+          "file": "cli_help.log",
+          "sha256": "0eec9f0cb3f84c44245ca2e083d33d3be127e9a2951840179b9579c4e8bca7c4",
+          "bytes": 1890
+        },
+        {
+          "command": "cli_version",
+          "file": "cli_version.log",
+          "sha256": "703ff602ce21c0b3f573282b18f2c96533abd7e824e2aad44717112ffb9e884d",
+          "bytes": 12
+        },
+        {
+          "command": "device_list_contract",
+          "file": "device_list_contract.log",
+          "sha256": "f2937deae2624ab664aab806d327ac14435ab8ba449e4dc714ee9281967117ab",
+          "bytes": 709
+        },
+        {
+          "command": "release_build",
+          "file": "release_build.log",
+          "sha256": "df5c604dfd904aa95bcb983da1814165f1d6880f4874d2534c9e55d0105faae3",
+          "bytes": 10193
+        },
+        {
+          "command": "rustc",
+          "file": "rustc.log",
+          "sha256": "5399cc4425d85a297eea2eb1bfdad23c35326e61b499cbe5494b295c569cd7bf",
+          "bytes": 194
+        },
+        {
+          "command": "stdio_contract",
+          "file": "stdio_contract.log",
+          "sha256": "30d3ba366504de07b66012c9ebdffeb69b2041109a46d3df0525770d8fe5fe25",
+          "bytes": 1811
+        }
+      ],
+      "stdio_tests": 1,
+      "device_list_tests": 5,
+      "qualification_disposition": "held"
+    },
+    {
+      "target_id": "macos-x64",
+      "artifact_id": 18143187457,
+      "archive_sha256": "292f77c485ab2bf604f28351cfde47c99ded9a4dc982abc3daaa1cb3fd9760e5",
+      "archive_size": 3851426,
+      "binary_sha256": "e6ae4e1759a59aabf96d0ecd699479a8ec065c46c3fcf63d2b6024f8b3d65dfc",
+      "binary_size": 10101464,
+      "receipt_sha256": "9405cb06119e322c4848cc4dcc58f415e238dd6820881dcb60e2532cc482248c",
+      "header": {
+        "format": "Mach-O64",
+        "machine": 16777223
+      },
+      "source_bindings": [
+        {
+          "path": ".github/workflows/native-platforms.yml",
+          "checkout_sha256": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "git_blob_sha256": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "conductor/platform-targets.json",
+          "checkout_sha256": "421f4b4c24b130748b5e80c0e8700aff7ecfb361bc596a1b2d9d21fa179a4db2",
+          "git_blob_sha256": "421f4b4c24b130748b5e80c0e8700aff7ecfb361bc596a1b2d9d21fa179a4db2",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "ipkvm/Cargo.lock",
+          "checkout_sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "git_blob_sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/Cargo.toml",
+          "checkout_sha256": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "git_blob_sha256": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "ipkvm/rust-toolchain.toml",
+          "checkout_sha256": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "git_blob_sha256": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/schemas/device-list-result-v1.json",
+          "checkout_sha256": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "git_blob_sha256": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/tests/device_list_contract.rs",
+          "checkout_sha256": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "git_blob_sha256": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/tests/stdio_contract.rs",
+          "checkout_sha256": "4f13b8d5db1ff8fa958eedbfac76bdb605d87c1178dc0252bf51ead314363323",
+          "git_blob_sha256": "4f13b8d5db1ff8fa958eedbfac76bdb605d87c1178dc0252bf51ead314363323",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "scripts/native_platform_evidence.py",
+          "checkout_sha256": "c5b1540e17d8c9625b61395982e84f34c2593a5b4f0762e299678c2ebc87a413",
+          "git_blob_sha256": "c5b1540e17d8c9625b61395982e84f34c2593a5b4f0762e299678c2ebc87a413",
+          "representation": "git_blob_bytes",
+          "matches_current_base_blob": false
+        }
+      ],
+      "command_logs": [
+        {
+          "command": "active_toolchain",
+          "file": "active_toolchain.log",
+          "sha256": "bda36b62eb256515176fa2027ce6a15254158e89dff49af2b888e333348cf274",
+          "bytes": 114
+        },
+        {
+          "command": "c_compiler",
+          "file": "c_compiler.log",
+          "sha256": "2837c5948b45916f519912ef23256ae973af42c72decd6185aec65f45b804d3f",
+          "bytes": 207
+        },
+        {
+          "command": "cargo",
+          "file": "cargo.log",
+          "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+          "bytes": 37
+        },
+        {
+          "command": "cli_help",
+          "file": "cli_help.log",
+          "sha256": "0eec9f0cb3f84c44245ca2e083d33d3be127e9a2951840179b9579c4e8bca7c4",
+          "bytes": 1890
+        },
+        {
+          "command": "cli_version",
+          "file": "cli_version.log",
+          "sha256": "703ff602ce21c0b3f573282b18f2c96533abd7e824e2aad44717112ffb9e884d",
+          "bytes": 12
+        },
+        {
+          "command": "device_list_contract",
+          "file": "device_list_contract.log",
+          "sha256": "2d51d7c46ac22a1d0c56120a12170fd8b4c6144abea9e68eeaeadd610038aeee",
+          "bytes": 708
+        },
+        {
+          "command": "release_build",
+          "file": "release_build.log",
+          "sha256": "baff4ee56fcbc2239de19fa501bab8b0577e6b105f1458ab2cc86bf076c32b30",
+          "bytes": 10193
+        },
+        {
+          "command": "rustc",
+          "file": "rustc.log",
+          "sha256": "07d48ab705248172ffbfbfbfafb9df9197454d36f22940158cb6ab38a0b6788b",
+          "bytes": 193
+        },
+        {
+          "command": "stdio_contract",
+          "file": "stdio_contract.log",
+          "sha256": "40a5ad19d1b0bb2ca098ca31b8e07e871725ac8383e7858f093e1efac69044ae",
+          "bytes": 1810
+        }
+      ],
+      "stdio_tests": 1,
+      "device_list_tests": 5,
+      "qualification_disposition": "held"
+    },
+    {
+      "target_id": "windows-arm64-msvc",
+      "artifact_id": 18141434495,
+      "archive_sha256": "6aa4e45cf98284d6c4d9635804690ad17426f80c39287533258b033f434b0f25",
+      "archive_size": 3273395,
+      "binary_sha256": "0439b38d29c43c53546ee0fbeb3f6f829f6f997245e2006a4349629fefe2dcd3",
+      "binary_size": 6695936,
+      "receipt_sha256": "aa1ef2ab4e6ec72fe43603b6ee6a358146718ad57882bad3a72694bb4181d413",
+      "header": {
+        "format": "PE",
+        "machine": 43620
+      },
+      "source_bindings": [
+        {
+          "path": ".github/workflows/native-platforms.yml",
+          "checkout_sha256": "8e676ab28ba22836189fc7d13168835e3751010449583d7b0dadf2243531ba5b",
+          "git_blob_sha256": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "representation": "windows_crlf_checkout",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "conductor/platform-targets.json",
+          "checkout_sha256": "e24887a79b90394e7f91e8b7393751684c26ad8a755f8853f1926998188f19f3",
+          "git_blob_sha256": "421f4b4c24b130748b5e80c0e8700aff7ecfb361bc596a1b2d9d21fa179a4db2",
+          "representation": "windows_crlf_checkout",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "ipkvm/Cargo.lock",
+          "checkout_sha256": "20c8c0bf3c06d8015458a9975d0be48ade78f8075c8602c3c6f08ebc99d8d965",
+          "git_blob_sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "representation": "windows_crlf_checkout",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/Cargo.toml",
+          "checkout_sha256": "230e3065cff879a1073a71f4d89b2df6e3f314330fd846b9ada07be94d0a72ad",
+          "git_blob_sha256": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "representation": "windows_crlf_checkout",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "ipkvm/rust-toolchain.toml",
+          "checkout_sha256": "f0a004de26f26e598768d9d4b580eaef6d6500bcd008424c4cd959d846eda277",
+          "git_blob_sha256": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "representation": "windows_crlf_checkout",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/schemas/device-list-result-v1.json",
+          "checkout_sha256": "d2c6fb76b6d8f83be3a1bd8fb1a60d1e285f94e64e46bda67760f40ba0e4e3fb",
+          "git_blob_sha256": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "representation": "windows_crlf_checkout",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/tests/device_list_contract.rs",
+          "checkout_sha256": "5b9ae861218b81f94abf13f97bf20b956765a0e88e1f6af7929563a56bec67e0",
+          "git_blob_sha256": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "representation": "windows_crlf_checkout",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/tests/stdio_contract.rs",
+          "checkout_sha256": "986804b56c0117a5483318735a63b0d71fcd93b6a33b560b4b84e4f97583164c",
+          "git_blob_sha256": "4f13b8d5db1ff8fa958eedbfac76bdb605d87c1178dc0252bf51ead314363323",
+          "representation": "windows_crlf_checkout",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "scripts/native_platform_evidence.py",
+          "checkout_sha256": "88e0782e65cff19b9e4edb0b05c68d312b8f7f53d851837e39489b030d8388e0",
+          "git_blob_sha256": "c5b1540e17d8c9625b61395982e84f34c2593a5b4f0762e299678c2ebc87a413",
+          "representation": "windows_crlf_checkout",
+          "matches_current_base_blob": false
+        }
+      ],
+      "command_logs": [
+        {
+          "command": "active_toolchain",
+          "file": "active_toolchain.log",
+          "sha256": "9680f206032ba3f0851878e2e90473e48d5d7765d474c12f6e83ca0d62902f50",
+          "bytes": 104
+        },
+        {
+          "command": "c_compiler",
+          "file": "c_compiler.log",
+          "sha256": "6c03afdeddf3f72ce10b7cd5e76bbb5d3d55d6b4d1471f81e4141639d530cb6f",
+          "bytes": 193
+        },
+        {
+          "command": "cargo",
+          "file": "cargo.log",
+          "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+          "bytes": 37
+        },
+        {
+          "command": "cli_help",
+          "file": "cli_help.log",
+          "sha256": "75ac99cce30d8afd37bfca92f1e02561504d4243d3a91bfce229b26a694ba6f7",
+          "bytes": 1894
+        },
+        {
+          "command": "cli_version",
+          "file": "cli_version.log",
+          "sha256": "703ff602ce21c0b3f573282b18f2c96533abd7e824e2aad44717112ffb9e884d",
+          "bytes": 12
+        },
+        {
+          "command": "device_list_contract",
+          "file": "device_list_contract.log",
+          "sha256": "900c11fdc4c767cadfb83d1305f95726232b9afad8827ee86c6f669e1d82095f",
+          "bytes": 1066
+        },
+        {
+          "command": "release_build",
+          "file": "release_build.log",
+          "sha256": "2c7ca0b1e5c8602e948b86335a47723fd6eca2543b5c38e8a46ee46e985d4079",
+          "bytes": 10753
+        },
+        {
+          "command": "rustc",
+          "file": "rustc.log",
+          "sha256": "a3f9bef6d403fb93854c500edbcdc8b8eee72dc277d8da4aed6ff75fa9f60614",
+          "bytes": 197
+        },
+        {
+          "command": "stdio_contract",
+          "file": "stdio_contract.log",
+          "sha256": "2a28c0803d613cfaa497393b999364b780a7a5e6d7ccab0a1bec6824b8126495",
+          "bytes": 1759
+        }
+      ],
+      "stdio_tests": 1,
+      "device_list_tests": 5,
+      "qualification_disposition": "held"
+    },
+    {
+      "target_id": "windows-x64-msvc",
+      "artifact_id": 18142227950,
+      "archive_sha256": "c5cc5981bfa93c0135499149b84fed6cbf5d5df09cb6987c63cd57a1310f07b3",
+      "archive_size": 3330097,
+      "binary_sha256": "a9cc6791dda3605a212c3e19ae667fe42ee740233d4da56e938ded0434693ba5",
+      "binary_size": 7669248,
+      "receipt_sha256": "1aa960e95100bfad62aa9d7cba8db2b90f3e28eac5961c86895275992176783e",
+      "header": {
+        "format": "PE",
+        "machine": 34404
+      },
+      "source_bindings": [
+        {
+          "path": ".github/workflows/native-platforms.yml",
+          "checkout_sha256": "8e676ab28ba22836189fc7d13168835e3751010449583d7b0dadf2243531ba5b",
+          "git_blob_sha256": "6cc8255c5080736ff93223dd7f3f88889986abf2e99d15ebc2aa16ccc866077b",
+          "representation": "windows_crlf_checkout",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "conductor/platform-targets.json",
+          "checkout_sha256": "e24887a79b90394e7f91e8b7393751684c26ad8a755f8853f1926998188f19f3",
+          "git_blob_sha256": "421f4b4c24b130748b5e80c0e8700aff7ecfb361bc596a1b2d9d21fa179a4db2",
+          "representation": "windows_crlf_checkout",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "ipkvm/Cargo.lock",
+          "checkout_sha256": "20c8c0bf3c06d8015458a9975d0be48ade78f8075c8602c3c6f08ebc99d8d965",
+          "git_blob_sha256": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+          "representation": "windows_crlf_checkout",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/Cargo.toml",
+          "checkout_sha256": "230e3065cff879a1073a71f4d89b2df6e3f314330fd846b9ada07be94d0a72ad",
+          "git_blob_sha256": "d8113269a18078ffc0a35bcd0c885c1145339e477c896d642b67745bf41e98a1",
+          "representation": "windows_crlf_checkout",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "ipkvm/rust-toolchain.toml",
+          "checkout_sha256": "f0a004de26f26e598768d9d4b580eaef6d6500bcd008424c4cd959d846eda277",
+          "git_blob_sha256": "f32338bdcf61d8100b7125baa6a4822dfb41c81c8299489df0475436c6218f7a",
+          "representation": "windows_crlf_checkout",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/schemas/device-list-result-v1.json",
+          "checkout_sha256": "d2c6fb76b6d8f83be3a1bd8fb1a60d1e285f94e64e46bda67760f40ba0e4e3fb",
+          "git_blob_sha256": "910cdae3188622e5e13d46e6cfb3372cfbcb1df676007fc8e2821a705cbbbf8b",
+          "representation": "windows_crlf_checkout",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/tests/device_list_contract.rs",
+          "checkout_sha256": "5b9ae861218b81f94abf13f97bf20b956765a0e88e1f6af7929563a56bec67e0",
+          "git_blob_sha256": "9d05b60d46de03ad7fd34ff9e06b9cc1e6aa9221837c3820b2322bcba2815874",
+          "representation": "windows_crlf_checkout",
+          "matches_current_base_blob": true
+        },
+        {
+          "path": "ipkvm/tests/stdio_contract.rs",
+          "checkout_sha256": "986804b56c0117a5483318735a63b0d71fcd93b6a33b560b4b84e4f97583164c",
+          "git_blob_sha256": "4f13b8d5db1ff8fa958eedbfac76bdb605d87c1178dc0252bf51ead314363323",
+          "representation": "windows_crlf_checkout",
+          "matches_current_base_blob": false
+        },
+        {
+          "path": "scripts/native_platform_evidence.py",
+          "checkout_sha256": "88e0782e65cff19b9e4edb0b05c68d312b8f7f53d851837e39489b030d8388e0",
+          "git_blob_sha256": "c5b1540e17d8c9625b61395982e84f34c2593a5b4f0762e299678c2ebc87a413",
+          "representation": "windows_crlf_checkout",
+          "matches_current_base_blob": false
+        }
+      ],
+      "command_logs": [
+        {
+          "command": "active_toolchain",
+          "file": "active_toolchain.log",
+          "sha256": "12e0ba644789ef80a8b5143cd688ee40b02d28c552e4f47789355e0d2b81af7f",
+          "bytes": 103
+        },
+        {
+          "command": "assembler",
+          "file": "assembler.log",
+          "sha256": "e4d1bff5b57be8d34e428b955be53332a73a0d600c2c77cb193925203a99b637",
+          "bytes": 43
+        },
+        {
+          "command": "c_compiler",
+          "file": "c_compiler.log",
+          "sha256": "661974250fc5ed291000a9000c99466582a67ef96304a893526f7e46b7db492e",
+          "bytes": 112
+        },
+        {
+          "command": "cargo",
+          "file": "cargo.log",
+          "sha256": "bd2b130b42ec14ace9f1fc99d33bd1602a77d7148d1929a519959bc702b42aa3",
+          "bytes": 37
+        },
+        {
+          "command": "cli_help",
+          "file": "cli_help.log",
+          "sha256": "75ac99cce30d8afd37bfca92f1e02561504d4243d3a91bfce229b26a694ba6f7",
+          "bytes": 1894
+        },
+        {
+          "command": "cli_version",
+          "file": "cli_version.log",
+          "sha256": "703ff602ce21c0b3f573282b18f2c96533abd7e824e2aad44717112ffb9e884d",
+          "bytes": 12
+        },
+        {
+          "command": "device_list_contract",
+          "file": "device_list_contract.log",
+          "sha256": "43bd2be681cdad83229c2d8586e5404bf7efef0ee87a0f98b0700cb0c6d5c8ab",
+          "bytes": 1065
+        },
+        {
+          "command": "release_build",
+          "file": "release_build.log",
+          "sha256": "f03cab7c6c7a648691ee4f6c342cc560f62a1120b420e359df0bdc677ae011ad",
+          "bytes": 10641
+        },
+        {
+          "command": "rustc",
+          "file": "rustc.log",
+          "sha256": "9a1a8488b81b29316084dfcf525f2d8fb3a6209932be6fb183a0c57a5d818f7b",
+          "bytes": 196
+        },
+        {
+          "command": "stdio_contract",
+          "file": "stdio_contract.log",
+          "sha256": "c3dc5e3b3491ba6ea274fa5ab69279c8541fd502b8278b28f8681fd585243d59",
+          "bytes": 1758
+        }
+      ],
+      "stdio_tests": 1,
+      "device_list_tests": 5,
+      "qualification_disposition": "held"
+    }
+  ]
+}

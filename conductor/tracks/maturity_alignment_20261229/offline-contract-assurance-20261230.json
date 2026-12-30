@@ -1,0 +1,978 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-30",
+  "scope": "Offline evidence consistency, non-actuating legacy metadata and test-helper maintenance; no production support or release authorization",
+  "source_baseline": "3196964cffa6fecac987d6c285ae18979da92903",
+  "source_tree": "3edd8f457d8c6738bb1caf64d034872e699dc5b5",
+  "standards_commit": "6874349bd7089e488f40b107d9d3417fb01d1788",
+  "standards_tree": "2097d2175346d201dd57fc9eeb83258e1e8321fe",
+  "branch": "docs/qualified-evidence-20261230",
+  "owner": "maturity_alignment_20261229",
+  "state": "documentation_inventory_and_receiving_snapshot_prepared",
+  "hosted_state": "pending_for_documentation_candidate",
+  "receiving_state": "pending_for_documentation_candidate",
+  "requirements": [
+    "R-M01",
+    "R-M02",
+    "R-M06",
+    "R-M10",
+    "R-M12",
+    "R-M13",
+    "R-M14"
+  ],
+  "historical_original_audit": {
+    "path": "original-native-audit-20261230.json",
+    "sha256": "72eaa5df7eb74928fdfd4fa01b01ced9badf7a7d254e565ab3d81ebdbd9ff692",
+    "archives_verified": 8,
+    "executables_verified": 8,
+    "source_bindings_verified": 72,
+    "command_logs_verified": 75,
+    "current_source_native_qualification_inferred": false
+  },
+  "local_tests": {
+    "benchmark_suite": {
+      "tests": 92,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "log": "q05/bench-suite-final.txt"
+    },
+    "tooling_suite": {
+      "tests": 83,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "log": "q08/scripts-suite.txt"
+    },
+    "legacy_stdio": {
+      "tests": 3,
+      "passed": 3,
+      "log": "q07/green-stdio.log"
+    },
+    "device_list": {
+      "tests": 5,
+      "passed": 5,
+      "log": "q07/device-list.log"
+    },
+    "counts_overlap": true,
+    "hosted_or_physical_inference": false,
+    "rust_full_suite": {
+      "compiler": "1.99.0",
+      "tests_passed": 62,
+      "failures": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "doctests": 0,
+      "log": "q07/helper-result-full-tests.log"
+    },
+    "rust_all_target_clippy": {
+      "compiler": "1.99.0",
+      "returncode": 0,
+      "warnings_denied": true,
+      "log": "q07/helper-result-clippy-all-targets.log"
+    }
+  },
+  "preserved_unsuccessful_attempts": [
+    {
+      "case": "Q08 setup",
+      "classification": "dependency_setup_failure",
+      "detail": "Initial isolated environment lacked PyYAML; installed the unchanged upstream hash-pinned dependency. Not behavioral red evidence."
+    },
+    {
+      "case": "Q05 and Q08 test-first",
+      "classification": "expected_behavioral_red",
+      "detail": "New tests failed on missing reporting guarantees or absent adapter entry point before correction."
+    },
+    {
+      "case": "Q05 review",
+      "classification": "review_required_correction",
+      "detail": "Withhold quantiles when no valid positive sample count exists; add independent source-only synthetic declaration cases."
+    },
+    {
+      "case": "Q05 golden",
+      "classification": "expected_output_update",
+      "detail": "First full suite: 92 tests, one golden mismatch. Updated only the deterministic golden evidence header; final92 passed."
+    },
+    {
+      "case": "Python static checks",
+      "classification": "corrected_local_diagnostics",
+      "detail": "Corrected import order, formatting, excessive named argument count and heterogeneous fixture type annotation; no rule suppression."
+    },
+    {
+      "case": "Rust formatting",
+      "classification": "corrected_local_format",
+      "detail": "One initial wrapping discrepancy retained in q07 first-format receipt."
+    },
+    {
+      "case": "Rust1.99 all-target Clippy",
+      "classification": "pre_existing_baseline_failure",
+      "detail": "Thirteen helper unwrap diagnostics reproduced on unchanged baseline; correction and final result recorded separately."
+    },
+    {
+      "case": "Rust1.99 helper expect replacement",
+      "classification": "failed_intermediate_correction",
+      "detail": "Thirteen expect_used diagnostics persisted. Replaced by Result/context/? helpers; tests and all-target Clippy now pass without suppressions."
+    }
+  ],
+  "reviews": {
+    "scientific": {
+      "review_scope": "Q05 offline report evidence, empty-sample display and golden fixture",
+      "base_commit": "3196964cffa6fecac987d6c285ae18979da92903",
+      "branch": "assurance/offline-contracts-20261230",
+      "reviewed_file_sha256": {
+        "bench/report.py": "34feef269ffc176597e79c9b8a0c724be4ab8f6581afe098682a52c3e07144d0",
+        "bench/test_legacy_report_evidence.py": "cf3de133ae7f5382882822925ac7370823dec8a5ec6e53ecc8ad6162f8c17451",
+        "bench/testdata/layered_mock.md": "7f137497eb0404c18bc10a954c45e82ffe68c3d91982a7b4adf7b8fa36fd1c17"
+      },
+      "python": "3.12.16",
+      "command": [
+        "/workspace/scratch/d1ce05eacd8c/assurance-venv/bin/python",
+        "-m",
+        "unittest",
+        "bench.test_legacy_report_evidence",
+        "bench.test_observation_analysis",
+        "bench.test_measurement_evidence",
+        "bench.test_physical_recovery_evidence",
+        "bench.test_recovery_evidence",
+        "bench.test_bench.TestReportAndSanitizer",
+        "bench.test_contracts.TestGoldenSnapshot",
+        "-v"
+      ],
+      "test_exit_code": 0,
+      "test_output_sha256": "5714b143673fd162a6b3480db0dee475b4c4599b28990a89cf7e512d2843d0d3",
+      "additional_inert_assertion_cases": 4,
+      "source_files_changed_during_review": false,
+      "physical_or_network_operations": false,
+      "hosted_qualification": false,
+      "reviewer_source_edits": false,
+      "disposition": "accepted_for_bounded_offline_scope"
+    },
+    "adapter": {
+      "reviewer": "protocol_review",
+      "independent_for": "Q08 root-authored adapter and pin changes",
+      "consumer_base": "3196964cffa6fecac987d6c285ae18979da92903",
+      "producer_commit": "6874349bd7089e488f40b107d9d3417fb01d1788",
+      "source_sha256": {
+        "scripts/native_profile_adapter.py": "f57abd19c66e681496aa9c6a3f89f173a3576d5ef95ecd1939a86827defcbfde",
+        "scripts/test_native_profile_adapter.py": "2b76f056fc86ad151a36ed4f27620e7597690bb1768ee8c50c59865afad4d72a",
+        ".github/workflows/lint.yml": "99ce20629bb2e2c525bcbbaff9b226338b781e67b3bacb0d8655509b9698da12",
+        ".github/workflows/coverage.yml": "09aec80a623c6f6a45bd742852c24c6a37dd273aba716f8e22e609a7b6c07196",
+        "conductor/workflow.md": "a3bab9ea8909d95a126f2189736848c047369824c369c30d697a2d725d061a9d"
+      },
+      "source_unchanged_during_test": true,
+      "command": [
+        "/workspace/scratch/d1ce05eacd8c/assurance-venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_native_profile_adapter.py",
+        "-v"
+      ],
+      "test_returncode": 0,
+      "test_elapsed_seconds": 7.14581561088562,
+      "test_log_sha256": "3791ea6de3ceb4f6a23f46bdab802a39a56eca9e4101370f645410f45e5bfe02",
+      "diff_check_returncode": 0,
+      "review_outcome": "accepted",
+      "scope": "Offline consumer transport/profile consistency and retained release holds; no hosted, native-runtime, production-support or publication approval."
+    },
+    "protocol_and_supply_chain": {
+      "reviewer": "/root/upstream_release",
+      "scope": "Q07 protocol correction; Q08 offline adapter and producer pins",
+      "base": "3196964cffa6fecac987d6c285ae18979da92903",
+      "source_sha256": {
+        "ipkvm/src/mcp.rs": "57495b112b5858abe2e2013ca9978d53c5827f5b754ee933966476f289210043",
+        "ipkvm/tests/stdio_contract.rs": "ee0d1c501950da6d0ff8f9f0dc23cfcb10a9a07f4725acfcf6e3da24af83e785",
+        "scripts/native_profile_adapter.py": "f57abd19c66e681496aa9c6a3f89f173a3576d5ef95ecd1939a86827defcbfde",
+        "scripts/test_native_profile_adapter.py": "2b76f056fc86ad151a36ed4f27620e7597690bb1768ee8c50c59865afad4d72a",
+        ".github/workflows/lint.yml": "99ce20629bb2e2c525bcbbaff9b226338b781e67b3bacb0d8655509b9698da12",
+        ".github/workflows/coverage.yml": "09aec80a623c6f6a45bd742852c24c6a37dd273aba716f8e22e609a7b6c07196"
+      },
+      "static_checks": {
+        ".github/workflows/lint.yml_only_pin_change": true,
+        ".github/workflows/lint.yml_all_action_uses_are_immutable": true,
+        ".github/workflows/coverage.yml_only_pin_change": true,
+        ".github/workflows/coverage.yml_all_action_uses_are_immutable": true,
+        "coverage_publisher_byte_identical": true,
+        ".github/workflows/release.yml_unchanged": true,
+        ".github/workflows/native-evidence-transport.yml_unchanged": true,
+        "ipkvm/Cargo.toml_unchanged": true,
+        "ipkvm/Cargo.lock_unchanged": true,
+        "ipkvm/clippy.toml_unchanged": true,
+        "upstream_schema_lock_unchanged": true,
+        "upstream_checkout_clean": true
+      },
+      "substantive_new_findings": [],
+      "source_review_disposition": "accepted_for_bounded_scope_pending_shared_document_and_maintenance_review",
+      "remaining_qualification": [
+        "Exact candidate hosted CI and protected receiving",
+        "Current-source native matrix if receiving policy requires it",
+        "Full modern MCP semantics and operational official-client interoperability",
+        "Actual native release profile/inventory/provenance/support qualification"
+      ],
+      "existing_dependency_observation": "The received upstream schema lock contains fastjsonschema only; imported action_dependency_update also requires PyYAML. Local original baseline failure and separately installed PyYAML are retained. This predates the pin change; no new dependency import was introduced by the adapter."
+    },
+    "helper_result_correction": {
+      "reviewer": "upstream_release",
+      "base": "3196964cffa6fecac987d6c285ae18979da92903",
+      "source_sha256": {
+        "ipkvm/tests/cli_e2e.rs": "17a29c90885573a6ef61d45496152ba63c6119575e180dc589a6a7fc1ee97dde",
+        "ipkvm/tests/conformance.rs": "6325606e9e11e965d746bdd33f4cbb56cc21acf81bb1f05100888573b98bf38b",
+        "ipkvm/tests/integration.rs": "3c6074ce9f4a6106ab9c681eb2b6ec5aae270eae0d083f1135b7f2e80e0bd935",
+        "ipkvm/Cargo.toml": "9e14fd6509f65b97e3ff51265a2ddeb3268fee7809fd1a5e60e1c93bbda2ff9c",
+        "ipkvm/Cargo.lock": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+        "ipkvm/clippy.toml": "741d8b6cbd57d7b01ff8918083bbf313e281cce0dbdcb1ed669dc8cb84f44578"
+      },
+      "source_unchanged": true,
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "elapsed_seconds": 0.21839749899982053,
+      "returncode": 0,
+      "log_sha256": "2b34696728dc82b03cbf6311d7e3a6a41658bbde097834c3010a78bc82842c1a",
+      "no_tests_executed": true,
+      "no_device_operations": true,
+      "hosted_qualification": false,
+      "disposition": "R1_resolved"
+    },
+    "scientific_documentation": {
+      "reviewer": "scientific_assurance",
+      "review_scope": "Q03/Q04/Q05/Q09 evidence claims, consolidated owner checklist, benchmark and maturity documentation",
+      "base_commit": "3196964cffa6fecac987d6c285ae18979da92903",
+      "reviewed_file_sha256": {
+        "conductor/tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.md": "8e1562e94063d9a439a95e4bdf2d2e5142aafab31e123eb5769472971c083f37",
+        "conductor/tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.json": "c8c7f5fe43363549245ca4f8da24208193ff42f5a8206a0a5b23b2a1880f7f8b",
+        "docs/BENCHMARK_EVIDENCE.md": "1c27dea63b63b011cfe34ea6a300beefaccc6c1cc5b7652cb66a925bbf5c8ff1",
+        "docs/MATURITY.md": "c76a24294a4cf71be1f98e36c1cebd37eb412d2c185c9883e51fc20e15fc6b21"
+      },
+      "accepted_q05_code_hashes_still_match": true,
+      "findings": [],
+      "disposition": "accepted_for_documented_offline_scope",
+      "evidence_boundaries": [
+        "Q03 source/simulator bindings remain distinct from upstream runtime and hardware qualification",
+        "Historical RM1V2 restoration failure retained; current health unknown",
+        "Owner checklist defers to existing detailed vendor-supported physical recovery checklist",
+        "Sampling-unit, missingness, uncertainty and independent-replication limits retained",
+        "Q09 adapter implementation and physical lifecycle acceptance remain open",
+        "No new numerical maturity award or physical/support/publication approval",
+        "Local tests and independent review remain separate from pending candidate hosted qualification and receiving"
+      ],
+      "new_runtime_tests": false,
+      "source_edits": false,
+      "physical_or_network_operations": false,
+      "qualification_limit": "Review of the supplied source and local evidence snapshot, not authentication of physical observations or hosted receiving"
+    },
+    "conductor_and_evidence_final": {
+      "reviewer": "upstream_release",
+      "base_commit": "3196964cffa6fecac987d6c285ae18979da92903",
+      "previous_review_sha256": "e2308336cfcfdb60196f92f76e55fabd53fa9aceb5bb124f7a73ed401fb610e6",
+      "reviewed_files_sha256": {
+        "conductor/tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.md": "f8b452fd50538c0ca27a209885e5b788c2f8fdb663fad08e43f130dd8585ec56",
+        "conductor/tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.json": "7d32a4b5eaabb9785e7231389e0db5c2e916d1315efba8370fee295514569a2c",
+        "conductor/tracks/maturity_alignment_20261229/original-native-audit-20261230.json": "72eaa5df7eb74928fdfd4fa01b01ced9badf7a7d254e565ab3d81ebdbd9ff692",
+        "conductor/readiness.json": "e458e530fc37c85b388655e404cd0f5ed4bef702efdb1b6144aa575f750406af",
+        "conductor/index.md": "a6b692e53e62aa8eca88492571c4b585b9086c2989b9b837bcc047e43281b578",
+        "conductor/workflow.md": "a3bab9ea8909d95a126f2189736848c047369824c369c30d697a2d725d061a9d",
+        "conductor/tracks/maturity_alignment_20261229/plan.md": "c2ccdcc47a22591378ceb84be2784a7464ee551933b817111ae7a19de74eecd7",
+        "conductor/tracks/maturity_alignment_20261229/index.md": "11ca392a99b2e753d43ac7b075d0add98df49312a24a565f17db7f31e590d916",
+        "conductor/tracks/cli_mcp_contract_20261229/plan.md": "8ebfe3fa2c7d809bde0b3b962eed02b6a77400690acdcae250671eedfb5ff0bb",
+        "conductor/tracks/release_evidence_20261229/plan.md": "45ae89b85024b0eee6f3576aafd657eb9d8376bd86bb0d07ddf05c8454f2bead",
+        "conductor/tracks/release_evidence_20261229/native-profile-adoption.md": "f187ca5159bf3f88e0c225f84c4f0a59b4f81d750f15df4ccb3bfa14838f5f1c",
+        "docs/MATURITY.md": "c76a24294a4cf71be1f98e36c1cebd37eb412d2c185c9883e51fc20e15fc6b21",
+        "docs/CLI_MCP_CONTRACT.md": "543476d7263f1065acaeb5ea9a0d1f4473c2d2330373d5ef3f15ff3ec7a67fd9",
+        "docs/BENCHMARK_EVIDENCE.md": "1c27dea63b63b011cfe34ea6a300beefaccc6c1cc5b7652cb66a925bbf5c8ff1"
+      },
+      "findings_resolved": {
+        "DOC1_resolved": true,
+        "DOC2_resolved": true
+      },
+      "rust_helper_R1": "resolved; actual Result/context/? implementation reviewed and unchanged all-target Clippy independently passed",
+      "rust_helper_validation_receipt_sha256": "13689372881cdf34c323063e33952a2b45ab49f6d5e8e9c91716327bca59385a",
+      "independent_core_source_review_sha256": "767f9a5d93994e802a3f0db2b7014f03428bbe4ecfb9256d84a48c344fbc4120",
+      "copied_audit_byte_identity_preserved": true,
+      "disposition": "accepted_for_current_bounded_offline_source_and_evidence_scope",
+      "remaining_integration_requirements": [
+        "Receive dedicated native tooling lock upstream before consumer install-path and producer-pin adoption",
+        "Update final consumer test/review source hashes after integration",
+        "Exact-candidate hosted checks and ordinary protected receiving"
+      ],
+      "physical_qualification": false,
+      "publication_authority": false,
+      "production_support_approval": false,
+      "reviewer_consumer_edits": false
+    },
+    "source_inventory_partial": {
+      "blocking_findings": [],
+      "candidate_artifact_execution": false,
+      "independently_recounted": {
+        "cached_registry_manifests_without_declared_rust_version": 28,
+        "collected_license_files": 340,
+        "dependency_edges": 515,
+        "lock_packages": 230,
+        "packages_with_collected_license_files": 184,
+        "packages_with_declared_license_metadata": 184,
+        "registry_packages": 229,
+        "unavailable_registry_metadata": 46,
+        "verified_cached_registry_archives": 183,
+        "workspace_packages": 1
+      },
+      "method_review": "The generator only reads available registry archives, verifies each against its lock checksum, compares cached manifests to archive members, retains raw licence declarations and hashes its stated subset of licence files. It fails on checksum, cached-manifest, package-identity or dependency-reference mismatch. No target-feature selection or package code execution is implemented.",
+      "new_collection": false,
+      "observed_source_head": "3196964cffa6fecac987d6c285ae18979da92903",
+      "record_type": "independent_q06_source_lock_inventory_review",
+      "repeatability_assessment": "Two retained successful run records and their verified logs report identical SHA-256 values for both outputs, and current files match them. This is local deterministic output evidence for the recorded fixed source/cache state, not independent build reproducibility.",
+      "repository_changes": false,
+      "result": "accepted_for_bounded_offline_source_metadata_scope",
+      "review_limits": [
+        "No cached package archive was rehashed or reread by this independent review; archive checks are assessed through inspected code, retained records, lock checksum concordance and successful-run receipts.",
+        "The inventory generator was not rerun; repeatability was reviewed from retained runs and final output identities.",
+        "Selected licence text hashes are not a complete nested-vendor inventory, SPDX-expression adjudication, legal determination or proof of shipping-notice compliance.",
+        "Source-lock inventories include inactive optional, development and platform dependencies and are not target-specific built-artifact SBOMs.",
+        "No refreshed advisory audit, authenticated provenance, native runtime, minimum-runtime, lifecycle, release or production-support qualification is established.",
+        "The previously absent PR79 tested merge object was not reconstructed; available received commits and receipt-bound source blobs were verified."
+      ],
+      "reviewed_at_utc": "2026-12-30T11:47:12.747855+00:00",
+      "reviewed_files_sha256": {
+        "generate_source_lock_inventory.py": "952b91aa312834103b6f3c935cc2b0f5da87fc706dbe5f102ef752f2e8f4f611",
+        "ipkvm-source-lock-license-inventory.json": "c9ce748ec37b6881d2e7566045d67a764dbaf49dc2db6f00be82a2812d1d082a",
+        "ipkvm-source-lock.cdx.json": "4ddaaf651a34e61a6e1585e6e0dbd1c883d978fd45c4e0b371e9d393e061c4ea",
+        "source-lock-inventory-final-receipt.json": "b63f046fcf67d90d749c8f678b856bbabab523671d41355d56783c22925d6c25",
+        "source-lock-license-assessment.md": "03f1f4eb64763ddd15d852c84fb33ed9bef609bcb3391eb3c8c4162ee406387b"
+      },
+      "reviewer": "scientific_assurance, independent of inventory implementation",
+      "schema_version": 1,
+      "validation": {
+        "both_retained_run_log_hashes_and_logged_output_hashes_verified": true,
+        "cached_manifest_rust_version_omissions": 28,
+        "current_output_hashes_match_both_recorded_successful_runs": true,
+        "current_source_hashes_match_recorded_six_inputs": true,
+        "disk_capacity_failure_record_explicitly_distinguishes_unretained_process_log_and_partial_outputs": true,
+        "documented_duplicate_package_families": 5,
+        "exact_dependency_graph_independently_reconstructed_from_lock": true,
+        "existing_source_lock_generator_reused_unmodified": true,
+        "explicit_declared_license_file_missing_records": 0,
+        "highest_cached_declared_rust_version": "1.88.0",
+        "initial_failed_attempt_and_log_binding_preserved": true,
+        "legacy_slash_license_declaration_packages": 5,
+        "license_expression_counts_match_raw_records": true,
+        "original_native_receipt_blob_comparisons_passed": 4,
+        "original_native_receipt_sha256_verified": true,
+        "policy_allowed_license_choices": 9,
+        "primary_platform_records_with_support_held": 8,
+        "read_actual_generator_and_assessment": true,
+        "received_source_byte_comparisons_passed": 12,
+        "recorded_cache_archive_checksums_match_lock_checksums": 183,
+        "recorded_extracted_manifest_matches": 183,
+        "reviewed_generator_hash_matches_final_receipt_and_inventory": true,
+        "source_lock_and_inventory_package_identities_match": true
+      }
+    },
+    "source_inventory_complete": {
+      "archive_bytes_reread_by_reviewer": 0,
+      "blocking_findings": [],
+      "independently_recounted": {
+        "cached_registry_manifests_without_declared_rust_version": 35,
+        "collected_license_files": 421,
+        "dependency_edges": 515,
+        "lock_packages": 230,
+        "packages_with_collected_license_files": 225,
+        "packages_with_declared_license_metadata": 230,
+        "registry_packages": 229,
+        "unavailable_registry_metadata": 0,
+        "verified_cached_registry_archives": 229,
+        "workspace_packages": 1
+      },
+      "integration_note": "The unchanged source-lock-license-assessment.md remains the historical partial-cache assessment. Current receiving documentation should cite complete-source/complete-source-receipt.json for completed metadata coverage and retain the explicit collection-versus-generator distinction.",
+      "limits": [
+        "Complete source-lock metadata means metadata for 229 registry packages plus one workspace package. It does not imply target-feature selection or a complete built-artifact SBOM.",
+        "421 selected licence texts cover 225 packages; five packages have declarations but no texts under the stated selection rules. Nested vendored components and shipping obligations remain unqualified.",
+        "Archive verification is assessed from inspected unchanged code, recorded checksum concordance and successful-run receipts; this reviewer did not independently rehash the 229 archives.",
+        "Direct byte comparison establishes that retained outputs from the two recorded local runs match; no independent or cross-host build reproducibility is asserted.",
+        "No new vulnerability/advisory audit, legal determination, provenance authentication, platform minimum-runtime, lifecycle, release or production-support qualification is established."
+      ],
+      "package_or_candidate_execution": false,
+      "packages_without_selected_license_texts": [
+        "jni@0.22.5",
+        "jni-macros@0.22.5",
+        "jni-sys-macros@0.4.1",
+        "r-efi@7.2.0",
+        "rustls-platform-verifier-android@0.2.0"
+      ],
+      "phase_distinction": {
+        "collection": "The retained cargo 1.99 fetch --locked record reports exit 0 and network acquisition. Its log names exactly the 46 previously unavailable packages. Collection used normal Cargo cache population/extraction; it is not described as entirely offline or non-extracting.",
+        "generator": "The unchanged reviewed generator subsequently read the completed cache twice, with OUTPUT directed to separate retained run directories. Its own method remains offline, non-extracting and non-executing.",
+        "review": "This review read source, metadata, logs and generated outputs only. It did not rerun Cargo, the generator, cached-archive hashing, package extraction, build scripts or target executables."
+      },
+      "record_type": "independent_q06_complete_source_inventory_review",
+      "repository_changes": false,
+      "result": "accepted_for_complete_lock_metadata_and_bounded_licence_text_inventory",
+      "reviewed_at_utc": "2026-12-30T11:50:42.305888+00:00",
+      "reviewed_file_identities": {
+        "../complete-source-fetch.log": "2c302fb3db028bb91ee8961fc156b17a7d816be417663f3956833caed74a1b70",
+        "../generate_source_lock_inventory.py": "952b91aa312834103b6f3c935cc2b0f5da87fc706dbe5f102ef752f2e8f4f611",
+        "complete-source-receipt.json": "59602ea0918abe031f8ee6946204b73786dfe70a44879956fbae6c0a84f17e07",
+        "current_ipkvm_Cargo.lock": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+        "ipkvm-source-lock-license-inventory.json": "78ebcaa3d769ec6d3973de32fa6d59c1ddcbb8f25bd2a937da87fc86e1a2bc60",
+        "ipkvm-source-lock.cdx.json": "4ddaaf651a34e61a6e1585e6e0dbd1c883d978fd45c4e0b371e9d393e061c4ea",
+        "prior_independent_review": "d4890190d72ead82f1b3e8a7e774e5e9ca449840fa0a54f6ca5887eae9346542"
+      },
+      "reviewer": "scientific_assurance, independent of collection and inventory implementation",
+      "schema_version": 1,
+      "source_baseline": "3196964cffa6fecac987d6c285ae18979da92903",
+      "verified_checks": {
+        "all_229_cached_manifest_comparison_records_true": true,
+        "all_229_recorded_archive_checksums_match_lock": true,
+        "all_230_raw_license_declarations_nonempty": true,
+        "all_run_and_final_output_hashes_match_receipt": true,
+        "all_six_source_bindings_unchanged_and_match_current_files": true,
+        "both_successful_run_log_hashes_and_contents_match_receipt": true,
+        "cyclonedx_bytes_unchanged_from_previously_reviewed_partial_inventory": true,
+        "explicit_declared_license_file_missing_records": 0,
+        "fetch_downloaded_package_set_exactly_matches_46_previous_missing_packages": true,
+        "fetch_log_hash_matches_receipt": true,
+        "generator_unchanged_since_prior_independent_review": true,
+        "hosted_built_artifact_shipping_release_and_support_flags_held": true,
+        "lock_package_identities_exact": true,
+        "partial_cache_inventory_receipt_and_cyclonedx_preserved": true,
+        "retained_run1_run2_and_final_cyclonedx_bytes_identical": true,
+        "retained_run1_run2_and_final_inventory_bytes_identical": true
+      }
+    }
+  },
+  "log_sha256": {
+    "q05/red.txt": "13b53c06e56adf53fedf5d9b0b2fc1381f64e2e71733153c6acbbfdb1ebd3287",
+    "q05/green.txt": "f2f2b65043e21e90ef6a29e6bc6f6c29d2ef775cbe86c91d47a84b0101faf7f1",
+    "q05/review-red.txt": "e5d5467cdb50bab4f4b4f2669cf26739c6ad7352b7a31d209a8ee9a87f3610a7",
+    "q05/review-green.txt": "e53dd33434cac7103d3b6b998991040b4c77804561f3d54ddb7d74457673f0c3",
+    "q05/bench-suite.txt": "954b8953ec1bfde804995ec6d249bd4e628fad6170c0def437e29fa0d6abeaef",
+    "q05/bench-suite-final.txt": "b06f1320ca76d5b72119aab35f777fe3d768577c2a2c7e2e2950855999455211",
+    "q05/independent-review-tests.txt": "5714b143673fd162a6b3480db0dee475b4c4599b28990a89cf7e512d2843d0d3",
+    "q08/baseline.txt": "efbc57fe8cb4e7ca3824a838350c6e30e68b6f4485bd1eef8cbb325883ecc977",
+    "q08/red.txt": "c8a37eb125aea9ac95e0f9c792759202c8c7797f7db1c62da32e765286c0e12b",
+    "q08/green.txt": "eff34b57d416e7a182627b39af0092711e9ede9334f7a76dcd88a96c06292de9",
+    "q08/scripts-suite.txt": "e6435b473cf95cfa78c89646982ebf130211195113959d99f2593b5fd4fa4a84",
+    "q08/independent-protocol-review-final-tests.log": "3791ea6de3ceb4f6a23f46bdab802a39a56eca9e4101370f645410f45e5bfe02",
+    "q07/red-cargo-test.log": "e0a5f1519059fc792440ac0cd1211e06df8bd5145abe60d33d0d36a81be2a84e",
+    "q07/green-stdio.log": "0b88240a1246721d35d5d510a6ac4fc4b7e7282727b23914c8e59582943eb9b2",
+    "q07/device-list.log": "b6cf4ef9dde6315d463ca0b5e7e764200a0f498cedc5659caeedd94502fce482",
+    "q07/baseline-clippy.log": "20512dee3a8a49ad46509bdc70671542ace3cdf8b415678c8ed783bdf07a4567",
+    "q07/clippy-affected.log": "fecede7c2157efe2f16c8c8b9dce94b0fb4dd384dca8207046c8bf7636eb0ffe",
+    "conductor/local-all-tracks.json": "b02cc729ccc0420277e36fbc23f47f3c00713ddc7eff46b80655ed3c44cfb263",
+    "q07/helper-clippy-all-targets.log": "063e708c315ddcc7347462cd5a84669d3f34948b9f9a0f874bf439f1eea057d2",
+    "q07/helper-result-full-tests.log": "fce157bef9bc5e8aedb2c36e734041a41eaf55b602529b5fa48d85b86969c806",
+    "q07/helper-result-clippy-all-targets.log": "01b4af311382a7ed51389e5c1536bc40b41dd04b40ebada9c912e3ed80ced3d2",
+    "q07/helper-result-maintenance-final-receipt.json": "4748761815ceb83668c3e0c9076b1ca0a59dc09636246faf2c4e32b93a81d6d5",
+    "review/rust-helper-result-independent-clippy.json": "13689372881cdf34c323063e33952a2b45ab49f6d5e8e9c91716327bca59385a",
+    "review/consumer-conductor-evidence-review.json": "e2308336cfcfdb60196f92f76e55fabd53fa9aceb5bb124f7a73ed401fb610e6",
+    "typos-first.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "links-first.txt": "854c236b0e7e329009b3edc8d96547f79db2234c77e2e56f5cf7e75325c8967c",
+    "review/consumer-conductor-evidence-review-final.json": "a464263a74b73066476d925a371eccfdd463bb6629a0d81d981592c6fb67eee8",
+    "review/q06-source-lock-inventory-independent-review.json": "d4890190d72ead82f1b3e8a7e774e5e9ca449840fa0a54f6ca5887eae9346542",
+    "review/q06-complete-source-inventory-independent-review.json": "ec318ae07fb902efde826b0b910a7d2c0beb7dc88be3e87f4bd3ee2daf010d82"
+  },
+  "authority": {
+    "publication_authorized": false,
+    "production_support_approved": false,
+    "physical_qualification_performed": false,
+    "modern_protocol_qualified": false,
+    "minimum_runtime_qualified": false,
+    "complete_built_sbom_qualified": false,
+    "authenticated_provenance_qualified": false,
+    "slsa_level_claim": "none"
+  },
+  "maturity_bands": {
+    "architecture": "4-6",
+    "ci_and_software_assurance": "7-8",
+    "security_governance": "4-6",
+    "cross_vendor_interoperability": "4-6",
+    "physical_qualification": "1-3",
+    "benchmark_methodology": "4-6",
+    "distribution": "4-6",
+    "documentation_consistency": "7-8"
+  },
+  "maturity_awarded": false,
+  "upstream_pre_existing_failures": [
+    {
+      "workflow": "Conflict coding native development",
+      "run_id": 52735526844,
+      "job_id": 163215797931
+    },
+    {
+      "workflow": "Estate merge conflict reconciliation",
+      "run_id": 52701651528,
+      "job_id": 163102256385
+    },
+    {
+      "workflow": "Starter catalogue",
+      "run_id": 52659239542,
+      "jobs": [
+        162963127382,
+        162963127298
+      ]
+    }
+  ],
+  "publication_preflight": {
+    "observed_on": "2026-12-30",
+    "scope": "Read-only live repository Copilot review settings; no settings changed, review requested or budget modified",
+    "observations": [
+      {
+        "repository": "edithatogo/repository-standards",
+        "url": "https://github.com/edithatogo/repository-standards/settings/copilot/code_review",
+        "automatic_code_review": "No rulesets",
+        "secret_protection_ai_scan": "Off",
+        "license_compliance_ai": "Off",
+        "dependency_vulnerabilities_ai": "Off",
+        "settings_changed": false
+      },
+      {
+        "repository": "edithatogo/glkvm-8021x",
+        "url": "https://github.com/edithatogo/glkvm-8021x/settings/copilot/code_review",
+        "automatic_code_review": "No rulesets",
+        "secret_protection_ai_scan": "Off",
+        "license_compliance_ai": "Off",
+        "dependency_vulnerabilities_ai": "Off",
+        "settings_changed": false
+      }
+    ]
+  },
+  "source_sha256": {
+    "bench/report.py": "34feef269ffc176597e79c9b8a0c724be4ab8f6581afe098682a52c3e07144d0",
+    "bench/test_legacy_report_evidence.py": "cf3de133ae7f5382882822925ac7370823dec8a5ec6e53ecc8ad6162f8c17451",
+    "bench/testdata/layered_mock.md": "7f137497eb0404c18bc10a954c45e82ffe68c3d91982a7b4adf7b8fa36fd1c17",
+    "ipkvm/src/mcp.rs": "57495b112b5858abe2e2013ca9978d53c5827f5b754ee933966476f289210043",
+    "ipkvm/tests/stdio_contract.rs": "ee0d1c501950da6d0ff8f9f0dc23cfcb10a9a07f4725acfcf6e3da24af83e785",
+    "ipkvm/tests/cli_e2e.rs": "17a29c90885573a6ef61d45496152ba63c6119575e180dc589a6a7fc1ee97dde",
+    "ipkvm/tests/conformance.rs": "6325606e9e11e965d746bdd33f4cbb56cc21acf81bb1f05100888573b98bf38b",
+    "ipkvm/tests/integration.rs": "3c6074ce9f4a6106ab9c681eb2b6ec5aae270eae0d083f1135b7f2e80e0bd935",
+    "ipkvm/Cargo.toml": "9e14fd6509f65b97e3ff51265a2ddeb3268fee7809fd1a5e60e1c93bbda2ff9c",
+    "ipkvm/Cargo.lock": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+    "ipkvm/clippy.toml": "741d8b6cbd57d7b01ff8918083bbf313e281cce0dbdcb1ed669dc8cb84f44578",
+    "scripts/native_profile_adapter.py": "ddc1b0d9899416ba5bf3bcb44eaff088b5259cb13895bccd4872a92770bb15c5",
+    "scripts/test_native_profile_adapter.py": "9128cd3bfd5ea1a38d00711f0d8e8e8a61cbf8769afa1063eedb9664081e3591",
+    ".github/workflows/lint.yml": "3394565313d052427377d499238701bc56f715b2509a42bef1ce3470cde20528",
+    ".github/workflows/coverage.yml": "53afeab12cff65b42a10d01c44c0efe03e57b02f1ddbd58724a096633fe6e237"
+  },
+  "upstream_dependency_correction": {
+    "pull_request": 808,
+    "scope": "Dedicated isolated release-evidence tooling lock and existing F05 installer route",
+    "local_tests_passed": 152,
+    "independent_implementation_and_documentation_review": "accepted",
+    "hosted_and_receiving_state": "required_checks_passed_applicable_security_admission_failed_receiving_held",
+    "consumer_adoption": "requires_received_producer_commit_and_complete_lock",
+    "original_candidate_commit": "ed3e757d20b979bf94540d570051b17f2ec8d793",
+    "original_candidate_tree": "bbcfd52f2ce80ccbabc94764e05ca52467f8a19f",
+    "latest_observed_candidate_commit": "63a46e37870183772d4196a92d088e2fd781d1ab",
+    "latest_observed_candidate_tree": "162d265bb5c82777e4281ac9105117a2b44fe10c",
+    "security_correction_owner": 817,
+    "protected_receiving_rejection_preserved": true,
+    "independent_admission_review_sha256": "3ea9e8504eba74a65219e7e71d3948769cd6351e67f2476f3a3ac3928c78d11b",
+    "scope_note": "Later main changes and canary outcomes remain separately tracked; no producer adoption is included in this documentation tranche."
+  },
+  "source_dependency_inventory": {
+    "state": "complete_source_lock_package_metadata_locally_reconciled",
+    "counts": {
+      "cached_registry_manifests_without_declared_rust_version": 35,
+      "collected_license_files": 421,
+      "lock_packages": 230,
+      "packages_with_collected_license_files": 225,
+      "packages_with_declared_license_metadata": 230,
+      "registry_packages": 229,
+      "unavailable_registry_metadata": 0,
+      "verified_cached_registry_archives": 229,
+      "workspace_packages": 1
+    },
+    "dependency_edges": 515,
+    "repeated_outputs_identical": true,
+    "source_sensitive_files_unchanged_from_received_pr79_pr81": true,
+    "built_artifact_inventory_complete": false,
+    "target_feature_selection_qualified": false,
+    "shipping_compliance_qualified": false,
+    "new_advisory_verdict": false,
+    "collection": {
+      "command": "cargo1.99.0 fetch --locked",
+      "exit_code": 0,
+      "log": "../complete-source-fetch.log",
+      "log_sha256": "2c302fb3db028bb91ee8961fc156b17a7d816be417663f3956833caed74a1b70",
+      "package_build_or_execution": false,
+      "collection_network_requests": true,
+      "lockfile_unchanged": true
+    },
+    "artifacts": {
+      "ipkvm-source-lock-license-inventory.json": "78ebcaa3d769ec6d3973de32fa6d59c1ddcbb8f25bd2a937da87fc86e1a2bc60",
+      "ipkvm-source-lock.cdx.json": "4ddaaf651a34e61a6e1585e6e0dbd1c883d978fd45c4e0b371e9d393e061c4ea",
+      "complete-source-receipt.json": "59602ea0918abe031f8ee6946204b73786dfe70a44879956fbae6c0a84f17e07"
+    },
+    "generator_sha256": "952b91aa312834103b6f3c935cc2b0f5da87fc706dbe5f102ef752f2e8f4f611",
+    "packet_directory": "evidence/q06/complete-source",
+    "limitations": [
+      "0 lock packages have no archive in the existing offline cache and therefore no independently checksum-bound package licence metadata here.",
+      "Licence declarations and selected text hashes do not establish fulfilment of shipping notice or other licence obligations.",
+      "All lock entries include unselected platform, optional and development packages; no target-specific active dependency graph is asserted.",
+      "No complete inventory of linked native libraries, bundled third-party components, compiler runtime or operating-system components is asserted.",
+      "Cached rust-version declarations do not qualify any platform minimum runtime or replace exact compiler tests.",
+      "Recorded PR79 receipt blob objects and received PR79/81 source objects were independently compared. The whole tested PR79 merge tree was not requalified here; availability is reported separately.",
+      "Existing PR79 binary qualification remains attached to its original tested source; current uncommitted protocol/test changes require their own candidate qualification.",
+      "No advisory database was refreshed, vulnerability scan performed, built artifact generated, provenance authenticated, release authorised or production-support approval granted."
+    ],
+    "partial_cache_history": {
+      "state": "locally_reconciled_partial_cached_licence_metadata",
+      "counts": {
+        "cached_registry_manifests_without_declared_rust_version": 28,
+        "collected_license_files": 340,
+        "lock_packages": 230,
+        "packages_with_collected_license_files": 184,
+        "packages_with_declared_license_metadata": 184,
+        "registry_packages": 229,
+        "unavailable_registry_metadata": 46,
+        "verified_cached_registry_archives": 183,
+        "workspace_packages": 1
+      },
+      "dependency_edges": 515,
+      "repeated_outputs_identical": true,
+      "source_sensitive_files_unchanged_from_received_pr79_pr81": true,
+      "built_artifact_inventory_complete": false,
+      "target_feature_selection_qualified": false,
+      "shipping_compliance_qualified": false,
+      "new_advisory_verdict": false,
+      "artifacts": {
+        "ipkvm-source-lock-license-inventory.json": "c9ce748ec37b6881d2e7566045d67a764dbaf49dc2db6f00be82a2812d1d082a",
+        "ipkvm-source-lock.cdx.json": "4ddaaf651a34e61a6e1585e6e0dbd1c883d978fd45c4e0b371e9d393e061c4ea",
+        "source-lock-inventory-final-receipt.json": "b63f046fcf67d90d749c8f678b856bbabab523671d41355d56783c22925d6c25",
+        "generate_source_lock_inventory.py": "952b91aa312834103b6f3c935cc2b0f5da87fc706dbe5f102ef752f2e8f4f611",
+        "source-lock-license-assessment.md": "03f1f4eb64763ddd15d852c84fb33ed9bef609bcb3391eb3c8c4162ee406387b"
+      },
+      "packet_directory": "evidence/q06",
+      "limitations": [
+        "46 lock packages have no archive in the existing offline cache and therefore no independently checksum-bound package licence metadata here.",
+        "Licence declarations and selected text hashes do not establish fulfilment of shipping notice or other licence obligations.",
+        "All lock entries include unselected platform, optional and development packages; no target-specific active dependency graph is asserted.",
+        "No complete inventory of linked native libraries, bundled third-party components, compiler runtime or operating-system components is asserted.",
+        "Cached rust-version declarations do not qualify any platform minimum runtime or replace exact compiler tests.",
+        "Recorded PR79 receipt blob objects and received PR79/81 source objects were independently compared. The whole tested PR79 merge tree was not requalified here; availability is reported separately.",
+        "Existing PR79 binary qualification remains attached to its original tested source; current uncommitted protocol/test changes require their own candidate qualification.",
+        "No advisory database was refreshed, vulnerability scan performed, built artifact generated, provenance authenticated, release authorised or production-support approval granted."
+      ],
+      "preserved_unsuccessful_attempts": [
+        "source-lock-inventory-initial-attempt.json",
+        "source-lock-inventory-disk-capacity-failure.json"
+      ]
+    },
+    "repository_record": "../platform_support_20261229/source-inventory-20261230/README.md",
+    "current_application_followthrough": "PR82 subsequently received and qualified the bounded changed metadata source; historical source-package inventory observations retain their original collection scope."
+  },
+  "experimental_target_feasibility": {
+    "state": "static_requirements_only",
+    "target_count": 4,
+    "targets": [
+      {
+        "target_id": "linux-riscv64-gnu",
+        "triple": "riscv64gc-unknown-linux-gnu",
+        "owning_plan_step": "PS-30",
+        "registry_state": "planned",
+        "abi_and_sysroot_acceptance": "Named 64-bit little-endian RISC-V GC runtime; pin a glibc sysroot with matching cross compiler/linker/archiver. Verify the documented LP64D calling convention and exact required CPU extensions against the generated artifact and runtime.",
+        "rustc_target_list_present": true,
+        "build_performed": false,
+        "emulated_execution_performed": false,
+        "native_execution_performed": false,
+        "physical_qualification": false,
+        "production_support_approved": false
+      },
+      {
+        "target_id": "linux-riscv64-musl",
+        "triple": "riscv64gc-unknown-linux-musl",
+        "owning_plan_step": "PS-31",
+        "registry_state": "planned",
+        "abi_and_sysroot_acceptance": "Named 64-bit little-endian RISC-V GC runtime; pin a musl sysroot with matching cross compiler/linker/archiver. Verify the documented LP64D calling convention and exact required CPU extensions against the generated artifact and runtime.",
+        "rustc_target_list_present": true,
+        "build_performed": false,
+        "emulated_execution_performed": false,
+        "native_execution_performed": false,
+        "physical_qualification": false,
+        "production_support_approved": false
+      },
+      {
+        "target_id": "linux-armv7-gnu",
+        "triple": "armv7-unknown-linux-gnueabihf",
+        "owning_plan_step": "PS-32",
+        "registry_state": "planned",
+        "abi_and_sysroot_acceptance": "Named ARMv7-A 32-bit little-endian EABIHF board/runtime with working FPU; use a glibc hard-float sysroot and matching C compiler/linker/archiver. Verify actual board ISA/FPU and generated ELF attributes.",
+        "rustc_target_list_present": true,
+        "build_performed": false,
+        "emulated_execution_performed": false,
+        "native_execution_performed": false,
+        "physical_qualification": false,
+        "production_support_approved": false
+      },
+      {
+        "target_id": "linux-armv7-musl",
+        "triple": "armv7-unknown-linux-musleabihf",
+        "owning_plan_step": "PS-32",
+        "registry_state": "planned",
+        "abi_and_sysroot_acceptance": "Named ARMv7-A 32-bit little-endian EABIHF board/runtime with working FPU; use a musl hard-float sysroot and matching C compiler/linker/archiver. Verify actual board ISA/FPU and generated ELF attributes.",
+        "rustc_target_list_present": true,
+        "build_performed": false,
+        "emulated_execution_performed": false,
+        "native_execution_performed": false,
+        "physical_qualification": false,
+        "production_support_approved": false
+      }
+    ],
+    "official_manifest_sha256": "ce6dddc886364f8d786514771212cebe9b731ba82d6b859951c6b0ccc516b6a2",
+    "standard_libraries_declared_available": 4,
+    "target_payloads_retrieved": false,
+    "cargo_metadata_queries_passed": 4,
+    "acceptance_requirements": [
+      "Retain the existing PS-30/PS-31/PS-32 planned state until a locked application build and bounded fixture execution have immutable receipts for the exact candidate.",
+      "Pin compiler, linker, archiver, sysroot, C-library headers/libraries, CPU/ISA/float ABI and build environment identities; verify Rust and native C inputs use the same target ABI.",
+      "Retain the existing TLS provider and its protections. Record aws-lc-sys source versus system-library selection, native input versions/digests and effective feature/environment configuration; qualify all actually selected native dependencies.",
+      "Inspect generated artifact machine/class/endianness, float ABI, interpreter, linked-library and symbol-version requirements, plus built-component/licence provenance. Do not infer static linkage from musl naming or compiler configuration alone.",
+      "For any later emulated fixture run, bind emulator/version/CPU/sysroot, exact binary digest and command logs; keep emulated functional evidence separate from native execution, timing and device qualification.",
+      "Minimum-runtime compatibility, packaging/install-upgrade-remove/rollback, named-board/firmware observations, physical-device integration and production approval remain separate owner-controlled acceptance requirements."
+    ],
+    "builder_assessment": {
+      "all_bindings_enabled": false,
+      "bindgen_enabled": false,
+      "conditional_requirements": "CMake and bindgen/libclang requirements depend on changed features, environment overrides and builder selection. Record and qualify actual selection; do not assert they are mandatory for this observed default feature set.",
+      "default_source_build_inference": "With the observed features and no binding/build overrides or selected system library, initialize selects universal pre-generated bindings and get_builder can select the cc-rs source builder. A missing target-specific pre-generated file alone does not establish a bindgen prerequisite. This is a static inference, not a build receipt.",
+      "fips_enabled": false,
+      "native_dependency_limit": "Cargo resolve nodes and cached source are not a target-linked component inventory; system-library detection and compiler/sysroot inputs remain unqualified.",
+      "resolved_aws_lc_sys_features_for_all_four": [
+        "prebuilt-nasm"
+      ],
+      "ssl_enabled": false
+    },
+    "official_documentation": [
+      {
+        "url": "https://doc.rust-lang.org/rustc/platform-support/arm-linux.html",
+        "use": "ARMv7-A, hard-float ABI and matching cross-linker/C-library explanation; current unversioned documentation."
+      },
+      {
+        "url": "https://doc.rust-lang.org/rustc/platform-support/riscv64gc-unknown-linux-gnu.html",
+        "use": "RISC-V GC and GNU cross-toolchain/C-library requirements; numeric application minimums are not adopted."
+      },
+      {
+        "url": "https://doc.rust-lang.org/rustc/platform-support/riscv64gc-unknown-linux-musl.html",
+        "use": "RISC-V GC musl target semantics; numeric application minimums are not adopted."
+      },
+      {
+        "url": "https://doc.rust-lang.org/nightly/nightly-rustc/src/rustc_target/spec/targets/riscv64gc_unknown_linux_gnu.rs.html",
+        "use": "Current source documents LP64D; this is an acceptance constraint to verify, not an immutable Rust1.99 ABI source receipt."
+      },
+      {
+        "url": "https://doc.rust-lang.org/stable/nightly-rustc/src/rustc_target/spec/targets/riscv64gc_unknown_linux_musl.rs.html",
+        "use": "Current source documents LP64D; exact emitted ABI remains unobserved."
+      }
+    ],
+    "unavailable_references": [
+      {
+        "result": "Web retrieval unavailable; not used as evidence for exact-version ABI or numeric runtime requirements.",
+        "url": "https://doc.rust-lang.org/1.99.0/rustc/platform-support/riscv64gc-unknown-linux-gnu.html"
+      },
+      {
+        "result": "Web retrieval unavailable; not used as evidence for exact-version ABI or numeric runtime requirements.",
+        "url": "https://doc.rust-lang.org/1.99.0/rustc/platform-support/riscv64gc-unknown-linux-musl.html"
+      }
+    ],
+    "artifacts": {
+      "experimental-target-feasibility.json": "0402b9c58ca1a1575be85238d95f2e0baede5ce2c825374e3bdb666c7c67865c",
+      "experimental-target-feasibility.md": "3ee8ab19d113a3d100107acaa8bbc5e94da723bc9adfc18b1fc3ce83c7ff83ef",
+      "experimental-target-cargo-metadata.json": "d49292232701c69fae10fff5a260c0863edc7a964876f91f04e93a656634ff25"
+    },
+    "packet_directory": "evidence/q06"
+  },
+  "integration_baseline": "d185b43dbba751baf6511e104b785e568455c3a6",
+  "received_source_tranche": {
+    "schema_version": 1,
+    "repository": "edithatogo/glkvm-8021x",
+    "pull_request": 82,
+    "url": "https://github.com/edithatogo/glkvm-8021x/pull/82",
+    "reviewed_head": "f933adb57216c56d3478534c47e0f4b28f28f41a",
+    "tested_commit": "c2454e006a61afc5be21834015bc168453260d99",
+    "received_commit": "d185b43dbba751baf6511e104b785e568455c3a6",
+    "tested_and_received_tree": "ea2f31a08c76d061f5d38bb59374da46d22a6f5a",
+    "merged_at": "2026-12-30T13:05:13Z",
+    "receiving_method": "ordinary_expected_head_squash_with_all_nine_required_checks_successful",
+    "bypass_used": false,
+    "branch_pruned": true,
+    "check_counts": {
+      "cancelled": 0,
+      "failure": 0,
+      "neutral": 0,
+      "skipped": 2,
+      "success": 39
+    },
+    "workflow_runs": [
+      {
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52751408852,
+        "name": "Mutation Testing (Weekly & PR Diff)"
+      },
+      {
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52751409010,
+        "name": "Lint & Smoke Test"
+      },
+      {
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52751409346,
+        "name": "OpenGrep SAST (Python)"
+      },
+      {
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52751408782,
+        "name": "ClusterFuzzLite"
+      },
+      {
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52751408772,
+        "name": "Conductor coherence (read-only)"
+      },
+      {
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52751408877,
+        "name": "Privacy and secrets"
+      },
+      {
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52751408864,
+        "name": "Multi-KVM Testbed (Layer 1)"
+      },
+      {
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52751408792,
+        "name": "Native application platform evidence"
+      },
+      {
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52751408787,
+        "name": "Quality Gates"
+      },
+      {
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52751408823,
+        "name": "CodeQL"
+      },
+      {
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52751409238,
+        "name": "Rust CI (ipkvm)"
+      },
+      {
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52751408985,
+        "name": "Coverage (Rust & Python)"
+      }
+    ],
+    "scope": [
+      "Q05 legacy benchmark evidence and empty-sample reporting",
+      "Q07 legacy unknown-tool metadata error and test fixture maintenance"
+    ],
+    "source_record": "../metadata-benchmark-increment-20261230.json",
+    "artifacts": {
+      "hosted-results.json": "545a406987bc8debbe69e42ab296c6ec7d126a78e2ffccc197926cc78321fa1f",
+      "native-audit.json": "05c60ec8d11d72d6f812d9e507d11fa22a328cf622058f677a5625a25454e65e",
+      "independent-review.json": "4e07f77a7bca108403d08a9f70e3ec4c8f30a85e42f710537273e15588cc311a",
+      "direct-git-identity-followthrough.json": "f4eead6e28e9b4d03a048f2fd28f4b7825e36895f70a04dc4a03df06687d26c5",
+      "received-main-native-audit.json": "a03090b0d9bb29d3487270a9cc9698fe7bf35e50129a9bb7c64ce7aec4524758",
+      "observed-repeatability.json": "42b428f189f8248c0590e9010290a6b224a754c4c930bf3ef9301db506a4faee",
+      "received-main-checks.json": "894367d8ab5bbf1e8578495638c6dce2cbc026e3638b647212e14abeb0645c7e",
+      "pr81-baseline-receiving.json": "d79070fe4ccc78939a10c3c9d8b82a738fabdef36a10a72148bf28c6b2d9b29b",
+      "lcov-accounting-adjudication.json": "f372b664ca25355f5bca0181f8725740f16d544d12059d38b2f894fa989646a0",
+      "coherence.json": "738508e4339e86fe82399c9df98cd6f34ef45c40735bf68dc44d760a05495ace",
+      "pr81-original-check-summary.json": "3cf74e25995d164bf4fc9c873c1325ed57b03416e9749be6459a42339a25d6b6"
+    },
+    "provider_receiving_receipt_sha256": "f54e9e842189e9354e51a2c2ea0005c4152072531f7db0aae60b6355312d6348",
+    "raw_provider_receipt_location": "Library evidence packet: evidence/consumer-metadata/protected-receiving.json",
+    "native_run_id": 52751408792,
+    "native_counts": {
+      "archives": 8,
+      "executables": 8,
+      "source_bindings": 72,
+      "command_logs": 75
+    },
+    "historical_capture_note": "The copied native audit was captured before receiving and is preserved byte for byte. This later record and the direct Git object follow-through establish receiving of the same tree.",
+    "rust_coverage_limit": "Original LF/LH exporter totals and unique DA row counts differ. Both are preserved; neither is substituted for the other. Cause is unadjudicated; no upstream defect or independently reconciled Rust overall percentage is claimed.",
+    "physical_qualification": false,
+    "minimum_runtime_qualified": false,
+    "full_protocol_qualified": false,
+    "production_support_approved": false,
+    "publication_authorized": false,
+    "receiving_followthrough": {
+      "run_id": 52755974083,
+      "checks": {
+        "success": 33,
+        "skipped": 2,
+        "failure": 0,
+        "cancelled": 0,
+        "neutral": 0
+      },
+      "workflow_count": 12,
+      "natural_push_workflows": 11,
+      "natural_workflow_run_followup": 1,
+      "native_counts": {
+        "archives": 8,
+        "binaries": 8,
+        "command_logs": 75,
+        "source_bindings": 72
+      },
+      "binary_digest_and_size_matches": 8,
+      "archive_digest_matches": 0,
+      "independent_reproducibility_qualified": false,
+      "manual_dispatch_or_rerun": false
+    },
+    "rust_coverage_adjudication": "The stored LF/LH and unique positive DA ratios use different counting totals. No duplicate file/line records explain the difference. LCOV reader documentation recomputes summary values from coverpoints; the exact LLVM exporter cause and internal gate metric remain unresolved. The original failed equality assertion and successful hosted 50% gate are preserved.",
+    "derived_summaries": {
+      "received-main-checks.json": {
+        "source_sha256": "6b23b26088c823a48c3c0133c4e2b4d6ad15c8cfc6b3bbeaf869b8ecc28fb8b1",
+        "source_preserved_in_library_packet": true,
+        "personal_provider_identity_fields_omitted": true
+      }
+    }
+  },
+  "static_artifact_inspection": {
+    "scope": "Non-executing inspection of all eight PR82 original binaries",
+    "record": "../platform_support_20261229/native-static-inspection-20261230/README.md",
+    "capture_receipt_sha256": "02c1da9e6ee472871725339cc854faeaf109a7ee95a1376aa37e6182de8247a0",
+    "independent_interpretation_review_sha256": "81eb4d3a52a46cc944726f5d028a060d0fe1366c181e979c8c7a0690980a31ad",
+    "minimum_runtime_qualified": false,
+    "production_support_approved": false
+  },
+  "pending_transport_implementation": {
+    "state": "implemented_locally_independently_reviewed_not_published_in_this_documentation_tranche",
+    "owning_track": "release_evidence_20261229",
+    "dependency": "Repository Standards PR808 receiving after incumbent PR817 producer/adoption resolves the applicable security gate",
+    "source_sha256": {
+      "scripts/native_profile_adapter.py": "f57abd19c66e681496aa9c6a3f89f173a3576d5ef95ecd1939a86827defcbfde",
+      "scripts/test_native_profile_adapter.py": "2b76f056fc86ad151a36ed4f27620e7597690bb1768ee8c50c59865afad4d72a"
+    },
+    "patch_sha256": "d87e1d000091c5ad45babf90e07a7a8b098325209e13a6d510c359eae10ac594",
+    "patch_packet_location": "evidence/consumer-integration/transport-adapter-pending.patch",
+    "adapter_tests_passed": 16,
+    "scripts_suite_passed": 83,
+    "hosted_qualified": false,
+    "received": false,
+    "publication_authorized": false
+  },
+  "source_sha256_scope": "Hashes of these source files in this documentation tranche. The separately labelled pending transport proposal has its own hashes and is not part of this candidate."
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "scope": "Complete source-lock metadata acquisition and offline reconciliation; not target-built inventory",
+  "source_baseline": "3196964cffa6fecac987d6c285ae18979da92903",
+  "cargo_fetch": {
+    "command": "cargo1.99.0 fetch --locked",
+    "exit_code": 0,
+    "log": "../complete-source-fetch.log",
+    "log_sha256": "2c302fb3db028bb91ee8961fc156b17a7d816be417663f3956833caed74a1b70",
+    "package_build_or_execution": false,
+    "collection_network_requests": true,
+    "lockfile_unchanged": true
+  },
+  "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "script": "../generate_source_lock_inventory.py",
+  "script_sha256": "952b91aa312834103b6f3c935cc2b0f5da87fc706dbe5f102ef752f2e8f4f611",
+  "method": "Unchanged already reviewed generator; output directory overridden to preserve partial-cache results",
+  "runs": [
+    {
+      "run": 1,
+      "exit_code": 0,
+      "log": "run1.log",
+      "log_sha256": "a25293494fb7bd4ff09ae0ab3f807085ebde66cb9eb8b99e6212d5fb4dd3e8c4",
+      "output_sha256": {
+        "ipkvm-source-lock-license-inventory.json": "78ebcaa3d769ec6d3973de32fa6d59c1ddcbb8f25bd2a937da87fc86e1a2bc60",
+        "ipkvm-source-lock.cdx.json": "4ddaaf651a34e61a6e1585e6e0dbd1c883d978fd45c4e0b371e9d393e061c4ea"
+      }
+    },
+    {
+      "run": 2,
+      "exit_code": 0,
+      "log": "run2.log",
+      "log_sha256": "a25293494fb7bd4ff09ae0ab3f807085ebde66cb9eb8b99e6212d5fb4dd3e8c4",
+      "output_sha256": {
+        "ipkvm-source-lock-license-inventory.json": "78ebcaa3d769ec6d3973de32fa6d59c1ddcbb8f25bd2a937da87fc86e1a2bc60",
+        "ipkvm-source-lock.cdx.json": "4ddaaf651a34e61a6e1585e6e0dbd1c883d978fd45c4e0b371e9d393e061c4ea"
+      }
+    }
+  ],
+  "deterministic_repeated_output_match": true,
+  "counts": {
+    "cached_registry_manifests_without_declared_rust_version": 35,
+    "collected_license_files": 421,
+    "lock_packages": 230,
+    "packages_with_collected_license_files": 225,
+    "packages_with_declared_license_metadata": 230,
+    "registry_packages": 229,
+    "unavailable_registry_metadata": 0,
+    "verified_cached_registry_archives": 229,
+    "workspace_packages": 1
+  },
+  "dependency_edges": 515,
+  "partial_cache_receipt_sha256": "b63f046fcf67d90d749c8f678b856bbabab523671d41355d56783c22925d6c25",
+  "hosted_tested": false,
+  "built_artifact_inventory_complete": false,
+  "shipping_compliance_qualified": false,
+  "publication_authorized": false,
+  "production_support_approved": false
+}

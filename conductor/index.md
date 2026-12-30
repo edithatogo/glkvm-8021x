@@ -16,6 +16,7 @@
 - [Platform Support and Agent Adapters](../docs/PLATFORM_SUPPORT.md)
 - [Matched CLI and MCP Contract](../docs/CLI_MCP_CONTRACT.md)
 - [Repository Standards Gap Assessment](../docs/REPOSITORY_STANDARDS_GAP.md)
+- [Current Offline Contract Assurance](./tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.md)
 
 These records distinguish planning, implementation, execution, qualification
 and receiving. Existing track completion records retain their historical

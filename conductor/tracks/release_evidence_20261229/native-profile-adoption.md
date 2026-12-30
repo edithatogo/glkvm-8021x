@@ -1,5 +1,12 @@
 # Q08 consumer native-profile adapter
 
+This is the historical aggregate-adapter receiving record. The
+[30 December composition follow-through](../maturity_alignment_20261229/offline-contract-assurance-20261230.md)
+locally implements the received upstream transport/profile composition in this
+same adapter. Its consumer pin and hosted/receiving acceptance remain separately
+tracked. It preserves the aggregate-only API and all release holds. New source,
+tests and review are recorded separately from the PR #76 facts below.
+
 Status: implemented, locally and hosted-tested, independently reviewed and
 received in PR #76 at `2b52f17b0f0db37dbca79806488268fb87b97b29`.
 The [receiving record](native-profile-receiving-20261229.md) binds the exact

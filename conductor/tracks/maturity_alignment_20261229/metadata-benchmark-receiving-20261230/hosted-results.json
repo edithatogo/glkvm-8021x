@@ -1,0 +1,351 @@
+{
+  "archive_extraction_performed": false,
+  "artifact_execution_performed": false,
+  "check_counts": {
+    "cancelled": 0,
+    "failure": 0,
+    "neutral": 0,
+    "skipped": 2,
+    "success": 39
+  },
+  "coverage_artifacts": [
+    {
+      "archive_bytes": 19789,
+      "archive_sha256": "d849ac03d63baf481de5f003e9652c745e0643fb58e2b1bc74732cbc1d15d933",
+      "artifact_id": 18242835846,
+      "member": "lcov.info",
+      "member_sha256": "ae2d6c3e8094431bd7b09dee18991764dd1ca0be71620b839eb9129bbf9aee5d",
+      "publication_observed": true
+    },
+    {
+      "archive_bytes": 12020,
+      "archive_sha256": "849a7cb3658e72dd8c1e80fb0b89b02ed67a90d70592145881835f1ed6db95b9",
+      "artifact_id": 18242790965,
+      "member": "coverage.xml",
+      "member_sha256": "273836356e148e333fc03ad0962a688d1ed10270902a8906d3a882c54b8a56d5",
+      "publication_observed": true
+    }
+  ],
+  "coverage_policy_files": [
+    {
+      "path": ".github/workflows/coverage.yml",
+      "sha256": "53afeab12cff65b42a10d01c44c0efe03e57b02f1ddbd58724a096633fe6e237"
+    },
+    {
+      "path": "codecov.yml",
+      "sha256": "e3054447bdb143b555df5fccddde9a2195ac1a9b0ac179f544f7a6245b3b141d"
+    }
+  ],
+  "coverage_summary": {
+    "both_publications_observed_complete": true,
+    "branch_coverage_measured": false,
+    "codecov_patch_observation": "100.00% of diff hit (target 90.00%)",
+    "patch_policy_percent": 90,
+    "project_policy": "auto target with 0.5% threshold; no project result invented",
+    "publication_fail_ci_if_error": false,
+    "python_classes": 57,
+    "python_line_percent": 94.27182780767228,
+    "python_lines_covered": 5431,
+    "python_lines_valid": 5761,
+    "python_scope": "Coverage XML's 57 source/test classes under agent-plane, bench, scripts and testbed; not exclusively production functions.",
+    "python_separate_workflow_floor": null,
+    "rust_floor_hosted_result": "passed",
+    "rust_floor_percent": 50,
+    "rust_original_exporter_and_DA_counts": {
+      "FNF": 338,
+      "FNH": 238,
+      "LF": 3483,
+      "LH": 2446,
+      "da_positive_percent": 71.65492957746478,
+      "da_records": 3408,
+      "exporter_lf_lh_percent": 70.22681596325008,
+      "positive_da": 2442,
+      "unique_da_lines": 3408
+    },
+    "rust_summary_limit": "Original LF/LH exporter totals and unique DA row counts differ. Both are preserved; neither is substituted for the other. Cause is unadjudicated; no upstream defect or independently reconciled Rust overall percentage is claimed."
+  },
+  "execution_class": "github_hosted_original_logs_and_artifacts",
+  "full_protocol_qualified": false,
+  "head_sha": "f933adb57216c56d3478534c47e0f4b28f28f41a",
+  "historical_neutral": "Earlier temporary CodeQL neutral retained in prior immutable monitor snapshots; final CodeQL success.",
+  "job_logs": [
+    {
+      "bytes": 86508,
+      "file": "job-rust.log",
+      "job_id": 163269035163,
+      "name": "rust",
+      "run_id": 52751409238,
+      "sha256": "a2f4a893b4597f6d0d9ca68e25761ad3e6398f56522c1ca5e2a557ea6d213ce2"
+    },
+    {
+      "bytes": 78954,
+      "file": "job-official-client-metadata.log",
+      "job_id": 163277815460,
+      "name": "Maintained official clients (legacy metadata only)",
+      "run_id": 52751409238,
+      "sha256": "bd08be52e74f0633b9414e94755c3dabd10d997ea466e297af920e1901db8130"
+    },
+    {
+      "bytes": 78950,
+      "file": "job-msrv.log",
+      "job_id": 163277815375,
+      "name": "MSRV check (1.99.0)",
+      "run_id": 52751409238,
+      "sha256": "d9cf59937f63c45386bc5dbd933b4ea0af4583bf209457bd8462f59e399d6810"
+    },
+    {
+      "bytes": 75189,
+      "file": "job-test.log",
+      "job_id": 163269034085,
+      "name": "test",
+      "run_id": 52751409010,
+      "sha256": "7e41e505c6ec88380eafa31765950dcdf5bf31d3cad0247818e1a33d79afd7fc"
+    },
+    {
+      "bytes": 129127,
+      "file": "job-python-coverage.log",
+      "job_id": 163269033407,
+      "name": "python-coverage",
+      "run_id": 52751408985,
+      "sha256": "cdd1776e978912fea6f3476f971b3e1f0278d6e869c88c56add5a526739663d7"
+    },
+    {
+      "bytes": 104270,
+      "file": "job-rust-coverage.log",
+      "job_id": 163269034010,
+      "name": "rust-coverage",
+      "run_id": 52751408985,
+      "sha256": "7103cea62087e28d3596a31e6372a4631a70b0e1b5e42822d9e97c2cd41faee1"
+    },
+    {
+      "bytes": 59563,
+      "file": "job-miri.log",
+      "job_id": 163277815335,
+      "name": "Miri (pure-Rust modules)",
+      "run_id": 52751409238,
+      "sha256": "3e399b9b2f01b295440a569c5a18f2ace0a409b17d12c6ddd43906a5928b03fb"
+    },
+    {
+      "bytes": 63690,
+      "file": "job-publish-python-coverage.log",
+      "job_id": 163278933172,
+      "name": "Publish python coverage",
+      "run_id": 52751408985,
+      "sha256": "49e2e366a9e14d3a45da36d2ba225afc0e54e7b08a215e90ac7d1f1f80b1ec9e"
+    },
+    {
+      "bytes": 63549,
+      "file": "job-publish-rust-coverage.log",
+      "job_id": 163278933238,
+      "name": "Publish rust coverage",
+      "run_id": 52751408985,
+      "sha256": "fd9fa128d375a8bb2966f0d619d697167063f7740eed12bc20753eb52eb59a5c"
+    }
+  ],
+  "lint_test_skip_reason": "Two agent-plane tests explicitly skipped because aiohttp/PIL were unavailable in the lint job; coverage is a separate job with its own 204 passing observations.",
+  "log_transport_note": "The retrieval manifest's characters field records JavaScript UTF-16 code units; UTF-16 length, line count and trailing newline match every retained decoded connector log.",
+  "minimum_runtime_qualified": false,
+  "miri_scope": "Only three selected pure-Rust integration tests, 14 filtered; not full application Miri qualification.",
+  "msrv": "1.99.0; locked check and all-target tests",
+  "no_new_test_execution": true,
+  "official_client_audit": {
+    "fixture_tests_passed": 9,
+    "modern_mcp_qualified": false,
+    "negotiated_protocol": "2024-11-05",
+    "path": "official-client-metadata/artifact-audit.json",
+    "sha256": "4bfa30fef6fe20a1d8bd8a426febd192b836458f696625ab6541e5af1a3e304d"
+  },
+  "physical_qualification": false,
+  "production_support_approved": false,
+  "publication_authorized": false,
+  "received_commit": "d185b43dbba751baf6511e104b785e568455c3a6",
+  "repository": "edithatogo/glkvm-8021x",
+  "rust_nextest": {
+    "doc_tests": 0,
+    "format": "passed",
+    "passed": 62,
+    "skipped": 0,
+    "strict_all_target_clippy": "passed",
+    "toolchain": "rustc 1.101.0 (4fe83d837 2026-12-22)"
+  },
+  "rust_suites": {
+    "miri": {
+      "failed": 0,
+      "filtered": 14,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 3,
+      "suite_counts": [
+        3
+      ]
+    },
+    "msrv": {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 62,
+      "suite_counts": [
+        19,
+        0,
+        5,
+        3,
+        1,
+        5,
+        1,
+        17,
+        8,
+        3
+      ]
+    },
+    "rust-coverage": {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 62,
+      "suite_counts": [
+        19,
+        0,
+        5,
+        3,
+        1,
+        5,
+        1,
+        17,
+        8,
+        3
+      ]
+    }
+  },
+  "schema_version": 1,
+  "skipped_jobs": [
+    "cargo-mutants sweep (ipkvm)",
+    "AST mutation smoke (bench/metrics.py)"
+  ],
+  "source_files": [
+    {
+      "path": "capture_hosted_results.py",
+      "sha256": "15e58f41f9d4fd10da903e43c02d6f890d29ce21eba6025ee1cee362cae85992"
+    },
+    {
+      "path": "monitor-snapshot-0008-terminal.json",
+      "sha256": "cc341c01d8ffba5cfcc27e794e92ec872787cbded1bf3dcbc7d8023dc31ad982"
+    },
+    {
+      "path": "receiving-confirmation.json",
+      "sha256": "433faac77f3108315954f0a66cd009c7dd093951c4b8a55b260978407760e70e"
+    },
+    {
+      "path": "lcov-internal-count-observation.json",
+      "sha256": "968db2ee176d28025d268ae1ab3271839feefc71f53683114442e69fcf166b26"
+    }
+  ],
+  "terminal_observed_at": "2026-12-30 13:04:41 UTC",
+  "tested_commit": "c2454e006a61afc5be21834015bc168453260d99",
+  "tree": "ea2f31a08c76d061f5d38bb59374da46d22a6f5a",
+  "unit_tests": {
+    "python-coverage": {
+      "failed": 0,
+      "passed": 204,
+      "run": 204,
+      "skipped": 0,
+      "suite_counts": [
+        26,
+        94,
+        77,
+        1,
+        2,
+        4
+      ]
+    },
+    "test": {
+      "failed": 0,
+      "passed": 189,
+      "run": 191,
+      "skipped": 2,
+      "suite_counts": [
+        19,
+        92,
+        77,
+        1,
+        2
+      ]
+    }
+  },
+  "verification_state": "complete_with_explicit_coverage_summary_limit",
+  "workflow_runs": [
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751408852,
+      "name": "Mutation Testing (Weekly & PR Diff)"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751409010,
+      "name": "Lint & Smoke Test"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751409346,
+      "name": "OpenGrep SAST (Python)"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751408782,
+      "name": "ClusterFuzzLite"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751408772,
+      "name": "Conductor coherence (read-only)"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751408877,
+      "name": "Privacy and secrets"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751408864,
+      "name": "Multi-KVM Testbed (Layer 1)"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751408792,
+      "name": "Native application platform evidence"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751408787,
+      "name": "Quality Gates"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751408823,
+      "name": "CodeQL"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751409238,
+      "name": "Rust CI (ipkvm)"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52751408985,
+      "name": "Coverage (Rust & Python)"
+    }
+  ]
+}

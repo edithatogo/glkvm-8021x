@@ -1,0 +1,279 @@
+{
+  "adjudication": [
+    "The two ratios use different reported numerators and denominators. They are not rounding variants and should not be averaged or presented as interchangeable.",
+    "No duplicate source sections, duplicate DA lines, testcase records or optional multi-line DA spans explain this artifact. The mismatch exists within individual source records.",
+    "The difference is not uniformly extra uncovered rows: creds.rs has LH=118 versus 119 positive DA rows, and mcp.rs has LH=300 versus 331 positive DA rows.",
+    "The maintained LCOV reader documentation explains why a coverpoint-derived reader may report 71.65492957746478% despite stored LF/LH yielding 70.22681596325008%. It does not establish why this LLVM export emitted the different summaries.",
+    "Both original numerical representations remain valid observations of the artifact, with their counting units explicitly named. Neither is declared a fully reconciled overall Rust coverage percentage.",
+    "The failed additional equality assertion is preserved. It does not reverse the independently observed successful 50% hosted gate and is not converted into an upstream defect report."
+  ],
+  "aggregation_checks": {
+    "DA_statement_span_fields_present": false,
+    "all_DA_rows_have_exactly_line_and_count_fields": true,
+    "duplicate_DA_lines_within_records": 0,
+    "duplicate_file_line_pairs": 0,
+    "files_with_LF_difference": 12,
+    "files_with_LH_difference": 11,
+    "per_file_summary_fields_are_unique": true,
+    "record_pooling_and_unique_file_line_pooling_give_identical_DA_metric": true,
+    "records": 15,
+    "test_name_records_present": false,
+    "unique_case_normalized_source_files": 15,
+    "unique_file_line_pairs": 3408,
+    "unique_source_files": 15
+  },
+  "exact_metrics": {
+    "DA_minus_exporter_percentage_points": 1.428113614214709,
+    "LF_minus_DA_rows": 75,
+    "LH_minus_positive_DA_rows": 4,
+    "exporter_summary": {
+      "covered_LH": 2446,
+      "found_LF": 3483,
+      "percent": 70.22681596325008,
+      "ratio": "2446/3483"
+    },
+    "unique_DA_coverpoints": {
+      "percent": 71.65492957746478,
+      "positive": 2442,
+      "ratio": "2442/3408",
+      "total": 3408,
+      "zero": 966
+    }
+  },
+  "hosted_observation": {
+    "cargo_llvm_cov_version": "0.9.4",
+    "command": "cargo llvm-cov --locked --all-targets --fail-under-lines 50 --lcov --output-path lcov.info",
+    "floor_percent": 50,
+    "floor_result": "passed in original hosted job",
+    "job_log_path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/job-rust-coverage.log",
+    "job_log_sha256": "7103cea62087e28d3596a31e6372a4631a70b0e1b5e42822d9e97c2cd41faee1",
+    "llvm_version": "23.1.8",
+    "new_gate_execution": false,
+    "rustc": "1.101.0 (4fe83d837 2026-12-22)"
+  },
+  "new_coverage_runs": false,
+  "observed_at_utc": "2026-12-30T13:25:41.095326+00:00",
+  "official_primary_references": [
+    {
+      "scope": "Maintained LCOV tracefile documentation: records are source/test sections; DA contains line coverpoints; summary values are recomputed by the documented reader from coverpoints. Optional DA statement spans are absent here. This documents reader behavior, not the exact hosted LLVM producer implementation.",
+      "url": "https://github.com/linux-test-project/lcov/blob/master/docs/man/geninfo.rst"
+    },
+    {
+      "scope": "Official CLI documentation states that --fail-under-lines applies a total-line-coverage threshold. Hosted success is independently retained; the numerical internal metric used by this exact invocation is not reconstructed from LCOV alone.",
+      "url": "https://github.com/taiki-e/cargo-llvm-cov"
+    }
+  ],
+  "original_artifact_modified": false,
+  "parser_review": {
+    "hosted_collector": {
+      "observation": "The retained hosted collector binds the original artifact and preserves both count representations from the failed-assertion observation. It does not replace one with the other or adjudicate a producer cause.",
+      "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/capture_hosted_results.py",
+      "sha256": "15e58f41f9d4fd10da903e43c02d6f890d29ce21eba6025ee1cee362cae85992"
+    },
+    "repository_standards_parser": {
+      "observation": "This existing validator is for Python-policy Cobertura, not the Rust LCOV artifact; its line normalization is not an explanation for these counts.",
+      "path": "/workspace/scratch/d1ce05eacd8c/repository-standards/scripts/coverage_report.py",
+      "sha256": "5fd3ec477d2f9210df1e9f6cc50c6388bc9fc31bb76a6019d83495940e69f390"
+    }
+  },
+  "per_file_counts": [
+    {
+      "DA_rows": 263,
+      "LF": 269,
+      "LF_minus_DA_rows": 6,
+      "LH": 252,
+      "LH_minus_positive_DA_rows": 6,
+      "positive_DA_rows": 246,
+      "source": "src/config.rs",
+      "unique_DA_lines": 263,
+      "zero_DA_rows": 17
+    },
+    {
+      "DA_rows": 24,
+      "LF": 24,
+      "LF_minus_DA_rows": 0,
+      "LH": 24,
+      "LH_minus_positive_DA_rows": 0,
+      "positive_DA_rows": 24,
+      "source": "src/coords.rs",
+      "unique_DA_lines": 24,
+      "zero_DA_rows": 0
+    },
+    {
+      "DA_rows": 149,
+      "LF": 153,
+      "LF_minus_DA_rows": 4,
+      "LH": 118,
+      "LH_minus_positive_DA_rows": -1,
+      "positive_DA_rows": 119,
+      "source": "src/creds.rs",
+      "unique_DA_lines": 149,
+      "zero_DA_rows": 30
+    },
+    {
+      "DA_rows": 135,
+      "LF": 139,
+      "LF_minus_DA_rows": 4,
+      "LH": 98,
+      "LH_minus_positive_DA_rows": 3,
+      "positive_DA_rows": 95,
+      "source": "src/drivers/jetkvm.rs",
+      "unique_DA_lines": 135,
+      "zero_DA_rows": 40
+    },
+    {
+      "DA_rows": 283,
+      "LF": 288,
+      "LF_minus_DA_rows": 5,
+      "LH": 193,
+      "LH_minus_positive_DA_rows": 0,
+      "positive_DA_rows": 193,
+      "source": "src/drivers/kvmd.rs",
+      "unique_DA_lines": 283,
+      "zero_DA_rows": 90
+    },
+    {
+      "DA_rows": 82,
+      "LF": 83,
+      "LF_minus_DA_rows": 1,
+      "LH": 75,
+      "LH_minus_positive_DA_rows": 1,
+      "positive_DA_rows": 74,
+      "source": "src/drivers/mod.rs",
+      "unique_DA_lines": 82,
+      "zero_DA_rows": 8
+    },
+    {
+      "DA_rows": 176,
+      "LF": 182,
+      "LF_minus_DA_rows": 6,
+      "LH": 127,
+      "LH_minus_positive_DA_rows": 3,
+      "positive_DA_rows": 124,
+      "source": "src/drivers/nanokvm.rs",
+      "unique_DA_lines": 176,
+      "zero_DA_rows": 52
+    },
+    {
+      "DA_rows": 143,
+      "LF": 148,
+      "LF_minus_DA_rows": 5,
+      "LH": 97,
+      "LH_minus_positive_DA_rows": 3,
+      "positive_DA_rows": 94,
+      "source": "src/drivers/tinypilot.rs",
+      "unique_DA_lines": 143,
+      "zero_DA_rows": 49
+    },
+    {
+      "DA_rows": 3,
+      "LF": 3,
+      "LF_minus_DA_rows": 0,
+      "LH": 3,
+      "LH_minus_positive_DA_rows": 0,
+      "positive_DA_rows": 3,
+      "source": "src/lib.rs",
+      "unique_DA_lines": 3,
+      "zero_DA_rows": 0
+    },
+    {
+      "DA_rows": 441,
+      "LF": 455,
+      "LF_minus_DA_rows": 14,
+      "LH": 179,
+      "LH_minus_positive_DA_rows": 7,
+      "positive_DA_rows": 172,
+      "source": "src/main.rs",
+      "unique_DA_lines": 441,
+      "zero_DA_rows": 269
+    },
+    {
+      "DA_rows": 606,
+      "LF": 619,
+      "LF_minus_DA_rows": 13,
+      "LH": 300,
+      "LH_minus_positive_DA_rows": -31,
+      "positive_DA_rows": 331,
+      "source": "src/mcp.rs",
+      "unique_DA_lines": 606,
+      "zero_DA_rows": 275
+    },
+    {
+      "DA_rows": 98,
+      "LF": 98,
+      "LF_minus_DA_rows": 0,
+      "LH": 98,
+      "LH_minus_positive_DA_rows": 0,
+      "positive_DA_rows": 98,
+      "source": "src/operations.rs",
+      "unique_DA_lines": 98,
+      "zero_DA_rows": 0
+    },
+    {
+      "DA_rows": 236,
+      "LF": 242,
+      "LF_minus_DA_rows": 6,
+      "LH": 233,
+      "LH_minus_positive_DA_rows": 4,
+      "positive_DA_rows": 229,
+      "source": "src/policy.rs",
+      "unique_DA_lines": 236,
+      "zero_DA_rows": 7
+    },
+    {
+      "DA_rows": 234,
+      "LF": 235,
+      "LF_minus_DA_rows": 1,
+      "LH": 145,
+      "LH_minus_positive_DA_rows": 1,
+      "positive_DA_rows": 144,
+      "source": "src/tls.rs",
+      "unique_DA_lines": 234,
+      "zero_DA_rows": 90
+    },
+    {
+      "DA_rows": 535,
+      "LF": 545,
+      "LF_minus_DA_rows": 10,
+      "LH": 504,
+      "LH_minus_positive_DA_rows": 8,
+      "positive_DA_rows": 496,
+      "source": "src/vision.rs",
+      "unique_DA_lines": 535,
+      "zero_DA_rows": 39
+    }
+  ],
+  "preserved_failed_additional_assertion": {
+    "assertion": "len(DA records) == len(unique DA line numbers) == LF in each original LCOV record",
+    "classification": "Additional offline internal-consistency assertion; distinct from the successful hosted coverage gate",
+    "exit_code": 1,
+    "modified": false,
+    "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/coverage/lcov-internal-count-observation.json",
+    "sha256": "968db2ee176d28025d268ae1ab3271839feefc71f53683114442e69fcf166b26"
+  },
+  "record_type": "independent_pr82_rust_lcov_accounting_adjudication",
+  "result": "exact_metrics_confirmed; observed record/file/line aggregation does not reconcile exporter summaries with DA coverpoints; producer cause unresolved",
+  "reviewer": "scientific_assurance",
+  "schema_version": 1,
+  "source": {
+    "archive_sha256": "d849ac03d63baf481de5f003e9652c745e0643fb58e2b1bc74732cbc1d15d933",
+    "artifact_id": 18242835846,
+    "head": "f933adb57216c56d3478534c47e0f4b28f28f41a",
+    "member": "lcov.info",
+    "member_bytes": 150149,
+    "member_sha256": "ae2d6c3e8094431bd7b09dee18991764dd1ca0be71620b839eb9129bbf9aee5d",
+    "repository": "edithatogo/glkvm-8021x",
+    "run_attempt": 1,
+    "tested_merge": "c2454e006a61afc5be21834015bc168453260d99",
+    "workflow_run_id": 52751408985
+  },
+  "source_edits": false,
+  "tests_executed": false,
+  "unresolved_limitations": [
+    "The original coverage ZIP contains only lcov.info; merged profile data, coverage-instrumented objects and the gate internal JSON/summary are not included in it.",
+    "Exact LLVM 23.1.8 producer source URLs could not be retrieved through the documentation tool. Source-level producer causation was not verified, and no release-specific algorithm explanation is asserted.",
+    "No actual LCOV/genhtml/Codecov reader result was newly executed or inferred. The documented recomputation behavior is a reference for metric labeling, not proof of the provider ingestion result.",
+    "These metrics describe the 15 source-file sections in this specific retained artifact; they do not establish branch coverage, independent-line sampling, production-only code scope, test completeness or platform qualification."
+  ],
+  "upstream_defect_inferred": false
+}

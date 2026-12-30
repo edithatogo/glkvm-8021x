@@ -64,3 +64,7 @@ lifecycle, release provenance or production support. The historical RM1V2
 recovery failure remains unchanged. Raw physical benchmark observations,
 sampling design and measurement uncertainty still require actual evidence.
 No numerical maturity increase is awarded.
+
+## Subsequent receiving
+
+This preparation snapshot is preserved. The [PR82 receiving record](metadata-benchmark-receiving-20261230/README.md) records later exact-candidate hosted acceptance, independent original native verification and ordinary protected receiving of the same tree. Broader Q05/Q07 and release/support requirements remain open.

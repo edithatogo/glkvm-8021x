@@ -2,6 +2,23 @@
 
 Status: scoped qualification remains pending.
 
+## Current reconciliation — 30 December 2026
+
+The latest received source recorded here is
+`d185b43dbba751baf6511e104b785e568455c3a6` (PR #82).
+The [receiving record](../conductor/tracks/maturity_alignment_20261229/metadata-benchmark-receiving-20261230/README.md)
+binds its benchmark/legacy metadata correction, 39 successful checks, two
+scheduled-only skips and all eight independently verified native archives.
+The [offline contract assessment](../conductor/tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.md)
+also records complete source-package metadata, independently reviewed static
+artifact inspection and the separately pending upstream transport/profile integration.
+Its [evidence record](../conductor/tracks/maturity_alignment_20261229/offline-contract-assurance-20261230.json)
+distinguishes local tests, independent review, hosted checks and receiving.
+The ordinal bands below remain unchanged: these corrections do not supply
+missing physical, minimum-runtime, lifecycle, release or support acceptance.
+
+## Earlier receiving checkpoints
+
 Reconciled from the 29 December 2026 baseline
 `398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a` through the bounded offline follow-through
 received in [#74](https://github.com/edithatogo/glkvm-8021x/pull/74) at
