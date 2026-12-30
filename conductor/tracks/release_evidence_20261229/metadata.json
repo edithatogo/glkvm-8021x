@@ -3,12 +3,12 @@
   "type": "maintenance",
   "status": "in_progress",
   "created_at": "2026-12-29",
-  "updated_at": "2026-12-29",
-  "description": "Received held staging; native F05, exact transport, built inventory, reproducibility and support gates remain open.",
+  "updated_at": "2026-12-30",
+  "description": "Received held staging and offline native-profile adapter; actual native production, immutable transport, built inventory, provenance, independent rebuild, lifecycle and support gates remain open.",
   "recommendation_ids": [
     "Q08"
   ],
-  "recorded_stage": "held_consumer_staging_received_native_profile_pending",
+  "recorded_stage": "held_staging_and_offline_native_adapter_received_full_release_qualification_pending",
   "audit_source_sha": "367599d04a475047661376ee071dc552837526e6",
   "standards_source_sha": "2507ec6f847e2bcc9f5dc44159b15a47c08c90c5",
   "readiness": "../../readiness.json",
@@ -21,10 +21,14 @@
       "repository": "edithatogo/repository-standards",
       "owner": "existing F05 / SEC-21",
       "capability": "received native-binary archive schema/profile and qualified artifact transport",
-      "status": "request_open_producer_acceptance_pending",
+      "status": "offline_profile_received_actual_native_transport_and_release_qualification_pending",
       "external_issue_or_pr_opened": true,
       "issue": "https://github.com/edithatogo/repository-standards/issues/761",
-      "coordination_pr": "https://github.com/edithatogo/repository-standards/pull/758"
+      "coordination_pr": "https://github.com/edithatogo/repository-standards/pull/758",
+      "historical_status": "request_open_producer_acceptance_pending",
+      "offline_profile_received_commit": "598ee311a32e246cb1b0c467cfc9e1a3276ba7a4",
+      "receiving_documentation_commit": "ed5f3c1f7e612459cc15657830ff67771b065320",
+      "observation_scope": "Received records available at the consumer reconciliation source; no fresh issue-state or producer qualification is inferred."
     }
   ],
   "planning_received": true,
@@ -39,5 +43,21 @@
   "publication_complete": false,
   "historical_recorded_stage": "consumer_offline_candidate",
   "bounded_receiving_commit": "4666aa83258e18f0a5b8bd39e7b575c453ef44a4",
-  "upstream_context_validation_received_commit": "535380b9da2579ac0a49961c3d9e6cb6bccc5e0d"
+  "upstream_context_validation_received_commit": "535380b9da2579ac0a49961c3d9e6cb6bccc5e0d",
+  "recorded_stage_history": [
+    {
+      "recorded_stage": "held_consumer_staging_received_native_profile_pending",
+      "scope": "Historical held-staging state before received PR76 offline adapter and build-profile follow-through."
+    }
+  ],
+  "offline_native_adapter_receiving": {
+    "pull_request": 76,
+    "received_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+    "reviewed_head": "5605ffc2fcb9ac78c2179b116e788074998946db",
+    "tested_and_received_tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+    "producer_commit": "598ee311a32e246cb1b0c467cfc9e1a3276ba7a4",
+    "receipt": "native-profile-receiving-20261229.md",
+    "scope": "Offline adapter, existing-job fixture integration and bounded Windows build-profile correction; held tag staging and full release gates remain separate."
+  },
+  "documentation_reconciliation_source": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152"
 }

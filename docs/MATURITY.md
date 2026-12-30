@@ -58,10 +58,14 @@ Exact Rust 1.85.0 failed against the current committed dependency lock in
 [PR #78](https://github.com/edithatogo/glkvm-8021x/pull/78). Earlier green jobs
 installed 1.85.1 but did not bind their Cargo command to it; they do not qualify
 the advertised floor. The [compiler correction](../conductor/tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md)
-proposes the policy-aligned 1.99 floor, with exact locked checking and tests
-required before acceptance.
-This specific gap remains material within the CI band below and earns no
-maturity increase. Stable native receipts retain their original scope.
+received the policy-aligned 1.99 floor and passed exact Linux x64 locked
+checking and tests. Its failed additional mutation and patch-coverage gates
+remain preserved. The corrective PR #79 passed those two gates on its second
+candidate, but that candidate failed Clippy and the privacy guard. Its next
+correction still requires exact-candidate acceptance and protected receiving.
+These observations earn no maturity increase and do not qualify the compiler
+floor on every platform or establish minimum OS support. Stable native receipts
+retain their original scope.
 
 The historical [RM1V2 baseline](../bench/baselines/rm1v2-tier-a.json) records
 `restored_human: false`, two expected services false, five samples per measured
@@ -136,6 +140,12 @@ provenance and complete release reproducibility requirements open.
 These bounded changes confer no higher maturity band or release/support approval.
 
 The current [credential and modifier fixture correction](../conductor/tracks/cli_mcp_contract_20261229/credential-metadata-contract.md)
-is implemented and statically reviewed. Hosted execution and protected receiving
-remain pending for those changed bytes. The existing maturity bands remain
-unchanged while this observed assurance gap and the broader gates are open.
+has historical independent source reviews, and its reconstructed assertion
+correction passed local formatting, strict Clippy, the exact library modifier
+test and the isolated credential integration test on 30 December 2026 in
+Brisbane. A first local command selected zero modifier tests; that result is
+preserved and superseded by the explicitly checked library-test selection.
+All applicable hosted gates, fresh final-diff review and protected receiving
+remain pending for the latest changed bytes. Local success does not replace
+them. The existing maturity bands remain unchanged while this observed
+assurance gap and the broader gates are open.

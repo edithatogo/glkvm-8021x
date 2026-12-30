@@ -3,7 +3,7 @@
   "type": "feature",
   "status": "in_progress",
   "created_at": "2026-12-29",
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "description": "Qualify mainstream CLI/MCP distribution, experimental Linux architectures and Linux appliance adapters with explicit lifecycle evidence.",
   "recommendation_ids": [
     "Q06",
@@ -11,7 +11,7 @@
   ],
   "baseline_sha": "367599d04a475047661376ee071dc552837526e6",
   "reviewed_on": "2026-12-29",
-  "recorded_stage": "eight_native_build_and_bounded_contract_receipts_received",
+  "recorded_stage": "eight_native_three_stdio_five_list_and_build_profile_receipts_received",
   "target_registry": "../../platform-targets.json",
   "design": "../../../docs/PLATFORM_SUPPORT.md",
   "primary_targets_desired": 8,
@@ -23,6 +23,28 @@
   "device_qualification_complete": false,
   "fixture_receipt": "q06-fixture-receipt-20261229.json",
   "historical_recorded_stage": "inert_package_fixture_candidate",
-  "native_receipt_scope": "Build/startup and no-device legacy/list contracts only; full native qualification remains false.",
-  "native_received_commit": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b"
+  "native_receipt_scope": "Historical native build/startup and three stdio plus five device-list tests per target at PR75/76; full runtime, minimum runtime, package lifecycle and production support remain unqualified.",
+  "native_received_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+  "native_receiving_history": [
+    {
+      "pull_request": 71,
+      "received_commit": "6f7f4a05c502717c0b7c523d900e4347d7b9ec8b",
+      "recorded_stage": "eight_native_build_and_bounded_contract_receipts_received",
+      "stdio_tests_per_target": 1,
+      "device_list_tests_per_target": 5,
+      "receipt": "native-platform-final-receipt-20261229.json"
+    },
+    {
+      "pull_request": 75,
+      "received_commit": "07e3b630781e3b1614da69cd917bd5c110457888",
+      "stdio_tests_per_target": 3,
+      "device_list_tests_per_target": 5,
+      "receipt": "native-request-shape-receipt-20261229.json"
+    }
+  ],
+  "native_receiving_record": "../release_evidence_20261229/native-profile-receiving-20261229.md",
+  "native_candidate_receipt": "../release_evidence_20261229/native-profile-candidate-receipt-20261229.json",
+  "native_receiving_tree_receipt": "../release_evidence_20261229/native-profile-received-receipt-20261229.json",
+  "documentation_reconciliation_source": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152",
+  "readiness": "../../readiness.json"
 }

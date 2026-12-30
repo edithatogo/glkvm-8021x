@@ -793,7 +793,7 @@ mod tests {
             json!({"modifiers": "ctrl"}),
             json!({"modifiers": []}),
         ] {
-            assert!(key_modifiers(&args).is_empty());
+            assert_eq!(key_modifiers(&args), [] as [String; 0]);
         }
         assert_eq!(
             key_modifiers(&json!({

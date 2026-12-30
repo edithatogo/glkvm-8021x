@@ -3,12 +3,12 @@
   "type": "feature",
   "status": "in_progress",
   "created_at": "2026-12-29",
-  "updated_at": "2026-12-29",
-  "description": "Received PR78 exact 1.99, lint and builder correction with failed mutation and patch coverage; credential/modifier fixtures independently reviewed, hosted qualification pending. Modern and operational acceptance remain open.",
+  "updated_at": "2026-12-30",
+  "description": "Received PR78 exact 1.99 with failed additional acceptance; PR79 correction and received upstream privacy revision prepared for final consumer qualification; modern and operational acceptance remain open.",
   "recommendations": [
     "Q07"
   ],
-  "recorded_stage": "compiler_correction_received_with_failed_acceptance_credential_fixtures_awaiting_hosted",
+  "recorded_stage": "received_upstream_adopted_final_consumer_qualification_pending",
   "audit_source_sha": "367599d04a475047661376ee071dc552837526e6",
   "target_mcp_revision": "2026-07-28",
   "mcp_release_source_sha": "5f5440bb26a62e2cf3440b92da5a667efa03b267",
@@ -45,7 +45,17 @@
       "stage": "first_1_99_exact_job_passed_source_builder_correction_awaiting_qualification",
       "description": "Received bounded legacy contracts; exact 1.99 job passed on an unreceived candidate with Clippy and builder failures. Corrected source awaits hosted qualification; modern and operational acceptance remain open.",
       "scope": "Pre-fd4 execution/receiving observation; preserved before credential fixture correction."
+    },
+    {
+      "stage": "compiler_correction_received_with_failed_acceptance_credential_fixtures_awaiting_hosted",
+      "description": "Received PR78 exact 1.99, lint and builder correction with failed mutation and patch coverage; credential/modifier fixtures independently reviewed, hosted qualification pending. Modern and operational acceptance remain open.",
+      "scope": "Historical state before recovery of PR79 second-candidate failures and reconstruction of the local assertion correction."
+    },
+    {
+      "stage": "second_hosted_failures_preserved_reconstructed_correction_awaiting_upstream_and_hosted",
+      "description": "Received PR78 exact 1.99 with failed additional acceptance; PR79 second Clippy/privacy failures preserved, reconstructed correction locally verified, upstream adoption and final hosted/review/receiving pending.",
+      "scope": "Prior reconstructed-correction checkpoint before the verified upstream PR794 receiving."
     }
   ],
-  "credential_fixture_followthrough": "First PR79 formatter failure retained; exact diagnostic applied, all corrected-candidate hosted gates pending."
+  "credential_fixture_followthrough": "Prior original failures and reconstructed local checks retained. Upstream PR794 received at dc1e1c1a673b05ea7fbf5dfb07c62a309b0553e0; this candidate adopts that exact privacy action revision. Final consumer hosted, native byte verification and protected receiving remain pending."
 }

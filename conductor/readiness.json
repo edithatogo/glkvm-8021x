@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "programme": "maturity_alignment_20261229",
-  "observed_on": "2026-12-29",
+  "observed_on": "2026-12-30",
   "source_baseline": "367599d04a475047661376ee071dc552837526e6",
   "standards_baseline": "2507ec6f847e2bcc9f5dc44159b15a47c08c90c5",
   "authority_scope": "Current Q01-Q10 programme readiness; historical track completion retains its original scope",
@@ -132,7 +132,8 @@
         "owner": "cli_mcp_contract_20261229",
         "state": "compiler_and_builder_received_with_failed_additional_gates_credential_fixture_correction_pending",
         "receipt": "tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md",
-        "next_maintenance_trigger": "each Rust stable release; current observation does not establish automatic drift control"
+        "next_maintenance_trigger": "each Rust stable release; current observation does not establish automatic drift control",
+        "corrective_receipt": "tracks/cli_mcp_contract_20261229/credential-metadata-contract.md"
       }
     },
     {
@@ -858,12 +859,12 @@
         ]
       },
       "credential_modifier_fixture_increment": {
-        "state": "initial_hosted_format_failure_layout_correction_awaiting_hosted",
+        "state": "received_upstream_adopted_final_consumer_qualification_pending",
         "source_baseline": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152",
         "code_review_object": "5de6e85d9d4163c0684e8bb8235b8e261adc105b",
         "code_review_tree": "258a228ddde8e54d80c333442b1cad5dcd58240b",
         "receipt": "tracks/cli_mcp_contract_20261229/credential-metadata-contract.md",
-        "local_rust_executed": false,
+        "local_rust_executed": true,
         "hosted_tested": false,
         "received": false,
         "public_behavior_change": false,
@@ -900,10 +901,134 @@
         },
         "layout_correction": {
           "scope": "Exact formatter-requested array layout and optional trailing comma; no behavioral change",
-          "credential_blob": "d2af1d5773d8939237ac6690ca37d21820cd1a7f",
-          "credential_sha256": "f8159119da0a8a98495047d77431b56fb6e3a1d34ef94bef79713b925b641632",
+          "credential_blob": "git-blob:d2af1d5773d8939237ac6690ca37d21820cd1a7f",
+          "credential_sha256": "sha256:f8159119da0a8a98495047d77431b56fb6e3a1d34ef94bef79713b925b641632",
           "independent_review_sha256": "c52655faf19d0ec92e2c193e29e1dcb233ade82a53e045fcf66675ec465dc851",
-          "local_rustfmt_execution": false
+          "local_rustfmt_execution": false,
+          "content_identity_notation": "Typed public source identifiers; removing the algorithm prefix recovers the previously recorded value."
+        },
+        "second_hosted_attempt": {
+          "head": "3dd13872e0723b1464d26e496e47b661ee22cca2",
+          "tested_checkout": "f48ce1becb80b4295230c92490e382fcf5222fc8",
+          "tree": "530f6eff7295aff39c78dd41f9b782a8675f40ac",
+          "workflow_counts": {
+            "total": 12,
+            "success": 10,
+            "failure": 2,
+            "cancelled": 0
+          },
+          "check_counts": {
+            "total": 40,
+            "success": 36,
+            "failure": 2,
+            "skipped": 2
+          },
+          "job_counts": {
+            "total": 38,
+            "success": 34,
+            "failure": 2,
+            "skipped": 2
+          },
+          "all_attempt_one": true,
+          "clippy": {
+            "run": 52584719314,
+            "job": 162710493536,
+            "diagnostic": "clippy::assert_is_empty",
+            "exit_code": 101,
+            "formatting_passed": true,
+            "skipped_steps": [
+              "nextest installation",
+              "nextest/doctests",
+              "unsafe-invariant verification"
+            ],
+            "original_log_sha256": "fc3e6b2ee96546cbe47a31c0a0701e3413531fa918ec446aa6dfb91e2bbee44a"
+          },
+          "privacy": {
+            "run": 52584718684,
+            "job": 162710491444,
+            "detected": 5,
+            "reviewed_nonsecret": 1,
+            "blocking": 4,
+            "source_identity_adjudication": "Two public source identities, duplicated in the temporary merge commit; received central review and consumer requalification remain prerequisites. The original failure remains.",
+            "original_log_sha256": "ee43bdb8e275775e1e75f154f9c0675d390f0f137ba485370735972398c06185",
+            "presidio_blocking": 0,
+            "presidio_advisory": 18,
+            "presidio_coverage_complete": false,
+            "presidio_skipped_submodules": 1
+          },
+          "exact_1_99_tests_passed": 62,
+          "coverage_tests_passed": 62,
+          "patch_percent": 97.8022,
+          "patch_floor_percent": 90,
+          "uncovered_changed_lines": 2,
+          "mutation_tested": 16,
+          "mutation_caught": 8,
+          "mutation_unviable": 8,
+          "mutation_missed": 0,
+          "mutation_timeouts": 0,
+          "miri_tests_passed": 3,
+          "miri_tests_filtered": 14,
+          "builder": {
+            "conclusion": "success",
+            "prior_coverage_retrieval_failed": true,
+            "corpus_retrieval_failures": 4,
+            "reported_status": 401,
+            "underlying_cause": "unestablished"
+          },
+          "native": {
+            "run": 52584718741,
+            "jobs_success": 8,
+            "artifact_metadata": 8,
+            "archives_downloaded": 0,
+            "byte_verification": false
+          },
+          "original_evidence_recovered_on": "2026-12-30",
+          "recovery_receipt_sha256": "b0adbaa0586164aac0cd4ee4194914a3778d6ae8924f0e53f6a819aed02bf2ea",
+          "original_decoded_logs_recovered": 8,
+          "received": false
+        },
+        "assertion_correction": {
+          "scope": "Equivalent empty-array equality assertion supplies actual-value diagnostics; no production change",
+          "source_blob": "git-blob:58656e241707be665850d9c193950f01eec5f61a",
+          "source_sha256": "sha256:7eb128044ad77e5b23ac10488558d62926db5769ce2e67790338936997433cbc",
+          "local_toolchain": "1.101.0",
+          "local_format_passed": true,
+          "local_clippy_passed": true,
+          "local_exact_library_test_passed": 1,
+          "local_library_tests_filtered": 18,
+          "local_credential_integration_tests_passed": 1,
+          "initial_zero_test_selection_preserved": true,
+          "initial_zero_test_selection_accepted": false,
+          "local_receipt_sha256": "1687b503c6b6529d3bb6664e6ec034def8720c48a95435e3566d772420ce4439",
+          "local_observation_date_brisbane": "2026-12-30",
+          "all_387_source_files_and_gitlink_unchanged_during_execution": true,
+          "historical_local_receipt_sha256": "4fddb5dcfec6a4f608fd31bebbedaf8dc6b9a549eb84b2d600fa9e333c3aea2b",
+          "historical_local_receipt_bytes_recovered": false,
+          "fresh_final_diff_review_complete": false,
+          "hosted_tested": false,
+          "received": false
+        },
+        "upstream_privacy_adoption": {
+          "repository": "edithatogo/repository-standards",
+          "pull_request": 794,
+          "received_commit": "dc1e1c1a673b05ea7fbf5dfb07c62a309b0553e0",
+          "received_tree": "f37759c54c883b6fbb63ec7bf971d1c3796b0bc8",
+          "candidate_head": "0e72739767d6140168ce806aa7737d7999f7a5ae",
+          "tested_merge": "55722abbcffa05ee3b05a2bec2a703a22c4affd6",
+          "protected_received_at_utc": "2026-12-30T00:09:55Z",
+          "hosted_packet_manifest_sha256": "d96bf240aaeb594d97dc74a4d97c70b2f3544148d764009a78bf175da166cd70",
+          "independent_delta_review_sha256": "819f93f5a8c2c3058b4c2d0d2f45c5263bbb4d2d870866ceae4675551d6adf9b",
+          "root_receiving_review_sha256": "1e799a85adb6a8d1834ddccd59071eac592c72d673f58788b72c6ec12131a769",
+          "checks_success": 34,
+          "checks_skipped": 9,
+          "policy_selected_tests": 5060,
+          "policy_skips": 154,
+          "original_draft_workflows_success": 19,
+          "original_draft_startup_failures": 2,
+          "additional_post_ready_startup_failures": 2,
+          "full_history_cleanliness_claimed": false,
+          "consumer_hosted_verified": false,
+          "commit_committer_date_utc": "2026-12-30T00:09:54Z"
         }
       }
     },

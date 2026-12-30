@@ -54,3 +54,33 @@ evidence for the declared scope can justify changing the disposition.
 No new device operations, runtime compatibility implementation, or support
 promotion are included here. This is a retrospective evidence inspection, not
 an independent approval of the PR.
+
+## Received checker follow-through
+
+Reconciled on 30 December 2026 at
+`e51b1cbc32897c55e0cef298d4f29d6c1a28c152`. The historical checker mismatch
+above remains valid for its original run. A later source-bound execution is
+recorded under `current_checker_receipt` in the unchanged
+[compatibility register](qualification-evidence-20261229.json).
+
+[Run 52527742516, job 162513011921](https://github.com/edithatogo/glkvm-8021x/actions/runs/52527742516/job/162513011921)
+executed checker blob `804349d374d9ac8e10ba0011d97cf3f4541dac93` at checkout
+`686b27ac21921e3547adc3ad392d1559f29697c1`. Four checker tests, nineteen local
+GLKVM component tests and twenty-two pinned vendor-source file checks passed.
+The corrected candidate's separate
+[run 52533404740, job 162532405242](https://github.com/edithatogo/glkvm-8021x/actions/runs/52533404740/job/162532405242)
+recorded the same bounded results at checkout
+`eee493a23a8f1e0c1bcbbd97d6e1c2b10fb59b80`.
+
+PR74 was received at `c82db17943b689f7c6de5bdfbc7da6a758c69d10`, with reviewed
+head `c744fc600e74deebdc2e7ccce910c10cabb520bd` and identical tested/received
+tree `173a8fd2498f75a71d06973379e244ae5dc08b2b`. See the
+[receiving record](assurance-followthrough-20261229.md) for the original
+spelling failure and final hosted results. The ten named source bindings in
+the checker receipt still match the inspected e51 source. This comparison
+does not replay the jobs or independently redownload the upstream archives.
+
+The received checker qualification covers pinned source inspection and local
+component tests. Actual upstream vendor runtime, model/firmware/API/ABI and
+physical interoperability remain unqualified. Q04 human recovery and Q05
+physical benchmark acceptance retain their separate owners and evidence gates.

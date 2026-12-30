@@ -214,3 +214,32 @@ See [bounded scope, source and review](credential-metadata-contract.md).
 - [x] Preserve the first PR #79 formatter failure and downstream skipped steps;
   apply only its independently reviewed array-layout correction. The draft
   remains held for successful exact-candidate hosted acceptance above.
+
+### Resumed corrective candidate — 30 December 2026
+
+- [x] Recover original second-candidate provider responses and logs: Clippy and
+  privacy failed, while exact MSRV, PR-diff mutation and patch coverage passed.
+  Preserve all skips and the provider-only scope of its eight native results.
+- [x] Reconstruct the equivalent modifier assertion from published source and
+  reproduce its previously reported corrected source hash. Keep the lost prior
+  local receipt unavailable rather than inventing replacement execution bytes.
+- [x] Run fresh local formatting, strict locked Clippy, the exact library
+  modifier test and isolated credential integration test. Preserve the first
+  zero-test binary selection and its corrected, explicitly checked library run.
+- [ ] Adopt the normally received upstream exact-identity review, obtain fresh
+  independent final-diff review and complete the existing hosted/receiving tasks
+  above. Local success and historical passes do not satisfy those tasks.
+
+The [qualification receipt](credential-metadata-contract.md) records the exact
+original and reconstructed sources, recovered logs, new local observations and
+remaining limits. The current privacy pin is unchanged during this preparation.
+
+
+### Received upstream and final consumer candidate — 30 December 2026
+
+- [x] Verify upstream PR #794 ordinary protected receiving at `dc1e1c1a673b05ea7fbf5dfb07c62a309b0553e0`, with reviewed/tested/received tree `f37759c54c883b6fbb63ec7bf971d1c3796b0bc8`.
+- [x] Adopt that immutable privacy action revision in the existing PR #79 candidate and preserve the six-file correction plus independently reviewed historical documentation reconciliation.
+- [ ] Complete final consumer diff review, applicable hosted gates and original eight-target archive verification, then ordinary protected receiving.
+
+The prior failed consumer attempts and upstream startup failures remain history.
+This step grants no modern MCP, device, minimum-runtime, publication or support qualification.
