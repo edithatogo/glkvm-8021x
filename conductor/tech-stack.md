@@ -10,7 +10,7 @@ work. Read [readiness](./readiness.json) before claiming a proposal is implement
 | Component | Runtime and dependencies | Current scope |
 | --- | --- | --- |
 | Root 802.1X toolkit | POSIX `#!/bin/sh`; BusyBox `ash`; `wpa_supplicant`, `wpa_cli`, `udhcpc`, `iw`, `ip`, `iptables`/`ip6tables`, optional `jq` | Comet Buildroot 2024.02, Linux 6.1.x baseline; zero added runtime dependencies applies here |
-| `ipkvm/` | Rust **edition 2024**; proposed compiler floor **1.99**, exact hosted qualification pending; `clap`, blocking `reqwest` with `rustls`/`aws_lc_rs`, `tungstenite`, `image`, `serde`, `toml`, `zeroize`; optional local Tesseract | Version 1.1.0; library/CLI and bespoke stdio JSON-RPC MCP; `MIT OR Apache-2.0` |
+| `ipkvm/` | Rust **edition 2024**; declared compiler floor **1.99**, exact Linux x64 check and tests passed at received PR #78; additional assurance gates failed; `clap`, blocking `reqwest` with `rustls`/`aws_lc_rs`, `tungstenite`, `image`, `serde`, `toml`, `zeroize`; optional local Tesseract | Version 1.1.0; library/CLI and bespoke stdio JSON-RPC MCP; `MIT OR Apache-2.0` |
 | `agent-plane/` | POSIX service/install/controller scripts and Python 3.12; `aiohttp`, Pillow, Unix sockets and `ustreamer-dump` shared-memory capture | Comet-specific SysV/cron, `/userdata` and service integration; human/hybrid/agent modes |
 | `bench/` | Python 3.12+ measurement and report code, existing Tier A/B and layered suites | Mock, simulator and recorded device measurements; optional external tools have separate capability states |
 | `testbed/` | Python simulators, Docker Compose, SHA-pinned upstream source snapshots, Lima/QEMU and Linux virtual hardware tools | Protocol/source-contract/guest layers, with physical qualification separate |
@@ -96,7 +96,7 @@ The legacy advertised version is unchanged.
 
 Exact 1.85.0 failed against the committed lock in PR #78. The reviewed 1.88
 lower-bound proposal was not hosted or received. Subsequent reconciliation of
-the existing Repository Standards N-2 policy selects a proposed development
+the existing Repository Standards N-2 policy selects the development
 floor of **1.99**, against official stable **1.101.0** observed on 29 December
 2026 UTC. No exception is recorded. Preserve all dependency identities and use
 explicit `+1.99.0` for locked checking and existing tests.
@@ -109,6 +109,12 @@ the floating development `stable` toolchain file remain unchanged. Recheck the
 window at each stable update; this observation does not qualify other runtimes
 or continuous drift control. See [D2a](design.md#d2a-correct-compiler-support-and-apply-the-existing-maintenance-window)
 and the [exact compiler record](tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md).
+
+The exact Linux x64 1.99.0 check and 57 tests passed for received PR #78 at
+tree `43cfd299eef4ec7f701be391880e08a2349f3178`, retaining the lock. The PR was
+automatically received while additional mutation and patch-coverage acceptance
+failed. Compiler execution evidence is established for those bytes; complete
+increment acceptance remains open and does not transfer to later changes.
 
 A separately recorded local observation uses the official Python SDK 1.29.0
 against the hash-verified Linux x64 musl artifact with an explicit empty
@@ -133,4 +139,8 @@ successful container build.
 This maintenance keeps the existing targets, sanitizer, flags, time limits,
 permissions and action pins. It does not change the stable support floor or
 activate an additional test campaign. Hosted build compatibility and the
-existing bounded checks must pass before this candidate can be received.
+existing bounded checks passed for PR #78 with the selected nightly; this is
+separate from the failed mutation and patch-coverage gates. Its dated record
+retains the pre-existing transitive mutable action image and the absence of
+independent manifest-checksum enforcement during installation. Full immutable
+build provenance remains unqualified.

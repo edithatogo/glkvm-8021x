@@ -179,12 +179,67 @@ an unsupported compiler-floor claim; it does not adopt an SDK.
   eight native provider outcomes. This candidate was not received.
 - [x] Apply independently reviewed semantics-preserving lint corrections and
   the dated builder decision while retaining existing test limits and guards.
-- [ ] Verify corrected-source formatting, Clippy, exact locked tests, native
-  artifacts and the existing builder checks; earlier passes do not transfer.
-- [ ] Receive through ordinary protections and record the bounded outcome,
-  retaining other-platform, modern-protocol and support qualification holds.
+- [x] Verify PR #78 corrected-source formatting, Clippy, exact locked tests and
+  existing builder checks. Eight native jobs passed; original ZIP verification
+  was deferred to the final corrective candidate. See [adjudication](exact-msrv-qualification.md).
+- [x] Record actual automatic receiving of PR #78 at `e51b1cbc32897c55e0cef298d4f29d6c1a28c152`,
+  with failed PR-only mutation and patch-coverage acceptance. Receiving does
+  not satisfy the open acceptance task above or the remaining support gates.
 - [x] Reconcile the applicable Repository Standards Rust N-2 policy against
   observed stable 1.101.0 and select its oldest floor, 1.99. Preserve the locally
   reviewed, never-hosted 1.88 proposal as superseded.
 - [ ] Reassess the runtime window at stable releases through the existing
   maintenance owner; this dated candidate does not establish drift automation.
+
+## Credential and modifier regression follow-up
+
+See [bounded scope, source and review](credential-metadata-contract.md).
+
+- [x] Preserve the original missed constant-result substitutions and failed
+  patch check without suppressions, exclusions or threshold reductions.
+- [x] Add isolated synthetic credential assertions and pure Keychain decision
+  and modifier conversion fixtures; preserve existing public behavior.
+- [x] Obtain independent actual-file architecture, correctness, privacy and
+  evidence review with fixture authorship separated from review.
+- [x] Verify local documentation/coherence checks: 23 track audits, changed-file
+  links/JSON, reviewed code hashes, whitespace and typos passed.
+- [ ] Obtain independent final-diff evidence and Conductor review.
+- [ ] Keep the corrective PR draft until all applicable exact-candidate hosted
+  gates, including mutation and patch coverage, pass.
+- [ ] Independently verify the final eight native artifacts and selected
+  receipt inputs/logs without executing downloaded binaries.
+- [ ] Receive normally with expected head, verify the receiving tree/results
+  and prune the completed branch; leave broader Q07 and publication held.
+
+- [x] Preserve the first PR #79 formatter failure and downstream skipped steps;
+  apply only its independently reviewed array-layout correction. The draft
+  remains held for successful exact-candidate hosted acceptance above.
+
+### Resumed corrective candidate — 30 December 2026
+
+- [x] Recover original second-candidate provider responses and logs: Clippy and
+  privacy failed, while exact MSRV, PR-diff mutation and patch coverage passed.
+  Preserve all skips and the provider-only scope of its eight native results.
+- [x] Reconstruct the equivalent modifier assertion from published source and
+  reproduce its previously reported corrected source hash. Keep the lost prior
+  local receipt unavailable rather than inventing replacement execution bytes.
+- [x] Run fresh local formatting, strict locked Clippy, the exact library
+  modifier test and isolated credential integration test. Preserve the first
+  zero-test binary selection and its corrected, explicitly checked library run.
+- [ ] Adopt the normally received upstream exact-identity review, obtain fresh
+  independent final-diff review and complete the existing hosted/receiving tasks
+  above. Local success and historical passes do not satisfy those tasks.
+
+The [qualification receipt](credential-metadata-contract.md) records the exact
+original and reconstructed sources, recovered logs, new local observations and
+remaining limits. The current privacy pin is unchanged during this preparation.
+
+
+### Received upstream and final consumer candidate — 30 December 2026
+
+- [x] Verify upstream PR #794 ordinary protected receiving at `dc1e1c1a673b05ea7fbf5dfb07c62a309b0553e0`, with reviewed/tested/received tree `f37759c54c883b6fbb63ec7bf971d1c3796b0bc8`.
+- [x] Adopt that immutable privacy action revision in the existing PR #79 candidate and preserve the six-file correction plus independently reviewed historical documentation reconciliation.
+- [ ] Complete final consumer diff review, applicable hosted gates and original eight-target archive verification, then ordinary protected receiving.
+
+The prior failed consumer attempts and upstream startup failures remain history.
+This step grants no modern MCP, device, minimum-runtime, publication or support qualification.

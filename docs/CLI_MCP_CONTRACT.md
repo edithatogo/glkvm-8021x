@@ -38,8 +38,9 @@ device operations in the existing Rust library. Current stable `rmcp` is
 `3.17.1`, source
 [`07b4ea9142046aa33d202ec3bc5a86ab64b606ce`](https://github.com/modelcontextprotocol/rust-sdk/tree/07b4ea9142046aa33d202ec3bc5a86ab64b606ce).
 Its workspace declares Rust 1.88. This project's separate maintenance
-policy selects a proposed 1.99 floor, with exact qualification
-tracked in the [compiler record](../conductor/tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md).
+policy selects a declared 1.99 floor. Source-bound exact execution and the
+remaining failed assurance gates are tracked in the
+[compiler record](../conductor/tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md).
 SDK adoption still requires dependency-lock review,
 platform builds and measurements of startup time, memory and binary size.
 Disable default SDK features that are unnecessary for the selected profile.

@@ -65,7 +65,11 @@ claim that the code intrinsically requires 1.99 or a new SDK selection.
 
 Keep the dependency graph and require exact `+1.99.0` locked checking and existing
 tests on the final candidate before acceptance. The manifest changes only its
-declared floor. Failure keeps the candidate unqualified and unreceived. No
+declared floor. Failed acceptance keeps a candidate unqualified; subsequent
+corrective work must remain draft until its applicable gates pass. PR #78 was
+automatically received despite failed additional gates, as recorded in the
+[compiler adjudication](tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md).
+Receiving does not override those failures. No
 ignored Rust-version checks, relaxed dependency policy or reduced tests are
 permitted. The current-date window calculation does not establish ongoing drift
 control or other runtime-policy compliance; reassess at each Rust stable update.
@@ -83,6 +87,13 @@ and the [dated builder decision](tech-stack.md#existing-fuzz-builder-compiler-ma
 then qualify the final source again. The builder override retains the immutable
 image and existing bounded test configuration; it is not a supported-release
 toolchain or a broader testing requirement.
+
+The correction's exact 1.99.0, lint and builder checks subsequently passed at
+received tree `43cfd299eef4ec7f701be391880e08a2349f3178`. PR-only mutation and
+patch-coverage checks failed. The
+[credential and modifier fixture increment](tracks/cli_mcp_contract_20261229/credential-metadata-contract.md)
+addresses the observed assertions and coverage gaps without changing credential
+precedence, the public interface or device-control capabilities.
 
 ## D3. Qualify exact release bytes before publication
 

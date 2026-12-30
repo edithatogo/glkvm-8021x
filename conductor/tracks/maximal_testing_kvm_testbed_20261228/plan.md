@@ -51,3 +51,17 @@ See the [six-vendor register](../maturity_alignment_20261229/qualification-evide
 - [x] Retrieve and inspect the original [Tier 1B hosted receipt](../maturity_alignment_20261229/q03-upstream-receipts-20261229.md): five vendor-source inspections and local GLKVM component tests passed at the historical source.
 - [x] Record the later isolated simulator/component run and source-identity limits in the existing register.
 - [ ] Establish independently reviewed upstream vendor-runtime observations for the declared scope. A source-contract pass is not a runtime pass; the changed checker is not covered by its historical run. Preserve Q04 physical and Q05 benchmark gates.
+
+### Received source-checker follow-through — 30 December 2026
+
+- [x] Reconcile the later PR74 exact-checker hosted execution and protected
+  receiving in the existing [receipt](../maturity_alignment_20261229/q03-upstream-receipts-20261229.md#received-checker-follow-through).
+  Its ten named checker/workflow/container source bindings still match inspected
+  source `e51b1cbc32897c55e0cef298d4f29d6c1a28c152`.
+- [ ] Qualify actual upstream vendor-runtime behavior for the declared scope.
+  The newly linked historical source-checker pass does not execute vendor
+  firmware or close Phase 4, Q04 recovery or Q05 physical benchmark acceptance.
+
+The previous checker-mismatch statement describes the earlier run. Its bytes
+and source identity remain preserved; the later run supplies separate bounded
+evidence. This documentation update performs no container or device execution.

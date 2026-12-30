@@ -362,6 +362,18 @@ struct ToolResult {
     structured_content: Option<Value>,
 }
 
+fn key_modifiers(args: &Value) -> Vec<String> {
+    args.get("modifiers")
+        .and_then(Value::as_array)
+        .map_or_default(|items| {
+            items
+                .iter()
+                .filter_map(Value::as_str)
+                .map(str::to_string)
+                .collect()
+        })
+}
+
 fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<ToolResult> {
     if tool == "kvm_list_devices" {
         let data = serde_json::to_value(list_devices(cfg))?;
@@ -593,15 +605,7 @@ fn dispatch_tool(cfg: &FleetConfig, tool: &str, args: &Value) -> Result<ToolResu
                 .get("key")
                 .and_then(Value::as_str)
                 .ok_or_else(|| anyhow!("missing 'key'"))?;
-            let mods: Vec<String> = args
-                .get("modifiers")
-                .and_then(Value::as_array)
-                .map_or_default(|arr| {
-                    arr.iter()
-                        .filter_map(Value::as_str)
-                        .map(str::to_string)
-                        .collect()
-                });
+            let mods = key_modifiers(args);
             let backend = open_backend(dev)?;
             if mods.is_empty() {
                 backend.key_tap(key)?;
@@ -774,4 +778,28 @@ fn save_post_shot(
         cfg.defaults.keep_screenshots,
     )?;
     Ok(path.display().to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::key_modifiers;
+    use serde_json::json;
+
+    #[test]
+    fn modifier_metadata_preserves_defaults_and_string_order() {
+        for args in [
+            json!({}),
+            json!({"modifiers": null}),
+            json!({"modifiers": "ctrl"}),
+            json!({"modifiers": []}),
+        ] {
+            assert_eq!(key_modifiers(&args), [] as [String; 0]);
+        }
+        assert_eq!(
+            key_modifiers(&json!({
+                "modifiers": ["ctrl", 7, false, null, "shift", {}, "", "ctrl"]
+            })),
+            ["ctrl", "shift", "", "ctrl"].map(str::to_string).to_vec()
+        );
+    }
 }

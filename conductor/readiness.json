@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "programme": "maturity_alignment_20261229",
-  "observed_on": "2026-12-29",
+  "observed_on": "2026-12-30",
   "source_baseline": "367599d04a475047661376ee071dc552837526e6",
   "standards_baseline": "2507ec6f847e2bcc9f5dc44159b15a47c08c90c5",
   "authority_scope": "Current Q01-Q10 programme readiness; historical track completion retains its original scope",
@@ -130,9 +130,10 @@
       },
       "rust_runtime_policy_followthrough": {
         "owner": "cli_mcp_contract_20261229",
-        "state": "first_exact_job_passed_existing_lint_builder_correction_pending",
+        "state": "compiler_and_builder_received_with_failed_additional_gates_credential_fixture_correction_pending",
         "receipt": "tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md",
-        "next_maintenance_trigger": "each Rust stable release; current observation does not establish automatic drift control"
+        "next_maintenance_trigger": "each Rust stable release; current observation does not establish automatic drift control",
+        "corrective_receipt": "tracks/cli_mcp_contract_20261229/credential-metadata-contract.md"
       }
     },
     {
@@ -401,6 +402,16 @@
         "separate_main_targets_passed": 8,
         "same_tree_untouched_executable_pairs_equal": 8,
         "full_release_reproducibility_qualified": false
+      },
+      "latest_compiler_correction_native_observation": {
+        "head": "fd4f5abda1331163a60173511428dd464c2611e0",
+        "received_commit": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152",
+        "tree": "43cfd299eef4ec7f701be391880e08a2349f3178",
+        "run": 52574770168,
+        "jobs_passed": 8,
+        "artifact_metadata_records": 8,
+        "independent_zip_verification": false,
+        "scope": "Provider outcomes for received but scoped-unqualified PR78; final corrective candidate owns new byte qualification. Earlier independently verified artifacts retain their original source identities."
       }
     },
     {
@@ -761,7 +772,7 @@
         "production_support_approved": false
       },
       "exact_msrv_qualification": {
-        "state": "first_1_99_exact_job_passed_source_builder_correction_awaiting_qualification",
+        "state": "exact_linux_x64_passed_received_with_failed_additional_acceptance",
         "source_baseline": "e6d5419eee0f78ad9a5a6302630fdfee7c970ebb",
         "declared_rust_version": "1.99",
         "candidate_exact_toolchain": "1.99.0",
@@ -770,7 +781,7 @@
         "cargo_manifest_blob": "3d684cec6f9eaaeb54d74136a7e0eaabb63c32d6",
         "cargo_lock_blob": "2fcf5677a710400a70c1126c33352bb670d79b5d",
         "hosted_candidate_verified": false,
-        "protected_receiving_verified": false,
+        "protected_receiving_verified": true,
         "new_dependency_or_sdk": false,
         "declared_floor_changed": true,
         "all_platform_msrv_qualified": false,
@@ -812,7 +823,7 @@
         "original_failed_run": 52566925169,
         "original_failed_job": 162648682758,
         "original_failed_1_85_tests_reached": false,
-        "rolling_standards_window_compliance": "candidate_declaration_within_observed_window_hosted_and_receiving_pending",
+        "rolling_standards_window_compliance": "declared_floor_in_observed_window_exact_linux_x64_passed_additional_acceptance_failed",
         "next_release_requires_disclosed_compatibility_change": true,
         "dependency_declared_lower_bound": "1.88",
         "superseded_local_proposal": {
@@ -838,7 +849,187 @@
           "received": false,
           "ci_observation_sha256": "5eb6777be9ce3d586b23fe8474da6e4712308490f826cf8a9cb927ec5d78b221"
         },
-        "source_builder_correction": "Seven Rust files receive lint-only refactors; existing immutable fuzz image selects dated nightly without self-updating Rustup. Final source requires new hosted receipts."
+        "source_builder_correction": "Received at e51b1cbc; lint, exact compiler and existing builder passed. Original failed mutation and patch coverage remain; see canonical adjudication.",
+        "received_commit": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152",
+        "received_tree": "43cfd299eef4ec7f701be391880e08a2349f3178",
+        "hosted_exact_compiler_check_and_tests_verified": true,
+        "failed_acceptance": [
+          "cargo-mutants (--in-diff)",
+          "codecov/patch"
+        ]
+      },
+      "credential_modifier_fixture_increment": {
+        "state": "received_upstream_adopted_final_consumer_qualification_pending",
+        "source_baseline": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152",
+        "code_review_object": "5de6e85d9d4163c0684e8bb8235b8e261adc105b",
+        "code_review_tree": "258a228ddde8e54d80c333442b1cad5dcd58240b",
+        "receipt": "tracks/cli_mcp_contract_20261229/credential-metadata-contract.md",
+        "local_rust_executed": true,
+        "hosted_tested": false,
+        "received": false,
+        "public_behavior_change": false,
+        "new_device_operations": false,
+        "actual_keychain_qualified": false,
+        "modern_mcp_qualified": false,
+        "publication_approved": false,
+        "production_support_approved": false,
+        "local_documentation_receipt": {
+          "tree": "ef9f4e9a175ec7e1103b1dd508e690541cf60ed5",
+          "sha256": "c4b09fa9aa4cc00c29a4f35d1e5b4d782946cf0e48078097642fedda5d67ae25",
+          "tracks_passed": 23,
+          "changed_markdown_file_links_passed": 12,
+          "changed_json_parsed": 3,
+          "reviewed_code_bindings_match": true,
+          "anchor_validation": false
+        },
+        "initial_hosted_attempt": {
+          "head": "94e83112be6f11516a94b9cebdcf960895f21ddd",
+          "tested_checkout": "dade21f3c435c54132b99db42359adaf867298f7",
+          "tree": "2f1a8e6893005d55bee0d56bd8f6843b27bb6ee1",
+          "run": 52581857226,
+          "failed_job": 162700535002,
+          "failed_gate": "cargo fmt --check",
+          "exit_code": 1,
+          "skipped_steps": [
+            "Clippy",
+            "nextest installation",
+            "nextest/doctests",
+            "unsafe-invariant verification"
+          ],
+          "log_sha256": "15f67e4315f0139183a96d2c6118d891429892ddca7d11a36c014eb5a12fe269",
+          "received": false
+        },
+        "layout_correction": {
+          "scope": "Exact formatter-requested array layout and optional trailing comma; no behavioral change",
+          "credential_blob": "git-blob:d2af1d5773d8939237ac6690ca37d21820cd1a7f",
+          "credential_sha256": "sha256:f8159119da0a8a98495047d77431b56fb6e3a1d34ef94bef79713b925b641632",
+          "independent_review_sha256": "c52655faf19d0ec92e2c193e29e1dcb233ade82a53e045fcf66675ec465dc851",
+          "local_rustfmt_execution": false,
+          "content_identity_notation": "Typed public source identifiers; removing the algorithm prefix recovers the previously recorded value."
+        },
+        "second_hosted_attempt": {
+          "head": "3dd13872e0723b1464d26e496e47b661ee22cca2",
+          "tested_checkout": "f48ce1becb80b4295230c92490e382fcf5222fc8",
+          "tree": "530f6eff7295aff39c78dd41f9b782a8675f40ac",
+          "workflow_counts": {
+            "total": 12,
+            "success": 10,
+            "failure": 2,
+            "cancelled": 0
+          },
+          "check_counts": {
+            "total": 40,
+            "success": 36,
+            "failure": 2,
+            "skipped": 2
+          },
+          "job_counts": {
+            "total": 38,
+            "success": 34,
+            "failure": 2,
+            "skipped": 2
+          },
+          "all_attempt_one": true,
+          "clippy": {
+            "run": 52584719314,
+            "job": 162710493536,
+            "diagnostic": "clippy::assert_is_empty",
+            "exit_code": 101,
+            "formatting_passed": true,
+            "skipped_steps": [
+              "nextest installation",
+              "nextest/doctests",
+              "unsafe-invariant verification"
+            ],
+            "original_log_sha256": "fc3e6b2ee96546cbe47a31c0a0701e3413531fa918ec446aa6dfb91e2bbee44a"
+          },
+          "privacy": {
+            "run": 52584718684,
+            "job": 162710491444,
+            "detected": 5,
+            "reviewed_nonsecret": 1,
+            "blocking": 4,
+            "source_identity_adjudication": "Two public source identities, duplicated in the temporary merge commit; received central review and consumer requalification remain prerequisites. The original failure remains.",
+            "original_log_sha256": "ee43bdb8e275775e1e75f154f9c0675d390f0f137ba485370735972398c06185",
+            "presidio_blocking": 0,
+            "presidio_advisory": 18,
+            "presidio_coverage_complete": false,
+            "presidio_skipped_submodules": 1
+          },
+          "exact_1_99_tests_passed": 62,
+          "coverage_tests_passed": 62,
+          "patch_percent": 97.8022,
+          "patch_floor_percent": 90,
+          "uncovered_changed_lines": 2,
+          "mutation_tested": 16,
+          "mutation_caught": 8,
+          "mutation_unviable": 8,
+          "mutation_missed": 0,
+          "mutation_timeouts": 0,
+          "miri_tests_passed": 3,
+          "miri_tests_filtered": 14,
+          "builder": {
+            "conclusion": "success",
+            "prior_coverage_retrieval_failed": true,
+            "corpus_retrieval_failures": 4,
+            "reported_status": 401,
+            "underlying_cause": "unestablished"
+          },
+          "native": {
+            "run": 52584718741,
+            "jobs_success": 8,
+            "artifact_metadata": 8,
+            "archives_downloaded": 0,
+            "byte_verification": false
+          },
+          "original_evidence_recovered_on": "2026-12-30",
+          "recovery_receipt_sha256": "b0adbaa0586164aac0cd4ee4194914a3778d6ae8924f0e53f6a819aed02bf2ea",
+          "original_decoded_logs_recovered": 8,
+          "received": false
+        },
+        "assertion_correction": {
+          "scope": "Equivalent empty-array equality assertion supplies actual-value diagnostics; no production change",
+          "source_blob": "git-blob:58656e241707be665850d9c193950f01eec5f61a",
+          "source_sha256": "sha256:7eb128044ad77e5b23ac10488558d62926db5769ce2e67790338936997433cbc",
+          "local_toolchain": "1.101.0",
+          "local_format_passed": true,
+          "local_clippy_passed": true,
+          "local_exact_library_test_passed": 1,
+          "local_library_tests_filtered": 18,
+          "local_credential_integration_tests_passed": 1,
+          "initial_zero_test_selection_preserved": true,
+          "initial_zero_test_selection_accepted": false,
+          "local_receipt_sha256": "1687b503c6b6529d3bb6664e6ec034def8720c48a95435e3566d772420ce4439",
+          "local_observation_date_brisbane": "2026-12-30",
+          "all_387_source_files_and_gitlink_unchanged_during_execution": true,
+          "historical_local_receipt_sha256": "4fddb5dcfec6a4f608fd31bebbedaf8dc6b9a549eb84b2d600fa9e333c3aea2b",
+          "historical_local_receipt_bytes_recovered": false,
+          "fresh_final_diff_review_complete": false,
+          "hosted_tested": false,
+          "received": false
+        },
+        "upstream_privacy_adoption": {
+          "repository": "edithatogo/repository-standards",
+          "pull_request": 794,
+          "received_commit": "dc1e1c1a673b05ea7fbf5dfb07c62a309b0553e0",
+          "received_tree": "f37759c54c883b6fbb63ec7bf971d1c3796b0bc8",
+          "candidate_head": "0e72739767d6140168ce806aa7737d7999f7a5ae",
+          "tested_merge": "55722abbcffa05ee3b05a2bec2a703a22c4affd6",
+          "protected_received_at_utc": "2026-12-30T00:09:55Z",
+          "hosted_packet_manifest_sha256": "d96bf240aaeb594d97dc74a4d97c70b2f3544148d764009a78bf175da166cd70",
+          "independent_delta_review_sha256": "819f93f5a8c2c3058b4c2d0d2f45c5263bbb4d2d870866ceae4675551d6adf9b",
+          "root_receiving_review_sha256": "1e799a85adb6a8d1834ddccd59071eac592c72d673f58788b72c6ec12131a769",
+          "checks_success": 34,
+          "checks_skipped": 9,
+          "policy_selected_tests": 5060,
+          "policy_skips": 154,
+          "original_draft_workflows_success": 19,
+          "original_draft_startup_failures": 2,
+          "additional_post_ready_startup_failures": 2,
+          "full_history_cleanliness_claimed": false,
+          "consumer_hosted_verified": false,
+          "commit_committer_date_utc": "2026-12-30T00:09:54Z"
+        }
       }
     },
     {
@@ -1236,13 +1427,13 @@
         "https://github.com/edithatogo/glkvm-8021x/pull/76"
       ],
       "received_scope": "Central held metadata/context contracts and supplied-byte offline native profile received, followed by the consumer offline adapter in PR76; full native production qualification, actual consumer release adoption, vendor acceptance and distribution qualification remain pending",
-      "rust_runtime_policy_followthrough": "Q07 applies existing N-2 policy. First exact 1.99 job passed, but candidate failed Clippy and existing builder; corrected-source qualification and receiving pending. No exception or full standards adoption."
+      "rust_runtime_policy_followthrough": "Q07 applies existing N-2 policy. Exact Linux x64 1.99, lint and builder passed at received PR78; mutation and patch-coverage acceptance failed. Corrective fixtures await qualification. No exception or full standards adoption."
     }
   ],
   "dependency_semantics": "Dependencies gate milestone acceptance; independent preparation may run in parallel. Per-proposal upstream dependencies remain in the strategy.",
   "claim_boundary": "Planning and source review do not establish runtime, native platform, physical recovery, benchmark or release qualification.",
-  "reconciliation_source": "2b52f17b0f0db37dbca79806488268fb87b97b29",
-  "reconciliation_receipt": "tracks/release_evidence_20261229/native-profile-receiving-20261229.md",
+  "reconciliation_source": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152",
+  "reconciliation_receipt": "tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md",
   "reconciliation_document_status": "snapshot_authored_before_own_receiving_records_prior_received_increment",
   "received_increments": [
     {
@@ -1322,13 +1513,35 @@
       "received_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
       "scope": "Offline native-profile adapter, existing-job fixture integration, Windows native link flag and source-bound receiving reconciliation",
       "receipt": "tracks/release_evidence_20261229/native-profile-receiving-20261229.md"
+    },
+    {
+      "pull_request": 77,
+      "head": "5933b9e84f7802445af44b9df92546246c9642a6",
+      "received_commit": "e6d5419eee0f78ad9a5a6302630fdfee7c970ebb",
+      "tested_checkout": "9c852d5c95bb4828021b7e9c75700d57c168a4cc",
+      "tree": "2f2aad404e3cad079c2174cbbf95f34e4fcf50bc",
+      "scope": "PR76 receiving snapshot, source-bound official-client observation and completed-branch reconciliation",
+      "candidate_ci_sha256": "9f6b1599d149a5078358aa23122bb1b0cc939655cf5b208f77423d7571131149",
+      "main_ci_sha256": "00f369182b33e191cc6a22b8edbbdcb3585a1dfbaefa2f2fe79db531c047413b"
+    },
+    {
+      "pull_request": 78,
+      "head": "fd4f5abda1331163a60173511428dd464c2611e0",
+      "received_commit": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152",
+      "tested_checkout": "4e427bceba8897163153124553a9e31cf9f03035",
+      "tree": "43cfd299eef4ec7f701be391880e08a2349f3178",
+      "scope": "Exact compiler selection, policy-aligned declared floor, lint and existing builder maintenance; automatically received with failed additional acceptance",
+      "acceptance": "failed_mutation_and_patch_coverage",
+      "receipt": "tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md",
+      "candidate_ci_sha256": "036fcd795d9d9e90af56b78bfcd6390b71dea5c889b8da5512a74ba5e0455f89",
+      "main_ci_sha256": "000f8880e17ed5be421c5a44d29b1bf31a916768e8dbbd009ff405903567cd07"
     }
   ],
-  "latest_recorded_receiving": "2b52f17b0f0db37dbca79806488268fb87b97b29",
-  "reconciliation_document_pull_request": 76,
-  "reconciliation_document_tested_head": "5605ffc2fcb9ac78c2179b116e788074998946db",
-  "reconciliation_document_received_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
-  "reconciliation_document_tested_and_received_tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+  "latest_recorded_receiving": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152",
+  "reconciliation_document_pull_request": 78,
+  "reconciliation_document_tested_head": "fd4f5abda1331163a60173511428dd464c2611e0",
+  "reconciliation_document_received_commit": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152",
+  "reconciliation_document_tested_and_received_tree": "43cfd299eef4ec7f701be391880e08a2349f3178",
   "offline_assurance_followthrough": {
     "state": "received_bounded_offline_assurance",
     "source_baseline": "398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a",
@@ -1621,7 +1834,17 @@
       "reconciliation_document_received_commit": "07e3b630781e3b1614da69cd917bd5c110457888",
       "reconciliation_document_tested_and_received_tree": "a50ef5a3d45c5763a14b0d2a78d041c55e9b78d4",
       "reconciliation_document_scope": "The reconciliation identifiers describe the already received PR75 implementation. This changed snapshot was authored before its own protected receiving; its new receipt bytes must not be attributed to the PR75 tree. A dated receiving record does not require a recursive self-receiving edit."
+    },
+    {
+      "reconciliation_source": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+      "reconciliation_receipt": "tracks/release_evidence_20261229/native-profile-receiving-20261229.md",
+      "reconciliation_document_status": "snapshot_authored_before_own_receiving_records_prior_received_increment",
+      "reconciliation_document_pull_request": 76,
+      "reconciliation_document_tested_head": "5605ffc2fcb9ac78c2179b116e788074998946db",
+      "reconciliation_document_received_commit": "2b52f17b0f0db37dbca79806488268fb87b97b29",
+      "reconciliation_document_tested_and_received_tree": "08a869cb14a7f6b2dd8af0f1684f3ad497e0d555",
+      "reconciliation_document_scope": "The identifiers describe received PR76 implementation. This dated snapshot is authored before its own protected receiving; its new receipt text is not attributed to PR76. Its later receiving is independently observable in Git history and requires no recursive self-receiving edit."
     }
   ],
-  "reconciliation_document_scope": "The identifiers describe received PR76 implementation. This dated snapshot is authored before its own protected receiving; its new receipt text is not attributed to PR76. Its later receiving is independently observable in Git history and requires no recursive self-receiving edit."
+  "reconciliation_document_scope": "The identifiers describe received PR78 source. Its additional mutation and patch-coverage acceptance failed. This dated follow-up snapshot was authored after that receiving and before its own; it does not attribute its new receipt text or credential fixture changes to PR78 and needs no recursive self-receiving edit."
 }

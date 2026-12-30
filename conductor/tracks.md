@@ -76,6 +76,32 @@ run `52515505899` with seven passes and one cancellation remain historical
 observations. Final Codecov was 97.31%/90%, with 35 successful checks and two
 skips; no failed, neutral or pending checks remained.
 
+### Later received offline and native increments — reconciled 30 December 2026
+
+Source inspected: `e51b1cbc32897c55e0cef298d4f29d6c1a28c152`.
+The earlier table and its failures retain their original reconciliation scope.
+The following received records complete its offline/platform follow-through;
+the [readiness register](readiness.json) remains the programme authority.
+
+| PR | Received commit | Bounded received scope and original evidence |
+| --- | --- | --- |
+| [#73](https://github.com/edithatogo/glkvm-8021x/pull/73) | `398dad6f3ddc9c507b117cb50b0d2aeabadf4e3a` | Historical native/coverage/receiving documentation snapshot |
+| [#74](https://github.com/edithatogo/glkvm-8021x/pull/74) | `c82db17943b689f7c6de5bdfbc7da6a758c69d10` | Recovery intake, benchmark analysis, exact checker/source evidence and documentation; [original receiving record](tracks/maturity_alignment_20261229/assurance-followthrough-20261229.md) |
+| [#75](https://github.com/edithatogo/glkvm-8021x/pull/75) | `07e3b630781e3b1614da69cd917bd5c110457888` | Legacy request-shape validation and all eight hosts' three stdio plus five list tests; [candidate archive verification](tracks/platform_support_20261229/native-request-shape-receipt-20261229.json) |
+| [#76](https://github.com/edithatogo/glkvm-8021x/pull/76) | `2b52f17b0f0db37dbca79806488268fb87b97b29` | Offline native-profile consumer adapter and bounded Windows build-profile correction; [hosted and receiving evidence](tracks/release_evidence_20261229/native-profile-receiving-20261229.md) |
+
+The original #74 spelling failure, #75 formatter failure and separate
+receiving-main macOS DNS failure remain in their linked records. The prior
+six matching/two mismatched Windows executable comparison also remains
+distinct from #76's eight matching pairs at one identical source tree.
+These observations do not establish independent release reproducibility.
+
+The offline adapter uses received Repository Standards
+`598ee311a32e246cb1b0c467cfc9e1a3276ba7a4`. Actual native release production,
+immutable transport, built inventory, provenance, minimum runtime, package
+lifecycle, physical observations and support acceptance remain open. This
+documentation reconciliation supplies no new execution or artifact verification.
+
 ### Historical qualification clarification
 
 The existing records below preserve completed implementation history. At the

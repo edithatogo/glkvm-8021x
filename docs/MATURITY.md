@@ -10,8 +10,15 @@ correction received in [#75](https://github.com/edithatogo/glkvm-8021x/pull/75)
 at `07e3b630781e3b1614da69cd917bd5c110457888`, followed by the bounded offline
 native-profile adapter and build-profile correction received in
 [#76](https://github.com/edithatogo/glkvm-8021x/pull/76) at
-`2b52f17b0f0db37dbca79806488268fb87b97b29`. Earlier scores were qualitative
-review estimates. This documentation change does not award a new rating.
+`2b52f17b0f0db37dbca79806488268fb87b97b29`. PR #77 received that snapshot and
+the bounded current-source official-client observation at
+`e6d5419eee0f78ad9a5a6302630fdfee7c970ebb`. PR #78 was automatically received
+at `e51b1cbc32897c55e0cef298d4f29d6c1a28c152` with exact compiler, lint,
+builder and native-job passes, but failed PR-only mutation and patch coverage.
+See the [source-bound adjudication](../conductor/tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md).
+It is received but not fully qualified; later main-branch checks do not erase
+the failed PR gates. Earlier scores were qualitative review estimates. This
+documentation change does not award a new rating.
 
 ## Meaning of 10/10
 
@@ -51,10 +58,14 @@ Exact Rust 1.85.0 failed against the current committed dependency lock in
 [PR #78](https://github.com/edithatogo/glkvm-8021x/pull/78). Earlier green jobs
 installed 1.85.1 but did not bind their Cargo command to it; they do not qualify
 the advertised floor. The [compiler correction](../conductor/tracks/cli_mcp_contract_20261229/exact-msrv-qualification.md)
-proposes the policy-aligned 1.99 floor, with exact locked checking and tests
-required before acceptance.
-This specific gap remains material within the CI band below and earns no
-maturity increase. Stable native receipts retain their original scope.
+received the policy-aligned 1.99 floor and passed exact Linux x64 locked
+checking and tests. Its failed additional mutation and patch-coverage gates
+remain preserved. The corrective PR #79 passed those two gates on its second
+candidate, but that candidate failed Clippy and the privacy guard. Its next
+correction still requires exact-candidate acceptance and protected receiving.
+These observations earn no maturity increase and do not qualify the compiler
+floor on every platform or establish minimum OS support. Stable native receipts
+retain their original scope.
 
 The historical [RM1V2 baseline](../bench/baselines/rm1v2-tier-a.json) records
 `restored_human: false`, two expected services false, five samples per measured
@@ -127,3 +138,14 @@ eight byte-identical executable pairs at the same source tree. This bounded
 two-run result leaves independent-builder, full-environment, authenticated
 provenance and complete release reproducibility requirements open.
 These bounded changes confer no higher maturity band or release/support approval.
+
+The current [credential and modifier fixture correction](../conductor/tracks/cli_mcp_contract_20261229/credential-metadata-contract.md)
+has historical independent source reviews, and its reconstructed assertion
+correction passed local formatting, strict Clippy, the exact library modifier
+test and the isolated credential integration test on 30 December 2026 in
+Brisbane. A first local command selected zero modifier tests; that result is
+preserved and superseded by the explicitly checked library-test selection.
+All applicable hosted gates, fresh final-diff review and protected receiving
+remain pending for the latest changed bytes. Local success does not replace
+them. The existing maturity bands remain unchanged while this observed
+assurance gap and the broader gates are open.

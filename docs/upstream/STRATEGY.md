@@ -188,13 +188,24 @@ the exact target set. The closed named native profile preserves the default
 F05 v1 schema and its six artifact kinds; no old-kind relabelling or change to
 that enum is required. This is bounded offline acceptance.
 
-Continue #761 and reuse this central work; do not create a duplicate profile
-submission. Consumer integration, native immutable transport, producer-qualified
-built inventory/licences, independently verified provenance and rebuilds remain
-engineering prerequisites. Supplied-byte consistency does not establish a
-complete built-artifact SBOM, and all offline publication/support holds remain.
-The local consumer remains pending until its selected upstream contract and
-its own integration and qualification have been received.
+The bounded local offline adapter was subsequently received in
+[GL PR76](https://github.com/edithatogo/glkvm-8021x/pull/76) at
+`2b52f17b0f0db37dbca79806488268fb87b97b29`. Its
+[source-bound receiving record](../../conductor/tracks/release_evidence_20261229/native-profile-receiving-20261229.md)
+records the exact producer `598ee311a32e246cb1b0c467cfc9e1a3276ba7a4`, ten
+inert adapter tests, independent review and hosted integration. This corrects
+the earlier pending-consumer interpretation for that offline scope. The
+historical intake and original receiving records remain unchanged.
+
+Continue the existing #761 work package and reuse its central contract. Actual
+native release production and consumer transport/profile/aggregate binding,
+producer-qualified built inventory/licences, independently verified provenance
+and rebuilds remain engineering prerequisites. Supplied-byte consistency does
+not establish a complete built-artifact SBOM. The two-target held tag staging
+remains separate from the received offline adapter; publication and support
+holds remain. This reconciliation reads received records available at
+`e51b1cbc32897c55e0cef298d4f29d6c1a28c152`; it makes no new upstream issue-state,
+hosted transport or production-acceptance observation.
 
 ### Repository Standards: reconcile existing enrollment
 

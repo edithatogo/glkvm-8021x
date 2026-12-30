@@ -4,6 +4,12 @@ Standalone stdlib-only Python benchmark comparing non-agentic IP-KVM operation a
 
 ## Usage
 
+The received PR #74 analytical contract and its deterministic validation are
+documented in [benchmark evidence](../docs/BENCHMARK_EVIDENCE.md). That dated
+record supplements the historical 50-test reporting increment and distinguishes
+raw observations, missingness, independent units and conditional intervals.
+It does not qualify physical measurements or the live acquisition design.
+
 ```sh
 # Deterministic mock run (CI-safe, no hardware required)
 python3 bench/run_bench.py --tier all --device mock --mock --out /tmp/bench-mock-out

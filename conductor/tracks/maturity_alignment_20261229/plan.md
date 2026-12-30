@@ -238,3 +238,32 @@ adapter and Windows build-profile correction](../release_evidence_20261229/nativ
 at `2b52f17b0f0db37dbca79806488268fb87b97b29`. Their original candidate,
 receiving and failed/skipped historical observations remain separate. Full
 native producer, runtime, physical, lifecycle and support gates stay open.
+
+## Documentation reconciliation — 30 December 2026
+
+Owning requirements: R-M01/R-M02 current documentation and receiving coherence,
+R-M03 evidence classes, R-M07 bounded platform evidence, R-M14 standards mapping
+and R-M17 upstream coordination. Source inspected:
+`e51b1cbc32897c55e0cef298d4f29d6c1a28c152`. The integration owner retains the
+shared readiness/maturity records and later protocol work; this increment
+updates only the assigned documentation and evidence pointers.
+
+- [x] Inspect the received PR74 recovery/benchmark/source-checker record and
+  PR75/76 native/offline-profile receipts without repeating qualification.
+- [x] Reconcile current track metadata and append the later received scopes to
+  the track and platform summaries. Preserve the complete target registry
+  byte for byte, every original receipt/failure and all qualification holds.
+- [x] Link the received exact-checker evidence separately from historical
+  source mismatch and still-missing vendor-runtime qualification.
+- [x] Validate the documentation diff and all 23 Conductor tracks, three changed
+  JSON files, six changed Markdown files and their two heading-anchor links.
+  Original Boolean qualification fields and the complete registry are unchanged.
+  These are local source/documentation checks, not hosted or runtime evidence.
+- [ ] Obtain independent final-diff review and integrate through the single
+  receiving owner with applicable hosted checks and protected receiving.
+
+The [source-checker follow-through](q03-upstream-receipts-20261229.md#received-checker-follow-through)
+and [native-profile receiving record](../release_evidence_20261229/native-profile-receiving-20261229.md)
+describe already received evidence. New documentation bytes are not attributed
+to those historical implementation trees. No new device, upstream-runtime,
+benchmark, archive or publication qualification is performed by this update.

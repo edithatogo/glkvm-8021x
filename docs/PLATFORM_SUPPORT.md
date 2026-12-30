@@ -11,6 +11,11 @@ remain unqualified. The canonical inventory is
 acceptance belong to the
 [platform support track](../conductor/tracks/platform_support_20261229/index.md).
 
+The later received evidence summary below was reconciled on 30 December 2026
+against `e51b1cbc32897c55e0cef298d4f29d6c1a28c152`. Every execution and binary
+observation retains its original source identity; this is a documentation
+update without new builds or archive verification.
+
 The reviewed [release workflow](../.github/workflows/release.yml) configures
 Linux x86-64 GNU and macOS ARM64, the two published v1.1.0 binary targets.
 The current [agent plane](../agent-plane/AGENT_KVM.md) targets GL.iNet Comet
@@ -74,9 +79,35 @@ reproduced eight archive hashes, eight executable hashes, 72 source-file binding
 and 75 command-log hashes against unchanged inputs at the reconciliation base.
 This does not expand the contract-test scope or repeat the native builds.
 
+The later [PR75 candidate receipt](../conductor/tracks/platform_support_20261229/native-request-shape-receipt-20261229.json)
+binds all eight hosts' three stdio and five list tests to run `52549740529`
+and checkout `9a9e59553a1270975ded044327a5577949812a9b`. PR75 was received at
+`07e3b630781e3b1614da69cd917bd5c110457888`, with matching tested/received
+tree `a50ef5a3d45c5763a14b0d2a78d041c55e9b78d4`. Its separate receiving-main
+macOS x64 DNS failure remains in the
+[postmerge observation](../conductor/tracks/platform_support_20261229/native-request-shape-postmerge-20261229.json).
+
+[PR76's receiving record](../conductor/tracks/release_evidence_20261229/native-profile-receiving-20261229.md)
+binds candidate run `52556173706` and receiving-tree run `52558119822` to
+tree `08a869cb14a7f6b2dd8af0f1684f3ad497e0d555`, received at
+`2b52f17b0f0db37dbca79806488268fb87b97b29`. Each historical run has independent
+verification of eight archives, eight executables, 72 selected source bindings
+and 75 command-log hashes, with all three stdio and five list tests passing
+per target. All eight untouched executable pairs matched at that one source
+tree. Earlier six-match/two-Windows-mismatch evidence remains preserved;
+independent release reproducibility is still unqualified.
+
+The [platform metadata](../conductor/tracks/platform_support_20261229/metadata.json)
+links these original receipts, with programme status owned by
+[readiness](../conductor/readiness.json). The canonical target registry remains
+byte-identical to the received e51 source, preserving its dated PR71 records
+and native-build input identity. Full native runtime, minimum runtime, package
+lifecycle and production-support qualification remain held.
+
 Offline [GNU linkage inspection](../conductor/tracks/platform_support_20261229/native-linkage-20261229.json)
 found `GLIBC_2.39` version requirements in both GNU executables. This is a binary
-metadata constraint, not a tested minimum-runtime claim. Both musl executables
+metadata constraint on the original PR71 binaries, not a tested minimum-runtime
+claim or an inspection of later artifacts. Both original musl executables
 have neither an ELF interpreter nor dynamic needed-library entries. Static
 linkage does not establish DNS, trust-store, kernel or installation compatibility.
 

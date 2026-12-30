@@ -3,14 +3,29 @@
   "type": "maintenance",
   "status": "in_progress",
   "created_at": "2026-12-29",
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "description": "Reconcile product, standards and Q01-Q10 recommendations with owned qualification gates.",
   "source_sha": "367599d04a475047661376ee071dc552837526e6",
   "standards_sha": "2507ec6f847e2bcc9f5dc44159b15a47c08c90c5",
-  "recorded_stage": "planning_received_offline_assurance_candidate",
+  "recorded_stage": "planning_and_bounded_offline_assurance_received_remaining_qualification_pending",
   "readiness_record": "../../readiness.json",
   "planning_received": true,
   "runtime_qualification_complete": false,
   "historical_recorded_stage": "planning_reviewed_receiving_pending",
-  "planning_received_commit": "2f240f0a5632e7ff84ad66d0aae8486571e841dd"
+  "planning_received_commit": "2f240f0a5632e7ff84ad66d0aae8486571e841dd",
+  "recorded_stage_history": [
+    {
+      "recorded_stage": "planning_received_offline_assurance_candidate",
+      "scope": "Historical state before the received PR74 offline-assurance reconciliation."
+    }
+  ],
+  "offline_assurance_receiving": {
+    "pull_request": 74,
+    "received_commit": "c82db17943b689f7c6de5bdfbc7da6a758c69d10",
+    "reviewed_head": "c744fc600e74deebdc2e7ccce910c10cabb520bd",
+    "tested_and_received_tree": "173a8fd2498f75a71d06973379e244ae5dc08b2b",
+    "receipt": "assurance-followthrough-20261229.md",
+    "scope": "Offline recovery intake, benchmark analysis and bounded source/evidence reconciliation; physical, upstream-runtime, full release and support qualification remain open."
+  },
+  "documentation_reconciliation_source": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152"
 }
