@@ -302,3 +302,14 @@ The [source-bound receipt](client-transport-receiving-20261230.md) records prior
 PR80 receiving. This documentation snapshot's own receiving is observed in an
 external receipt; it creates no recursive task to insert its future commit.
 All unfulfilled Q03–Q10 runtime, physical, release and support criteria stay open.
+
+## Bounded Q05/Q07 metadata and benchmark increment — 30 December 2026
+
+- [x] Implement and locally test the source corrections described in the
+  [increment assessment](metadata-benchmark-increment-20261230.md).
+- [x] Resolve independent scientific and fixture-helper review findings.
+- [ ] Verify the exact published candidate's hosted checks and native receipts.
+- [ ] Receive through ordinary protections and bind the receiving evidence.
+
+The separate Q08 adapter/pin adoption waits for received upstream #808.
+Full Q01–Q10 reconciliation remains a separate pending evidence increment.

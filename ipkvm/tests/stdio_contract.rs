@@ -134,6 +134,41 @@ fn check_tool_call_parameter_contract(framed: bool) -> Result<()> {
         );
     }
     for params in [
+        json!({"name": "fixture-unknown-tool"}),
+        json!({"name": "fixture-unknown-tool", "arguments": {}}),
+        json!({"name": "KVM_LIST_DEVICES", "arguments": {"device": "fixture-missing"}}),
+        json!({"name": ""}),
+    ] {
+        let responses = metadata_responses(
+            &[
+                json!({"jsonrpc": "2.0", "id": "fixture-é-unknown", "method": "tools/call", "params": params}),
+                json!({"jsonrpc": "2.0", "id": "after-unknown", "method": "ping"}),
+                json!({"jsonrpc": "2.0", "id": "list-after-unknown", "method": "tools/call", "params": {"name": "kvm_list_devices"}}),
+            ],
+            framed,
+        )?;
+        assert_eq!(responses.len(), 3, "{params}, framed={framed}");
+        assert_eq!(
+            responses[0],
+            json!({"jsonrpc": "2.0", "id": "fixture-é-unknown", "error": {
+                "code": -32602, "message": "unknown tool"
+            }}),
+            "{params}, framed={framed}"
+        );
+        assert_eq!(
+            responses[1],
+            json!({"jsonrpc": "2.0", "id": "after-unknown", "result": {}}),
+            "{params}, framed={framed}"
+        );
+        assert_eq!(responses[2]["id"], "list-after-unknown");
+        assert_eq!(
+            responses[2]["result"]["structuredContent"],
+            json!({"devices": []})
+        );
+        assert_eq!(responses[2]["result"]["isError"], false);
+        assert!(responses[2].get("error").is_none());
+    }
+    for params in [
         json!({"name": "kvm_list_devices"}),
         json!({"name": "kvm_list_devices", "arguments": {}}),
         json!({"name": "kvm_list_devices", "arguments": {"fixture": "ignored"}}),

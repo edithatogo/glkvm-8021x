@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "prepared_on": "2026-12-30",
+  "owner_track": "maturity_alignment_20261229",
+  "source_baseline": "3196964cffa6fecac987d6c285ae18979da92903",
+  "source_tree": "3edd8f457d8c6738bb1caf64d034872e699dc5b5",
+  "branch": "assurance/offline-contracts-20261230",
+  "scope": [
+    "Q02 bounded fixture-helper maintenance",
+    "Q05 legacy report evidence",
+    "Q07 legacy unknown-tool metadata"
+  ],
+  "requirements": [
+    "R-M01",
+    "R-M02",
+    "R-M06",
+    "R-M10",
+    "CM-M03",
+    "CM-M05"
+  ],
+  "implementation_state": "implemented_locally_tested_independently_reviewed",
+  "hosted_state": "pending_exact_candidate",
+  "receiving_state": "pending",
+  "source_sha256": {
+    "ipkvm/src/mcp.rs": "57495b112b5858abe2e2013ca9978d53c5827f5b754ee933966476f289210043",
+    "ipkvm/tests/stdio_contract.rs": "ee0d1c501950da6d0ff8f9f0dc23cfcb10a9a07f4725acfcf6e3da24af83e785",
+    "ipkvm/tests/cli_e2e.rs": "17a29c90885573a6ef61d45496152ba63c6119575e180dc589a6a7fc1ee97dde",
+    "ipkvm/tests/conformance.rs": "6325606e9e11e965d746bdd33f4cbb56cc21acf81bb1f05100888573b98bf38b",
+    "ipkvm/tests/integration.rs": "3c6074ce9f4a6106ab9c681eb2b6ec5aae270eae0d083f1135b7f2e80e0bd935",
+    "bench/report.py": "34feef269ffc176597e79c9b8a0c724be4ab8f6581afe098682a52c3e07144d0",
+    "bench/test_legacy_report_evidence.py": "cf3de133ae7f5382882822925ac7370823dec8a5ec6e53ecc8ad6162f8c17451",
+    "bench/testdata/layered_mock.md": "7f137497eb0404c18bc10a954c45e82ffe68c3d91982a7b4adf7b8fa36fd1c17",
+    "docs/BENCHMARK_EVIDENCE.md": "2ded25146a5e098b9b076adca2c890c938b35f72bcf6e0c30fd8a4110527b690",
+    "docs/CLI_MCP_CONTRACT.md": "921d36f376889f7e1c8bb7b22dfa3d17bdd18b4bcccf0510fbc8d285e4aca2ee"
+  },
+  "local_verification": {
+    "benchmark_suite": {
+      "passed": 92,
+      "failed": 0,
+      "skipped": 0,
+      "python": "3.12.16",
+      "log_sha256": "b06f1320ca76d5b72119aab35f777fe3d768577c2a2c7e2e2950855999455211"
+    },
+    "rust_suite": {
+      "passed": 62,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "doctests": 0,
+      "rust": "1.99.0",
+      "log_sha256": "fce157bef9bc5e8aedb2c36e734041a41eaf55b602529b5fa48d85b86969c806"
+    },
+    "rust_clippy": {
+      "status": "passed_all_targets_warnings_denied",
+      "log_sha256": "01b4af311382a7ed51389e5c1536bc40b41dd04b40ebada9c912e3ed80ced3d2"
+    },
+    "rust_fmt": {
+      "status": "passed",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "test_counts_overlap": true,
+    "qualification_class": "local_isolated_fixtures_and_loopback_only"
+  },
+  "independent_reviews": {
+    "scientific": {
+      "review_scope": "Q05 offline report evidence, empty-sample display and golden fixture",
+      "base_commit": "3196964cffa6fecac987d6c285ae18979da92903",
+      "branch": "assurance/offline-contracts-20261230",
+      "reviewed_file_sha256": {
+        "bench/report.py": "34feef269ffc176597e79c9b8a0c724be4ab8f6581afe098682a52c3e07144d0",
+        "bench/test_legacy_report_evidence.py": "cf3de133ae7f5382882822925ac7370823dec8a5ec6e53ecc8ad6162f8c17451",
+        "bench/testdata/layered_mock.md": "7f137497eb0404c18bc10a954c45e82ffe68c3d91982a7b4adf7b8fa36fd1c17"
+      },
+      "python": "3.12.16",
+      "command": [
+        "/workspace/scratch/d1ce05eacd8c/assurance-venv/bin/python",
+        "-m",
+        "unittest",
+        "bench.test_legacy_report_evidence",
+        "bench.test_observation_analysis",
+        "bench.test_measurement_evidence",
+        "bench.test_physical_recovery_evidence",
+        "bench.test_recovery_evidence",
+        "bench.test_bench.TestReportAndSanitizer",
+        "bench.test_contracts.TestGoldenSnapshot",
+        "-v"
+      ],
+      "test_exit_code": 0,
+      "test_output_sha256": "5714b143673fd162a6b3480db0dee475b4c4599b28990a89cf7e512d2843d0d3",
+      "additional_inert_assertion_cases": 4,
+      "source_files_changed_during_review": false,
+      "physical_or_network_operations": false,
+      "hosted_qualification": false,
+      "reviewer_source_edits": false,
+      "disposition": "accepted_for_bounded_offline_scope"
+    },
+    "protocol_and_boundaries": {
+      "reviewer": "/root/upstream_release",
+      "scope": "Q07 protocol correction; Q08 offline adapter and producer pins",
+      "base": "3196964cffa6fecac987d6c285ae18979da92903",
+      "source_sha256": {
+        "ipkvm/src/mcp.rs": "57495b112b5858abe2e2013ca9978d53c5827f5b754ee933966476f289210043",
+        "ipkvm/tests/stdio_contract.rs": "ee0d1c501950da6d0ff8f9f0dc23cfcb10a9a07f4725acfcf6e3da24af83e785",
+        "scripts/native_profile_adapter.py": "f57abd19c66e681496aa9c6a3f89f173a3576d5ef95ecd1939a86827defcbfde",
+        "scripts/test_native_profile_adapter.py": "2b76f056fc86ad151a36ed4f27620e7597690bb1768ee8c50c59865afad4d72a",
+        ".github/workflows/lint.yml": "99ce20629bb2e2c525bcbbaff9b226338b781e67b3bacb0d8655509b9698da12",
+        ".github/workflows/coverage.yml": "09aec80a623c6f6a45bd742852c24c6a37dd273aba716f8e22e609a7b6c07196"
+      },
+      "static_checks": {
+        ".github/workflows/lint.yml_only_pin_change": true,
+        ".github/workflows/lint.yml_all_action_uses_are_immutable": true,
+        ".github/workflows/coverage.yml_only_pin_change": true,
+        ".github/workflows/coverage.yml_all_action_uses_are_immutable": true,
+        "coverage_publisher_byte_identical": true,
+        ".github/workflows/release.yml_unchanged": true,
+        ".github/workflows/native-evidence-transport.yml_unchanged": true,
+        "ipkvm/Cargo.toml_unchanged": true,
+        "ipkvm/Cargo.lock_unchanged": true,
+        "ipkvm/clippy.toml_unchanged": true,
+        "upstream_schema_lock_unchanged": true,
+        "upstream_checkout_clean": true
+      },
+      "substantive_new_findings": [],
+      "source_review_disposition": "Q07 protocol and Q08 adapter/pins accepted for bounded scope; test-helper maintenance correction requires repair",
+      "remaining_qualification": [
+        "Exact candidate hosted CI and protected receiving",
+        "Current-source native matrix if receiving policy requires it",
+        "Full modern MCP semantics and operational official-client interoperability",
+        "Actual native release profile/inventory/provenance/support qualification"
+      ],
+      "existing_dependency_observation": "The received upstream schema lock contains fastjsonschema only; imported action_dependency_update also requires PyYAML. Local original baseline failure and separately installed PyYAML are retained. This predates the pin change; no new dependency import was introduced by the adapter.",
+      "maintenance_findings": [
+        {
+          "id": "R1",
+          "severity": "blocking_for_claimed_helper_lint_correction",
+          "paths": [
+            "ipkvm/tests/cli_e2e.rs",
+            "ipkvm/tests/conformance.rs",
+            "ipkvm/tests/integration.rs"
+          ],
+          "finding": "The thirteen unwrap-to-expect replacements do not fix the declared Rust 1.99 all-target Clippy gate. Independent --locked --offline --all-targets -- -D warnings returns 101 with thirteen expect_used errors (7/2/4).",
+          "evidence": "rust-helper-independent-clippy.json; rust-helper-independent-clippy.log",
+          "recommendation": "Correct fixture helper error handling, preferably returning Result and propagating setup errors through the existing test callers, while preserving assertions and fail-on-setup-error behavior. Do not add lint suppression or relax warnings. Re-run the same all-target gate and preserve both original unwrap failure and this expect failure."
+        }
+      ],
+      "helper_source_sha256": {
+        "ipkvm/tests/cli_e2e.rs": "4dee0739eea72ec4b71332f02b01c70d2d9b869bec7b92373740002c5499e672",
+        "ipkvm/tests/conformance.rs": "806e3d421e01fdb940e7cf4f9e17e0a631510709704447040a7972280f02cc37",
+        "ipkvm/tests/integration.rs": "3a97e5a863326ea5e829ac96fc5135be6fe10f5bbd2002fe42bb44a9c131df6a",
+        "ipkvm/clippy.toml": "741d8b6cbd57d7b01ff8918083bbf313e281cce0dbdcb1ed669dc8cb84f44578",
+        "ipkvm/Cargo.toml": "9e14fd6509f65b97e3ff51265a2ddeb3268fee7809fd1a5e60e1c93bbda2ff9c",
+        "ipkvm/Cargo.lock": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f"
+      },
+      "shared_docs_reviewed": false,
+      "independent_tests": {
+        "q07": {
+          "passed": 8,
+          "failed": 0,
+          "log_sha256": "5d09d9357d4a9f4148ecc8169ec9432c5d8f5145363b820a81ef1703613dee6e"
+        },
+        "q08": {
+          "passed": 16,
+          "failed": 0,
+          "log_sha256": "81d078cc8381c4a6fc7cbf12d652607a471799422d8fb32e5f3c2f0719cc4033"
+        },
+        "helper_clippy": {
+          "returncode": 101,
+          "error_counts": {
+            "cli_e2e": 7,
+            "conformance": 2,
+            "integration": 4
+          },
+          "log_sha256": "9ee09667db94efe404b38dd0382a22e834cac5dddaf6fbb998f8c9116bd66c6b"
+        }
+      }
+    },
+    "helper_correction": {
+      "reviewer": "upstream_release",
+      "base": "3196964cffa6fecac987d6c285ae18979da92903",
+      "source_sha256": {
+        "ipkvm/tests/cli_e2e.rs": "17a29c90885573a6ef61d45496152ba63c6119575e180dc589a6a7fc1ee97dde",
+        "ipkvm/tests/conformance.rs": "6325606e9e11e965d746bdd33f4cbb56cc21acf81bb1f05100888573b98bf38b",
+        "ipkvm/tests/integration.rs": "3c6074ce9f4a6106ab9c681eb2b6ec5aae270eae0d083f1135b7f2e80e0bd935",
+        "ipkvm/Cargo.toml": "9e14fd6509f65b97e3ff51265a2ddeb3268fee7809fd1a5e60e1c93bbda2ff9c",
+        "ipkvm/Cargo.lock": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+        "ipkvm/clippy.toml": "741d8b6cbd57d7b01ff8918083bbf313e281cce0dbdcb1ed669dc8cb84f44578"
+      },
+      "source_unchanged": true,
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "elapsed_seconds": 0.21839749899982053,
+      "returncode": 0,
+      "log_sha256": "2b34696728dc82b03cbf6311d7e3a6a41658bbde097834c3010a78bc82842c1a",
+      "no_tests_executed": true,
+      "no_device_operations": true,
+      "hosted_qualification": false,
+      "disposition": "R1_resolved"
+    }
+  },
+  "review_scope_note": "The protocol review also inspected a separately prepared Q08 adapter. That adapter and its pins are excluded from this tranche; only its Q07 conclusions apply here. The earlier helper finding is resolved by the subsequent exact-source helper review.",
+  "preserved_unsuccessful_attempts": [
+    "Behavioral test-first failures and review-driven empty-sample failure",
+    "Golden output mismatch corrected by evidence header only",
+    "Initial formatting/type errors",
+    "Thirteen pre-existing unwrap lint failures and thirteen unsuccessful expect replacements"
+  ],
+  "separate_pending_increment": {
+    "scope": "Q08 transport adapter and complete upstream tooling-lock adoption, plus full Q01-Q10 reconciliation",
+    "upstream_pr": "https://github.com/edithatogo/repository-standards/pull/808",
+    "state": "local_source_prepared_waiting_for_received_upstream_identity",
+    "consumer_source_and_workflow_changes_in_this_tranche": false
+  },
+  "physical_qualification_performed": false,
+  "modern_mcp_qualified": false,
+  "minimum_runtime_qualified": false,
+  "production_support_approved": false,
+  "publication_authorized": false,
+  "maturity_awarded": false
+}

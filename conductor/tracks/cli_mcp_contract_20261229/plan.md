@@ -267,3 +267,16 @@ remaining modern, operational, platform and release requirements still open.
 See [maintained-client assessment](maintained-client-metadata.md). Nine fixture
 methods and seventeen invocations are contract tests, not independent physical
 or statistical reliability measurements. No device operation is added.
+
+## Legacy metadata error and fixture maintenance — 30 December 2026
+
+- [x] Reject unknown tool names before device resolution with a fixed legacy error.
+- [x] Test both framing modes, Unicode request identity and subsequent metadata requests.
+- [x] Correct fixture helpers using `Result` and preserve all assertions.
+- [x] Pass local exact Rust 1.99.0 tests, formatting and strict all-target Clippy.
+- [x] Resolve the independent helper review finding without lint suppression.
+- [ ] Verify exact-candidate hosted checks and fresh native receipts.
+- [ ] Complete protected receiving and reconcile its evidence.
+
+See the [source-bound increment](../maturity_alignment_20261229/metadata-benchmark-increment-20261230.md).
+Modern and operational-device interoperability remain unqualified.
