@@ -57,3 +57,6 @@ declared targets. The track stays open until its Must requirements are met or
 an explicit, reviewed scope decision changes them. Conditional and deferred
 targets are not hidden missing passes and are not prerequisites for primary
 support unless promoted into the accepted milestone.
+
+- [PR82 original eight-target static inspection](native-static-inspection-20261230/README.md) — header/dependency metadata only; minimum-runtime, lifecycle and support holds remain.
+- [Complete source-package metadata inventory](source-inventory-20261230/README.md) — local archive-bound metadata, distinct from a complete built-artifact SBOM.

@@ -295,8 +295,10 @@ This snapshot starts from received PR80 at db144555d8190355ac8ca208b9368f654e022
   inconsistencies, retaining original historical states and failure records.
 - [x] Record the separately reviewed four-artifact Linux linkage inspection
   without changing the target registry or minimum-runtime/support dispositions.
-- [ ] Complete local coherence and independent review of this documentation
-  diff, applicable hosted checks and ordinary protected receiving.
+- [x] Confirm ordinary protected PR81 receiving as the later implementation
+  baseline. Its original local verification and independent review are reported
+  in the PR description; this follow-through does not claim to have re-read
+  those original review artifacts. Its hosted check states are recorded separately.
 
 The [source-bound receipt](client-transport-receiving-20261230.md) records prior
 PR80 receiving. This documentation snapshot's own receiving is observed in an
@@ -308,8 +310,36 @@ All unfulfilled Q03–Q10 runtime, physical, release and support criteria stay o
 - [x] Implement and locally test the source corrections described in the
   [increment assessment](metadata-benchmark-increment-20261230.md).
 - [x] Resolve independent scientific and fixture-helper review findings.
-- [ ] Verify the exact published candidate's hosted checks and native receipts.
-- [ ] Receive through ordinary protections and bind the receiving evidence.
+- [x] Verify the exact published candidate's hosted checks and native receipts.
+- [x] Receive through ordinary protections and bind the receiving evidence.
 
 The separate Q08 adapter/pin adoption waits for received upstream #808.
 Full Q01–Q10 reconciliation remains a separate pending evidence increment.
+
+PR82 receiving is bound to [the source and hosted evidence](../maturity_alignment_20261229/metadata-benchmark-receiving-20261230/README.md). Its historical preparation and failed local attempts remain unchanged.
+
+## Q06 evidence reconciliation and separate Q08 integration — 30 December 2026
+
+Single integration owner: `maturity_alignment_20261229`; Q08 retains adapter
+and producer-pin ownership, and Q06 retains platform acceptance.
+
+- [x] Preserve PR82's original local failures, accepted reviews, all hosted
+  outcomes and ordinary protected receiving; reconcile its natural main run.
+- [x] Complete source-package metadata and independent static artifact
+  inspection, retaining source-only and minimum-runtime limitations.
+- [x] Implement the thin supplied-transport adapter using the existing central
+  verifier; retain test-first failures and the accepted 16-test contract suite.
+- [ ] Adopt the actual received upstream complete tooling lock and producer.
+- [ ] Verify exact-candidate hosted installation, adapter and required checks.
+- [ ] Obtain final adapter/pin combined-diff review and ordinary protected receiving.
+
+This snapshot records already received PR82. Its own later receiving is
+recorded in a separate external receipt; no future commit identity is invented.
+See the [current assessment](offline-contract-assurance-20261230.md).
+
+The current `docs/qualified-evidence-20261230` tranche contains documentation,
+source inventory and original-evidence reconciliation only. The adapter's
+local patch, tests and review remain retained separately until its producer
+is received. This prevents the upstream dependency from blocking completed
+Q06 and PR82 receiving documentation. Applicable documentation checks and
+independent final review still precede ordinary protected receiving.

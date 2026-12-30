@@ -1,0 +1,27 @@
+{
+  "scope": "Direct Git object materialization follow-through after the original static reviewer lookup limitation",
+  "preserves_original_failed_lookups": true,
+  "expected_tree": "ea2f31a08c76d061f5d38bb59374da46d22a6f5a",
+  "commits": [
+    {
+      "sha": "f933adb57216c56d3478534c47e0f4b28f28f41a",
+      "raw_commit_sha256": "a5ccb1e8d1a266651ad8d9885657ec6267541e6d28bebd1b1429a4694f16ef29",
+      "git_object_id_verified": true,
+      "tree": "ea2f31a08c76d061f5d38bb59374da46d22a6f5a"
+    },
+    {
+      "sha": "c2454e006a61afc5be21834015bc168453260d99",
+      "raw_commit_sha256": "963768dae10223e765fba6a03458b94504eef14ac0e18bae5e9a7eb0046c3df1",
+      "git_object_id_verified": true,
+      "tree": "ea2f31a08c76d061f5d38bb59374da46d22a6f5a"
+    },
+    {
+      "sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "raw_commit_sha256": "5d10ce363dc7b6390435dcc839229bdbf111b602f74aaf93dd9ded40c09c475f",
+      "git_object_id_verified": true,
+      "tree": "ea2f31a08c76d061f5d38bb59374da46d22a6f5a"
+    }
+  ],
+  "candidate_execution": false,
+  "new_build": false
+}

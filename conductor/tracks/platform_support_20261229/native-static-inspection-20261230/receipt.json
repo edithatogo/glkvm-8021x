@@ -1,0 +1,533 @@
+{
+  "archive_directory": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives",
+  "artifact_execution": false,
+  "audit": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/native-audit.json",
+  "audit_sha256": "05c60ec8d11d72d6f812d9e507d11fa22a328cf622058f677a5625a25454e65e",
+  "built_artifact_inventory_complete": false,
+  "inspection_profile": "eight_primary_static_metadata_v2",
+  "inspector_sha256": "74fdd238ba792140165b4bbda454e388799319f831915a8a4b3269b6789ef091",
+  "minimum_runtime_qualified": false,
+  "network_requests": false,
+  "observed_at_utc": "2026-12-30T13:02:47.976114+00:00",
+  "original_identity": {
+    "head_sha": "f933adb57216c56d3478534c47e0f4b28f28f41a",
+    "repository": "edithatogo/glkvm-8021x",
+    "run_attempt": 1,
+    "run_id": 52751408792,
+    "source_commit": "c2454e006a61afc5be21834015bc168453260d99"
+  },
+  "package_lifecycle_qualified": false,
+  "production_support_approved": false,
+  "publication_authorized": false,
+  "qualification_limits": [
+    "The supplied audited receipt retains its own original source and native-execution scope.",
+    "This wrapper captures raw standard-tool output; it does not implement a binary metadata parser.",
+    "PE OS/subsystem versions and Mach-O deployment targets are linker declarations, not tested runtime compatibility.",
+    "Import and dylib metadata are not resolved transitive dependencies or a complete built-artifact SBOM.",
+    "ELF GNU version requirements are observed linked-symbol requirements, not tested libc, kernel or CPU minimums.",
+    "An ELF binary without PT_INTERP and DT_NEEDED has bounded static-linkage evidence only; musl runtime and lifecycle remain unqualified.",
+    "No binary execution, minimum-runtime, lifecycle, production-support or publication approval is performed."
+  ],
+  "required_archives": [
+    {
+      "artifact_id": 18242387035,
+      "bytes": 3972551,
+      "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18242387035.zip",
+      "sha256": "77c2c9e1bf911a507a430284944b738688d6cc2d829e9f6cdab6bb9d5e3cfba9",
+      "target_id": "linux-arm64-gnu"
+    },
+    {
+      "artifact_id": 18241983066,
+      "bytes": 4044324,
+      "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18241983066.zip",
+      "sha256": "a6aa27e4afa371f45e95ef48ffdb8b6c7f2f8c4ff226ee0e5b04da1760f95a26",
+      "target_id": "linux-arm64-musl"
+    },
+    {
+      "artifact_id": 18240579252,
+      "bytes": 4029047,
+      "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18240579252.zip",
+      "sha256": "94a4127640b806f113d071c4d79e4bf69af398e01186c67abeff6c70ce5d6570",
+      "target_id": "linux-x64-gnu"
+    },
+    {
+      "artifact_id": 18241434805,
+      "bytes": 4188521,
+      "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18241434805.zip",
+      "sha256": "2b6e8c2f9d17e53d4112ab0ade655e0e4f538d3cfa90b8e45e88cad108c98e91",
+      "target_id": "linux-x64-musl"
+    },
+    {
+      "artifact_id": 18242026385,
+      "bytes": 3735370,
+      "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18242026385.zip",
+      "sha256": "06853627945b97d325eb17f130e71d201b3f426374819070e9dbafb9e351991e",
+      "target_id": "macos-arm64"
+    },
+    {
+      "artifact_id": 18243050304,
+      "bytes": 3853129,
+      "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18243050304.zip",
+      "sha256": "f64b17e09ce3e5f8086993c98f796c255c10b168f3a788448db5013eae3be5ed",
+      "target_id": "macos-x64"
+    },
+    {
+      "artifact_id": 18242567216,
+      "bytes": 3274982,
+      "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18242567216.zip",
+      "sha256": "bce0cc739d9c5dc803f80dc7d54a204addd34869a6ec031b80688a83c1c0418d",
+      "target_id": "windows-arm64-msvc"
+    },
+    {
+      "artifact_id": 18241607875,
+      "bytes": 3335083,
+      "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18241607875.zip",
+      "sha256": "b64c9895f4f2eb4803f73fc29650c0ec94d51a486fa7779a00a3edfb6f9859c6",
+      "target_id": "windows-x64-msvc"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Static metadata dumps of original audited artifact bytes; interpretation pending",
+  "state": "static_dumps_captured_interpretation_pending",
+  "targets": [
+    {
+      "artifact": {
+        "artifact_id": 18242387035,
+        "bytes": 3972551,
+        "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18242387035.zip",
+        "sha256": "77c2c9e1bf911a507a430284944b738688d6cc2d829e9f6cdab6bb9d5e3cfba9",
+        "target_id": "linux-arm64-gnu"
+      },
+      "artifact_execution": false,
+      "binary": {
+        "identity": {
+          "arch": "aarch64",
+          "format": "ELF64",
+          "has_interpreter": true,
+          "machine": 183,
+          "needed_entries": 4,
+          "static_linkage_observed": false
+        },
+        "name": "ipkvm",
+        "sha256": "166d803e06956bf82ebfd7f944a25e9687f6f25fe6ff762de56fc07f20efa57a",
+        "size": 9881176
+      },
+      "binary_unchanged_after_inspection": true,
+      "binary_written_without_execute_permission": true,
+      "commands": [
+        {
+          "argv": [
+            "/workspace/scratch/d1ce05eacd8c/.tools/q06-llvm/install/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-readobj",
+            "--elf-output-style=GNU",
+            "--file-header",
+            "--program-headers",
+            "--dynamic-table",
+            "--needed-libs",
+            "--version-info",
+            "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/linux-arm64-gnu/ipkvm"
+          ],
+          "returncode": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/linux-arm64-gnu/llvm-readobj-stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 9452,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/linux-arm64-gnu/llvm-readobj-stdout.txt",
+            "sha256": "e68729e5ee8aab51c806ac6b8203761922dc5332ee053d09c3adfc17bcbacbaa"
+          }
+        }
+      ],
+      "selected_member": "ipkvm",
+      "target_id": "linux-arm64-gnu",
+      "triple": "aarch64-unknown-linux-gnu"
+    },
+    {
+      "artifact": {
+        "artifact_id": 18241983066,
+        "bytes": 4044324,
+        "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18241983066.zip",
+        "sha256": "a6aa27e4afa371f45e95ef48ffdb8b6c7f2f8c4ff226ee0e5b04da1760f95a26",
+        "target_id": "linux-arm64-musl"
+      },
+      "artifact_execution": false,
+      "binary": {
+        "identity": {
+          "arch": "aarch64",
+          "format": "ELF64",
+          "has_interpreter": false,
+          "machine": 183,
+          "needed_entries": 0,
+          "static_linkage_observed": true
+        },
+        "name": "ipkvm",
+        "sha256": "f4ab33647801710c8ff5eb3d510cb6676891471caa0d8a0cb0cc452c4390cb8c",
+        "size": 9790344
+      },
+      "binary_unchanged_after_inspection": true,
+      "binary_written_without_execute_permission": true,
+      "commands": [
+        {
+          "argv": [
+            "/workspace/scratch/d1ce05eacd8c/.tools/q06-llvm/install/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-readobj",
+            "--elf-output-style=GNU",
+            "--file-header",
+            "--program-headers",
+            "--dynamic-table",
+            "--needed-libs",
+            "--version-info",
+            "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/linux-arm64-musl/ipkvm"
+          ],
+          "returncode": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/linux-arm64-musl/llvm-readobj-stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 2099,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/linux-arm64-musl/llvm-readobj-stdout.txt",
+            "sha256": "b2101e2768a1db0c99b3fe91565d1c9b480e011c97578d66731330ff80c92bd9"
+          }
+        }
+      ],
+      "selected_member": "ipkvm",
+      "target_id": "linux-arm64-musl",
+      "triple": "aarch64-unknown-linux-musl"
+    },
+    {
+      "artifact": {
+        "artifact_id": 18240579252,
+        "bytes": 4029047,
+        "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18240579252.zip",
+        "sha256": "94a4127640b806f113d071c4d79e4bf69af398e01186c67abeff6c70ce5d6570",
+        "target_id": "linux-x64-gnu"
+      },
+      "artifact_execution": false,
+      "binary": {
+        "identity": {
+          "arch": "x86_64",
+          "format": "ELF64",
+          "has_interpreter": true,
+          "machine": 62,
+          "needed_entries": 4,
+          "static_linkage_observed": false
+        },
+        "name": "ipkvm",
+        "sha256": "75948b89c3e73602dce7d98fd51b219912c463f75d3459fca87c3a42dcfc4db5",
+        "size": 11102360
+      },
+      "binary_unchanged_after_inspection": true,
+      "binary_written_without_execute_permission": true,
+      "commands": [
+        {
+          "argv": [
+            "/workspace/scratch/d1ce05eacd8c/.tools/q06-llvm/install/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-readobj",
+            "--elf-output-style=GNU",
+            "--file-header",
+            "--program-headers",
+            "--dynamic-table",
+            "--needed-libs",
+            "--version-info",
+            "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/linux-x64-gnu/ipkvm"
+          ],
+          "returncode": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/linux-x64-gnu/llvm-readobj-stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 10142,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/linux-x64-gnu/llvm-readobj-stdout.txt",
+            "sha256": "7b852223e811a7bd0dfea96b1737cda425970f2c521a0dc4af94e67d85d987df"
+          }
+        }
+      ],
+      "selected_member": "ipkvm",
+      "target_id": "linux-x64-gnu",
+      "triple": "x86_64-unknown-linux-gnu"
+    },
+    {
+      "artifact": {
+        "artifact_id": 18241434805,
+        "bytes": 4188521,
+        "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18241434805.zip",
+        "sha256": "2b6e8c2f9d17e53d4112ab0ade655e0e4f538d3cfa90b8e45e88cad108c98e91",
+        "target_id": "linux-x64-musl"
+      },
+      "artifact_execution": false,
+      "binary": {
+        "identity": {
+          "arch": "x86_64",
+          "format": "ELF64",
+          "has_interpreter": false,
+          "machine": 62,
+          "needed_entries": 0,
+          "static_linkage_observed": true
+        },
+        "name": "ipkvm",
+        "sha256": "ef3c61388e4744d875f9fd4ae3533e2525e86ee371261804f43b66a2a627237b",
+        "size": 10917488
+      },
+      "binary_unchanged_after_inspection": true,
+      "binary_written_without_execute_permission": true,
+      "commands": [
+        {
+          "argv": [
+            "/workspace/scratch/d1ce05eacd8c/.tools/q06-llvm/install/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-readobj",
+            "--elf-output-style=GNU",
+            "--file-header",
+            "--program-headers",
+            "--dynamic-table",
+            "--needed-libs",
+            "--version-info",
+            "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/linux-x64-musl/ipkvm"
+          ],
+          "returncode": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/linux-x64-musl/llvm-readobj-stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 3501,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/linux-x64-musl/llvm-readobj-stdout.txt",
+            "sha256": "56c871be194484d4267c521dfcb1666061633d494695da33c030eb126459a912"
+          }
+        }
+      ],
+      "selected_member": "ipkvm",
+      "target_id": "linux-x64-musl",
+      "triple": "x86_64-unknown-linux-musl"
+    },
+    {
+      "artifact": {
+        "artifact_id": 18242026385,
+        "bytes": 3735370,
+        "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18242026385.zip",
+        "sha256": "06853627945b97d325eb17f130e71d201b3f426374819070e9dbafb9e351991e",
+        "target_id": "macos-arm64"
+      },
+      "artifact_execution": false,
+      "binary": {
+        "identity": {
+          "arch": "aarch64",
+          "format": "Mach-O64",
+          "machine": 16777228
+        },
+        "name": "ipkvm",
+        "sha256": "6fb63a40fbdd3f6a1c12dd7c9edba5a91818d6917170a5a3f816c0ee67bc926c",
+        "size": 9072208
+      },
+      "binary_unchanged_after_inspection": true,
+      "binary_written_without_execute_permission": true,
+      "commands": [
+        {
+          "argv": [
+            "/workspace/scratch/d1ce05eacd8c/.tools/q06-llvm/install/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-readobj",
+            "--file-header",
+            "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/macos-arm64/ipkvm"
+          ],
+          "returncode": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/macos-arm64/llvm-readobj-stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 532,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/macos-arm64/llvm-readobj-stdout.txt",
+            "sha256": "0fdd98d998c305f8f8d4466fa06249e6fa260ee2c4ed701735e17120c95c21e3"
+          }
+        },
+        {
+          "argv": [
+            "/workspace/scratch/d1ce05eacd8c/.tools/q06-llvm/install/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-objdump",
+            "--macho",
+            "--private-headers",
+            "--dylibs-used",
+            "--rpaths",
+            "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/macos-arm64/ipkvm"
+          ],
+          "returncode": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/macos-arm64/llvm-objdump-stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 8992,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/macos-arm64/llvm-objdump-stdout.txt",
+            "sha256": "602e9995323f230323a5c860b848a5227d23622e0f14f82ed08eefa64b60c4f2"
+          }
+        }
+      ],
+      "selected_member": "ipkvm",
+      "target_id": "macos-arm64",
+      "triple": "aarch64-apple-darwin"
+    },
+    {
+      "artifact": {
+        "artifact_id": 18243050304,
+        "bytes": 3853129,
+        "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18243050304.zip",
+        "sha256": "f64b17e09ce3e5f8086993c98f796c255c10b168f3a788448db5013eae3be5ed",
+        "target_id": "macos-x64"
+      },
+      "artifact_execution": false,
+      "binary": {
+        "identity": {
+          "arch": "x86_64",
+          "format": "Mach-O64",
+          "machine": 16777223
+        },
+        "name": "ipkvm",
+        "sha256": "dc65b2d0c3b1cef8388d6ab7c3f2d7b76b9fac827311c4d8b1743fe291485b70",
+        "size": 10104232
+      },
+      "binary_unchanged_after_inspection": true,
+      "binary_written_without_execute_permission": true,
+      "commands": [
+        {
+          "argv": [
+            "/workspace/scratch/d1ce05eacd8c/.tools/q06-llvm/install/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-readobj",
+            "--file-header",
+            "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/macos-x64/ipkvm"
+          ],
+          "returncode": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/macos-x64/llvm-readobj-stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 539,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/macos-x64/llvm-readobj-stdout.txt",
+            "sha256": "ea15a71f286842bb0ecbf0544204c0ba4d39d6506786f203ca650095191e1419"
+          }
+        },
+        {
+          "argv": [
+            "/workspace/scratch/d1ce05eacd8c/.tools/q06-llvm/install/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-objdump",
+            "--macho",
+            "--private-headers",
+            "--dylibs-used",
+            "--rpaths",
+            "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/macos-x64/ipkvm"
+          ],
+          "returncode": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/macos-x64/llvm-objdump-stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 8591,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/macos-x64/llvm-objdump-stdout.txt",
+            "sha256": "4abebb2f2bd74b90de57b2146508142c0b9841621dd28502a068148cc44362d1"
+          }
+        }
+      ],
+      "selected_member": "ipkvm",
+      "target_id": "macos-x64",
+      "triple": "x86_64-apple-darwin"
+    },
+    {
+      "artifact": {
+        "artifact_id": 18242567216,
+        "bytes": 3274982,
+        "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18242567216.zip",
+        "sha256": "bce0cc739d9c5dc803f80dc7d54a204addd34869a6ec031b80688a83c1c0418d",
+        "target_id": "windows-arm64-msvc"
+      },
+      "artifact_execution": false,
+      "binary": {
+        "identity": {
+          "arch": "aarch64",
+          "format": "PE",
+          "machine": 43620
+        },
+        "name": "ipkvm.exe",
+        "sha256": "b8b50b8054aa991cd91a4db2475397ba6a74ed197c4ef059dde2dfe947a539d0",
+        "size": 6702080
+      },
+      "binary_unchanged_after_inspection": true,
+      "binary_written_without_execute_permission": true,
+      "commands": [
+        {
+          "argv": [
+            "/workspace/scratch/d1ce05eacd8c/.tools/q06-llvm/install/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-readobj",
+            "--file-header",
+            "--coff-imports",
+            "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/windows-arm64-msvc/ipkvm.exe"
+          ],
+          "returncode": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/windows-arm64-msvc/llvm-readobj-stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 11413,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/windows-arm64-msvc/llvm-readobj-stdout.txt",
+            "sha256": "66f9761a6c662f5baa6c26d588724f28ac9538982bf37dbef4272f831521323c"
+          }
+        }
+      ],
+      "selected_member": "ipkvm.exe",
+      "target_id": "windows-arm64-msvc",
+      "triple": "aarch64-pc-windows-msvc"
+    },
+    {
+      "artifact": {
+        "artifact_id": 18241607875,
+        "bytes": 3335083,
+        "path": "/workspace/scratch/d1ce05eacd8c/evidence/consumer-metadata/hosted-native/archives/18241607875.zip",
+        "sha256": "b64c9895f4f2eb4803f73fc29650c0ec94d51a486fa7779a00a3edfb6f9859c6",
+        "target_id": "windows-x64-msvc"
+      },
+      "artifact_execution": false,
+      "binary": {
+        "identity": {
+          "arch": "x86_64",
+          "format": "PE",
+          "machine": 34404
+        },
+        "name": "ipkvm.exe",
+        "sha256": "cfd8504986d153c1dc4ed8feae612ae5481c76b61a96cb80360b7e905007a8fc",
+        "size": 7678464
+      },
+      "binary_unchanged_after_inspection": true,
+      "binary_written_without_execute_permission": true,
+      "commands": [
+        {
+          "argv": [
+            "/workspace/scratch/d1ce05eacd8c/.tools/q06-llvm/install/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-readobj",
+            "--file-header",
+            "--coff-imports",
+            "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/windows-x64-msvc/ipkvm.exe"
+          ],
+          "returncode": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/windows-x64-msvc/llvm-readobj-stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 11685,
+            "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/windows-x64-msvc/llvm-readobj-stdout.txt",
+            "sha256": "6b64e6e1d79cff3c40c67fea954aa94dd2aacede8ded979b45e0f23180ac6eae"
+          }
+        }
+      ],
+      "selected_member": "ipkvm.exe",
+      "target_id": "windows-x64-msvc",
+      "triple": "x86_64-pc-windows-msvc"
+    }
+  ],
+  "tool_files_verified": true,
+  "tooling_receipt": "/workspace/scratch/d1ce05eacd8c/evidence/q06/tooling/tooling-receipt.json",
+  "tooling_receipt_sha256": "c8178dc26057f3b0c6833649ac4e848458f82ba8a8609eae2a1b4c37ef6722f5"
+}

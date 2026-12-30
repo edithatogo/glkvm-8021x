@@ -1,0 +1,506 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-30 13:21:23 UTC",
+  "repository": "edithatogo/glkvm-8021x",
+  "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+  "check_counts": {
+    "success": 33,
+    "skipped": 2,
+    "failure": 0,
+    "cancelled": 0,
+    "neutral": 0
+  },
+  "workflow_count": 12,
+  "natural_push_workflows": 11,
+  "natural_workflow_run_followup": 1,
+  "workflow_dispatch_performed": false,
+  "manual_rerun_performed": false,
+  "record_type": "allowlisted_projection_of_original_provider_observation",
+  "original_snapshot_sha256": "6b23b26088c823a48c3c0133c4e2b4d6ad15c8cfc6b3bbeaf869b8ecc28fb8b1",
+  "original_snapshot_location": "Private Library evidence packet: evidence/consumer-metadata/hosted-native/received-main/monitor-snapshot-0004-terminal.json",
+  "projection_boundary": "Retains check/run identities and outcomes; omits account profiles, author identity fields and unrelated provider metadata.",
+  "checks": [
+    {
+      "id": 163289160538,
+      "name": "reconcile / reconcile",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52756868725/job/163289160538",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:20:42Z",
+      "completed_at": "2026-12-30T13:20:55Z"
+    },
+    {
+      "id": 163288664430,
+      "name": "Publish rust coverage",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974122/job/163288664430",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:20:32Z",
+      "completed_at": "2026-12-30T13:20:50Z"
+    },
+    {
+      "id": 163288664297,
+      "name": "Publish python coverage",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974122/job/163288664297",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:20:19Z",
+      "completed_at": "2026-12-30T13:20:38Z"
+    },
+    {
+      "id": 163284423541,
+      "name": "Detect ipkvm changes",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974852/job/163284423541",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-30T13:05:17Z",
+      "completed_at": "2026-12-30T13:05:16Z"
+    },
+    {
+      "id": 163284422063,
+      "name": "reconcile / reconcile",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974829/job/163284422063",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:13:23Z",
+      "completed_at": "2026-12-30T13:13:37Z"
+    },
+    {
+      "id": 163284421025,
+      "name": "Miri (pure-Rust modules)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974852/job/163284421025",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:13:45Z",
+      "completed_at": "2026-12-30T13:15:05Z"
+    },
+    {
+      "id": 163284420966,
+      "name": "advisory-audit / advisory-audit",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974852/job/163284420966",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:12:23Z",
+      "completed_at": "2026-12-30T13:12:41Z"
+    },
+    {
+      "id": 163284420912,
+      "name": "Maintained official clients (legacy metadata only)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974852/job/163284420912",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:15:32Z",
+      "completed_at": "2026-12-30T13:16:56Z"
+    },
+    {
+      "id": 163284420888,
+      "name": "dependency-review",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974197/job/163284420888",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-30T13:05:17Z",
+      "completed_at": "2026-12-30T13:05:16Z"
+    },
+    {
+      "id": 163284420850,
+      "name": "MSRV check (1.99.0)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974852/job/163284420850",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:15:11Z",
+      "completed_at": "2026-12-30T13:16:40Z"
+    },
+    {
+      "id": 163284420821,
+      "name": "dependency-policy / dependency-policy",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974852/job/163284420821",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:12:03Z",
+      "completed_at": "2026-12-30T13:12:45Z"
+    },
+    {
+      "id": 163284420249,
+      "name": "rust",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974852/job/163284420249",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:11:57Z",
+      "completed_at": "2026-12-30T13:13:36Z"
+    },
+    {
+      "id": 163284418484,
+      "name": "analysis",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974271/job/163284418484",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:12:45Z",
+      "completed_at": "2026-12-30T13:13:24Z"
+    },
+    {
+      "id": 163284418442,
+      "name": "python-coverage",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974122/job/163284418442",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:11:50Z",
+      "completed_at": "2026-12-30T13:12:47Z"
+    },
+    {
+      "id": 163284418364,
+      "name": "Benchmark/profile regression gate",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974167/job/163284418364",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:16:10Z",
+      "completed_at": "2026-12-30T13:16:22Z"
+    },
+    {
+      "id": 163284418269,
+      "name": "privacy-and-secrets",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974176/job/163284418269",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:12:22Z",
+      "completed_at": "2026-12-30T13:12:50Z"
+    },
+    {
+      "id": 163284418228,
+      "name": "pip-audit (hash-pinned requirements)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974167/job/163284418228",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:15:58Z",
+      "completed_at": "2026-12-30T13:16:13Z"
+    },
+    {
+      "id": 163284418200,
+      "name": "Native application (linux-arm64-gnu)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974083/job/163284418200",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:12:47Z",
+      "completed_at": "2026-12-30T13:14:39Z"
+    },
+    {
+      "id": 163284418157,
+      "name": "Native application (windows-arm64-msvc)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974083/job/163284418157",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:13:34Z",
+      "completed_at": "2026-12-30T13:16:53Z"
+    },
+    {
+      "id": 163284418084,
+      "name": "Native application (macos-x64)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974083/job/163284418084",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:09:51Z",
+      "completed_at": "2026-12-30T13:18:36Z"
+    },
+    {
+      "id": 163284418037,
+      "name": "Hypothesis property tests",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974167/job/163284418037",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:13:42Z",
+      "completed_at": "2026-12-30T13:14:00Z"
+    },
+    {
+      "id": 163284418021,
+      "name": "actionlint, hadolint, typos, lychee (offline links)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974167/job/163284418021",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:15:36Z",
+      "completed_at": "2026-12-30T13:15:50Z"
+    },
+    {
+      "id": 163284418019,
+      "name": "Native application (linux-arm64-musl)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974083/job/163284418019",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:10:10Z",
+      "completed_at": "2026-12-30T13:12:14Z"
+    },
+    {
+      "id": 163284417975,
+      "name": "Native application (macos-arm64)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974083/job/163284417975",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:09:37Z",
+      "completed_at": "2026-12-30T13:12:39Z"
+    },
+    {
+      "id": 163284417964,
+      "name": "Analyze (rust)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974169/job/163284417964",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:13:40Z",
+      "completed_at": "2026-12-30T13:17:46Z"
+    },
+    {
+      "id": 163284417958,
+      "name": "test",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974197/job/163284417958",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:10:16Z",
+      "completed_at": "2026-12-30T13:10:33Z"
+    },
+    {
+      "id": 163284417949,
+      "name": "Native application (windows-x64-msvc)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974083/job/163284417949",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:13:35Z",
+      "completed_at": "2026-12-30T13:16:25Z"
+    },
+    {
+      "id": 163284417944,
+      "name": "Native application (linux-x64-gnu)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974083/job/163284417944",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:16:25Z",
+      "completed_at": "2026-12-30T13:18:40Z"
+    },
+    {
+      "id": 163284417894,
+      "name": "Analyze (python)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974169/job/163284417894",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:13:41Z",
+      "completed_at": "2026-12-30T13:14:42Z"
+    },
+    {
+      "id": 163284417692,
+      "name": "zizmor",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974209/job/163284417692",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:10:57Z",
+      "completed_at": "2026-12-30T13:11:16Z"
+    },
+    {
+      "id": 163284417648,
+      "name": "rust-coverage",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974122/job/163284417648",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:09:47Z",
+      "completed_at": "2026-12-30T13:11:10Z"
+    },
+    {
+      "id": 163284417619,
+      "name": "AST mutation (agent-plane/agent-kvmd.py)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974167/job/163284417619",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:09:50Z",
+      "completed_at": "2026-12-30T13:10:59Z"
+    },
+    {
+      "id": 163284417540,
+      "name": "audit",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974175/job/163284417540",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:09:56Z",
+      "completed_at": "2026-12-30T13:10:05Z"
+    },
+    {
+      "id": 163284417446,
+      "name": "Analyze (actions)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974169/job/163284417446",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:12:04Z",
+      "completed_at": "2026-12-30T13:12:43Z"
+    },
+    {
+      "id": 163284417378,
+      "name": "Native application (linux-x64-musl)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974083/job/163284417378",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T13:09:29Z",
+      "completed_at": "2026-12-30T13:11:31Z"
+    }
+  ],
+  "workflow_runs": [
+    {
+      "id": 52756868725,
+      "name": "Merge conflict reconciliation",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "event": "workflow_run",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52756868725",
+      "run_attempt": 1
+    },
+    {
+      "id": 52755974176,
+      "name": "Privacy and secrets",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974176",
+      "run_attempt": 1
+    },
+    {
+      "id": 52755974271,
+      "name": "Scorecard supply-chain security",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974271",
+      "run_attempt": 1
+    },
+    {
+      "id": 52755974829,
+      "name": "Merge conflict reconciliation",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974829",
+      "run_attempt": 1
+    },
+    {
+      "id": 52755974197,
+      "name": "Lint & Smoke Test",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974197",
+      "run_attempt": 1
+    },
+    {
+      "id": 52755974175,
+      "name": "Conductor coherence (read-only)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974175",
+      "run_attempt": 1
+    },
+    {
+      "id": 52755974209,
+      "name": "GitHub Actions security lint",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974209",
+      "run_attempt": 1
+    },
+    {
+      "id": 52755974167,
+      "name": "Quality Gates",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974167",
+      "run_attempt": 1
+    },
+    {
+      "id": 52755974852,
+      "name": "Rust CI (ipkvm)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974852",
+      "run_attempt": 1
+    },
+    {
+      "id": 52755974169,
+      "name": "CodeQL",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974169",
+      "run_attempt": 1
+    },
+    {
+      "id": 52755974083,
+      "name": "Native application platform evidence",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974083",
+      "run_attempt": 1
+    },
+    {
+      "id": 52755974122,
+      "name": "Coverage (Rust & Python)",
+      "head_sha": "d185b43dbba751baf6511e104b785e568455c3a6",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/glkvm-8021x/actions/runs/52755974122",
+      "run_attempt": 1
+    }
+  ],
+  "native_audit": {
+    "path": "received-main-native-audit.json",
+    "sha256": "a03090b0d9bb29d3487270a9cc9698fe7bf35e50129a9bb7c64ce7aec4524758"
+  },
+  "observed_repeatability": {
+    "path": "observed-repeatability.json",
+    "sha256": "42b428f189f8248c0590e9010290a6b224a754c4c930bf3ef9301db506a4faee",
+    "binary_digest_and_size_matches": 8,
+    "independent_reproducibility_qualified": false
+  }
+}

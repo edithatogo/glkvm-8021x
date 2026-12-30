@@ -275,8 +275,10 @@ or statistical reliability measurements. No device operation is added.
 - [x] Correct fixture helpers using `Result` and preserve all assertions.
 - [x] Pass local exact Rust 1.99.0 tests, formatting and strict all-target Clippy.
 - [x] Resolve the independent helper review finding without lint suppression.
-- [ ] Verify exact-candidate hosted checks and fresh native receipts.
-- [ ] Complete protected receiving and reconcile its evidence.
+- [x] Verify exact-candidate hosted checks and fresh native receipts.
+- [x] Complete protected receiving and reconcile its evidence.
 
 See the [source-bound increment](../maturity_alignment_20261229/metadata-benchmark-increment-20261230.md).
 Modern and operational-device interoperability remain unqualified.
+
+PR82 receiving is bound to [the source and hosted evidence](../maturity_alignment_20261229/metadata-benchmark-receiving-20261230/README.md). Its historical preparation and failed local attempts remain unchanged.

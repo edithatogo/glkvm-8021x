@@ -1,0 +1,71 @@
+{
+  "archive_bytes_reread_by_reviewer": 0,
+  "blocking_findings": [],
+  "independently_recounted": {
+    "cached_registry_manifests_without_declared_rust_version": 35,
+    "collected_license_files": 421,
+    "dependency_edges": 515,
+    "lock_packages": 230,
+    "packages_with_collected_license_files": 225,
+    "packages_with_declared_license_metadata": 230,
+    "registry_packages": 229,
+    "unavailable_registry_metadata": 0,
+    "verified_cached_registry_archives": 229,
+    "workspace_packages": 1
+  },
+  "integration_note": "The unchanged source-lock-license-assessment.md remains the historical partial-cache assessment. Current receiving documentation should cite complete-source/complete-source-receipt.json for completed metadata coverage and retain the explicit collection-versus-generator distinction.",
+  "limits": [
+    "Complete source-lock metadata means metadata for 229 registry packages plus one workspace package. It does not imply target-feature selection or a complete built-artifact SBOM.",
+    "421 selected licence texts cover 225 packages; five packages have declarations but no texts under the stated selection rules. Nested vendored components and shipping obligations remain unqualified.",
+    "Archive verification is assessed from inspected unchanged code, recorded checksum concordance and successful-run receipts; this reviewer did not independently rehash the 229 archives.",
+    "Direct byte comparison establishes that retained outputs from the two recorded local runs match; no independent or cross-host build reproducibility is asserted.",
+    "No new vulnerability/advisory audit, legal determination, provenance authentication, platform minimum-runtime, lifecycle, release or production-support qualification is established."
+  ],
+  "package_or_candidate_execution": false,
+  "packages_without_selected_license_texts": [
+    "jni@0.22.5",
+    "jni-macros@0.22.5",
+    "jni-sys-macros@0.4.1",
+    "r-efi@7.2.0",
+    "rustls-platform-verifier-android@0.2.0"
+  ],
+  "phase_distinction": {
+    "collection": "The retained cargo 1.99 fetch --locked record reports exit 0 and network acquisition. Its log names exactly the 46 previously unavailable packages. Collection used normal Cargo cache population/extraction; it is not described as entirely offline or non-extracting.",
+    "generator": "The unchanged reviewed generator subsequently read the completed cache twice, with OUTPUT directed to separate retained run directories. Its own method remains offline, non-extracting and non-executing.",
+    "review": "This review read source, metadata, logs and generated outputs only. It did not rerun Cargo, the generator, cached-archive hashing, package extraction, build scripts or target executables."
+  },
+  "record_type": "independent_q06_complete_source_inventory_review",
+  "repository_changes": false,
+  "result": "accepted_for_complete_lock_metadata_and_bounded_licence_text_inventory",
+  "reviewed_at_utc": "2026-12-30T11:50:42.305888+00:00",
+  "reviewed_file_identities": {
+    "../complete-source-fetch.log": "2c302fb3db028bb91ee8961fc156b17a7d816be417663f3956833caed74a1b70",
+    "../generate_source_lock_inventory.py": "952b91aa312834103b6f3c935cc2b0f5da87fc706dbe5f102ef752f2e8f4f611",
+    "complete-source-receipt.json": "59602ea0918abe031f8ee6946204b73786dfe70a44879956fbae6c0a84f17e07",
+    "current_ipkvm_Cargo.lock": "5425ba2fbd0ed7daca21d8bc759292b6829f7fd5f195dab403547decaf6fd53f",
+    "ipkvm-source-lock-license-inventory.json": "78ebcaa3d769ec6d3973de32fa6d59c1ddcbb8f25bd2a937da87fc86e1a2bc60",
+    "ipkvm-source-lock.cdx.json": "4ddaaf651a34e61a6e1585e6e0dbd1c883d978fd45c4e0b371e9d393e061c4ea",
+    "prior_independent_review": "d4890190d72ead82f1b3e8a7e774e5e9ca449840fa0a54f6ca5887eae9346542"
+  },
+  "reviewer": "scientific_assurance, independent of collection and inventory implementation",
+  "schema_version": 1,
+  "source_baseline": "3196964cffa6fecac987d6c285ae18979da92903",
+  "verified_checks": {
+    "all_229_cached_manifest_comparison_records_true": true,
+    "all_229_recorded_archive_checksums_match_lock": true,
+    "all_230_raw_license_declarations_nonempty": true,
+    "all_run_and_final_output_hashes_match_receipt": true,
+    "all_six_source_bindings_unchanged_and_match_current_files": true,
+    "both_successful_run_log_hashes_and_contents_match_receipt": true,
+    "cyclonedx_bytes_unchanged_from_previously_reviewed_partial_inventory": true,
+    "explicit_declared_license_file_missing_records": 0,
+    "fetch_downloaded_package_set_exactly_matches_46_previous_missing_packages": true,
+    "fetch_log_hash_matches_receipt": true,
+    "generator_unchanged_since_prior_independent_review": true,
+    "hosted_built_artifact_shipping_release_and_support_flags_held": true,
+    "lock_package_identities_exact": true,
+    "partial_cache_inventory_receipt_and_cyclonedx_preserved": true,
+    "retained_run1_run2_and_final_cyclonedx_bytes_identical": true,
+    "retained_run1_run2_and_final_inventory_bytes_identical": true
+  }
+}

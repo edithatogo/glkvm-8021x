@@ -1,0 +1,4570 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "adler2@2.0.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
+        }
+      ],
+      "name": "adler2",
+      "purl": "pkg:cargo/adler2@2.0.1",
+      "type": "library",
+      "version": "2.0.1"
+    },
+    {
+      "bom-ref": "android_system_properties@0.1.7",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
+        }
+      ],
+      "name": "android_system_properties",
+      "purl": "pkg:cargo/android_system_properties@0.1.7",
+      "type": "library",
+      "version": "0.1.7"
+    },
+    {
+      "bom-ref": "anstream@1.0.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
+        }
+      ],
+      "name": "anstream",
+      "purl": "pkg:cargo/anstream@1.0.1",
+      "type": "library",
+      "version": "1.0.1"
+    },
+    {
+      "bom-ref": "anstyle@1.0.15",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
+        }
+      ],
+      "name": "anstyle",
+      "purl": "pkg:cargo/anstyle@1.0.15",
+      "type": "library",
+      "version": "1.0.15"
+    },
+    {
+      "bom-ref": "anstyle-parse@1.0.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
+        }
+      ],
+      "name": "anstyle-parse",
+      "purl": "pkg:cargo/anstyle-parse@1.0.1",
+      "type": "library",
+      "version": "1.0.1"
+    },
+    {
+      "bom-ref": "anstyle-query@1.1.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
+        }
+      ],
+      "name": "anstyle-query",
+      "purl": "pkg:cargo/anstyle-query@1.1.6",
+      "type": "library",
+      "version": "1.1.6"
+    },
+    {
+      "bom-ref": "anstyle-wincon@3.0.12",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
+        }
+      ],
+      "name": "anstyle-wincon",
+      "purl": "pkg:cargo/anstyle-wincon@3.0.12",
+      "type": "library",
+      "version": "3.0.12"
+    },
+    {
+      "bom-ref": "anyhow@1.0.105",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+        }
+      ],
+      "name": "anyhow",
+      "purl": "pkg:cargo/anyhow@1.0.105",
+      "type": "library",
+      "version": "1.0.105"
+    },
+    {
+      "bom-ref": "atomic-waker@1.1.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
+        }
+      ],
+      "name": "atomic-waker",
+      "purl": "pkg:cargo/atomic-waker@1.1.2",
+      "type": "library",
+      "version": "1.1.2"
+    },
+    {
+      "bom-ref": "autocfg@1.5.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
+        }
+      ],
+      "name": "autocfg",
+      "purl": "pkg:cargo/autocfg@1.5.2",
+      "type": "library",
+      "version": "1.5.2"
+    },
+    {
+      "bom-ref": "aws-lc-rs@1.20.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2dbbdc8722ddc7f6da71858a981715a41419aec33c97fee383567cece1b67ba8"
+        }
+      ],
+      "name": "aws-lc-rs",
+      "purl": "pkg:cargo/aws-lc-rs@1.20.0",
+      "type": "library",
+      "version": "1.20.0"
+    },
+    {
+      "bom-ref": "aws-lc-sys@0.48.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "82ec955e13eec806cd038e664fd67b891ed5df90d973b525ce6b61464f0e2563"
+        }
+      ],
+      "name": "aws-lc-sys",
+      "purl": "pkg:cargo/aws-lc-sys@0.48.0",
+      "type": "library",
+      "version": "0.48.0"
+    },
+    {
+      "bom-ref": "base64@0.23.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
+        }
+      ],
+      "name": "base64",
+      "purl": "pkg:cargo/base64@0.23.1",
+      "type": "library",
+      "version": "0.23.1"
+    },
+    {
+      "bom-ref": "bit-set@0.11.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "56d87354e4229f54a44f7bf2435906a4656dba36026ab6eaca629a2c436a691c"
+        }
+      ],
+      "name": "bit-set",
+      "purl": "pkg:cargo/bit-set@0.11.1",
+      "type": "library",
+      "version": "0.11.1"
+    },
+    {
+      "bom-ref": "bit-vec@0.10.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "72503af1e72be411d74ca45cd6b309878fcb35354e252fc2a3a8bda3a97082a0"
+        }
+      ],
+      "name": "bit-vec",
+      "purl": "pkg:cargo/bit-vec@0.10.2",
+      "type": "library",
+      "version": "0.10.2"
+    },
+    {
+      "bom-ref": "bitflags@2.13.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
+        }
+      ],
+      "name": "bitflags",
+      "purl": "pkg:cargo/bitflags@2.13.2",
+      "type": "library",
+      "version": "2.13.2"
+    },
+    {
+      "bom-ref": "block-buffer@0.12.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+        }
+      ],
+      "name": "block-buffer",
+      "purl": "pkg:cargo/block-buffer@0.12.3",
+      "type": "library",
+      "version": "0.12.3"
+    },
+    {
+      "bom-ref": "borsh@1.9.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8a1f4a482976d8fcdf7c3077aace5d52caadd1a736cd79dbceeb339a934c6706"
+        }
+      ],
+      "name": "borsh",
+      "purl": "pkg:cargo/borsh@1.9.0",
+      "type": "library",
+      "version": "1.9.0"
+    },
+    {
+      "bom-ref": "borsh-derive@1.9.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b1a69e8200f49ed7aa75b19107fae0a78aaf87356cb2383f959e4933a22f44c5"
+        }
+      ],
+      "name": "borsh-derive",
+      "purl": "pkg:cargo/borsh-derive@1.9.0",
+      "type": "library",
+      "version": "1.9.0"
+    },
+    {
+      "bom-ref": "bumpalo@3.20.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+        }
+      ],
+      "name": "bumpalo",
+      "purl": "pkg:cargo/bumpalo@3.20.4",
+      "type": "library",
+      "version": "3.20.4"
+    },
+    {
+      "bom-ref": "bytemuck@1.25.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "95832e849adfb21180ccb6826a99da14e5d266ae5c2e668e1602cf234f153797"
+        }
+      ],
+      "name": "bytemuck",
+      "purl": "pkg:cargo/bytemuck@1.25.2",
+      "type": "library",
+      "version": "1.25.2"
+    },
+    {
+      "bom-ref": "byteorder-lite@0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8f1fe948ff07f4bd06c30984e69f5b4899c516a3ef74f34df92a2df2ab535495"
+        }
+      ],
+      "name": "byteorder-lite",
+      "purl": "pkg:cargo/byteorder-lite@0.1.0",
+      "type": "library",
+      "version": "0.1.0"
+    },
+    {
+      "bom-ref": "bytes@1.12.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
+        }
+      ],
+      "name": "bytes",
+      "purl": "pkg:cargo/bytes@1.12.2",
+      "type": "library",
+      "version": "1.12.2"
+    },
+    {
+      "bom-ref": "cc@1.16.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4"
+        }
+      ],
+      "name": "cc",
+      "purl": "pkg:cargo/cc@1.16.0",
+      "type": "library",
+      "version": "1.16.0"
+    },
+    {
+      "bom-ref": "cfg-if@1.0.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+        }
+      ],
+      "name": "cfg-if",
+      "purl": "pkg:cargo/cfg-if@1.0.5",
+      "type": "library",
+      "version": "1.0.5"
+    },
+    {
+      "bom-ref": "cfg_aliases@0.2.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
+        }
+      ],
+      "name": "cfg_aliases",
+      "purl": "pkg:cargo/cfg_aliases@0.2.2",
+      "type": "library",
+      "version": "0.2.2"
+    },
+    {
+      "bom-ref": "chacha20@0.10.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
+        }
+      ],
+      "name": "chacha20",
+      "purl": "pkg:cargo/chacha20@0.10.2",
+      "type": "library",
+      "version": "0.10.2"
+    },
+    {
+      "bom-ref": "clap@4.6.10",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "50066ca966813ca8957ee15361752f19424a8ff620dbe9c8993d9f99d99b04b3"
+        }
+      ],
+      "name": "clap",
+      "purl": "pkg:cargo/clap@4.6.10",
+      "type": "library",
+      "version": "4.6.10"
+    },
+    {
+      "bom-ref": "clap_builder@4.6.10",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a0ed97c96ef4efb3cc84e09fa388df4463e7cc3224ec38d7b1d9e45749333590"
+        }
+      ],
+      "name": "clap_builder",
+      "purl": "pkg:cargo/clap_builder@4.6.10",
+      "type": "library",
+      "version": "4.6.10"
+    },
+    {
+      "bom-ref": "clap_derive@4.6.9",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b4c174f11f949b9ca8c60580925e282b9cbd5454750e506f08648b2038080cd7"
+        }
+      ],
+      "name": "clap_derive",
+      "purl": "pkg:cargo/clap_derive@4.6.9",
+      "type": "library",
+      "version": "4.6.9"
+    },
+    {
+      "bom-ref": "clap_lex@1.1.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
+        }
+      ],
+      "name": "clap_lex",
+      "purl": "pkg:cargo/clap_lex@1.1.2",
+      "type": "library",
+      "version": "1.1.2"
+    },
+    {
+      "bom-ref": "cmake@0.1.58",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c0f78a02292a74a88ac736019ab962ece0bc380e3f977bf72e376c5d78ff0678"
+        }
+      ],
+      "name": "cmake",
+      "purl": "pkg:cargo/cmake@0.1.58",
+      "type": "library",
+      "version": "0.1.58"
+    },
+    {
+      "bom-ref": "colorchoice@1.0.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
+        }
+      ],
+      "name": "colorchoice",
+      "purl": "pkg:cargo/colorchoice@1.0.6",
+      "type": "library",
+      "version": "1.0.6"
+    },
+    {
+      "bom-ref": "const-oid@0.10.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
+        }
+      ],
+      "name": "const-oid",
+      "purl": "pkg:cargo/const-oid@0.10.3",
+      "type": "library",
+      "version": "0.10.3"
+    },
+    {
+      "bom-ref": "core-foundation@0.10.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b2a6cd9ae233e7f62ba4e9353e81a88df7fc8a5987b8d445b4d90c879bd156f6"
+        }
+      ],
+      "name": "core-foundation",
+      "purl": "pkg:cargo/core-foundation@0.10.1",
+      "type": "library",
+      "version": "0.10.1"
+    },
+    {
+      "bom-ref": "core-foundation-sys@0.8.7",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
+        }
+      ],
+      "name": "core-foundation-sys",
+      "purl": "pkg:cargo/core-foundation-sys@0.8.7",
+      "type": "library",
+      "version": "0.8.7"
+    },
+    {
+      "bom-ref": "core_detect@1.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48"
+        }
+      ],
+      "name": "core_detect",
+      "purl": "pkg:cargo/core_detect@1.0.0",
+      "type": "library",
+      "version": "1.0.0"
+    },
+    {
+      "bom-ref": "cpufeatures@0.3.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f"
+        }
+      ],
+      "name": "cpufeatures",
+      "purl": "pkg:cargo/cpufeatures@0.3.2",
+      "type": "library",
+      "version": "0.3.2"
+    },
+    {
+      "bom-ref": "crc32fast@1.5.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fd9ae8fcb3ea71b0b26338b4ffb13006bb175de8fd07921089a906ce7e5e6945"
+        }
+      ],
+      "name": "crc32fast",
+      "purl": "pkg:cargo/crc32fast@1.5.6",
+      "type": "library",
+      "version": "1.5.6"
+    },
+    {
+      "bom-ref": "crypto-common@0.2.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+        }
+      ],
+      "name": "crypto-common",
+      "purl": "pkg:cargo/crypto-common@0.2.2",
+      "type": "library",
+      "version": "0.2.2"
+    },
+    {
+      "bom-ref": "data-encoding@2.11.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4583a4551df46e2792f82ceeac45e850d2e2d5debba0b91f102385cda5b11f06"
+        }
+      ],
+      "name": "data-encoding",
+      "purl": "pkg:cargo/data-encoding@2.11.1",
+      "type": "library",
+      "version": "2.11.1"
+    },
+    {
+      "bom-ref": "digest@0.11.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+        }
+      ],
+      "name": "digest",
+      "purl": "pkg:cargo/digest@0.11.3",
+      "type": "library",
+      "version": "0.11.3"
+    },
+    {
+      "bom-ref": "displaydoc@0.2.7",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8"
+        }
+      ],
+      "name": "displaydoc",
+      "purl": "pkg:cargo/displaydoc@0.2.7",
+      "type": "library",
+      "version": "0.2.7"
+    },
+    {
+      "bom-ref": "dunce@1.0.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813"
+        }
+      ],
+      "name": "dunce",
+      "purl": "pkg:cargo/dunce@1.0.5",
+      "type": "library",
+      "version": "1.0.5"
+    },
+    {
+      "bom-ref": "equivalent@1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
+        }
+      ],
+      "name": "equivalent",
+      "purl": "pkg:cargo/equivalent@1.0.3",
+      "type": "library",
+      "version": "1.0.3"
+    },
+    {
+      "bom-ref": "errno@0.3.15",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
+        }
+      ],
+      "name": "errno",
+      "purl": "pkg:cargo/errno@0.3.15",
+      "type": "library",
+      "version": "0.3.15"
+    },
+    {
+      "bom-ref": "fastrand@2.5.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
+        }
+      ],
+      "name": "fastrand",
+      "purl": "pkg:cargo/fastrand@2.5.0",
+      "type": "library",
+      "version": "2.5.0"
+    },
+    {
+      "bom-ref": "fdeflate@0.3.7",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1e6853b52649d4ac5c0bd02320cddc5ba956bdb407c4b75a2c6b75bf51500f8c"
+        }
+      ],
+      "name": "fdeflate",
+      "purl": "pkg:cargo/fdeflate@0.3.7",
+      "type": "library",
+      "version": "0.3.7"
+    },
+    {
+      "bom-ref": "find-msvc-tools@0.1.18",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
+        }
+      ],
+      "name": "find-msvc-tools",
+      "purl": "pkg:cargo/find-msvc-tools@0.1.18",
+      "type": "library",
+      "version": "0.1.18"
+    },
+    {
+      "bom-ref": "flate2@1.1.11",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "626d4928326b646e70f65ed36fc7cf9f206bdb68a0019ee7c6b4709da4e084c4"
+        }
+      ],
+      "name": "flate2",
+      "purl": "pkg:cargo/flate2@1.1.11",
+      "type": "library",
+      "version": "1.1.11"
+    },
+    {
+      "bom-ref": "fnv@1.0.7",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
+        }
+      ],
+      "name": "fnv",
+      "purl": "pkg:cargo/fnv@1.0.7",
+      "type": "library",
+      "version": "1.0.7"
+    },
+    {
+      "bom-ref": "form_urlencoded@1.2.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
+        }
+      ],
+      "name": "form_urlencoded",
+      "purl": "pkg:cargo/form_urlencoded@1.2.3",
+      "type": "library",
+      "version": "1.2.3"
+    },
+    {
+      "bom-ref": "futures-channel@0.3.34",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b1f9e3d69d39e4862ffed03ed071a76f9a13ba1d9109d355b0f0aa6b15e393c4"
+        }
+      ],
+      "name": "futures-channel",
+      "purl": "pkg:cargo/futures-channel@0.3.34",
+      "type": "library",
+      "version": "0.3.34"
+    },
+    {
+      "bom-ref": "futures-core@0.3.34",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
+        }
+      ],
+      "name": "futures-core",
+      "purl": "pkg:cargo/futures-core@0.3.34",
+      "type": "library",
+      "version": "0.3.34"
+    },
+    {
+      "bom-ref": "futures-io@0.3.34",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "53c0fa8157de1303bfffdaa1cc2a673bfffb60102f76b0ef4441659124373fed"
+        }
+      ],
+      "name": "futures-io",
+      "purl": "pkg:cargo/futures-io@0.3.34",
+      "type": "library",
+      "version": "0.3.34"
+    },
+    {
+      "bom-ref": "futures-sink@0.3.34",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1944426bf7d03f1d14f708785e4b33efd750b36d48a157b836b3efc15ede8e1d"
+        }
+      ],
+      "name": "futures-sink",
+      "purl": "pkg:cargo/futures-sink@0.3.34",
+      "type": "library",
+      "version": "0.3.34"
+    },
+    {
+      "bom-ref": "futures-task@0.3.34",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd"
+        }
+      ],
+      "name": "futures-task",
+      "purl": "pkg:cargo/futures-task@0.3.34",
+      "type": "library",
+      "version": "0.3.34"
+    },
+    {
+      "bom-ref": "futures-util@0.3.34",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc"
+        }
+      ],
+      "name": "futures-util",
+      "purl": "pkg:cargo/futures-util@0.3.34",
+      "type": "library",
+      "version": "0.3.34"
+    },
+    {
+      "bom-ref": "getrandom@0.2.17",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0"
+        }
+      ],
+      "name": "getrandom",
+      "purl": "pkg:cargo/getrandom@0.2.17",
+      "type": "library",
+      "version": "0.2.17"
+    },
+    {
+      "bom-ref": "getrandom@0.4.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5f75376cdd048a779756122d303fbc591883b726d51683b0d6f681990d188f3f"
+        }
+      ],
+      "name": "getrandom",
+      "purl": "pkg:cargo/getrandom@0.4.4",
+      "type": "library",
+      "version": "0.4.4"
+    },
+    {
+      "bom-ref": "hashbrown@0.17.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
+        }
+      ],
+      "name": "hashbrown",
+      "purl": "pkg:cargo/hashbrown@0.17.2",
+      "type": "library",
+      "version": "0.17.2"
+    },
+    {
+      "bom-ref": "heck@0.5.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+        }
+      ],
+      "name": "heck",
+      "purl": "pkg:cargo/heck@0.5.0",
+      "type": "library",
+      "version": "0.5.0"
+    },
+    {
+      "bom-ref": "http@1.6.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05"
+        }
+      ],
+      "name": "http",
+      "purl": "pkg:cargo/http@1.6.0",
+      "type": "library",
+      "version": "1.6.0"
+    },
+    {
+      "bom-ref": "http-body@1.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ca2a8f2913ee65f60facd6a5905613afaa448497a0230cc41ce022d93290bc2c"
+        }
+      ],
+      "name": "http-body",
+      "purl": "pkg:cargo/http-body@1.1.0",
+      "type": "library",
+      "version": "1.1.0"
+    },
+    {
+      "bom-ref": "http-body-util@0.1.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "23169fe34a5fbcdd3f3862e78fb9b6fccd5f02a6dc6f732547005d45631ce71c"
+        }
+      ],
+      "name": "http-body-util",
+      "purl": "pkg:cargo/http-body-util@0.1.5",
+      "type": "library",
+      "version": "0.1.5"
+    },
+    {
+      "bom-ref": "httparse@1.10.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87"
+        }
+      ],
+      "name": "httparse",
+      "purl": "pkg:cargo/httparse@1.10.1",
+      "type": "library",
+      "version": "1.10.1"
+    },
+    {
+      "bom-ref": "hybrid-array@0.4.16",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89"
+        }
+      ],
+      "name": "hybrid-array",
+      "purl": "pkg:cargo/hybrid-array@0.4.16",
+      "type": "library",
+      "version": "0.4.16"
+    },
+    {
+      "bom-ref": "hyper@1.13.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0b4103e2402359816f712c8d94e2258d6a1af36030e67bdec27448b22526eb0c"
+        }
+      ],
+      "name": "hyper",
+      "purl": "pkg:cargo/hyper@1.13.1",
+      "type": "library",
+      "version": "1.13.1"
+    },
+    {
+      "bom-ref": "hyper-rustls@0.27.11",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9c0534eaceb2efbacd90cfc1e9263d6b58a94340cafa4f0c3f093181ff5826a1"
+        }
+      ],
+      "name": "hyper-rustls",
+      "purl": "pkg:cargo/hyper-rustls@0.27.11",
+      "type": "library",
+      "version": "0.27.11"
+    },
+    {
+      "bom-ref": "hyper-util@0.1.22",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a"
+        }
+      ],
+      "name": "hyper-util",
+      "purl": "pkg:cargo/hyper-util@0.1.22",
+      "type": "library",
+      "version": "0.1.22"
+    },
+    {
+      "bom-ref": "icu_collections@2.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fe090a42a0d3140fed8c63263ed1fecc02422cb2f4bfe55cd8de2de1b8e105dd"
+        }
+      ],
+      "name": "icu_collections",
+      "purl": "pkg:cargo/icu_collections@2.4.0",
+      "type": "library",
+      "version": "2.4.0"
+    },
+    {
+      "bom-ref": "icu_locale_core@2.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "25d29b57c17c6528d0dc4c2141cfa2d08200465acb537a3909c8b9b8a4a984c0"
+        }
+      ],
+      "name": "icu_locale_core",
+      "purl": "pkg:cargo/icu_locale_core@2.4.0",
+      "type": "library",
+      "version": "2.4.0"
+    },
+    {
+      "bom-ref": "icu_normalizer@2.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "404a3b8c486f205c87fe7f23ab6894d84a4ad76d6e4671ae1981ba7def87c599"
+        }
+      ],
+      "name": "icu_normalizer",
+      "purl": "pkg:cargo/icu_normalizer@2.4.0",
+      "type": "library",
+      "version": "2.4.0"
+    },
+    {
+      "bom-ref": "icu_normalizer_data@2.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "20f0088bfb7441f7a37fa0c9e20cb1e9cba1cac6b9ce8cd2a6dc44294f8e8cbc"
+        }
+      ],
+      "name": "icu_normalizer_data",
+      "purl": "pkg:cargo/icu_normalizer_data@2.4.0",
+      "type": "library",
+      "version": "2.4.0"
+    },
+    {
+      "bom-ref": "icu_properties@2.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2ea83d991c56158f7cf898bf86436c1dfe7c07ee82fe88951f2695c9f37a379f"
+        }
+      ],
+      "name": "icu_properties",
+      "purl": "pkg:cargo/icu_properties@2.4.0",
+      "type": "library",
+      "version": "2.4.0"
+    },
+    {
+      "bom-ref": "icu_properties_data@2.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b98f29af82d02b163fe50161388350e743bb3107cc8e8c2f7314cb505faddfcf"
+        }
+      ],
+      "name": "icu_properties_data",
+      "purl": "pkg:cargo/icu_properties_data@2.4.0",
+      "type": "library",
+      "version": "2.4.0"
+    },
+    {
+      "bom-ref": "icu_provider@2.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "413099315636c588ee8f011190b329b971a09a8fae9d157e01dcae8379468514"
+        }
+      ],
+      "name": "icu_provider",
+      "purl": "pkg:cargo/icu_provider@2.4.0",
+      "type": "library",
+      "version": "2.4.0"
+    },
+    {
+      "bom-ref": "idna@1.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3b0875f23caa03898994f6ddc501886a45c7d3d62d04d2d90788d47be1b1e4de"
+        }
+      ],
+      "name": "idna",
+      "purl": "pkg:cargo/idna@1.1.0",
+      "type": "library",
+      "version": "1.1.0"
+    },
+    {
+      "bom-ref": "idna_adapter@1.2.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cb68373c0d6620ef8105e855e7745e18b0d00d3bdb07fb532e434244cdb9a714"
+        }
+      ],
+      "name": "idna_adapter",
+      "purl": "pkg:cargo/idna_adapter@1.2.2",
+      "type": "library",
+      "version": "1.2.2"
+    },
+    {
+      "bom-ref": "image@0.25.10",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "85ab80394333c02fe689eaf900ab500fbd0c2213da414687ebf995a65d5a6104"
+        }
+      ],
+      "name": "image",
+      "purl": "pkg:cargo/image@0.25.10",
+      "type": "library",
+      "version": "0.25.10"
+    },
+    {
+      "bom-ref": "indexmap@2.15.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78"
+        }
+      ],
+      "name": "indexmap",
+      "purl": "pkg:cargo/indexmap@2.15.0",
+      "type": "library",
+      "version": "2.15.0"
+    },
+    {
+      "bom-ref": "ipkvm-rs@1.1.0",
+      "name": "ipkvm-rs",
+      "purl": "pkg:cargo/ipkvm-rs@1.1.0",
+      "type": "library",
+      "version": "1.1.0"
+    },
+    {
+      "bom-ref": "ipnet@2.12.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "007d6e6b91097094791302ccc6cd0588e0700ddac5c6829035bcd71eff4dc433"
+        }
+      ],
+      "name": "ipnet",
+      "purl": "pkg:cargo/ipnet@2.12.3",
+      "type": "library",
+      "version": "2.12.3"
+    },
+    {
+      "bom-ref": "is_terminal_polyfill@1.70.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
+        }
+      ],
+      "name": "is_terminal_polyfill",
+      "purl": "pkg:cargo/is_terminal_polyfill@1.70.2",
+      "type": "library",
+      "version": "1.70.2"
+    },
+    {
+      "bom-ref": "itoa@1.0.19",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
+        }
+      ],
+      "name": "itoa",
+      "purl": "pkg:cargo/itoa@1.0.19",
+      "type": "library",
+      "version": "1.0.19"
+    },
+    {
+      "bom-ref": "jni@0.22.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4248e6ad2d64f22d2571c2797765524dd5b54edb4fa77179bdee2130d85baf34"
+        }
+      ],
+      "name": "jni",
+      "purl": "pkg:cargo/jni@0.22.5",
+      "type": "library",
+      "version": "0.22.5"
+    },
+    {
+      "bom-ref": "jni-macros@0.22.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "672258ce91341391d5c8d2cea722d54890592df5f63c388d8316d01814fb38f9"
+        }
+      ],
+      "name": "jni-macros",
+      "purl": "pkg:cargo/jni-macros@0.22.5",
+      "type": "library",
+      "version": "0.22.5"
+    },
+    {
+      "bom-ref": "jni-sys@0.4.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c6377a88cb3910bee9b0fa88d4f42e1d2da8e79915598f65fb0c7ee14c878af2"
+        }
+      ],
+      "name": "jni-sys",
+      "purl": "pkg:cargo/jni-sys@0.4.1",
+      "type": "library",
+      "version": "0.4.1"
+    },
+    {
+      "bom-ref": "jni-sys-macros@0.4.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "38c0b942f458fe50cdac086d2f946512305e5631e720728f2a61aabcd47a6264"
+        }
+      ],
+      "name": "jni-sys-macros",
+      "purl": "pkg:cargo/jni-sys-macros@0.4.1",
+      "type": "library",
+      "version": "0.4.1"
+    },
+    {
+      "bom-ref": "jobserver@0.1.36",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a1cd2b3c7d559deea925c21c9ec750b70fccb124d77d9d66bdaad54796a61be2"
+        }
+      ],
+      "name": "jobserver",
+      "purl": "pkg:cargo/jobserver@0.1.36",
+      "type": "library",
+      "version": "0.1.36"
+    },
+    {
+      "bom-ref": "js-sys@0.3.108",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849"
+        }
+      ],
+      "name": "js-sys",
+      "purl": "pkg:cargo/js-sys@0.3.108",
+      "type": "library",
+      "version": "0.3.108"
+    },
+    {
+      "bom-ref": "libc@0.2.192",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+        }
+      ],
+      "name": "libc",
+      "purl": "pkg:cargo/libc@0.2.192",
+      "type": "library",
+      "version": "0.2.192"
+    },
+    {
+      "bom-ref": "linux-raw-sys@0.12.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
+        }
+      ],
+      "name": "linux-raw-sys",
+      "purl": "pkg:cargo/linux-raw-sys@0.12.1",
+      "type": "library",
+      "version": "0.12.1"
+    },
+    {
+      "bom-ref": "litemap@0.8.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "47d9d19d1d6efa0109d2f65ff4c85cddd50bd572e5a00127ab10987290bcefae"
+        }
+      ],
+      "name": "litemap",
+      "purl": "pkg:cargo/litemap@0.8.3",
+      "type": "library",
+      "version": "0.8.3"
+    },
+    {
+      "bom-ref": "log@0.4.35",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
+        }
+      ],
+      "name": "log",
+      "purl": "pkg:cargo/log@0.4.35",
+      "type": "library",
+      "version": "0.4.35"
+    },
+    {
+      "bom-ref": "lru-slab@0.1.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4050469837a6ff301cd14c1f8f24f88549e6d548f24f64e2148eb0f72cebc51f"
+        }
+      ],
+      "name": "lru-slab",
+      "purl": "pkg:cargo/lru-slab@0.1.3",
+      "type": "library",
+      "version": "0.1.3"
+    },
+    {
+      "bom-ref": "memchr@2.8.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+        }
+      ],
+      "name": "memchr",
+      "purl": "pkg:cargo/memchr@2.8.4",
+      "type": "library",
+      "version": "2.8.4"
+    },
+    {
+      "bom-ref": "miniz_oxide@0.8.9",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1fa76a2c86f704bdb222d66965fb3d63269ce38518b83cb0575fca855ebb6316"
+        }
+      ],
+      "name": "miniz_oxide",
+      "purl": "pkg:cargo/miniz_oxide@0.8.9",
+      "type": "library",
+      "version": "0.8.9"
+    },
+    {
+      "bom-ref": "miniz_oxide@0.9.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b63fbc4a50860e98e7b2aa7804ded1db5cbc3aff9193adaff57a6931bf7c4b4c"
+        }
+      ],
+      "name": "miniz_oxide",
+      "purl": "pkg:cargo/miniz_oxide@0.9.1",
+      "type": "library",
+      "version": "0.9.1"
+    },
+    {
+      "bom-ref": "mio@1.2.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2cdc282e00476816b4c0672d24e3cbf09caf9fef4916d8910fd9ffcefaebdc0b"
+        }
+      ],
+      "name": "mio",
+      "purl": "pkg:cargo/mio@1.2.6",
+      "type": "library",
+      "version": "1.2.6"
+    },
+    {
+      "bom-ref": "moxcms@0.8.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c43bc72de2af4ccf9054523f29f90a5d5358c7fa55b10cbed92de2208ba71191"
+        }
+      ],
+      "name": "moxcms",
+      "purl": "pkg:cargo/moxcms@0.8.2",
+      "type": "library",
+      "version": "0.8.2"
+    },
+    {
+      "bom-ref": "num-traits@0.2.19",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+        }
+      ],
+      "name": "num-traits",
+      "purl": "pkg:cargo/num-traits@0.2.19",
+      "type": "library",
+      "version": "0.2.19"
+    },
+    {
+      "bom-ref": "once_cell@1.21.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+        }
+      ],
+      "name": "once_cell",
+      "purl": "pkg:cargo/once_cell@1.21.4",
+      "type": "library",
+      "version": "1.21.4"
+    },
+    {
+      "bom-ref": "once_cell_polyfill@1.70.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
+        }
+      ],
+      "name": "once_cell_polyfill",
+      "purl": "pkg:cargo/once_cell_polyfill@1.70.2",
+      "type": "library",
+      "version": "1.70.2"
+    },
+    {
+      "bom-ref": "openssl-probe@0.2.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7e036b411754132fd6b74e94b74e9a13c5cf606fa93d1885c35860d3060820b1"
+        }
+      ],
+      "name": "openssl-probe",
+      "purl": "pkg:cargo/openssl-probe@0.2.2",
+      "type": "library",
+      "version": "0.2.2"
+    },
+    {
+      "bom-ref": "percent-encoding@2.3.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
+        }
+      ],
+      "name": "percent-encoding",
+      "purl": "pkg:cargo/percent-encoding@2.3.2",
+      "type": "library",
+      "version": "2.3.2"
+    },
+    {
+      "bom-ref": "pin-project-lite@0.2.19",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+        }
+      ],
+      "name": "pin-project-lite",
+      "purl": "pkg:cargo/pin-project-lite@0.2.19",
+      "type": "library",
+      "version": "0.2.19"
+    },
+    {
+      "bom-ref": "pkg-config@0.3.34",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
+        }
+      ],
+      "name": "pkg-config",
+      "purl": "pkg:cargo/pkg-config@0.3.34",
+      "type": "library",
+      "version": "0.3.34"
+    },
+    {
+      "bom-ref": "png@0.18.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "60769b8b31b2a9f263dae2776c37b1b28ae246943cf719eb6946a1db05128a61"
+        }
+      ],
+      "name": "png",
+      "purl": "pkg:cargo/png@0.18.1",
+      "type": "library",
+      "version": "0.18.1"
+    },
+    {
+      "bom-ref": "potential_utf@0.1.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d83eb9bc6d8e5cf568e7a1101d60ee05e81ed50ea106026f3d18deeb046d7661"
+        }
+      ],
+      "name": "potential_utf",
+      "purl": "pkg:cargo/potential_utf@0.1.6",
+      "type": "library",
+      "version": "0.1.6"
+    },
+    {
+      "bom-ref": "proc-macro-crate@3.5.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e67ba7e9b2b56446f1d419b1d807906278ffa1a658a8a5d8a39dcb1f5a78614f"
+        }
+      ],
+      "name": "proc-macro-crate",
+      "purl": "pkg:cargo/proc-macro-crate@3.5.0",
+      "type": "library",
+      "version": "3.5.0"
+    },
+    {
+      "bom-ref": "proc-macro2@1.0.112",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "98498feb02bb59e43915480cf71e8e2f2fa2e787c29705f563aab7b4a7916263"
+        }
+      ],
+      "name": "proc-macro2",
+      "purl": "pkg:cargo/proc-macro2@1.0.112",
+      "type": "library",
+      "version": "1.0.112"
+    },
+    {
+      "bom-ref": "proptest@1.12.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b8530004ccb15eae51c7e40009fbe317f341f804db54dc033eec1c50be28cfa0"
+        }
+      ],
+      "name": "proptest",
+      "purl": "pkg:cargo/proptest@1.12.0",
+      "type": "library",
+      "version": "1.12.0"
+    },
+    {
+      "bom-ref": "pxfm@0.2.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "26c301690eb006f320690710c034b16ae9951e083276b5c0adc6dce26be3d1ae"
+        }
+      ],
+      "name": "pxfm",
+      "purl": "pkg:cargo/pxfm@0.2.4",
+      "type": "library",
+      "version": "0.2.4"
+    },
+    {
+      "bom-ref": "quick-error@1.2.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a1d01941d82fa2ab50be1e79e6714289dd7cde78eba4c074bc5a4374f650dfe0"
+        }
+      ],
+      "name": "quick-error",
+      "purl": "pkg:cargo/quick-error@1.2.3",
+      "type": "library",
+      "version": "1.2.3"
+    },
+    {
+      "bom-ref": "quinn@0.11.12",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4051e23e9185c255a7e33ef59cdbca87a22d359052eecd22fc6b901fb37d9d11"
+        }
+      ],
+      "name": "quinn",
+      "purl": "pkg:cargo/quinn@0.11.12",
+      "type": "library",
+      "version": "0.11.12"
+    },
+    {
+      "bom-ref": "quinn-proto@0.11.19",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0e750cca55fe4f0439a15d0bb529da9651e79993e8e72c61a899a36d462befbe"
+        }
+      ],
+      "name": "quinn-proto",
+      "purl": "pkg:cargo/quinn-proto@0.11.19",
+      "type": "library",
+      "version": "0.11.19"
+    },
+    {
+      "bom-ref": "quinn-udp@0.5.16",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "af66907df18639dcf4db56ca65490cabc4b27a97dbadd96f2926cca73298f016"
+        }
+      ],
+      "name": "quinn-udp",
+      "purl": "pkg:cargo/quinn-udp@0.5.16",
+      "type": "library",
+      "version": "0.5.16"
+    },
+    {
+      "bom-ref": "quote@1.0.47",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+        }
+      ],
+      "name": "quote",
+      "purl": "pkg:cargo/quote@1.0.47",
+      "type": "library",
+      "version": "1.0.47"
+    },
+    {
+      "bom-ref": "r-efi@7.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
+        }
+      ],
+      "name": "r-efi",
+      "purl": "pkg:cargo/r-efi@7.2.0",
+      "type": "library",
+      "version": "7.2.0"
+    },
+    {
+      "bom-ref": "rand@0.10.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
+        }
+      ],
+      "name": "rand",
+      "purl": "pkg:cargo/rand@0.10.5",
+      "type": "library",
+      "version": "0.10.5"
+    },
+    {
+      "bom-ref": "rand_core@0.10.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
+        }
+      ],
+      "name": "rand_core",
+      "purl": "pkg:cargo/rand_core@0.10.1",
+      "type": "library",
+      "version": "0.10.1"
+    },
+    {
+      "bom-ref": "rand_pcg@0.10.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eb95882a1e14462c69aea9984bb261293ccfe6022ef8de0eda18bd5afb0052df"
+        }
+      ],
+      "name": "rand_pcg",
+      "purl": "pkg:cargo/rand_pcg@0.10.3",
+      "type": "library",
+      "version": "0.10.3"
+    },
+    {
+      "bom-ref": "rand_xorshift@0.5.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "60aa6af80be32871323012e02e6e65f8a7cc7890931ae421d217ad8fe0df2ccf"
+        }
+      ],
+      "name": "rand_xorshift",
+      "purl": "pkg:cargo/rand_xorshift@0.5.0",
+      "type": "library",
+      "version": "0.5.0"
+    },
+    {
+      "bom-ref": "regex-syntax@0.8.12",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
+        }
+      ],
+      "name": "regex-syntax",
+      "purl": "pkg:cargo/regex-syntax@0.8.12",
+      "type": "library",
+      "version": "0.8.12"
+    },
+    {
+      "bom-ref": "reqwest@0.13.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029"
+        }
+      ],
+      "name": "reqwest",
+      "purl": "pkg:cargo/reqwest@0.13.5",
+      "type": "library",
+      "version": "0.13.5"
+    },
+    {
+      "bom-ref": "ring@0.17.14",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7"
+        }
+      ],
+      "name": "ring",
+      "purl": "pkg:cargo/ring@0.17.14",
+      "type": "library",
+      "version": "0.17.14"
+    },
+    {
+      "bom-ref": "rustc-hash@2.1.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2af34bff64b5830c0d8e220b4e63492bc310b6abc7a97cd7dd4e28899b98ffbf"
+        }
+      ],
+      "name": "rustc-hash",
+      "purl": "pkg:cargo/rustc-hash@2.1.5",
+      "type": "library",
+      "version": "2.1.5"
+    },
+    {
+      "bom-ref": "rustc_version@0.4.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92"
+        }
+      ],
+      "name": "rustc_version",
+      "purl": "pkg:cargo/rustc_version@0.4.1",
+      "type": "library",
+      "version": "0.4.1"
+    },
+    {
+      "bom-ref": "rustix@1.1.7",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
+        }
+      ],
+      "name": "rustix",
+      "purl": "pkg:cargo/rustix@1.1.7",
+      "type": "library",
+      "version": "1.1.7"
+    },
+    {
+      "bom-ref": "rustls@0.23.49",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
+        }
+      ],
+      "name": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.49",
+      "type": "library",
+      "version": "0.23.49"
+    },
+    {
+      "bom-ref": "rustls-native-certs@0.8.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4a073f5dc7469f984c52ad2752b63b0807745133b6de880b7b64c1ac4c48aec4"
+        }
+      ],
+      "name": "rustls-native-certs",
+      "purl": "pkg:cargo/rustls-native-certs@0.8.5",
+      "type": "library",
+      "version": "0.8.5"
+    },
+    {
+      "bom-ref": "rustls-pki-types@1.16.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "102f35f7de7b06d8c61f1cff6592f5253e0dea431c74867aad5dfd70f44663fb"
+        }
+      ],
+      "name": "rustls-pki-types",
+      "purl": "pkg:cargo/rustls-pki-types@1.16.0",
+      "type": "library",
+      "version": "1.16.0"
+    },
+    {
+      "bom-ref": "rustls-platform-verifier@0.7.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1167586491e2b18b8bfbb293e8180ec17c201c4f076d7cb3070ca964e7598f98"
+        }
+      ],
+      "name": "rustls-platform-verifier",
+      "purl": "pkg:cargo/rustls-platform-verifier@0.7.1",
+      "type": "library",
+      "version": "0.7.1"
+    },
+    {
+      "bom-ref": "rustls-platform-verifier-android@0.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eec689c0bc40ff2458a5977b6619cb718087084a18e02a131c599b62d05e1a5f"
+        }
+      ],
+      "name": "rustls-platform-verifier-android",
+      "purl": "pkg:cargo/rustls-platform-verifier-android@0.2.0",
+      "type": "library",
+      "version": "0.2.0"
+    },
+    {
+      "bom-ref": "rustls-webpki@0.103.17",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5"
+        }
+      ],
+      "name": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.103.17",
+      "type": "library",
+      "version": "0.103.17"
+    },
+    {
+      "bom-ref": "rustversion@1.0.23",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+        }
+      ],
+      "name": "rustversion",
+      "purl": "pkg:cargo/rustversion@1.0.23",
+      "type": "library",
+      "version": "1.0.23"
+    },
+    {
+      "bom-ref": "rusty-fork@0.3.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cc6bf79ff24e648f6da1f8d1f011e9cac26491b619e6b9280f2b47f1774e6ee2"
+        }
+      ],
+      "name": "rusty-fork",
+      "purl": "pkg:cargo/rusty-fork@0.3.1",
+      "type": "library",
+      "version": "0.3.1"
+    },
+    {
+      "bom-ref": "schannel@0.1.31",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9d6a5ee0111f29595ffb95fc780133e0761a4482075b081b45b35a75aa526078"
+        }
+      ],
+      "name": "schannel",
+      "purl": "pkg:cargo/schannel@0.1.31",
+      "type": "library",
+      "version": "0.1.31"
+    },
+    {
+      "bom-ref": "security-framework@3.7.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b7f4bc775c73d9a02cde8bf7b2ec4c9d12743edf609006c7facc23998404cd1d"
+        }
+      ],
+      "name": "security-framework",
+      "purl": "pkg:cargo/security-framework@3.7.0",
+      "type": "library",
+      "version": "3.7.0"
+    },
+    {
+      "bom-ref": "security-framework-sys@2.17.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6ce2691df843ecc5d231c0b14ece2acc3efb62c0a398c7e1d875f3983ce020e3"
+        }
+      ],
+      "name": "security-framework-sys",
+      "purl": "pkg:cargo/security-framework-sys@2.17.0",
+      "type": "library",
+      "version": "2.17.0"
+    },
+    {
+      "bom-ref": "semver@1.0.28",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
+        }
+      ],
+      "name": "semver",
+      "purl": "pkg:cargo/semver@1.0.28",
+      "type": "library",
+      "version": "1.0.28"
+    },
+    {
+      "bom-ref": "serde@1.0.230",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+        }
+      ],
+      "name": "serde",
+      "purl": "pkg:cargo/serde@1.0.230",
+      "type": "library",
+      "version": "1.0.230"
+    },
+    {
+      "bom-ref": "serde_core@1.0.230",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+        }
+      ],
+      "name": "serde_core",
+      "purl": "pkg:cargo/serde_core@1.0.230",
+      "type": "library",
+      "version": "1.0.230"
+    },
+    {
+      "bom-ref": "serde_derive@1.0.230",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+        }
+      ],
+      "name": "serde_derive",
+      "purl": "pkg:cargo/serde_derive@1.0.230",
+      "type": "library",
+      "version": "1.0.230"
+    },
+    {
+      "bom-ref": "serde_json@1.0.157",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+        }
+      ],
+      "name": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.157",
+      "type": "library",
+      "version": "1.0.157"
+    },
+    {
+      "bom-ref": "serde_spanned@1.1.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9c187e0a369471c550af028cba56d4f4fa2a489ad28151ae95a4d340a2a8b782"
+        }
+      ],
+      "name": "serde_spanned",
+      "purl": "pkg:cargo/serde_spanned@1.1.3",
+      "type": "library",
+      "version": "1.1.3"
+    },
+    {
+      "bom-ref": "sha1@0.11.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "aacc4cc499359472b4abe1bf11d0b12e688af9a805fa5e3016f9a386dc2d0214"
+        }
+      ],
+      "name": "sha1",
+      "purl": "pkg:cargo/sha1@0.11.0",
+      "type": "library",
+      "version": "0.11.0"
+    },
+    {
+      "bom-ref": "shlex@2.0.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+        }
+      ],
+      "name": "shlex",
+      "purl": "pkg:cargo/shlex@2.0.1",
+      "type": "library",
+      "version": "2.0.1"
+    },
+    {
+      "bom-ref": "simd-adler32@0.3.10",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
+        }
+      ],
+      "name": "simd-adler32",
+      "purl": "pkg:cargo/simd-adler32@0.3.10",
+      "type": "library",
+      "version": "0.3.10"
+    },
+    {
+      "bom-ref": "simd_cesu8@1.2.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "51d61a816cde498a2e06c57cadc42c3f2f149eadcaf9e18ab388d4190d683873"
+        }
+      ],
+      "name": "simd_cesu8",
+      "purl": "pkg:cargo/simd_cesu8@1.2.1",
+      "type": "library",
+      "version": "1.2.1"
+    },
+    {
+      "bom-ref": "simdutf8@0.1.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e"
+        }
+      ],
+      "name": "simdutf8",
+      "purl": "pkg:cargo/simdutf8@0.1.5",
+      "type": "library",
+      "version": "0.1.5"
+    },
+    {
+      "bom-ref": "slab@0.4.12",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
+        }
+      ],
+      "name": "slab",
+      "purl": "pkg:cargo/slab@0.4.12",
+      "type": "library",
+      "version": "0.4.12"
+    },
+    {
+      "bom-ref": "smallvec@1.16.7",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
+        }
+      ],
+      "name": "smallvec",
+      "purl": "pkg:cargo/smallvec@1.16.7",
+      "type": "library",
+      "version": "1.16.7"
+    },
+    {
+      "bom-ref": "socket2@0.6.7",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6c82ecb6d3ec0fdcb95f7888314ae961077031c05fb6977ed0f27dab5433f17b"
+        }
+      ],
+      "name": "socket2",
+      "purl": "pkg:cargo/socket2@0.6.7",
+      "type": "library",
+      "version": "0.6.7"
+    },
+    {
+      "bom-ref": "stable_deref_trait@1.2.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
+        }
+      ],
+      "name": "stable_deref_trait",
+      "purl": "pkg:cargo/stable_deref_trait@1.2.1",
+      "type": "library",
+      "version": "1.2.1"
+    },
+    {
+      "bom-ref": "strsim@0.11.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
+        }
+      ],
+      "name": "strsim",
+      "purl": "pkg:cargo/strsim@0.11.1",
+      "type": "library",
+      "version": "0.11.1"
+    },
+    {
+      "bom-ref": "subtle@2.6.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
+        }
+      ],
+      "name": "subtle",
+      "purl": "pkg:cargo/subtle@2.6.1",
+      "type": "library",
+      "version": "2.6.1"
+    },
+    {
+      "bom-ref": "syn@2.0.119",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297"
+        }
+      ],
+      "name": "syn",
+      "purl": "pkg:cargo/syn@2.0.119",
+      "type": "library",
+      "version": "2.0.119"
+    },
+    {
+      "bom-ref": "syn@3.0.10",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+        }
+      ],
+      "name": "syn",
+      "purl": "pkg:cargo/syn@3.0.10",
+      "type": "library",
+      "version": "3.0.10"
+    },
+    {
+      "bom-ref": "sync_wrapper@1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "38e2e59f9899319b8392d162b49e5c1aa92bea310f46378de43eba6e47f5aebb"
+        }
+      ],
+      "name": "sync_wrapper",
+      "purl": "pkg:cargo/sync_wrapper@1.0.3",
+      "type": "library",
+      "version": "1.0.3"
+    },
+    {
+      "bom-ref": "synstructure@0.14.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "901704edd0dfe137f1987838ee4f259e4e063c31371bdb423f7ae38ec6f77f02"
+        }
+      ],
+      "name": "synstructure",
+      "purl": "pkg:cargo/synstructure@0.14.0",
+      "type": "library",
+      "version": "0.14.0"
+    },
+    {
+      "bom-ref": "tempfile@3.27.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+        }
+      ],
+      "name": "tempfile",
+      "purl": "pkg:cargo/tempfile@3.27.0",
+      "type": "library",
+      "version": "3.27.0"
+    },
+    {
+      "bom-ref": "thiserror@2.0.24",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c21300cb2a837045128c2d4c73955e9e85128ad08d789c1b41c24ee1b116d8d6"
+        }
+      ],
+      "name": "thiserror",
+      "purl": "pkg:cargo/thiserror@2.0.24",
+      "type": "library",
+      "version": "2.0.24"
+    },
+    {
+      "bom-ref": "thiserror-impl@2.0.24",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a34eeede7ab47a68da2c8682932c532f95f05d48040854615b1abea0beb3f2a1"
+        }
+      ],
+      "name": "thiserror-impl",
+      "purl": "pkg:cargo/thiserror-impl@2.0.24",
+      "type": "library",
+      "version": "2.0.24"
+    },
+    {
+      "bom-ref": "tinystr@0.8.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "abc840c238154d58f9e86b2792261edfde565a17696e1cda1a449de27979801a"
+        }
+      ],
+      "name": "tinystr",
+      "purl": "pkg:cargo/tinystr@0.8.5",
+      "type": "library",
+      "version": "0.8.5"
+    },
+    {
+      "bom-ref": "tinyvec@1.13.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
+        }
+      ],
+      "name": "tinyvec",
+      "purl": "pkg:cargo/tinyvec@1.13.3",
+      "type": "library",
+      "version": "1.13.3"
+    },
+    {
+      "bom-ref": "tokio@1.55.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e"
+        }
+      ],
+      "name": "tokio",
+      "purl": "pkg:cargo/tokio@1.55.0",
+      "type": "library",
+      "version": "1.55.0"
+    },
+    {
+      "bom-ref": "tokio-rustls@0.26.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c9cc2678c2cdd569ef8215e2afd7954ada2ae20b4fdd2c5fe6139a3b02d105db"
+        }
+      ],
+      "name": "tokio-rustls",
+      "purl": "pkg:cargo/tokio-rustls@0.26.6",
+      "type": "library",
+      "version": "0.26.6"
+    },
+    {
+      "bom-ref": "toml@1.2.3+spec-1.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "26b1f26e9485c1fa43ee89fe76e9f3fb9e2e52bb227f8594b4d687496b83d073"
+        }
+      ],
+      "name": "toml",
+      "purl": "pkg:cargo/toml@1.2.3+spec-1.1.0",
+      "type": "library",
+      "version": "1.2.3+spec-1.1.0"
+    },
+    {
+      "bom-ref": "toml_datetime@1.1.3+spec-1.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "173f25c883cd2176a2d8212155638c0a60d484a9d84546d270866f40f56b6e49"
+        }
+      ],
+      "name": "toml_datetime",
+      "purl": "pkg:cargo/toml_datetime@1.1.3+spec-1.1.0",
+      "type": "library",
+      "version": "1.1.3+spec-1.1.0"
+    },
+    {
+      "bom-ref": "toml_edit@0.25.22+spec-1.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6b9e2f174230a9e221833335599d494f42b5888d57ba05bad4ea1eea52708a79"
+        }
+      ],
+      "name": "toml_edit",
+      "purl": "pkg:cargo/toml_edit@0.25.22+spec-1.1.0",
+      "type": "library",
+      "version": "0.25.22+spec-1.1.0"
+    },
+    {
+      "bom-ref": "toml_parser@1.1.7+spec-1.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a"
+        }
+      ],
+      "name": "toml_parser",
+      "purl": "pkg:cargo/toml_parser@1.1.7+spec-1.1.0",
+      "type": "library",
+      "version": "1.1.7+spec-1.1.0"
+    },
+    {
+      "bom-ref": "toml_writer@1.2.0+spec-1.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
+        }
+      ],
+      "name": "toml_writer",
+      "purl": "pkg:cargo/toml_writer@1.2.0+spec-1.1.0",
+      "type": "library",
+      "version": "1.2.0+spec-1.1.0"
+    },
+    {
+      "bom-ref": "tower@0.5.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ebe5ef63511595f1344e2d5cfa636d973292adc0eec1f0ad45fae9f0851ab1d4"
+        }
+      ],
+      "name": "tower",
+      "purl": "pkg:cargo/tower@0.5.3",
+      "type": "library",
+      "version": "0.5.3"
+    },
+    {
+      "bom-ref": "tower-http@0.6.11",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840"
+        }
+      ],
+      "name": "tower-http",
+      "purl": "pkg:cargo/tower-http@0.6.11",
+      "type": "library",
+      "version": "0.6.11"
+    },
+    {
+      "bom-ref": "tower-layer@0.3.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "121c2a6cda46980bb0fcd1647ffaf6cd3fc79a013de288782836f6df9c48780e"
+        }
+      ],
+      "name": "tower-layer",
+      "purl": "pkg:cargo/tower-layer@0.3.3",
+      "type": "library",
+      "version": "0.3.3"
+    },
+    {
+      "bom-ref": "tower-service@0.3.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8df9b6e13f2d32c91b9bd719c00d1958837bc7dec474d94952798cc8e69eeec3"
+        }
+      ],
+      "name": "tower-service",
+      "purl": "pkg:cargo/tower-service@0.3.3",
+      "type": "library",
+      "version": "0.3.3"
+    },
+    {
+      "bom-ref": "tracing@0.1.45",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9261c4c33832b1ab2d4467efefbcb48b616461db0bc85dbbb398ef8058d71e77"
+        }
+      ],
+      "name": "tracing",
+      "purl": "pkg:cargo/tracing@0.1.45",
+      "type": "library",
+      "version": "0.1.45"
+    },
+    {
+      "bom-ref": "tracing-core@0.1.37",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "35ce68ad442924d0ecb5b35745e9f6c4acff2825ebb76cfccafacef9eed5315f"
+        }
+      ],
+      "name": "tracing-core",
+      "purl": "pkg:cargo/tracing-core@0.1.37",
+      "type": "library",
+      "version": "0.1.37"
+    },
+    {
+      "bom-ref": "try-lock@0.2.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b"
+        }
+      ],
+      "name": "try-lock",
+      "purl": "pkg:cargo/try-lock@0.2.5",
+      "type": "library",
+      "version": "0.2.5"
+    },
+    {
+      "bom-ref": "tungstenite@0.30.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e48ac77174b19c110a50ab2128b24215ac9cb40e0e12e093fb602d175c569d22"
+        }
+      ],
+      "name": "tungstenite",
+      "purl": "pkg:cargo/tungstenite@0.30.0",
+      "type": "library",
+      "version": "0.30.0"
+    },
+    {
+      "bom-ref": "typenum@1.20.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+        }
+      ],
+      "name": "typenum",
+      "purl": "pkg:cargo/typenum@1.20.1",
+      "type": "library",
+      "version": "1.20.1"
+    },
+    {
+      "bom-ref": "unarray@0.1.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eaea85b334db583fe3274d12b4cd1880032beab409c0d774be044d4480ab9a94"
+        }
+      ],
+      "name": "unarray",
+      "purl": "pkg:cargo/unarray@0.1.4",
+      "type": "library",
+      "version": "0.1.4"
+    },
+    {
+      "bom-ref": "unicode-ident@1.0.27",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+        }
+      ],
+      "name": "unicode-ident",
+      "purl": "pkg:cargo/unicode-ident@1.0.27",
+      "type": "library",
+      "version": "1.0.27"
+    },
+    {
+      "bom-ref": "untrusted@0.9.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
+        }
+      ],
+      "name": "untrusted",
+      "purl": "pkg:cargo/untrusted@0.9.0",
+      "type": "library",
+      "version": "0.9.0"
+    },
+    {
+      "bom-ref": "url@2.5.9",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a"
+        }
+      ],
+      "name": "url",
+      "purl": "pkg:cargo/url@2.5.9",
+      "type": "library",
+      "version": "2.5.9"
+    },
+    {
+      "bom-ref": "utf8_iter@1.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "af3bd9d3e571c26fcce9d033b87ea5ab061b8d2ffe9b7a5675d810d68f03edf0"
+        }
+      ],
+      "name": "utf8_iter",
+      "purl": "pkg:cargo/utf8_iter@1.1.0",
+      "type": "library",
+      "version": "1.1.0"
+    },
+    {
+      "bom-ref": "utf8parse@0.2.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
+        }
+      ],
+      "name": "utf8parse",
+      "purl": "pkg:cargo/utf8parse@0.2.2",
+      "type": "library",
+      "version": "0.2.2"
+    },
+    {
+      "bom-ref": "utf_types@1.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3a3b425286980a367278453f3b6d28cdcb134b574e5a35824a6ff5eebad50bb6"
+        }
+      ],
+      "name": "utf_types",
+      "purl": "pkg:cargo/utf_types@1.0.0",
+      "type": "library",
+      "version": "1.0.0"
+    },
+    {
+      "bom-ref": "wait-timeout@0.2.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "09ac3b126d3914f9849036f826e054cbabdc8519970b8998ddaf3b5bd3c65f11"
+        }
+      ],
+      "name": "wait-timeout",
+      "purl": "pkg:cargo/wait-timeout@0.2.1",
+      "type": "library",
+      "version": "0.2.1"
+    },
+    {
+      "bom-ref": "want@0.3.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ec4cdd0dd910afe868b7ef477227d8d538b46b3075031afee8a9f2acb0a2ed0b"
+        }
+      ],
+      "name": "want",
+      "purl": "pkg:cargo/want@0.3.2",
+      "type": "library",
+      "version": "0.3.2"
+    },
+    {
+      "bom-ref": "wasi@0.11.1+wasi-snapshot-preview1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
+        }
+      ],
+      "name": "wasi",
+      "purl": "pkg:cargo/wasi@0.11.1+wasi-snapshot-preview1",
+      "type": "library",
+      "version": "0.11.1+wasi-snapshot-preview1"
+    },
+    {
+      "bom-ref": "wasm-bindgen@0.2.131",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868"
+        }
+      ],
+      "name": "wasm-bindgen",
+      "purl": "pkg:cargo/wasm-bindgen@0.2.131",
+      "type": "library",
+      "version": "0.2.131"
+    },
+    {
+      "bom-ref": "wasm-bindgen-futures@0.4.81",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "251b574f4957d9436b8af2536b4a26570593b4d752187881b07d9e231d5e608c"
+        }
+      ],
+      "name": "wasm-bindgen-futures",
+      "purl": "pkg:cargo/wasm-bindgen-futures@0.4.81",
+      "type": "library",
+      "version": "0.4.81"
+    },
+    {
+      "bom-ref": "wasm-bindgen-macro@0.2.131",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8"
+        }
+      ],
+      "name": "wasm-bindgen-macro",
+      "purl": "pkg:cargo/wasm-bindgen-macro@0.2.131",
+      "type": "library",
+      "version": "0.2.131"
+    },
+    {
+      "bom-ref": "wasm-bindgen-macro-support@0.2.131",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1"
+        }
+      ],
+      "name": "wasm-bindgen-macro-support",
+      "purl": "pkg:cargo/wasm-bindgen-macro-support@0.2.131",
+      "type": "library",
+      "version": "0.2.131"
+    },
+    {
+      "bom-ref": "wasm-bindgen-shared@0.2.131",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4"
+        }
+      ],
+      "name": "wasm-bindgen-shared",
+      "purl": "pkg:cargo/wasm-bindgen-shared@0.2.131",
+      "type": "library",
+      "version": "0.2.131"
+    },
+    {
+      "bom-ref": "web-sys@0.3.108",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9c9d4be7b2cd23cc3846041f92aad9858065ac34a8c384770c82e5f6a5a2f937"
+        }
+      ],
+      "name": "web-sys",
+      "purl": "pkg:cargo/web-sys@0.3.108",
+      "type": "library",
+      "version": "0.3.108"
+    },
+    {
+      "bom-ref": "web-time@1.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5a6580f308b1fad9207618087a65c04e7a10bc77e02c8e84e9b00dd4b12fa0bb"
+        }
+      ],
+      "name": "web-time",
+      "purl": "pkg:cargo/web-time@1.1.0",
+      "type": "library",
+      "version": "1.1.0"
+    },
+    {
+      "bom-ref": "webpki-root-certs@1.0.12",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "293198dcebfb821155b5092ab94b5a82ff180eddd7241df3bd6e66a4ffd1a585"
+        }
+      ],
+      "name": "webpki-root-certs",
+      "purl": "pkg:cargo/webpki-root-certs@1.0.12",
+      "type": "library",
+      "version": "1.0.12"
+    },
+    {
+      "bom-ref": "windows-link@0.100.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9b39de7c7fe78858b0144c50c3fc000bab3be17d5e9b85b1053871693c7f7415"
+        }
+      ],
+      "name": "windows-link",
+      "purl": "pkg:cargo/windows-link@0.100.0",
+      "type": "library",
+      "version": "0.100.0"
+    },
+    {
+      "bom-ref": "windows-link@0.101.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f4e57b2aae53a240c62b65069a63eaf8d5fa747f5d0d8e670c5210a98847bce4"
+        }
+      ],
+      "name": "windows-link",
+      "purl": "pkg:cargo/windows-link@0.101.0",
+      "type": "library",
+      "version": "0.101.0"
+    },
+    {
+      "bom-ref": "windows-link@0.2.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+        }
+      ],
+      "name": "windows-link",
+      "purl": "pkg:cargo/windows-link@0.2.1",
+      "type": "library",
+      "version": "0.2.1"
+    },
+    {
+      "bom-ref": "windows-sys@0.101.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eed2df9f5f458664c87437f6758f0d93085b06433bf66b2b84c23c19f3d2012c"
+        }
+      ],
+      "name": "windows-sys",
+      "purl": "pkg:cargo/windows-sys@0.101.0",
+      "type": "library",
+      "version": "0.101.0"
+    },
+    {
+      "bom-ref": "windows-sys@0.52.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "282be5f36a8ce781fad8c8ae18fa3f9beff57ec1b52cb3de0789201425d9a33d"
+        }
+      ],
+      "name": "windows-sys",
+      "purl": "pkg:cargo/windows-sys@0.52.0",
+      "type": "library",
+      "version": "0.52.0"
+    },
+    {
+      "bom-ref": "windows-sys@0.61.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
+        }
+      ],
+      "name": "windows-sys",
+      "purl": "pkg:cargo/windows-sys@0.61.2",
+      "type": "library",
+      "version": "0.61.2"
+    },
+    {
+      "bom-ref": "windows-targets@0.52.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e725b84e99973"
+        }
+      ],
+      "name": "windows-targets",
+      "purl": "pkg:cargo/windows-targets@0.52.6",
+      "type": "library",
+      "version": "0.52.6"
+    },
+    {
+      "bom-ref": "windows_aarch64_gnullvm@0.52.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3"
+        }
+      ],
+      "name": "windows_aarch64_gnullvm",
+      "purl": "pkg:cargo/windows_aarch64_gnullvm@0.52.6",
+      "type": "library",
+      "version": "0.52.6"
+    },
+    {
+      "bom-ref": "windows_aarch64_msvc@0.52.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469"
+        }
+      ],
+      "name": "windows_aarch64_msvc",
+      "purl": "pkg:cargo/windows_aarch64_msvc@0.52.6",
+      "type": "library",
+      "version": "0.52.6"
+    },
+    {
+      "bom-ref": "windows_i686_gnu@0.52.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8e9b5ad5ab802e97eb8e295ac6720e509ee4c243f69d781394014ebfe8bbfa0b"
+        }
+      ],
+      "name": "windows_i686_gnu",
+      "purl": "pkg:cargo/windows_i686_gnu@0.52.6",
+      "type": "library",
+      "version": "0.52.6"
+    },
+    {
+      "bom-ref": "windows_i686_gnullvm@0.52.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0eee52d38c090b3caa76c563b86c3a4bd71ef1a819287c19d586d7334ae8ed66"
+        }
+      ],
+      "name": "windows_i686_gnullvm",
+      "purl": "pkg:cargo/windows_i686_gnullvm@0.52.6",
+      "type": "library",
+      "version": "0.52.6"
+    },
+    {
+      "bom-ref": "windows_i686_msvc@0.52.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66"
+        }
+      ],
+      "name": "windows_i686_msvc",
+      "purl": "pkg:cargo/windows_i686_msvc@0.52.6",
+      "type": "library",
+      "version": "0.52.6"
+    },
+    {
+      "bom-ref": "windows_x86_64_gnu@0.52.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78"
+        }
+      ],
+      "name": "windows_x86_64_gnu",
+      "purl": "pkg:cargo/windows_x86_64_gnu@0.52.6",
+      "type": "library",
+      "version": "0.52.6"
+    },
+    {
+      "bom-ref": "windows_x86_64_gnullvm@0.52.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d"
+        }
+      ],
+      "name": "windows_x86_64_gnullvm",
+      "purl": "pkg:cargo/windows_x86_64_gnullvm@0.52.6",
+      "type": "library",
+      "version": "0.52.6"
+    },
+    {
+      "bom-ref": "windows_x86_64_msvc@0.52.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
+        }
+      ],
+      "name": "windows_x86_64_msvc",
+      "purl": "pkg:cargo/windows_x86_64_msvc@0.52.6",
+      "type": "library",
+      "version": "0.52.6"
+    },
+    {
+      "bom-ref": "winnow@1.0.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef"
+        }
+      ],
+      "name": "winnow",
+      "purl": "pkg:cargo/winnow@1.0.5",
+      "type": "library",
+      "version": "1.0.5"
+    },
+    {
+      "bom-ref": "writeable@0.6.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
+        }
+      ],
+      "name": "writeable",
+      "purl": "pkg:cargo/writeable@0.6.4",
+      "type": "library",
+      "version": "0.6.4"
+    },
+    {
+      "bom-ref": "yoke@0.8.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "417ef3fcf6c300b7dbd25c85531a746931c02ad536f3cf4786ed1e88223340b3"
+        }
+      ],
+      "name": "yoke",
+      "purl": "pkg:cargo/yoke@0.8.4",
+      "type": "library",
+      "version": "0.8.4"
+    },
+    {
+      "bom-ref": "yoke-derive@0.8.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ec8ebde2db3681e8c9980cc27822030e68752690ddfa9473e739aeb4dbde6d71"
+        }
+      ],
+      "name": "yoke-derive",
+      "purl": "pkg:cargo/yoke-derive@0.8.4",
+      "type": "library",
+      "version": "0.8.4"
+    },
+    {
+      "bom-ref": "zerofrom@0.1.8",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0ec05a11813ea801ff6d75110ad09cd0824ddba17dfe17128ea0d5f68e6c5272"
+        }
+      ],
+      "name": "zerofrom",
+      "purl": "pkg:cargo/zerofrom@0.1.8",
+      "type": "library",
+      "version": "0.1.8"
+    },
+    {
+      "bom-ref": "zerofrom-derive@0.1.8",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f75b4683f6c7f45248d4d64056a24298c6281e0993356d7d1b4a1a962ef10d4a"
+        }
+      ],
+      "name": "zerofrom-derive",
+      "purl": "pkg:cargo/zerofrom-derive@0.1.8",
+      "type": "library",
+      "version": "0.1.8"
+    },
+    {
+      "bom-ref": "zeroize@1.9.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "85ccff8a4805aba1eaa4cd4afcd49f7557dd2cf5fd79ffc37f8959466effc5aa"
+        }
+      ],
+      "name": "zeroize",
+      "purl": "pkg:cargo/zeroize@1.9.2",
+      "type": "library",
+      "version": "1.9.2"
+    },
+    {
+      "bom-ref": "zerotrie@0.2.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4ea269c3bd32f0a32c321907a2ae912ba6f4649bb0fc764a15627e99a7095a3f"
+        }
+      ],
+      "name": "zerotrie",
+      "purl": "pkg:cargo/zerotrie@0.2.5",
+      "type": "library",
+      "version": "0.2.5"
+    },
+    {
+      "bom-ref": "zerovec@0.11.9",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f58a2799cfe9a1670c7ea8edbd52ef8edb93cb37a7f83bf31ba9e35d9dae6a40"
+        }
+      ],
+      "name": "zerovec",
+      "purl": "pkg:cargo/zerovec@0.11.9",
+      "type": "library",
+      "version": "0.11.9"
+    },
+    {
+      "bom-ref": "zerovec-derive@0.11.7",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c3743ddbf47738d929cd1ae2e199d40d0162979dfe31aef8ae646d2bf00bf97a"
+        }
+      ],
+      "name": "zerovec-derive",
+      "purl": "pkg:cargo/zerovec-derive@0.11.7",
+      "type": "library",
+      "version": "0.11.7"
+    },
+    {
+      "bom-ref": "zlib-rs@0.6.10",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7e4ed0bf7436019eef56a2c8f4a7a7b420b63852ef94040b93a82877682feb14"
+        }
+      ],
+      "name": "zlib-rs",
+      "purl": "pkg:cargo/zlib-rs@0.6.10",
+      "type": "library",
+      "version": "0.6.10"
+    },
+    {
+      "bom-ref": "zmij@1.0.23",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+        }
+      ],
+      "name": "zmij",
+      "purl": "pkg:cargo/zmij@1.0.23",
+      "type": "library",
+      "version": "1.0.23"
+    },
+    {
+      "bom-ref": "zune-core@0.5.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7a0c9618cb48dd637f299644aee840956c4e0a4c758e53740bed4f0a780c595a"
+        }
+      ],
+      "name": "zune-core",
+      "purl": "pkg:cargo/zune-core@0.5.6",
+      "type": "library",
+      "version": "0.5.6"
+    },
+    {
+      "bom-ref": "zune-jpeg@0.5.19",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e39092388c778273591853da532df6a144145767ed5e4f7ab7c909e1bd59ca15"
+        }
+      ],
+      "name": "zune-jpeg",
+      "purl": "pkg:cargo/zune-jpeg@0.5.19",
+      "type": "library",
+      "version": "0.5.19"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [],
+      "ref": "adler2@2.0.1"
+    },
+    {
+      "dependsOn": [
+        "libc@0.2.192"
+      ],
+      "ref": "android_system_properties@0.1.7"
+    },
+    {
+      "dependsOn": [
+        "anstyle-parse@1.0.1",
+        "anstyle-query@1.1.6",
+        "anstyle-wincon@3.0.12",
+        "anstyle@1.0.15",
+        "colorchoice@1.0.6",
+        "is_terminal_polyfill@1.70.2",
+        "utf8parse@0.2.2"
+      ],
+      "ref": "anstream@1.0.1"
+    },
+    {
+      "dependsOn": [
+        "utf8parse@0.2.2"
+      ],
+      "ref": "anstyle-parse@1.0.1"
+    },
+    {
+      "dependsOn": [
+        "windows-sys@0.101.0"
+      ],
+      "ref": "anstyle-query@1.1.6"
+    },
+    {
+      "dependsOn": [
+        "anstyle@1.0.15",
+        "once_cell_polyfill@1.70.2",
+        "windows-sys@0.101.0"
+      ],
+      "ref": "anstyle-wincon@3.0.12"
+    },
+    {
+      "dependsOn": [],
+      "ref": "anstyle@1.0.15"
+    },
+    {
+      "dependsOn": [],
+      "ref": "anyhow@1.0.105"
+    },
+    {
+      "dependsOn": [],
+      "ref": "atomic-waker@1.1.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "autocfg@1.5.2"
+    },
+    {
+      "dependsOn": [
+        "aws-lc-sys@0.48.0",
+        "zeroize@1.9.2"
+      ],
+      "ref": "aws-lc-rs@1.20.0"
+    },
+    {
+      "dependsOn": [
+        "cc@1.16.0",
+        "cmake@0.1.58",
+        "dunce@1.0.5",
+        "pkg-config@0.3.34"
+      ],
+      "ref": "aws-lc-sys@0.48.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "base64@0.23.1"
+    },
+    {
+      "dependsOn": [
+        "bit-vec@0.10.2"
+      ],
+      "ref": "bit-set@0.11.1"
+    },
+    {
+      "dependsOn": [
+        "borsh@1.9.0",
+        "serde@1.0.230"
+      ],
+      "ref": "bit-vec@0.10.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "bitflags@2.13.2"
+    },
+    {
+      "dependsOn": [
+        "hybrid-array@0.4.16"
+      ],
+      "ref": "block-buffer@0.12.3"
+    },
+    {
+      "dependsOn": [
+        "once_cell@1.21.4",
+        "proc-macro-crate@3.5.0",
+        "proc-macro2@1.0.112",
+        "quote@1.0.47",
+        "syn@3.0.10"
+      ],
+      "ref": "borsh-derive@1.9.0"
+    },
+    {
+      "dependsOn": [
+        "borsh-derive@1.9.0",
+        "bytes@1.12.2",
+        "cfg_aliases@0.2.2"
+      ],
+      "ref": "borsh@1.9.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "bumpalo@3.20.4"
+    },
+    {
+      "dependsOn": [],
+      "ref": "bytemuck@1.25.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "byteorder-lite@0.1.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "bytes@1.12.2"
+    },
+    {
+      "dependsOn": [
+        "find-msvc-tools@0.1.18",
+        "jobserver@0.1.36",
+        "libc@0.2.192",
+        "shlex@2.0.1"
+      ],
+      "ref": "cc@1.16.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "cfg-if@1.0.5"
+    },
+    {
+      "dependsOn": [],
+      "ref": "cfg_aliases@0.2.2"
+    },
+    {
+      "dependsOn": [
+        "cfg-if@1.0.5",
+        "cpufeatures@0.3.2",
+        "rand_core@0.10.1"
+      ],
+      "ref": "chacha20@0.10.2"
+    },
+    {
+      "dependsOn": [
+        "clap_builder@4.6.10",
+        "clap_derive@4.6.9"
+      ],
+      "ref": "clap@4.6.10"
+    },
+    {
+      "dependsOn": [
+        "anstream@1.0.1",
+        "anstyle@1.0.15",
+        "clap_lex@1.1.2",
+        "strsim@0.11.1"
+      ],
+      "ref": "clap_builder@4.6.10"
+    },
+    {
+      "dependsOn": [
+        "heck@0.5.0",
+        "proc-macro2@1.0.112",
+        "quote@1.0.47",
+        "syn@3.0.10"
+      ],
+      "ref": "clap_derive@4.6.9"
+    },
+    {
+      "dependsOn": [],
+      "ref": "clap_lex@1.1.2"
+    },
+    {
+      "dependsOn": [
+        "cc@1.16.0"
+      ],
+      "ref": "cmake@0.1.58"
+    },
+    {
+      "dependsOn": [],
+      "ref": "colorchoice@1.0.6"
+    },
+    {
+      "dependsOn": [],
+      "ref": "const-oid@0.10.3"
+    },
+    {
+      "dependsOn": [],
+      "ref": "core-foundation-sys@0.8.7"
+    },
+    {
+      "dependsOn": [
+        "core-foundation-sys@0.8.7",
+        "libc@0.2.192"
+      ],
+      "ref": "core-foundation@0.10.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "core_detect@1.0.0"
+    },
+    {
+      "dependsOn": [
+        "libc@0.2.192"
+      ],
+      "ref": "cpufeatures@0.3.2"
+    },
+    {
+      "dependsOn": [
+        "cfg-if@1.0.5"
+      ],
+      "ref": "crc32fast@1.5.6"
+    },
+    {
+      "dependsOn": [
+        "hybrid-array@0.4.16"
+      ],
+      "ref": "crypto-common@0.2.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "data-encoding@2.11.1"
+    },
+    {
+      "dependsOn": [
+        "block-buffer@0.12.3",
+        "const-oid@0.10.3",
+        "crypto-common@0.2.2"
+      ],
+      "ref": "digest@0.11.3"
+    },
+    {
+      "dependsOn": [
+        "proc-macro2@1.0.112",
+        "quote@1.0.47",
+        "syn@3.0.10"
+      ],
+      "ref": "displaydoc@0.2.7"
+    },
+    {
+      "dependsOn": [],
+      "ref": "dunce@1.0.5"
+    },
+    {
+      "dependsOn": [],
+      "ref": "equivalent@1.0.3"
+    },
+    {
+      "dependsOn": [
+        "libc@0.2.192",
+        "windows-sys@0.61.2"
+      ],
+      "ref": "errno@0.3.15"
+    },
+    {
+      "dependsOn": [],
+      "ref": "fastrand@2.5.0"
+    },
+    {
+      "dependsOn": [
+        "simd-adler32@0.3.10"
+      ],
+      "ref": "fdeflate@0.3.7"
+    },
+    {
+      "dependsOn": [],
+      "ref": "find-msvc-tools@0.1.18"
+    },
+    {
+      "dependsOn": [
+        "crc32fast@1.5.6",
+        "miniz_oxide@0.9.1",
+        "zlib-rs@0.6.10"
+      ],
+      "ref": "flate2@1.1.11"
+    },
+    {
+      "dependsOn": [],
+      "ref": "fnv@1.0.7"
+    },
+    {
+      "dependsOn": [
+        "percent-encoding@2.3.2"
+      ],
+      "ref": "form_urlencoded@1.2.3"
+    },
+    {
+      "dependsOn": [
+        "futures-core@0.3.34",
+        "futures-sink@0.3.34"
+      ],
+      "ref": "futures-channel@0.3.34"
+    },
+    {
+      "dependsOn": [],
+      "ref": "futures-core@0.3.34"
+    },
+    {
+      "dependsOn": [],
+      "ref": "futures-io@0.3.34"
+    },
+    {
+      "dependsOn": [],
+      "ref": "futures-sink@0.3.34"
+    },
+    {
+      "dependsOn": [],
+      "ref": "futures-task@0.3.34"
+    },
+    {
+      "dependsOn": [
+        "futures-core@0.3.34",
+        "futures-io@0.3.34",
+        "futures-sink@0.3.34",
+        "futures-task@0.3.34",
+        "memchr@2.8.4",
+        "pin-project-lite@0.2.19",
+        "slab@0.4.12"
+      ],
+      "ref": "futures-util@0.3.34"
+    },
+    {
+      "dependsOn": [
+        "cfg-if@1.0.5",
+        "js-sys@0.3.108",
+        "libc@0.2.192",
+        "wasi@0.11.1+wasi-snapshot-preview1",
+        "wasm-bindgen@0.2.131"
+      ],
+      "ref": "getrandom@0.2.17"
+    },
+    {
+      "dependsOn": [
+        "cfg-if@1.0.5",
+        "js-sys@0.3.108",
+        "libc@0.2.192",
+        "r-efi@7.2.0",
+        "rand_core@0.10.1",
+        "wasm-bindgen@0.2.131"
+      ],
+      "ref": "getrandom@0.4.4"
+    },
+    {
+      "dependsOn": [],
+      "ref": "hashbrown@0.17.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "heck@0.5.0"
+    },
+    {
+      "dependsOn": [
+        "bytes@1.12.2",
+        "futures-core@0.3.34",
+        "http-body@1.1.0",
+        "http@1.6.0",
+        "pin-project-lite@0.2.19"
+      ],
+      "ref": "http-body-util@0.1.5"
+    },
+    {
+      "dependsOn": [
+        "bytes@1.12.2",
+        "http@1.6.0"
+      ],
+      "ref": "http-body@1.1.0"
+    },
+    {
+      "dependsOn": [
+        "bytes@1.12.2",
+        "itoa@1.0.19"
+      ],
+      "ref": "http@1.6.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "httparse@1.10.1"
+    },
+    {
+      "dependsOn": [
+        "typenum@1.20.1"
+      ],
+      "ref": "hybrid-array@0.4.16"
+    },
+    {
+      "dependsOn": [
+        "http@1.6.0",
+        "hyper-util@0.1.22",
+        "hyper@1.13.1",
+        "rustls@0.23.49",
+        "tokio-rustls@0.26.6",
+        "tokio@1.55.0",
+        "tower-service@0.3.3"
+      ],
+      "ref": "hyper-rustls@0.27.11"
+    },
+    {
+      "dependsOn": [
+        "base64@0.23.1",
+        "bytes@1.12.2",
+        "futures-channel@0.3.34",
+        "futures-util@0.3.34",
+        "http-body@1.1.0",
+        "http@1.6.0",
+        "httparse@1.10.1",
+        "hyper@1.13.1",
+        "ipnet@2.12.3",
+        "libc@0.2.192",
+        "percent-encoding@2.3.2",
+        "pin-project-lite@0.2.19",
+        "socket2@0.6.7",
+        "sync_wrapper@1.0.3",
+        "tokio@1.55.0",
+        "tower-service@0.3.3",
+        "tracing@0.1.45"
+      ],
+      "ref": "hyper-util@0.1.22"
+    },
+    {
+      "dependsOn": [
+        "atomic-waker@1.1.2",
+        "bytes@1.12.2",
+        "futures-core@0.3.34",
+        "http-body@1.1.0",
+        "http@1.6.0",
+        "httparse@1.10.1",
+        "itoa@1.0.19",
+        "pin-project-lite@0.2.19",
+        "smallvec@1.16.7",
+        "tokio@1.55.0",
+        "want@0.3.2"
+      ],
+      "ref": "hyper@1.13.1"
+    },
+    {
+      "dependsOn": [
+        "displaydoc@0.2.7",
+        "potential_utf@0.1.6",
+        "utf8_iter@1.1.0",
+        "yoke@0.8.4",
+        "zerofrom@0.1.8",
+        "zerovec@0.11.9"
+      ],
+      "ref": "icu_collections@2.4.0"
+    },
+    {
+      "dependsOn": [
+        "displaydoc@0.2.7",
+        "litemap@0.8.3",
+        "tinystr@0.8.5",
+        "writeable@0.6.4",
+        "zerovec@0.11.9"
+      ],
+      "ref": "icu_locale_core@2.4.0"
+    },
+    {
+      "dependsOn": [
+        "icu_collections@2.4.0",
+        "icu_normalizer_data@2.4.0",
+        "icu_properties@2.4.0",
+        "icu_provider@2.4.0",
+        "smallvec@1.16.7",
+        "zerovec@0.11.9"
+      ],
+      "ref": "icu_normalizer@2.4.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "icu_normalizer_data@2.4.0"
+    },
+    {
+      "dependsOn": [
+        "displaydoc@0.2.7",
+        "icu_collections@2.4.0",
+        "icu_locale_core@2.4.0",
+        "icu_properties_data@2.4.0",
+        "icu_provider@2.4.0",
+        "zerotrie@0.2.5",
+        "zerovec@0.11.9"
+      ],
+      "ref": "icu_properties@2.4.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "icu_properties_data@2.4.0"
+    },
+    {
+      "dependsOn": [
+        "displaydoc@0.2.7",
+        "icu_locale_core@2.4.0",
+        "writeable@0.6.4",
+        "yoke@0.8.4",
+        "zerofrom@0.1.8",
+        "zerotrie@0.2.5",
+        "zerovec@0.11.9"
+      ],
+      "ref": "icu_provider@2.4.0"
+    },
+    {
+      "dependsOn": [
+        "idna_adapter@1.2.2",
+        "smallvec@1.16.7",
+        "utf8_iter@1.1.0"
+      ],
+      "ref": "idna@1.1.0"
+    },
+    {
+      "dependsOn": [
+        "icu_normalizer@2.4.0",
+        "icu_properties@2.4.0"
+      ],
+      "ref": "idna_adapter@1.2.2"
+    },
+    {
+      "dependsOn": [
+        "bytemuck@1.25.2",
+        "byteorder-lite@0.1.0",
+        "moxcms@0.8.2",
+        "num-traits@0.2.19",
+        "png@0.18.1",
+        "zune-core@0.5.6",
+        "zune-jpeg@0.5.19"
+      ],
+      "ref": "image@0.25.10"
+    },
+    {
+      "dependsOn": [
+        "equivalent@1.0.3",
+        "hashbrown@0.17.2"
+      ],
+      "ref": "indexmap@2.15.0"
+    },
+    {
+      "dependsOn": [
+        "anyhow@1.0.105",
+        "base64@0.23.1",
+        "clap@4.6.10",
+        "image@0.25.10",
+        "libc@0.2.192",
+        "proptest@1.12.0",
+        "reqwest@0.13.5",
+        "rustls-native-certs@0.8.5",
+        "rustls@0.23.49",
+        "serde@1.0.230",
+        "serde_json@1.0.157",
+        "toml@1.2.3+spec-1.1.0",
+        "tungstenite@0.30.0",
+        "zeroize@1.9.2"
+      ],
+      "ref": "ipkvm-rs@1.1.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "ipnet@2.12.3"
+    },
+    {
+      "dependsOn": [],
+      "ref": "is_terminal_polyfill@1.70.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "itoa@1.0.19"
+    },
+    {
+      "dependsOn": [
+        "proc-macro2@1.0.112",
+        "quote@1.0.47",
+        "rustc_version@0.4.1",
+        "simd_cesu8@1.2.1",
+        "syn@3.0.10"
+      ],
+      "ref": "jni-macros@0.22.5"
+    },
+    {
+      "dependsOn": [
+        "quote@1.0.47",
+        "syn@2.0.119"
+      ],
+      "ref": "jni-sys-macros@0.4.1"
+    },
+    {
+      "dependsOn": [
+        "jni-sys-macros@0.4.1"
+      ],
+      "ref": "jni-sys@0.4.1"
+    },
+    {
+      "dependsOn": [
+        "android_system_properties@0.1.7",
+        "cfg-if@1.0.5",
+        "jni-macros@0.22.5",
+        "jni-sys@0.4.1",
+        "log@0.4.35",
+        "simd_cesu8@1.2.1",
+        "thiserror@2.0.24",
+        "windows-link@0.100.0"
+      ],
+      "ref": "jni@0.22.5"
+    },
+    {
+      "dependsOn": [
+        "getrandom@0.4.4",
+        "libc@0.2.192"
+      ],
+      "ref": "jobserver@0.1.36"
+    },
+    {
+      "dependsOn": [
+        "cfg-if@1.0.5",
+        "futures-util@0.3.34",
+        "tokio@1.55.0",
+        "wasm-bindgen@0.2.131"
+      ],
+      "ref": "js-sys@0.3.108"
+    },
+    {
+      "dependsOn": [],
+      "ref": "libc@0.2.192"
+    },
+    {
+      "dependsOn": [],
+      "ref": "linux-raw-sys@0.12.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "litemap@0.8.3"
+    },
+    {
+      "dependsOn": [],
+      "ref": "log@0.4.35"
+    },
+    {
+      "dependsOn": [],
+      "ref": "lru-slab@0.1.3"
+    },
+    {
+      "dependsOn": [],
+      "ref": "memchr@2.8.4"
+    },
+    {
+      "dependsOn": [
+        "adler2@2.0.1",
+        "simd-adler32@0.3.10"
+      ],
+      "ref": "miniz_oxide@0.8.9"
+    },
+    {
+      "dependsOn": [
+        "adler2@2.0.1",
+        "simd-adler32@0.3.10"
+      ],
+      "ref": "miniz_oxide@0.9.1"
+    },
+    {
+      "dependsOn": [
+        "libc@0.2.192",
+        "wasi@0.11.1+wasi-snapshot-preview1",
+        "windows-sys@0.61.2"
+      ],
+      "ref": "mio@1.2.6"
+    },
+    {
+      "dependsOn": [
+        "num-traits@0.2.19",
+        "pxfm@0.2.4"
+      ],
+      "ref": "moxcms@0.8.2"
+    },
+    {
+      "dependsOn": [
+        "autocfg@1.5.2"
+      ],
+      "ref": "num-traits@0.2.19"
+    },
+    {
+      "dependsOn": [],
+      "ref": "once_cell@1.21.4"
+    },
+    {
+      "dependsOn": [],
+      "ref": "once_cell_polyfill@1.70.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "openssl-probe@0.2.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "percent-encoding@2.3.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pin-project-lite@0.2.19"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg-config@0.3.34"
+    },
+    {
+      "dependsOn": [
+        "bitflags@2.13.2",
+        "crc32fast@1.5.6",
+        "fdeflate@0.3.7",
+        "flate2@1.1.11",
+        "miniz_oxide@0.8.9"
+      ],
+      "ref": "png@0.18.1"
+    },
+    {
+      "dependsOn": [
+        "zerovec@0.11.9"
+      ],
+      "ref": "potential_utf@0.1.6"
+    },
+    {
+      "dependsOn": [
+        "toml_edit@0.25.22+spec-1.1.0"
+      ],
+      "ref": "proc-macro-crate@3.5.0"
+    },
+    {
+      "dependsOn": [
+        "unicode-ident@1.0.27"
+      ],
+      "ref": "proc-macro2@1.0.112"
+    },
+    {
+      "dependsOn": [
+        "bit-set@0.11.1",
+        "bit-vec@0.10.2",
+        "bitflags@2.13.2",
+        "chacha20@0.10.2",
+        "core_detect@1.0.0",
+        "num-traits@0.2.19",
+        "rand@0.10.5",
+        "rand_xorshift@0.5.0",
+        "regex-syntax@0.8.12",
+        "rusty-fork@0.3.1",
+        "tempfile@3.27.0",
+        "unarray@0.1.4"
+      ],
+      "ref": "proptest@1.12.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pxfm@0.2.4"
+    },
+    {
+      "dependsOn": [],
+      "ref": "quick-error@1.2.3"
+    },
+    {
+      "dependsOn": [
+        "aws-lc-rs@1.20.0",
+        "bytes@1.12.2",
+        "getrandom@0.4.4",
+        "lru-slab@0.1.3",
+        "rand@0.10.5",
+        "rand_pcg@0.10.3",
+        "ring@0.17.14",
+        "rustc-hash@2.1.5",
+        "rustls-pki-types@1.16.0",
+        "rustls@0.23.49",
+        "slab@0.4.12",
+        "thiserror@2.0.24",
+        "tinyvec@1.13.3",
+        "tracing@0.1.45",
+        "web-time@1.1.0"
+      ],
+      "ref": "quinn-proto@0.11.19"
+    },
+    {
+      "dependsOn": [
+        "cfg_aliases@0.2.2",
+        "libc@0.2.192",
+        "once_cell@1.21.4",
+        "socket2@0.6.7",
+        "tracing@0.1.45",
+        "windows-sys@0.61.2"
+      ],
+      "ref": "quinn-udp@0.5.16"
+    },
+    {
+      "dependsOn": [
+        "bytes@1.12.2",
+        "cfg_aliases@0.2.2",
+        "pin-project-lite@0.2.19",
+        "quinn-proto@0.11.19",
+        "quinn-udp@0.5.16",
+        "rustc-hash@2.1.5",
+        "rustls@0.23.49",
+        "socket2@0.6.7",
+        "thiserror@2.0.24",
+        "tokio@1.55.0",
+        "tracing@0.1.45",
+        "web-time@1.1.0"
+      ],
+      "ref": "quinn@0.11.12"
+    },
+    {
+      "dependsOn": [
+        "proc-macro2@1.0.112"
+      ],
+      "ref": "quote@1.0.47"
+    },
+    {
+      "dependsOn": [],
+      "ref": "r-efi@7.2.0"
+    },
+    {
+      "dependsOn": [
+        "chacha20@0.10.2",
+        "getrandom@0.4.4",
+        "rand_core@0.10.1"
+      ],
+      "ref": "rand@0.10.5"
+    },
+    {
+      "dependsOn": [],
+      "ref": "rand_core@0.10.1"
+    },
+    {
+      "dependsOn": [
+        "rand_core@0.10.1"
+      ],
+      "ref": "rand_pcg@0.10.3"
+    },
+    {
+      "dependsOn": [
+        "rand_core@0.10.1"
+      ],
+      "ref": "rand_xorshift@0.5.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "regex-syntax@0.8.12"
+    },
+    {
+      "dependsOn": [
+        "base64@0.23.1",
+        "bytes@1.12.2",
+        "futures-channel@0.3.34",
+        "futures-core@0.3.34",
+        "futures-util@0.3.34",
+        "http-body-util@0.1.5",
+        "http-body@1.1.0",
+        "http@1.6.0",
+        "hyper-rustls@0.27.11",
+        "hyper-util@0.1.22",
+        "hyper@1.13.1",
+        "js-sys@0.3.108",
+        "log@0.4.35",
+        "percent-encoding@2.3.2",
+        "pin-project-lite@0.2.19",
+        "quinn@0.11.12",
+        "rustls-pki-types@1.16.0",
+        "rustls-platform-verifier@0.7.1",
+        "rustls@0.23.49",
+        "serde@1.0.230",
+        "serde_json@1.0.157",
+        "sync_wrapper@1.0.3",
+        "tokio-rustls@0.26.6",
+        "tokio@1.55.0",
+        "tower-http@0.6.11",
+        "tower-service@0.3.3",
+        "tower@0.5.3",
+        "url@2.5.9",
+        "wasm-bindgen-futures@0.4.81",
+        "wasm-bindgen@0.2.131",
+        "web-sys@0.3.108"
+      ],
+      "ref": "reqwest@0.13.5"
+    },
+    {
+      "dependsOn": [
+        "cc@1.16.0",
+        "cfg-if@1.0.5",
+        "getrandom@0.2.17",
+        "libc@0.2.192",
+        "untrusted@0.9.0",
+        "windows-sys@0.52.0"
+      ],
+      "ref": "ring@0.17.14"
+    },
+    {
+      "dependsOn": [],
+      "ref": "rustc-hash@2.1.5"
+    },
+    {
+      "dependsOn": [
+        "semver@1.0.28"
+      ],
+      "ref": "rustc_version@0.4.1"
+    },
+    {
+      "dependsOn": [
+        "bitflags@2.13.2",
+        "errno@0.3.15",
+        "libc@0.2.192",
+        "linux-raw-sys@0.12.1",
+        "windows-sys@0.101.0"
+      ],
+      "ref": "rustix@1.1.7"
+    },
+    {
+      "dependsOn": [
+        "openssl-probe@0.2.2",
+        "rustls-pki-types@1.16.0",
+        "schannel@0.1.31",
+        "security-framework@3.7.0"
+      ],
+      "ref": "rustls-native-certs@0.8.5"
+    },
+    {
+      "dependsOn": [
+        "web-time@1.1.0",
+        "zeroize@1.9.2"
+      ],
+      "ref": "rustls-pki-types@1.16.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "rustls-platform-verifier-android@0.2.0"
+    },
+    {
+      "dependsOn": [
+        "core-foundation-sys@0.8.7",
+        "core-foundation@0.10.1",
+        "jni@0.22.5",
+        "log@0.4.35",
+        "once_cell@1.21.4",
+        "rustls-native-certs@0.8.5",
+        "rustls-platform-verifier-android@0.2.0",
+        "rustls-webpki@0.103.17",
+        "rustls@0.23.49",
+        "security-framework-sys@2.17.0",
+        "security-framework@3.7.0",
+        "webpki-root-certs@1.0.12",
+        "windows-sys@0.61.2"
+      ],
+      "ref": "rustls-platform-verifier@0.7.1"
+    },
+    {
+      "dependsOn": [
+        "aws-lc-rs@1.20.0",
+        "ring@0.17.14",
+        "rustls-pki-types@1.16.0",
+        "untrusted@0.9.0"
+      ],
+      "ref": "rustls-webpki@0.103.17"
+    },
+    {
+      "dependsOn": [
+        "aws-lc-rs@1.20.0",
+        "once_cell@1.21.4",
+        "rustls-pki-types@1.16.0",
+        "rustls-webpki@0.103.17",
+        "subtle@2.6.1",
+        "zeroize@1.9.2"
+      ],
+      "ref": "rustls@0.23.49"
+    },
+    {
+      "dependsOn": [],
+      "ref": "rustversion@1.0.23"
+    },
+    {
+      "dependsOn": [
+        "fnv@1.0.7",
+        "quick-error@1.2.3",
+        "tempfile@3.27.0",
+        "wait-timeout@0.2.1"
+      ],
+      "ref": "rusty-fork@0.3.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "schannel@0.1.31"
+    },
+    {
+      "dependsOn": [
+        "core-foundation-sys@0.8.7",
+        "libc@0.2.192"
+      ],
+      "ref": "security-framework-sys@2.17.0"
+    },
+    {
+      "dependsOn": [
+        "bitflags@2.13.2",
+        "core-foundation-sys@0.8.7",
+        "core-foundation@0.10.1",
+        "libc@0.2.192",
+        "security-framework-sys@2.17.0"
+      ],
+      "ref": "security-framework@3.7.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "semver@1.0.28"
+    },
+    {
+      "dependsOn": [
+        "serde_core@1.0.230",
+        "serde_derive@1.0.230"
+      ],
+      "ref": "serde@1.0.230"
+    },
+    {
+      "dependsOn": [
+        "serde_derive@1.0.230"
+      ],
+      "ref": "serde_core@1.0.230"
+    },
+    {
+      "dependsOn": [
+        "proc-macro2@1.0.112",
+        "quote@1.0.47",
+        "syn@3.0.10"
+      ],
+      "ref": "serde_derive@1.0.230"
+    },
+    {
+      "dependsOn": [
+        "itoa@1.0.19",
+        "memchr@2.8.4",
+        "serde@1.0.230",
+        "serde_core@1.0.230",
+        "zmij@1.0.23"
+      ],
+      "ref": "serde_json@1.0.157"
+    },
+    {
+      "dependsOn": [
+        "serde_core@1.0.230"
+      ],
+      "ref": "serde_spanned@1.1.3"
+    },
+    {
+      "dependsOn": [
+        "cfg-if@1.0.5",
+        "cpufeatures@0.3.2",
+        "digest@0.11.3"
+      ],
+      "ref": "sha1@0.11.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "shlex@2.0.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "simd-adler32@0.3.10"
+    },
+    {
+      "dependsOn": [
+        "simdutf8@0.1.5"
+      ],
+      "ref": "simd_cesu8@1.2.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "simdutf8@0.1.5"
+    },
+    {
+      "dependsOn": [],
+      "ref": "slab@0.4.12"
+    },
+    {
+      "dependsOn": [],
+      "ref": "smallvec@1.16.7"
+    },
+    {
+      "dependsOn": [
+        "libc@0.2.192",
+        "windows-sys@0.61.2"
+      ],
+      "ref": "socket2@0.6.7"
+    },
+    {
+      "dependsOn": [],
+      "ref": "stable_deref_trait@1.2.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "strsim@0.11.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "subtle@2.6.1"
+    },
+    {
+      "dependsOn": [
+        "proc-macro2@1.0.112",
+        "quote@1.0.47",
+        "unicode-ident@1.0.27"
+      ],
+      "ref": "syn@2.0.119"
+    },
+    {
+      "dependsOn": [
+        "proc-macro2@1.0.112",
+        "quote@1.0.47",
+        "unicode-ident@1.0.27"
+      ],
+      "ref": "syn@3.0.10"
+    },
+    {
+      "dependsOn": [
+        "futures-core@0.3.34"
+      ],
+      "ref": "sync_wrapper@1.0.3"
+    },
+    {
+      "dependsOn": [
+        "proc-macro2@1.0.112",
+        "quote@1.0.47",
+        "syn@3.0.10"
+      ],
+      "ref": "synstructure@0.14.0"
+    },
+    {
+      "dependsOn": [
+        "fastrand@2.5.0",
+        "getrandom@0.4.4",
+        "once_cell@1.21.4",
+        "rustix@1.1.7",
+        "windows-sys@0.61.2"
+      ],
+      "ref": "tempfile@3.27.0"
+    },
+    {
+      "dependsOn": [
+        "proc-macro2@1.0.112",
+        "quote@1.0.47",
+        "syn@3.0.10"
+      ],
+      "ref": "thiserror-impl@2.0.24"
+    },
+    {
+      "dependsOn": [
+        "thiserror-impl@2.0.24"
+      ],
+      "ref": "thiserror@2.0.24"
+    },
+    {
+      "dependsOn": [
+        "displaydoc@0.2.7",
+        "zerovec@0.11.9"
+      ],
+      "ref": "tinystr@0.8.5"
+    },
+    {
+      "dependsOn": [],
+      "ref": "tinyvec@1.13.3"
+    },
+    {
+      "dependsOn": [
+        "rustls@0.23.49",
+        "tokio@1.55.0"
+      ],
+      "ref": "tokio-rustls@0.26.6"
+    },
+    {
+      "dependsOn": [
+        "bytes@1.12.2",
+        "libc@0.2.192",
+        "mio@1.2.6",
+        "pin-project-lite@0.2.19",
+        "socket2@0.6.7",
+        "windows-link@0.101.0"
+      ],
+      "ref": "tokio@1.55.0"
+    },
+    {
+      "dependsOn": [
+        "indexmap@2.15.0",
+        "serde_core@1.0.230",
+        "serde_spanned@1.1.3",
+        "toml_datetime@1.1.3+spec-1.1.0",
+        "toml_parser@1.1.7+spec-1.1.0",
+        "toml_writer@1.2.0+spec-1.1.0",
+        "winnow@1.0.5"
+      ],
+      "ref": "toml@1.2.3+spec-1.1.0"
+    },
+    {
+      "dependsOn": [
+        "serde_core@1.0.230"
+      ],
+      "ref": "toml_datetime@1.1.3+spec-1.1.0"
+    },
+    {
+      "dependsOn": [
+        "indexmap@2.15.0",
+        "toml_datetime@1.1.3+spec-1.1.0",
+        "toml_parser@1.1.7+spec-1.1.0",
+        "winnow@1.0.5"
+      ],
+      "ref": "toml_edit@0.25.22+spec-1.1.0"
+    },
+    {
+      "dependsOn": [
+        "winnow@1.0.5"
+      ],
+      "ref": "toml_parser@1.1.7+spec-1.1.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "toml_writer@1.2.0+spec-1.1.0"
+    },
+    {
+      "dependsOn": [
+        "bitflags@2.13.2",
+        "bytes@1.12.2",
+        "futures-util@0.3.34",
+        "http-body@1.1.0",
+        "http@1.6.0",
+        "pin-project-lite@0.2.19",
+        "tower-layer@0.3.3",
+        "tower-service@0.3.3",
+        "tower@0.5.3",
+        "url@2.5.9"
+      ],
+      "ref": "tower-http@0.6.11"
+    },
+    {
+      "dependsOn": [],
+      "ref": "tower-layer@0.3.3"
+    },
+    {
+      "dependsOn": [],
+      "ref": "tower-service@0.3.3"
+    },
+    {
+      "dependsOn": [
+        "futures-core@0.3.34",
+        "futures-util@0.3.34",
+        "pin-project-lite@0.2.19",
+        "sync_wrapper@1.0.3",
+        "tokio@1.55.0",
+        "tower-layer@0.3.3",
+        "tower-service@0.3.3"
+      ],
+      "ref": "tower@0.5.3"
+    },
+    {
+      "dependsOn": [],
+      "ref": "tracing-core@0.1.37"
+    },
+    {
+      "dependsOn": [
+        "pin-project-lite@0.2.19",
+        "tracing-core@0.1.37"
+      ],
+      "ref": "tracing@0.1.45"
+    },
+    {
+      "dependsOn": [],
+      "ref": "try-lock@0.2.5"
+    },
+    {
+      "dependsOn": [
+        "bytes@1.12.2",
+        "data-encoding@2.11.1",
+        "http@1.6.0",
+        "httparse@1.10.1",
+        "log@0.4.35",
+        "rand@0.10.5",
+        "rustls-native-certs@0.8.5",
+        "rustls-pki-types@1.16.0",
+        "rustls@0.23.49",
+        "sha1@0.11.0",
+        "thiserror@2.0.24"
+      ],
+      "ref": "tungstenite@0.30.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "typenum@1.20.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "unarray@0.1.4"
+    },
+    {
+      "dependsOn": [],
+      "ref": "unicode-ident@1.0.27"
+    },
+    {
+      "dependsOn": [],
+      "ref": "untrusted@0.9.0"
+    },
+    {
+      "dependsOn": [
+        "form_urlencoded@1.2.3",
+        "idna@1.1.0",
+        "percent-encoding@2.3.2",
+        "serde@1.0.230"
+      ],
+      "ref": "url@2.5.9"
+    },
+    {
+      "dependsOn": [
+        "utf_types@1.0.0"
+      ],
+      "ref": "utf8_iter@1.1.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "utf8parse@0.2.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "utf_types@1.0.0"
+    },
+    {
+      "dependsOn": [
+        "libc@0.2.192"
+      ],
+      "ref": "wait-timeout@0.2.1"
+    },
+    {
+      "dependsOn": [
+        "try-lock@0.2.5"
+      ],
+      "ref": "want@0.3.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "wasi@0.11.1+wasi-snapshot-preview1"
+    },
+    {
+      "dependsOn": [
+        "js-sys@0.3.108",
+        "wasm-bindgen@0.2.131"
+      ],
+      "ref": "wasm-bindgen-futures@0.4.81"
+    },
+    {
+      "dependsOn": [
+        "bumpalo@3.20.4",
+        "proc-macro2@1.0.112",
+        "quote@1.0.47",
+        "syn@3.0.10",
+        "wasm-bindgen-shared@0.2.131"
+      ],
+      "ref": "wasm-bindgen-macro-support@0.2.131"
+    },
+    {
+      "dependsOn": [
+        "quote@1.0.47",
+        "wasm-bindgen-macro-support@0.2.131"
+      ],
+      "ref": "wasm-bindgen-macro@0.2.131"
+    },
+    {
+      "dependsOn": [
+        "unicode-ident@1.0.27"
+      ],
+      "ref": "wasm-bindgen-shared@0.2.131"
+    },
+    {
+      "dependsOn": [
+        "cfg-if@1.0.5",
+        "rustversion@1.0.23",
+        "wasm-bindgen-macro@0.2.131",
+        "wasm-bindgen-shared@0.2.131"
+      ],
+      "ref": "wasm-bindgen@0.2.131"
+    },
+    {
+      "dependsOn": [
+        "js-sys@0.3.108",
+        "wasm-bindgen@0.2.131"
+      ],
+      "ref": "web-sys@0.3.108"
+    },
+    {
+      "dependsOn": [
+        "js-sys@0.3.108",
+        "wasm-bindgen@0.2.131"
+      ],
+      "ref": "web-time@1.1.0"
+    },
+    {
+      "dependsOn": [
+        "rustls-pki-types@1.16.0"
+      ],
+      "ref": "webpki-root-certs@1.0.12"
+    },
+    {
+      "dependsOn": [],
+      "ref": "windows-link@0.100.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "windows-link@0.101.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "windows-link@0.2.1"
+    },
+    {
+      "dependsOn": [
+        "windows-link@0.101.0"
+      ],
+      "ref": "windows-sys@0.101.0"
+    },
+    {
+      "dependsOn": [
+        "windows-targets@0.52.6"
+      ],
+      "ref": "windows-sys@0.52.0"
+    },
+    {
+      "dependsOn": [
+        "windows-link@0.2.1"
+      ],
+      "ref": "windows-sys@0.61.2"
+    },
+    {
+      "dependsOn": [
+        "windows_aarch64_gnullvm@0.52.6",
+        "windows_aarch64_msvc@0.52.6",
+        "windows_i686_gnu@0.52.6",
+        "windows_i686_gnullvm@0.52.6",
+        "windows_i686_msvc@0.52.6",
+        "windows_x86_64_gnu@0.52.6",
+        "windows_x86_64_gnullvm@0.52.6",
+        "windows_x86_64_msvc@0.52.6"
+      ],
+      "ref": "windows-targets@0.52.6"
+    },
+    {
+      "dependsOn": [],
+      "ref": "windows_aarch64_gnullvm@0.52.6"
+    },
+    {
+      "dependsOn": [],
+      "ref": "windows_aarch64_msvc@0.52.6"
+    },
+    {
+      "dependsOn": [],
+      "ref": "windows_i686_gnu@0.52.6"
+    },
+    {
+      "dependsOn": [],
+      "ref": "windows_i686_gnullvm@0.52.6"
+    },
+    {
+      "dependsOn": [],
+      "ref": "windows_i686_msvc@0.52.6"
+    },
+    {
+      "dependsOn": [],
+      "ref": "windows_x86_64_gnu@0.52.6"
+    },
+    {
+      "dependsOn": [],
+      "ref": "windows_x86_64_gnullvm@0.52.6"
+    },
+    {
+      "dependsOn": [],
+      "ref": "windows_x86_64_msvc@0.52.6"
+    },
+    {
+      "dependsOn": [
+        "memchr@2.8.4"
+      ],
+      "ref": "winnow@1.0.5"
+    },
+    {
+      "dependsOn": [],
+      "ref": "writeable@0.6.4"
+    },
+    {
+      "dependsOn": [
+        "proc-macro2@1.0.112",
+        "quote@1.0.47",
+        "syn@3.0.10",
+        "synstructure@0.14.0"
+      ],
+      "ref": "yoke-derive@0.8.4"
+    },
+    {
+      "dependsOn": [
+        "stable_deref_trait@1.2.1",
+        "yoke-derive@0.8.4",
+        "zerofrom@0.1.8"
+      ],
+      "ref": "yoke@0.8.4"
+    },
+    {
+      "dependsOn": [
+        "proc-macro2@1.0.112",
+        "quote@1.0.47",
+        "syn@3.0.10",
+        "synstructure@0.14.0"
+      ],
+      "ref": "zerofrom-derive@0.1.8"
+    },
+    {
+      "dependsOn": [
+        "zerofrom-derive@0.1.8"
+      ],
+      "ref": "zerofrom@0.1.8"
+    },
+    {
+      "dependsOn": [],
+      "ref": "zeroize@1.9.2"
+    },
+    {
+      "dependsOn": [
+        "displaydoc@0.2.7",
+        "yoke@0.8.4",
+        "zerofrom@0.1.8"
+      ],
+      "ref": "zerotrie@0.2.5"
+    },
+    {
+      "dependsOn": [
+        "proc-macro2@1.0.112",
+        "quote@1.0.47",
+        "syn@3.0.10"
+      ],
+      "ref": "zerovec-derive@0.11.7"
+    },
+    {
+      "dependsOn": [
+        "yoke@0.8.4",
+        "zerofrom@0.1.8",
+        "zerovec-derive@0.11.7"
+      ],
+      "ref": "zerovec@0.11.9"
+    },
+    {
+      "dependsOn": [],
+      "ref": "zlib-rs@0.6.10"
+    },
+    {
+      "dependsOn": [],
+      "ref": "zmij@1.0.23"
+    },
+    {
+      "dependsOn": [],
+      "ref": "zune-core@0.5.6"
+    },
+    {
+      "dependsOn": [
+        "zune-core@0.5.6"
+      ],
+      "ref": "zune-jpeg@0.5.19"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "name": "ipkvm-rs",
+      "type": "application",
+      "version": "1.1.0"
+    }
+  },
+  "specVersion": "1.5",
+  "version": 1
+}

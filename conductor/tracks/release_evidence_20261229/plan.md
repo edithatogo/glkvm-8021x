@@ -1,5 +1,23 @@
 # Plan: Q08 release evidence qualification
 
+## Initial transport/profile preparation
+
+Initial preparation used consumer baseline
+`3196964cffa6fecac987d6c285ae18979da92903` and received upstream
+`6874349bd7089e488f40b107d9d3417fb01d1788` for local composition tests.
+REL-M01/REL-M02/REL-M04/REL-M10 reuse the existing adapter without a second
+profile parser. The follow-on `assurance/transport-evidence-20261230` package
+starts from received PR82 and requires the complete producer lock described
+in the final section below.
+
+- [x] Preserve the existing adapter API and forward independently supplied
+  provider, source, producer, receipt and artifact identities to the composed
+  upstream verifier. Use the canonical eight-primary-target registry.
+- [x] Prove both unchanged behavior and strict composition using inert fixtures;
+  preserve every release hold and distinguish consistency from authenticity.
+- [ ] Update the existing lint/coverage producer pin, obtain independent review
+  and verify exact-candidate hosted checks and protected receiving.
+
 Status: held release staging, the central offline native profile and the thin
 consumer adapter are received. Native tag/producer execution, full consumer
 and release qualification, and publication remain open. Current programme state is recorded in
@@ -162,3 +180,24 @@ complete the actual-release phases above.
 
 The [consumer contract](native-transport-consumer.md) distinguishes this fixture
 from actual release staging. The publication hold and all support gates remain.
+
+## Supplied transport/profile composition and isolated tooling
+
+This Q08 increment follows received PR82. It preserves the original
+aggregate-only API and delegates transported aggregate verification to the
+central implementation. The consumer owns context and the exact primary target
+set. It adds no transport retrieval, publishing or operational device control.
+
+- [x] Establish the initial PR81/#801 source identities and owning requirements.
+- [x] Preserve test-first failures, 16 passing adapter tests and 83 passing
+  tooling tests; address independent import-order and contract review findings.
+- [x] Identify the isolated missing-PyYAML dependency and contribute the
+  dedicated upstream release-tooling lock in Repository Standards PR808.
+- [ ] Verify upstream protected receiving and adopt its immutable commit and
+  complete hash-locked installation route in the existing lint/coverage jobs.
+- [ ] Obtain final combined-diff review, hosted consumer installation/adapter
+  checks and ordinary protected receiving; record actual identities externally.
+
+The [assessment](../maturity_alignment_20261229/offline-contract-assurance-20261230.md)
+keeps the upstream source/security/receiving outcomes separate from consumer
+acceptance. No successful inert fixture grants actual release or support approval.

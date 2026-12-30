@@ -194,3 +194,20 @@ run `52558119822` passed all eight targets and independently inspected untouched
 executables match all eight candidate outputs. This bounded observation does
 not qualify independent release reproducibility or change the platform
 registry, minimum-runtime requirements or production-support holds.
+
+## Source inventory and original-artifact metadata — 30 December 2026
+
+- [x] Reconcile all 230 source-lock package metadata entries and verify 229
+  registry archive checksums; retain five packages without selected notice text.
+- [x] Independently audit the original eight PR82 native archives, executables,
+  72 input bindings and 75 command-log hashes.
+- [x] Capture standard LLVM header/linkage/import metadata for all eight exact
+  binaries without executing them; retain the distinct GNU weak-version flags.
+- [x] Independently review the interpretation against the actual retained logs.
+- [ ] Receive this documentation increment through its own exact-candidate
+  checks and protected path.
+
+See the [static inspection](native-static-inspection-20261230/README.md) and
+[full evidence assessment](../maturity_alignment_20261229/offline-contract-assurance-20261230.md).
+PS minimum-runtime, package lifecycle, complete target-built inventory,
+experimental target execution and production-support gates remain open.

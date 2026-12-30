@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/glkvm-8021x",
+  "pull_request": 82,
+  "run_id": 52751408772,
+  "job_id": 163269033053,
+  "head": "f933adb57216c56d3478534c47e0f4b28f28f41a",
+  "tested_commit": "c2454e006a61afc5be21834015bc168453260d99",
+  "received_commit": "d185b43dbba751baf6511e104b785e568455c3a6",
+  "tree": "ea2f31a08c76d061f5d38bb59374da46d22a6f5a",
+  "checker_commit": "2507ec6f847e2bcc9f5dc44159b15a47c08c90c5",
+  "checker_blob": "39cb523e1cd14288620fa763e70d6b70266a72c9",
+  "tracks_passed": [
+    "public_maintenance_20261228",
+    "maturity_alignment_20261229",
+    "maximal_testing_kvm_testbed_20261228",
+    "cli_mcp_contract_20261229",
+    "release_evidence_20261229",
+    "platform_support_20261229"
+  ],
+  "agent_execution": false,
+  "log_sha256": "c2463961390b68145f452825e42ac8fed4615c312a090d5deb664ccf6a7ab28d",
+  "original_log_location": "Private Library evidence packet: evidence/consumer-metadata/pr82-original-coherence.log",
+  "scope": "Original hosted six-track structural audit; separate from local 23-track verification."
+}

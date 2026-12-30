@@ -1,0 +1,103 @@
+{
+  "archive_rehashes": 0,
+  "binary_executions": 0,
+  "binary_rehashes": 0,
+  "disposition": "accepted",
+  "downloads": 0,
+  "findings": [],
+  "independence_limit": "Reviewer originally audited the native archives and contributed the separate Rust correction; this review covers the other agent's static metadata interpretation and does not independently approve that Rust implementation.",
+  "local_commit_limitation_preserved": true,
+  "new_metadata_commands": 0,
+  "original_audit_sha256": "05c60ec8d11d72d6f812d9e507d11fa22a328cf622058f677a5625a25454e65e",
+  "qualification_holds_preserved": true,
+  "receiving_note": "This static packet retains the earlier tested/head identities. Separate receiving-confirmation.json now proves d185b43dbba751baf6511e104b785e568455c3a6 has the same tree; the test merge remains distinct.",
+  "reviewed_author": "scientific_assurance",
+  "reviewed_files": [
+    {
+      "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/receipt.json",
+      "sha256": "02c1da9e6ee472871725339cc854faeaf109a7ee95a1376aa37e6182de8247a0"
+    },
+    {
+      "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/static-metadata-observations.json",
+      "sha256": "5a73bb47c7e50f3a1a979030c2e9290bb1d1121b6e7295300eec8317135d91fa"
+    },
+    {
+      "path": "/workspace/scratch/d1ce05eacd8c/evidence/q06/static-inspection/pr82-native-52751408792-1/static-metadata-assessment.md",
+      "sha256": "08f52692b419e7ed082cc72173d4104bd9fd00b7683f2f82a3b4053054c5e0d9"
+    }
+  ],
+  "reviewer": "protocol_review",
+  "schema_version": 1,
+  "scope": "Independent read-only interpretation review against retained raw LLVM stdout/stderr and existing original audit. No new binary inspection or repository edits.",
+  "stderr_bytes": 0,
+  "target_checks": [
+    {
+      "highest_glibc": "2.39",
+      "highest_nonweak_glibc": "2.39",
+      "matched": "ELF header, INTERP/DYNAMIC/NEEDED, dynamic-entry count, all per-library GNU version nodes and weak flags",
+      "target_id": "linux-arm64-gnu"
+    },
+    {
+      "highest_glibc": null,
+      "highest_nonweak_glibc": null,
+      "matched": "ELF header, INTERP/DYNAMIC/NEEDED, dynamic-entry count, all per-library GNU version nodes and weak flags",
+      "target_id": "linux-arm64-musl"
+    },
+    {
+      "highest_glibc": "2.39",
+      "highest_nonweak_glibc": "2.38",
+      "matched": "ELF header, INTERP/DYNAMIC/NEEDED, dynamic-entry count, all per-library GNU version nodes and weak flags",
+      "target_id": "linux-x64-gnu"
+    },
+    {
+      "highest_glibc": null,
+      "highest_nonweak_glibc": null,
+      "matched": "ELF header, INTERP/DYNAMIC/NEEDED, dynamic-entry count, all per-library GNU version nodes and weak flags",
+      "target_id": "linux-x64-musl"
+    },
+    {
+      "deployment": [
+        {
+          "command": "LC_BUILD_VERSION",
+          "linker_version": "1167.5",
+          "minimum_os_declaration": "11.0",
+          "platform": "macos",
+          "sdk": "15.5"
+        }
+      ],
+      "load_commands": 20,
+      "matched": "Mach-O architecture, all load commands, four dylib paths/current/compatibility versions, deployment and SDK fields",
+      "target_id": "macos-arm64"
+    },
+    {
+      "deployment": [
+        {
+          "command": "LC_VERSION_MIN_MACOSX",
+          "minimum_os_declaration": "10.12",
+          "platform": "macos",
+          "sdk": "15.5"
+        }
+      ],
+      "load_commands": 18,
+      "matched": "Mach-O architecture, all load commands, four dylib paths/current/compatibility versions, deployment and SDK fields",
+      "target_id": "macos-x64"
+    },
+    {
+      "casefold_dll_names": 15,
+      "descriptors": 17,
+      "matched": "PE machine, PE32+ magic, OS/subsystem versions, every import descriptor and symbol/ordinal count",
+      "symbol_entries": 219,
+      "target_id": "windows-arm64-msvc"
+    },
+    {
+      "casefold_dll_names": 16,
+      "descriptors": 18,
+      "matched": "PE machine, PE32+ magic, OS/subsystem versions, every import descriptor and symbol/ordinal count",
+      "symbol_entries": 225,
+      "target_id": "windows-x64-msvc"
+    }
+  ],
+  "verified_log_hashes": 20,
+  "verified_metadata_commands": 10,
+  "verified_targets": 8
+}

@@ -1,0 +1,11 @@
+{
+  "repository": "edithatogo/glkvm-8021x",
+  "pull_request": 81,
+  "head": "aadf86d8ed7a5779ce00cd5b6ce439f4342c9bba",
+  "base": "db144555d8190355ac8ca208b9368f654e0227f2",
+  "received_commit": "3196964cffa6fecac987d6c285ae18979da92903",
+  "merged": true,
+  "merged_at": "2026-12-30T02:01:07Z",
+  "url": "https://github.com/edithatogo/glkvm-8021x/pull/81",
+  "scope": "Previously received documentation reconciliation; observed as the implementation baseline. No new claim about its historical CI is made here."
+}
