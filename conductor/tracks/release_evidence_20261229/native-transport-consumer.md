@@ -2,8 +2,10 @@
 
 Observation: 30 December 2026, Australia/Brisbane. Owner: Q08, with existing
 Repository Standards F05 / SEC-21 and [issue 761](https://github.com/edithatogo/repository-standards/issues/761).
-Status: received upstream prerequisite; local consumer integration. Final
-independent integration review, hosted execution and protected receiving are pending.
+Status: the upstream prerequisite and this inert consumer integration are
+independently reviewed, hosted-tested and received. See the
+[PR80 original evidence and receiving record](../maturity_alignment_20261229/client-transport-receiving-20261230.md).
+Actual native release/profile acceptance remains separate and held.
 
 ## Received upstream prerequisite
 
@@ -65,3 +67,21 @@ actual authenticated provenance, independent clean builds, exact target-set
 reconciliation, minimum runtimes and package lifecycle remain required.
 Source-lock inventory is not a complete built-artifact SBOM. No SLSA level,
 publication authorization or production support is claimed.
+
+## Received inert consumer observation — 30 December 2026
+
+Corrected candidate 7b23d57f8306d9ad099b06218190395c069f3d1b was tested at
+9baa0b945d777aee894e8cd1a95a60c4f330604b and received at
+db144555d8190355ac8ca208b9368f654e0227f2, sharing tree
+2d526b5c2b811e93d0a87efe7cf9d65c5b464d7e. Original run
+[52652704070](https://github.com/edithatogo/glkvm-8021x/actions/runs/52652704070)
+passed. Producer artifact 18198869361 is a 310-byte provider ZIP; receipt
+artifact 18198399496 is a separately verified 726-byte ZIP. The opaque payload
+is 146 bytes, SHA256 2d2861ffb9315affe357789415bee90bb9e9729d5277a7b80b4288efc560c851.
+Independent in-memory inspection identified one 53-byte inert text member.
+
+Eleven conditional wheel/profile steps were skipped. The generic F05 job title
+does not establish native-profile execution: its offline contract steps were
+skipped on this route. The receipt retains every false qualification/authority
+flag and SLSA claim none. No executable, full built inventory, attestation,
+independent build, publication or supported target was introduced.

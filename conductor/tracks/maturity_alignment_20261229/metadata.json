@@ -27,5 +27,9 @@
     "receipt": "assurance-followthrough-20261229.md",
     "scope": "Offline recovery intake, benchmark analysis and bounded source/evidence reconciliation; physical, upstream-runtime, full release and support qualification remain open."
   },
-  "documentation_reconciliation_source": "e51b1cbc32897c55e0cef298d4f29d6c1a28c152"
+  "documentation_reconciliation_source": "db144555d8190355ac8ca208b9368f654e0227f2",
+  "documentation_reconciliation_history": [
+    "e51b1cbc32897c55e0cef298d4f29d6c1a28c152"
+  ],
+  "client_transport_receiving": "client-transport-receiving-20261230.json"
 }

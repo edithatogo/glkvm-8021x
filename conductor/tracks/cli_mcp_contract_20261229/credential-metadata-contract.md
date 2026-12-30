@@ -1,5 +1,13 @@
 # Credential and modifier fixture qualification — 29 December 2026 UTC
 
+Current status: the final corrective scope was independently reviewed,
+hosted-qualified and received through PR79 at
+375078f73b76c0c49707aec463b60b5c8948c7b7; see the
+[receiving record](credential-receiving-20261230.md). The following preparation
+checkpoint and every earlier failure remain historical.
+
+## Historical opening checkpoint before final PR79 qualification
+
 Status: the reconstructed assertion correction passed local Rust checks on
 30 December 2026 in Brisbane. The second hosted candidate's Clippy and privacy
 failures remain preserved below. Fresh final-diff review, all applicable hosted

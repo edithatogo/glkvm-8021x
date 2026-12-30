@@ -152,10 +152,11 @@ complete the actual-release phases above.
   receipts, provider identities, archive/member digests and independent review.
 - [x] Pin the actual received producer `4350153a8f0fb264da1c17a428c4b3610b6d1ec4`
   in a thin consumer workflow with separate read-only producer and verifier jobs.
-- [ ] Independently review and locally validate the final consumer integration.
-- [ ] Verify original hosted consumer run/attempt/head, unique numeric artifact
+- [x] Independently review and locally validate the final consumer integration.
+- [x] Verify original hosted consumer run/attempt/head, unique numeric artifact
   ID, archive digest, independent payload digest/size and held transport receipt.
-- [ ] Receive normally and verify the received tree and applicable results.
+- [x] Receive normally and verify the received tree and applicable results;
+  see the [PR80 record](../maturity_alignment_20261229/client-transport-receiving-20261230.md).
 - [ ] Qualify actual release artifacts, complete built inventories/licences,
   exact supported target set, authenticated provenance and independent builds.
 

@@ -284,5 +284,9 @@ The [maintained official-client assessment](../conductor/tracks/cli_mcp_contract
 records Python SDK 1.30.0 and TypeScript client 2.6.0. Both actual local binary
 probes negotiated the implemented legacy `2024-11-05` revision, observed two
 stable fourteen-tool catalogues and matched an empty CLI/MCP device list.
-The final-base combined candidate needs its own hosted and receiving evidence.
-This is not modern MCP, operational-tool or all-host client qualification.
+The final combined candidate subsequently passed exact-head hosted checks
+and ordinary protected receiving through PR80; see the
+[source-bound receipt](../conductor/tracks/maturity_alignment_20261229/client-transport-receiving-20261230.md).
+Both hosted probes negotiated the same legacy revision and retained the empty
+configuration boundary. Modern MCP, operational-tool and all-host client
+qualification remain open.

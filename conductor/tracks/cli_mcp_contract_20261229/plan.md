@@ -258,10 +258,11 @@ remaining modern, operational, platform and release requirements still open.
 - [x] Preserve test-first failures, nine passing local methods, both actual
   local binary probes, dependency/licence inventory and two source reviews.
 - [x] Integrate the unchanged reviewed client paths onto received PR79 source.
-- [ ] Obtain independent review of this combined final-base integration.
-- [ ] Obtain exact-candidate hosted official-client, dependency and applicable
+- [x] Obtain independent review of this combined final-base integration.
+- [x] Obtain exact-candidate hosted official-client, dependency and applicable
   repository gate receipts; retain failures, skips and audit observations.
-- [ ] Receive normally, verify the actual tree and retain receiving evidence.
+- [x] Receive normally, verify the actual tree and retain receiving evidence;
+  see the [PR80 record](../maturity_alignment_20261229/client-transport-receiving-20261230.md).
 
 See [maintained-client assessment](maintained-client-metadata.md). Nine fixture
 methods and seventeen invocations are contract tests, not independent physical

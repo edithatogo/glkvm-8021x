@@ -4,11 +4,11 @@
   "status": "in_progress",
   "created_at": "2026-12-29",
   "updated_at": "2026-12-30",
-  "description": "Received held staging/offline adapter and central native transport prerequisite; inert consumer contract awaits hosted qualification; actual release, inventory, provenance, independent rebuild, lifecycle and support gates remain open.",
+  "description": "Received held staging/offline adapter and inert consumer of central native transport; actual release inventory, provenance, independent rebuild, runtime/lifecycle and support gates remain open.",
   "recommendation_ids": [
     "Q08"
   ],
-  "recorded_stage": "upstream_native_transport_received_consumer_contract_hosted_pending",
+  "recorded_stage": "inert_native_transport_consumer_received_full_release_qualification_open",
   "audit_source_sha": "367599d04a475047661376ee071dc552837526e6",
   "standards_source_sha": "2507ec6f847e2bcc9f5dc44159b15a47c08c90c5",
   "readiness": "../../readiness.json",
@@ -56,6 +56,11 @@
     {
       "recorded_stage": "held_staging_and_offline_native_adapter_received_full_release_qualification_pending",
       "scope": "Prior consumer snapshot before central opaque native transport PR799 receiving."
+    },
+    {
+      "recorded_stage": "upstream_native_transport_received_consumer_contract_hosted_pending",
+      "description": "Received held staging/offline adapter and central native transport prerequisite; inert consumer contract awaits hosted qualification; actual release, inventory, provenance, independent rebuild, lifecycle and support gates remain open.",
+      "scope": "Historical preparation checkpoint before PR80 hosted qualification and protected receiving."
     }
   ],
   "offline_native_adapter_receiving": {
@@ -68,5 +73,7 @@
     "scope": "Offline adapter, existing-job fixture integration and bounded Windows build-profile correction; held tag staging and full release gates remain separate."
   },
   "documentation_reconciliation_source": "375078f73b76c0c49707aec463b60b5c8948c7b7",
-  "native_transport_consumer": "native-transport-consumer.md"
+  "native_transport_consumer": "native-transport-consumer.md",
+  "current_reconciliation_source": "db144555d8190355ac8ca208b9368f654e0227f2",
+  "client_transport_receiving": "../maturity_alignment_20261229/client-transport-receiving-20261230.json"
 }
