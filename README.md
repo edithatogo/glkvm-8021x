@@ -1,5 +1,7 @@
 # glkvm-8021x
 
+[![fair-software.eu](https://img.shields.io/badge/fair--software.eu-%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8B-yellow)](https://fair-software.eu)
+
 **Multi-KVM agentic control plane and reversible 802.1X / eduroam toolkit for hardware IP-KVMs.**
 
 Originally created to make **GL.iNet Comet IP-KVMs** (Buildroot firmware, e.g. `RM1` / `RM10`) reliable on enterprise WPA2/WPA3-Enterprise (`eduroam`) Wi-Fi, this repository now houses five integrated components:

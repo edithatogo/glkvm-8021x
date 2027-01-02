@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using the metadata from this 
+  file.
+title: glkvm-8021x
+type: software
+authors:
+- family-names: Mordaunt
+  given-names: Dylan
+  orcid: https://orcid.org/0000-0002-9775-0603
+repository-code: https://github.com/edithatogo/glkvm-8021x
+abstract: Agentic multi-KVM control plane (Rust CLI/MCP server, dual-mode 
+  on-device agent-plane, 6-KVM testbeds, benchmarks) and reversible 
+  802.1X/eduroam toolkit for GL.iNet Comet IP-KVMs
+license: MIT
